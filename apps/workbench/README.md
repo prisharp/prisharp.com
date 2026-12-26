@@ -17,14 +17,16 @@ The browser comes from Playwright, a dev dependency of this app only.
 
 ## Find where a technology is used
 
-`pnpm crawl` visits the top 10,000 sites of a public ranking, the Tranco list kept in [`crawl/sites.json`](crawl/sites.json), once each, as an ordinary browser would. For each it saves what the page loaded to `node_modules/.cache/crawl`, never committed: its files, headers, the text of its scripts and stylesheets, its HTML, and the names of its globals, classes, attributes and element keys. A full crawl takes about five hours and stops and resumes where it left off; `pnpm crawl --retry` visits again the sites that didn't open. `pnpm crawl --list sample` visits instead the 1,000 smaller sites in [`crawl/sample.json`](crawl/sample.json), drawn at random from ranks 100,001 to 1,000,000 of the same list by `pnpm crawl --draw <csv>`.
+`pnpm crawl` visits the top 10,000 sites of a public ranking, the Tranco list kept in [`crawl/sites.json`](crawl/sites.json), once a month each, as an ordinary browser would. For each it saves what the page loaded to a folder for the month, such as `node_modules/.cache/crawl/2026-12`, never committed: its files, headers, the text of its scripts and stylesheets, its HTML, and the names of its globals, classes, attributes and element keys. A full crawl takes about five hours and stops and resumes where it left off; `pnpm crawl --retry` visits again the sites that didn't open. A crawl that runs past the end of its month goes on with `--month`, as `pnpm crawl --month 2027-01`. `pnpm crawl --list sample` visits instead the 1,000 smaller sites in [`crawl/sample.json`](crawl/sample.json), drawn at random from ranks 100,001 to 1,000,000 of the same list by `pnpm crawl --draw <csv>`.
 
-The saved crawl is kept between sessions in a private repository, [`prisharp/crawl`](https://github.com/prisharp/crawl), cloned next to this one: `pnpm crawl:keep` packs the saved sites not yet kept and pushes them, and `pnpm crawl:restore` unpacks every kept site not on this machine. The search, `--unknown`, `--check` and `--report <id>` never read the benchmark's holdout sites.
+The saved crawl is kept between sessions in a private repository, [`prisharp/crawl`](https://github.com/prisharp/crawl), cloned next to this one: `pnpm crawl:keep` packs the saved sites of every month not yet kept and pushes them, and `pnpm crawl:restore` unpacks the newest month kept whole, or another with `--month 2026-12`. A month takes about 8 GB unpacked.
+
+The commands below read the newest month in which every site of both lists was visited, so a crawl under way changes nothing until it ends. `--month` names another. The search, `--unknown`, `--check` and `--report <id>` never read the benchmark's holdout sites.
 
 - `pnpm crawl --search 'js\.driftt\.com'` lists the saved sites where a regex matches, with the text around it. `--in resources,scripts` looks only in those fields, and `--list sample` only in the smaller sites, or `--list sites` in the top 10,000.
 - `pnpm crawl --report <id>` runs the catalog on every saved site, offline, and lists the sites that show one technology, with the evidence. It reads each page as saved, so a technology added after the crawl is checked without visiting any site again.
 - `pnpm colors` reads the colors of every logo in the extension and writes them to `apps/web/src/technologies/colors.json`, for the charts on prisharp.com. Run it after a logo is added or changed.
-- `pnpm crawl --report` writes how many sites show each technology to [`crawl/README.md`](crawl/README.md), the same counts to `crawl/counts.json`, and to [`crawl/pages.json`](crawl/pages.json) the numbers each technology page on prisharp.com draws, with the 10 most visited sites as examples, or half of a technology's sites when it has fewer than 20. The pages are built from the last two. Which site shows which technology goes to `shown.json` in the private `prisharp/crawl`, never here; `pnpm crawl:keep` pushes it. `pnpm pages` writes `crawl/pages.json` again from that list, without reading the saved sites, after a technology gets a page or a company is added to the pages' table. Each site is counted once, though several addresses can lead to it, and adult and gambling sites are counted but not named. One that shows on far more sites than it could is a false positive to look at.
+- `pnpm crawl --report` writes how many sites show each technology to [`crawl/README.md`](crawl/README.md), the same counts to `crawl/counts.json` and to a file for the month in `crawl/months`, and to [`crawl/pages.json`](crawl/pages.json) the numbers each technology page on prisharp.com draws, with the 10 most visited sites as examples, or half of a technology's sites when it has fewer than 20. The pages are built from `counts.json` and `pages.json`. It reads every finished month again with today's catalog, so all are counted by the same rules, and stops when a kept month isn't on this machine; `--month` reads one alone, and an older one writes only its own files. Which site shows which technology goes to the private `prisharp/crawl`, never here: `shown.json` for the newest month, and `results/2026-12.json` for each month, with both lists, the versions and the day of each visit. `pnpm crawl:keep` pushes them. `pnpm pages` writes `crawl/pages.json` again from that list, without reading the saved sites, after a technology gets a page or a company is added to the pages' table. Each site is counted once, though several addresses can lead to it, and adult and gambling sites are counted but not named. One that shows on far more sites than it could is a false positive to look at.
 
 ## Add technologies from the crawl
 
@@ -53,6 +55,7 @@ scripts/
   crawl.mjs       visit, search, report on and check against the saved crawl
   candidates.mjs  what the saved sites load that no technology claims, and the checks
   live.mjs        a technology opened on live sites, for one the crawl has too few of
+  months.mjs      the months of the crawl, on this machine and in prisharp/crawl
   shown.mjs       which site shows which technology, and which sites aren't named
   pages.mjs       what the technology pages need from that list
   keep.mjs        pack and restore the saved crawl in prisharp/crawl
@@ -62,7 +65,8 @@ scripts/
   notes.mjs       the release notes, from CHANGELOG.md, for the release workflow
 test/           their tests
 bench/          the head-to-head with Wappalyzer: sites, verdicts, results and the rules
-crawl/          the sites the crawl visits, and how many show each technology
+crawl/          the sites the crawl visits, how many show each technology, and
+                the counts of each month in months/
 ```
 
-What the scripts save goes to `node_modules/.cache`, never committed. A copy saved before the crawl moved here, under `apps/extension/node_modules/.cache`, moves with `mv apps/extension/node_modules/.cache apps/workbench/node_modules/.cache` from the root of the repository.
+What the scripts save goes to `node_modules/.cache`, never committed. A copy saved before the crawl moved here, under `apps/extension/node_modules/.cache`, moves with `mv apps/extension/node_modules/.cache apps/workbench/node_modules/.cache` from the root of the repository. Pages saved before the months were kept apart, straight in `.cache/crawl`, are December 2026's: from `apps/workbench/node_modules/.cache`, run `mv crawl 2026-12 && mkdir crawl && mv 2026-12 crawl/`.

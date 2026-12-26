@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "vite-plus/test";
 import { ABOUT } from "../../web/src/technologies/about.ts";
 import { COMPANIES } from "../../web/src/technologies/companies.ts";
@@ -11,6 +11,17 @@ const { counts } = read("counts.json").sites;
 
 test("the list of which site shows which technology is not in this repository", () => {
 	assert.ok(!existsSync(new URL("shown.json", crawl)));
+	assert.ok(!existsSync(new URL("results", crawl)));
+	// a month's file here has counts, and no site
+	for (const file of readdirSync(new URL("months/", crawl))) {
+		for (const list of Object.values(read(`months/${file}`))) {
+			assert.deepEqual(
+				Object.keys(list),
+				["sites", "opened", "from", "to", "counts"],
+				file,
+			);
+		}
+	}
 });
 
 test("a technology has at most 10 example sites, and at most half of its own", () => {
