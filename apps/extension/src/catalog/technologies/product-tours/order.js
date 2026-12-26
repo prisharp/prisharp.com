@@ -6,5 +6,6 @@ export default [
 	"chameleon",
 	"navattic",
 	"storylane",
+	"arcade",
 	"userflow",
 ];

@@ -8,7 +8,7 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 996 technologies in 44 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 1006 technologies in 44 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 | Category                                                                       | Technologies |
 | ------------------------------------------------------------------------------ | ------------ |
@@ -22,11 +22,11 @@ Prisharp detects 996 technologies in 44 categories. Open one to see them all on 
 | [WordPress plugin](https://prisharp.com/docs/technologies/#wordpress-plugin)   | 17           |
 | [AI builder](https://prisharp.com/docs/technologies/#ai-builder)               | 5            |
 | [UI framework](https://prisharp.com/docs/technologies/#ui-framework)           | 20           |
-| [JS library](https://prisharp.com/docs/technologies/#js-library)               | 99           |
-| [UI widget](https://prisharp.com/docs/technologies/#ui-widget)                 | 52           |
+| [JS library](https://prisharp.com/docs/technologies/#js-library)               | 103          |
+| [UI widget](https://prisharp.com/docs/technologies/#ui-widget)                 | 53           |
 | [Code editor](https://prisharp.com/docs/technologies/#code-editor)             | 8            |
 | [Component library](https://prisharp.com/docs/technologies/#component-library) | 33           |
-| [CSS framework](https://prisharp.com/docs/technologies/#css-framework)         | 10           |
+| [CSS framework](https://prisharp.com/docs/technologies/#css-framework)         | 11           |
 | [CSS-in-JS](https://prisharp.com/docs/technologies/#css-in-js)                 | 5            |
 | [Icon set](https://prisharp.com/docs/technologies/#icon-set)                   | 14           |
 | [Font service](https://prisharp.com/docs/technologies/#font-service)           | 7            |
@@ -47,9 +47,9 @@ Prisharp detects 996 technologies in 44 categories. Open one to see them all on 
 | [Maps](https://prisharp.com/docs/technologies/#maps)                           | 6            |
 | [Bot protection](https://prisharp.com/docs/technologies/#bot-protection)       | 10           |
 | [Cookie consent](https://prisharp.com/docs/technologies/#cookie-consent)       | 30           |
-| [Customer support](https://prisharp.com/docs/technologies/#customer-support)   | 24           |
+| [Customer support](https://prisharp.com/docs/technologies/#customer-support)   | 27           |
 | [Comments](https://prisharp.com/docs/technologies/#comments)                   | 7            |
-| [Product tours](https://prisharp.com/docs/technologies/#product-tours)         | 7            |
+| [Product tours](https://prisharp.com/docs/technologies/#product-tours)         | 8            |
 | [Forms & scheduling](https://prisharp.com/docs/technologies/#forms-scheduling) | 18           |
 | [Hiring](https://prisharp.com/docs/technologies/#hiring)                       | 6            |
 | [Reviews](https://prisharp.com/docs/technologies/#reviews)                     | 11           |

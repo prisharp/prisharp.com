@@ -512,3 +512,23 @@ test("styles written for a toast or a drawer are neither Sonner nor Vaul", () =>
 	assert.ok(!found.includes("Sonner"), found.join(", "));
 	assert.ok(!found.includes("Vaul"), found.join(", "));
 });
+
+test("Number Flow, from its elements, and not from its styles", () => {
+	finds([
+		{
+			name: "Number Flow",
+			page: {
+				dom: {
+					"number-flow, number-flow-react, number-flow-vue, number-flow-svelte|": true,
+				},
+			},
+		},
+	]);
+	const found = names(
+		detect(
+			page({ css: ":root{--number-flow-mask-height:0.4em}" }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Number Flow"), found.join(", "));
+});

@@ -710,3 +710,41 @@ test("Cloudflare Rocket Loader is not found from Cloudflare's other scripts", ()
 	);
 	assert.ok(!found.includes("Cloudflare Rocket Loader"), found.join(", "));
 });
+
+test("FormatJS, i18next, nuqs and dnd kit, from what they leave", () => {
+	finds([
+		{ name: "FormatJS", page: { js: { __REACT_INTL_CONTEXT__: true } } },
+		{ name: "i18next", page: { js: { "i18next.changeLanguage": true } } },
+		{
+			name: "i18next",
+			page: { js: { "__NEXT_DATA__.props.pageProps._nextI18Next": true } },
+		},
+		{
+			name: "nuqs",
+			page: { js: { "history.nuqs.version": "2.10.3" } },
+			version: "2.10.3",
+		},
+		{
+			name: "dnd kit",
+			page: {
+				dom: {
+					"[id^='DndLiveRegion'], [id^='DndDescribedBy'], [aria-describedby^='DndDescribedBy']|": true,
+				},
+			},
+		},
+	]);
+});
+
+test("a site that only names them in its code has none of them", () => {
+	const found = names(
+		detect(
+			page({
+				html: "<p>Built with i18next, nuqs and dnd kit</p>",
+				js: { __NEXT_DATA__: true, history: true },
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["FormatJS", "i18next", "nuqs", "dnd kit"])
+		assert.ok(!found.includes(name), name);
+});

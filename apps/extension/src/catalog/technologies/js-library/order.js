@@ -33,6 +33,7 @@ export default [
 	"flatpickr",
 	"choices",
 	"sortablejs",
+	"dnd-kit",
 	"dropzone",
 	"polyfill-io",
 	"js-cookie",
@@ -90,6 +91,7 @@ export default [
 	"trpc",
 	"partytown",
 	"jotai",
+	"nuqs",
 	"yjs",
 	"xregexp",
 	"polymer",
@@ -98,5 +100,7 @@ export default [
 	"visx",
 	"floating-ui",
 	"apollo-client",
+	"formatjs",
+	"i18next",
 	"rocket-loader",
 ];

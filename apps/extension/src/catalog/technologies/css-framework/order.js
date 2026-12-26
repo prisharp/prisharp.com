@@ -10,4 +10,5 @@ export default [
 	"pico-css",
 	"unocss",
 	"open-props",
+	"flatifycss",
 ];
