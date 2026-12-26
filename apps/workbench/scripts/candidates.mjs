@@ -26,7 +26,7 @@ export function registrable(host) {
 	return labels.slice(-keep).join(".");
 }
 
-const hostOf = (url) => {
+export const hostOf = (url) => {
 	try {
 		const { protocol, hostname } = new URL(url);
 		return protocol === "https:" || protocol === "http:" ? hostname : "";
@@ -456,9 +456,10 @@ const isText = (signal) => TEXT.some((kind) => signal[kind]);
  * The verdict on one technology from the sites it was found on. `hits` holds,
  * for each site, the technology's signals that matched there and the files
  * the site loaded. Every other technology the catalog has, `others`, is used
- * to tell when one of its files is already claimed.
+ * to tell when one of its files is already claimed. `live` holds the live sites
+ * it was opened on, which count when the saved ones are too few.
  */
-export function verdict(tech, hits, others) {
+export function verdict(tech, hits, others, live = []) {
 	const vendor = registrable(hostOf(tech.website ?? "") || "");
 	const allowed = new Set([
 		tech.id,
@@ -501,7 +502,7 @@ export function verdict(tech, hits, others) {
 		site.overlaps.map((one) => ({ host: site.host, ...one })),
 	);
 	const problems = [];
-	if (confirmed.length < 2)
+	if (confirmed.length < 2 && live.length < 2)
 		problems.push(
 			`found on ${confirmed.length} site${confirmed.length === 1 ? "" : "s"} other than its own from a name it gives itself; 2 are needed`,
 		);

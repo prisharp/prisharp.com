@@ -92,3 +92,29 @@ test("Userflow, from its script and what it keeps on window", () => {
 	);
 	assert.ok(!found.includes("Userflow"));
 });
+
+test("Arcade, from the demo it frames, and not from its own pages", () => {
+	finds([
+		{
+			name: "Arcade",
+			page: {
+				resources: ["https://app.arcade.software/share/HxAE9qSZ77znnFhhaUdK"],
+			},
+		},
+		{
+			name: "Arcade",
+			page: {
+				dom: {
+					"iframe[src*='//demo.arcade.software/'], iframe[src*='//app.arcade.software/share/']|": true,
+				},
+			},
+		},
+	]);
+	const found = names(
+		detect(
+			page({ resources: ["https://www.arcade.software/pricing"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Arcade"), found.join(", "));
+});

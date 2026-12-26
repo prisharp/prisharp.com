@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - New technologies:
   - Component library: coss ui
+  - CSS framework: FlatifyCSS
+  - Customer support: Sierra, Decagon, Inkeep
+  - JS library: FormatJS, i18next, nuqs, dnd kit, Streamdown
+  - Product tours: Arcade
+  - UI widget: Number Flow
 
 ### Changed
 

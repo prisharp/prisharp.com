@@ -13,6 +13,7 @@ const simple = await import("simple-icons");
 // marks share one 24px grid, so they sit alike in the popup's boxes.
 const marks = {
 	ariakit: "siAriakit",
+	i18next: "siI18next",
 	stencil: "siStencil",
 	"apollo-client": "siApollographql",
 	polymer: "siPolymerproject",
@@ -575,6 +576,11 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   so each is its initial, in the panel's ink.
 // - Gravity Forms, WPBakery: the mark of the logo each one's site shows,
 //   without the wordmark.
+// - Phase 25, each its own site's icon: Sierra, FormatJS, nuqs and FlatifyCSS
+//   as drawings, nuqs's black disc in the panel's ink in the dark theme, and
+//   Arcade, Decagon, Inkeep, Number Flow and Streamdown as PNGs, cut to 128px.
+//   dnd kit is the mark of its logo, without the word, in the panel's ink.
+//   i18next comes from Simple Icons.
 // - coss ui: the icon coss.com serves, its black tile in the panel's ink in
 //   the dark theme.
 // - Checked against each project's own website on 23 December 2026, whose icon
@@ -1256,6 +1262,16 @@ const local = {
 	gravityforms: false,
 	wpbakery: false,
 	"coss-ui": true,
+	sierra: true,
+	formatjs: false,
+	nuqs: true,
+	flatifycss: false,
+	arcade: false,
+	decagon: false,
+	inkeep: false,
+	"number-flow": false,
+	streamdown: false,
+	"dnd-kit": true,
 };
 
 const render = (name) => {

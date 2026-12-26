@@ -34,7 +34,11 @@ The saved crawl is kept between sessions in a private repository, [`prisharp/cra
   - on each of them, from a name it gives itself, such as its files, a global, an element, a header or a meta tag, or from words in the page's text on a site that loads the vendor's files;
   - none of its files is already claimed by another technology, other than one it implies, a CDN, a CMS or a hosting platform.
 
+  - or, when the saved sites are too few, it was opened on 2 live sites, as below.
+
   It lists each site with the evidence, and the sites to open live when a match came only from words in the page's text. Give several ids, as `--check plyr,fontshare`, to check a batch in one pass.
+
+- `pnpm live <id> <url> <url>` is for a technology too new or too rare for the saved crawl. It opens each address, reads it the way the extension does, and records the sites in [`crawl/live.json`](crawl/live.json), with the date and the evidence, when the technology shows on at least 2 of them. The same rules hold: neither site is its own, it's found from a name it gives itself, and none of its files is another technology's. The two are different hosts, and neither belongs to its makers, which the command can't tell and a person looks at. FlatifyCSS was the first added this way, on 26 December 2026.
 
 A technology that fails the check is not added: it's listed in an issue until it passes. Only the owner can allow an exception, for one named technology at a time, and an earlier exception is no reason for another. Each is listed here with what it was found on:
 
@@ -48,6 +52,7 @@ A new technology passes `pnpm crawl --check` before it's added. In each batch, 1
 scripts/
   crawl.mjs       visit, search, report on and check against the saved crawl
   candidates.mjs  what the saved sites load that no technology claims, and the checks
+  live.mjs        a technology opened on live sites, for one the crawl has too few of
   shown.mjs       which site shows which technology, and which sites aren't named
   pages.mjs       what the technology pages need from that list
   keep.mjs        pack and restore the saved crawl in prisharp/crawl

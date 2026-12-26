@@ -35,7 +35,9 @@
 //                                 list or one from each, found from a name it
 //                                 gives itself, and no file another
 //                                 technology already claims. Give several ids,
-//                                 as a,b, to check a batch in one pass
+//                                 as a,b, to check a batch in one pass. One too
+//                                 rare for the crawl can pass on 2 live sites
+//                                 instead, which `pnpm live` opens and records
 //
 // The sites are the top of a Tranco list, a public ranking kept in the
 // repository so every crawl visits the same ones, and a sample of smaller
@@ -88,7 +90,8 @@ const SAMPLE = "../crawl/sample.json";
 const LISTS = { sites: SITES, sample: SAMPLE };
 const REPORT = "../crawl/README.md";
 const COUNTS = "../crawl/counts.json";
-const USER_AGENT =
+const LIVE = "../crawl/live.json";
+export const USER_AGENT =
 	"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
 // how much of a page is kept, so thousands of sites fit on one disk
@@ -914,7 +917,7 @@ async function unknown(min, again, list) {
 
 // The technology as one signal, so a single signal can be asked whether it
 // matched, whatever weight it has in the whole.
-const alone = (tech, signal) => ({
+export const alone = (tech, signal) => ({
 	id: tech.id,
 	name: tech.name,
 	category: tech.category,
@@ -987,6 +990,7 @@ async function check(ids) {
 	const shares = await shared({ task: "check", ids });
 	const opened = shares.reduce((total, one) => total + one.opened, 0);
 	const failed = [];
+	const recorded = json(LIVE);
 	for (const id of ids) {
 		const tech = technologies.find((one) => one.id === id);
 		const hits = shares
@@ -996,7 +1000,8 @@ async function check(ids) {
 				...hit,
 				signals: hit.signals.map((index) => tech.signals[index]),
 			}));
-		const result = verdict(tech, hits, technologies);
+		const live = recorded[id]?.sites ?? [];
+		const result = verdict(tech, hits, technologies, live);
 		console.log(`\n${tech.name} (${id})`);
 		for (const site of result.sites) {
 			const hit = hits.find((one) => one.host === site.host);
@@ -1016,6 +1021,10 @@ async function check(ids) {
 		console.log(
 			`  Found on ${hits.length} of ${opened} sites, ${result.confirmed} of them other than its own and from a name it gives itself.`,
 		);
+		if (live.length)
+			console.log(
+				`  Opened live on ${recorded[id].date}: ${live.map((site) => site.url).join(", ")}.`,
+			);
 		if (result.pass) console.log("  Passes.");
 		else {
 			failed.push(tech.name);

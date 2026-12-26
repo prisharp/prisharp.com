@@ -159,3 +159,42 @@ test("a policy that allows Kapa.ai, or Chatbase's own pages, is neither", () => 
 	);
 	assert.deepEqual(found, []);
 });
+
+test("Sierra, Decagon and Inkeep, from the agents they load", () => {
+	finds([
+		{
+			name: "Sierra",
+			page: { resources: ["https://sierra.chat/agent/XnpkUBYBlETL/embed"] },
+		},
+		{ name: "Sierra", page: { js: { __SIERRA_WEB_SDK_EMBED_HOST__: true } } },
+		{
+			name: "Decagon",
+			page: { resources: ["https://decagon.ai/loaders/oura.js"] },
+		},
+		{
+			name: "Inkeep",
+			page: {
+				resources: [
+					"https://unpkg.com/@inkeep/widget-js@0.5.0-rc.1/dist/embed.js",
+				],
+			},
+		},
+		{ name: "Inkeep", page: { js: { "Inkeep.ChatButton": true } } },
+	]);
+});
+
+test("a policy that allows Sierra or Decagon, or Decagon's own pages, is neither", () => {
+	const found = names(
+		detect(
+			page({
+				headers: {
+					"content-security-policy":
+						"script-src https://sierra.chat https://decagon.ai",
+				},
+				resources: ["https://decagon.ai/pricing"],
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found, []);
+});

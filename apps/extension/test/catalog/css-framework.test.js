@@ -147,3 +147,33 @@ test("Open Props from its variables and their values", () => {
 	);
 	assert.ok(!found.includes("Open Props"));
 });
+
+test("FlatifyCSS, from its file, its comment or its variables", () => {
+	finds([
+		{
+			name: "FlatifyCSS",
+			page: {
+				resources: [
+					"https://cdn.jsdelivr.net/npm/flatifycss@2.0.1/dist/css/flatify-min.css",
+				],
+			},
+			version: "2.0.1",
+		},
+		{
+			name: "FlatifyCSS",
+			page: { css: "/*!\n * FlatifyCSS version 2.0.1\n */" },
+			version: "2.0.1",
+		},
+		{
+			name: "FlatifyCSS",
+			page: { css: ":root{--flatify__border-width:2px}" },
+		},
+	]);
+	const found = names(
+		detect(
+			page({ resources: ["https://example.com/blog/flatifycss/cover.png"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("FlatifyCSS"), found.join(", "));
+});

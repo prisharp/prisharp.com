@@ -1,0 +1,75 @@
+{
+	"decagon": {
+		"date": "2026-12-26",
+		"sites": [
+			{
+				"url": "https://support.ouraring.com",
+				"evidence": "Resource: //decagon.ai/loaders/o"
+			},
+			{
+				"url": "https://help.figma.com",
+				"evidence": "Resource: //decagon.ai/loaders/f"
+			},
+			{
+				"url": "https://www.curology.com",
+				"evidence": "Resource: //decagon.ai/loaders/c"
+			}
+		]
+	},
+	"flatifycss": {
+		"date": "2026-12-26",
+		"sites": [
+			{
+				"url": "https://obrazki.netlify.app",
+				"evidence": "Resource: /flatifycss/dist/"
+			},
+			{
+				"url": "https://tkankowa.netlify.app",
+				"evidence": "Resource: /flatifycss/dist/"
+			}
+		]
+	},
+	"inkeep": {
+		"date": "2026-12-26",
+		"sites": [
+			{
+				"url": "https://clickhouse.com/docs",
+				"evidence": "Resource: /@inkeep/cxkit-mintlify@0.5.119/"
+			},
+			{
+				"url": "https://docs.midjourney.com",
+				"evidence": "Resource: /@inkeep/widget-js@0.5.0-rc.1/"
+			},
+			{
+				"url": "https://goteleport.com/docs/",
+				"evidence": "Element: inkeep-portal, [id^='inkeep-widget'], [id^='inkeep-shadow']"
+			}
+		]
+	},
+	"nuqs": {
+		"date": "2026-12-26",
+		"sites": [
+			{
+				"url": "https://neon.com/docs/introduction",
+				"evidence": "Global: window.history.nuqs.version"
+			},
+			{
+				"url": "https://www.ingresso.com",
+				"evidence": "Global: window.history.nuqs.version"
+			}
+		]
+	},
+	"streamdown": {
+		"date": "2026-12-26",
+		"sites": [
+			{
+				"url": "https://docs.perplexity.ai",
+				"evidence": "Element: [data-streamdown]"
+			},
+			{
+				"url": "https://docs.pinecone.io",
+				"evidence": "Element: [data-streamdown]"
+			}
+		]
+	}
+}

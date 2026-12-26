@@ -24,4 +24,7 @@ export default [
 	"freshchat",
 	"kapa",
 	"chatbase",
+	"sierra",
+	"decagon",
+	"inkeep",
 ];

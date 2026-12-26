@@ -2277,6 +2277,20 @@ export const technologies = [
 		],
 	},
 	{
+		id: "dnd-kit",
+		name: "dnd kit",
+		website: "https://dndkit.com",
+		npm: "@dnd-kit/core",
+		category: "JS library",
+		implies: ["react"],
+		signals: [
+			// the text it writes for screen readers, there before anything moves
+			{
+				dom: "[id^='DndLiveRegion'], [id^='DndDescribedBy'], [aria-describedby^='DndDescribedBy']",
+			},
+		],
+	},
+	{
 		id: "dropzone",
 		name: "Dropzone",
 		website: "https://www.dropzone.dev",
@@ -2760,6 +2774,17 @@ export const technologies = [
 		signals: [{ js: "marked.setOptions" }],
 	},
 	{
+		id: "streamdown",
+		name: "Streamdown",
+		website: "https://streamdown.ai",
+		npm: "streamdown",
+		category: "JS library",
+		brand: "vercel",
+		implies: ["react"],
+		// what it writes on each piece of the Markdown it renders
+		signals: [{ dom: "[data-streamdown]" }],
+	},
+	{
 		id: "hotkeys-js",
 		name: "hotkeys-js",
 		website: "https://github.com/jaywcjlove/hotkeys-js",
@@ -2824,6 +2849,17 @@ export const technologies = [
 			// the store it shares between copies of itself
 			{ js: "__JOTAI_DEFAULT_STORE__" },
 		],
+	},
+	{
+		id: "nuqs",
+		name: "nuqs",
+		website: "https://nuqs.dev",
+		npm: "nuqs",
+		category: "JS library",
+		implies: ["react"],
+		// the mark it leaves on the browser's history, to warn when two versions
+		// of it are loaded
+		signals: [{ js: "history.nuqs.version", version: true }],
 	},
 	{
 		id: "yjs",
@@ -2908,6 +2944,33 @@ export const technologies = [
 			// leave the name with nothing of a cache in it.
 			{ js: "__APOLLO_STATE__.ROOT_QUERY" },
 			{ js: "__APOLLO_STATE__", value: /"ROOT_QUERY"/ },
+		],
+	},
+	{
+		id: "formatjs",
+		name: "FormatJS",
+		website: "https://formatjs.github.io",
+		npm: "react-intl",
+		category: "JS library",
+		implies: ["react"],
+		signals: [
+			// where react-intl shares its context between copies of itself, and
+			// the switch that turns the sharing off
+			{ js: "__REACT_INTL_CONTEXT__" },
+			{ js: "__REACT_INTL_BYPASS_GLOBAL_CONTEXT__" },
+		],
+	},
+	{
+		id: "i18next",
+		name: "i18next",
+		website: "https://www.i18next.com",
+		npm: "i18next",
+		category: "JS library",
+		signals: [
+			// the instance, on sites that load it from a script tag
+			{ js: "i18next.changeLanguage" },
+			// what next-i18next hands a Next.js page
+			{ js: "__NEXT_DATA__.props.pageProps._nextI18Next" },
 		],
 	},
 	{
@@ -3536,6 +3599,18 @@ export const technologies = [
 			// a drawer it has drawn, and the page it scales behind one
 			{
 				dom: "[data-vaul-drawer], [data-vaul-overlay], [data-vaul-drawer-wrapper]",
+			},
+		],
+	},
+	{
+		id: "number-flow",
+		name: "Number Flow",
+		website: "https://number-flow.barvian.me",
+		npm: "number-flow",
+		category: "UI widget",
+		signals: [
+			{
+				dom: "number-flow, number-flow-react, number-flow-vue, number-flow-svelte",
 			},
 		],
 	},
@@ -4318,6 +4393,18 @@ export const technologies = [
 				css: /--ease-squish-1:\s*cubic-bezier\(\s*0?\.5\s*,\s*-0?\.1\s*,\s*0?\.1\s*,\s*1\.5\s*\)/,
 			},
 			{ css: /--size-fluid-1:\s*clamp\(\s*0?\.5rem\s*,\s*1vw\s*,\s*1rem\s*\)/ },
+		],
+	},
+	{
+		id: "flatifycss",
+		name: "FlatifyCSS",
+		website: "https://flatifycss.amimomo.me",
+		npm: "flatifycss",
+		category: "CSS framework",
+		signals: [
+			{ resource: /\/flatifycss(?:@(\d[\d.]*))?\/dist\// },
+			{ css: /FlatifyCSS version ([\d.]+)/ },
+			{ css: /--flatify__[\w-]+:/ },
 		],
 	},
 	// CSS-in-JS
@@ -10504,6 +10591,35 @@ export const technologies = [
 		category: "Customer support",
 		signals: [{ resource: /\/\/(?:www\.)?chatbase\.co\/embed\.min\.js/ }],
 	},
+	{
+		id: "sierra",
+		name: "Sierra",
+		website: "https://sierra.ai",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/\/sierra\.chat\/(?:agent|web-sdk)\// },
+			{ js: "__SIERRA_WEB_SDK_EMBED_HOST__" },
+		],
+	},
+	{
+		id: "decagon",
+		name: "Decagon",
+		website: "https://decagon.ai",
+		category: "Customer support",
+		// its loader, and the chat it opens in a frame
+		signals: [{ resource: /\/\/decagon\.ai\/(?:loaders|demo)\/[\w-]/ }],
+	},
+	{
+		id: "inkeep",
+		name: "Inkeep",
+		website: "https://inkeep.com",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/@inkeep\/(?:cxkit|widget|uikit)[\w-]*@?[\w.-]*\// },
+			{ dom: "inkeep-portal, [id^='inkeep-widget'], [id^='inkeep-shadow']" },
+			{ js: "Inkeep.ChatButton" },
+		],
+	},
 	// Comments
 	{
 		id: "disqus",
@@ -10635,6 +10751,18 @@ export const technologies = [
 			{
 				resource:
 					/\/\/js\.storylane\.io\/js\/v\d\/storylane\.js|\/\/app\.storylane\.io\/(?:demo|share)\/\w+/,
+			},
+		],
+	},
+	{
+		id: "arcade",
+		name: "Arcade",
+		website: "https://www.arcade.software",
+		category: "Product tours",
+		signals: [
+			{ resource: /\/\/(?:app|demo)\.arcade\.software\/(?:share\/)?[\w-]{16}/ },
+			{
+				dom: "iframe[src*='//demo.arcade.software/'], iframe[src*='//app.arcade.software/share/']",
 			},
 		],
 	},
