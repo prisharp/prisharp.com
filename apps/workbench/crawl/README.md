@@ -13,7 +13,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 
 Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a time, and 0.84 MB saved a site, so about 71 minutes and 0.84 GB for all 1000. The run took 85 minutes and saved 670 MB.
 
-483 of 994 technologies show on none of them.
+492 of 1006 technologies show on none of them.
 
 | Technology                    | Category           | Sites |
 | ----------------------------- | ------------------ | ----- |
@@ -275,6 +275,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Embla Carousel                | UI widget          | 3     |
 | Equativ                       | Ads & tags         | 3     |
 | ExoClick                      | Ads & tags         | 3     |
+| FormatJS                      | JS library         | 3     |
 | Foundation                    | CSS framework      | 3     |
 | Framer                        | Website builder    | 3     |
 | Gatsby                        | App framework      | 3     |
@@ -298,6 +299,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Magento                       | E-commerce         | 3     |
 | Netlify                       | Hosting platform   | 3     |
 | New Relic                     | Monitoring         | 3     |
+| Number Flow                   | UI widget          | 3     |
 | Optable                       | Ads & tags         | 3     |
 | Parcel                        | Build tool         | 3     |
 | Plausible                     | Analytics          | 3     |
@@ -352,6 +354,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | G2                            | Ads & tags         | 2     |
 | GoDaddy                       | Hosting platform   | 2     |
 | Gorgias                       | Customer support   | 2     |
+| i18next                       | JS library         | 2     |
 | Intelligems                   | A/B testing        | 2     |
 | Joomla                        | CMS                | 2     |
 | js-sha256                     | JS library         | 2     |
@@ -531,7 +534,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 
 ## Top sites
 
-90 of 994 technologies show on none of them.
+92 of 1006 technologies show on none of them.
 
 | Technology                        | Category           | Sites |
 | --------------------------------- | ------------------ | ----- |
@@ -691,6 +694,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | vanilla-lazyload                  | JS library         | 81    |
 | Angular                           | UI framework       | 79    |
 | CookieYes                         | Cookie consent     | 78    |
+| FormatJS                          | JS library         | 78    |
 | Akamai mPulse                     | Monitoring         | 77    |
 | G2                                | Ads & tags         | 77    |
 | Permutive                         | Ads & tags         | 77    |
@@ -887,6 +891,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Clay                              | Analytics          | 24    |
 | GeoEdge                           | Ads & tags         | 24    |
 | GfK                               | Analytics          | 24    |
+| i18next                           | JS library         | 24    |
 | IMask                             | JS library         | 24    |
 | Leaflet                           | Maps               | 24    |
 | LINE Tag                          | Ads & tags         | 24    |
@@ -1209,6 +1214,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Knockout.js                       | UI framework       | 6     |
 | lightGallery                      | UI widget          | 6     |
 | MediaWiki                         | CMS                | 6     |
+| Number Flow                       | UI widget          | 6     |
 | Onetag                            | Ads & tags         | 6     |
 | ProseMirror                       | Code editor        | 6     |
 | React Three Fiber                 | JS library         | 6     |
@@ -1311,6 +1317,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Cookie Information                | Cookie consent     | 3     |
 | Crisp                             | Customer support   | 3     |
 | Curator                           | UI widget          | 3     |
+| dnd kit                           | JS library         | 3     |
 | Flockler                          | UI widget          | 3     |
 | glomex                            | Video player       | 3     |
 | Infogram                          | UI widget          | 3     |
@@ -1329,6 +1336,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Recharts                          | JS library         | 3     |
 | Sassy Social Share                | WordPress plugin   | 3     |
 | SearchStax                        | Search engine      | 3     |
+| Sierra                            | Customer support   | 3     |
 | Simple Analytics                  | Analytics          | 3     |
 | Smash Balloon                     | WordPress plugin   | 3     |
 | Sonner                            | UI widget          | 3     |
@@ -1344,6 +1352,8 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Adyen                             | Payments           | 2     |
 | Afterpay                          | Payments           | 2     |
 | Apple Podcasts Embed              | UI widget          | 2     |
+| Arcade                            | Product tours      | 2     |
+| Ariakit                           | Component library  | 2     |
 | Bunny Stream                      | Video player       | 2     |
 | Caast                             | Video player       | 2     |
 | Chatwoot                          | Customer support   | 2     |
@@ -1396,8 +1406,10 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Basin                             | Forms & scheduling | 1     |
 | Braintree                         | Payments           | 1     |
 | Coral                             | Comments           | 1     |
+| coss ui                           | Component library  | 1     |
 | Craft CMS                         | CMS                | 1     |
 | Crowdin                           | Translation        | 1     |
+| Decagon                           | Customer support   | 1     |
 | Drift                             | Customer support   | 1     |
 | Eleventy                          | Site generator     | 1     |
 | Eventbrite                        | Forms & scheduling | 1     |
@@ -1407,6 +1419,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | HERE Maps                         | Maps               | 1     |
 | Honeybadger                       | Monitoring         | 1     |
 | Hostinger                         | Hosting platform   | 1     |
+| Inkeep                            | Customer support   | 1     |
 | KeyCDN                            | CDN                | 1     |
 | Loox                              | Reviews            | 1     |
 | Lovable                           | AI builder         | 1     |

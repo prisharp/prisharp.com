@@ -61,12 +61,14 @@ export type Pages = {
 
 /**
  * The numbers as a page gets them, with the color of each line of its chart and
- * the sites named for each.
+ * the sites named for each, and the name and logo of every technology it names.
  */
 export type Drawn = Numbers & {
 	colors: Record<string, string>;
 	examples: Record<string, Example[]>;
+	tools: Tools;
 };
+export type Tools = Record<string, { name: string; icon: string }>;
 
 /** Categories whose tools say how a site is made, for the companies' table. */
 const MAKING = new Set([
@@ -295,6 +297,36 @@ export const named = (page: Numbers) => [
 		...(page.companies?.tools ?? []),
 	]),
 ];
+
+/** How many others a page links to. */
+const NEAREST = 8;
+
+/**
+ * The pages a technology's own leads to: those of its category closest to it by
+ * use, or of any when it's the only one there. The list is most used first.
+ */
+export function nearest<T extends { id: string; category: string }>(
+	id: string,
+	list: T[],
+) {
+	const { category } = list.find((tech) => tech.id === id) as T;
+	const same = list.filter((tech) => tech.category === category);
+	const alike = same.length > 1;
+	const from = alike ? same : list;
+	const at = from.findIndex((tech) => tech.id === id);
+	const start = Math.max(
+		0,
+		Math.min(at - NEAREST / 2, from.length - NEAREST - 1),
+	);
+	return {
+		alike,
+		/** How many more of its category have a page. */
+		more: alike ? Math.max(0, same.length - 1 - NEAREST) : 0,
+		list: from
+			.slice(start, start + NEAREST + 1)
+			.filter((tech) => tech.id !== id),
+	};
+}
 
 /** The most sites named for a technology. */
 export const MOST_EXAMPLES = 10;

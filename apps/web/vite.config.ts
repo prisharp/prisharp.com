@@ -13,7 +13,7 @@ import { marquee, typed } from "./src/slices";
 import { slug } from "./src/slug";
 import { ABOUT } from "./src/technologies/about";
 import { lines } from "./src/technologies/colors";
-import { named, type Pages } from "./src/technologies/numbers";
+import { named, nearest, type Pages } from "./src/technologies/numbers";
 import { examples } from "./src/technologies/pattern";
 import { CHANGELOG, releases, SINCE, type Since } from "./scripts/since";
 
@@ -369,52 +369,71 @@ const numbersOf = (id: string) => {
 	};
 };
 
-/** The technologies with a page of their own, with their counts, most used first. */
+/**
+ * The technologies with a page of their own, most used first: only what a list
+ * of them says, as every page loads all of them.
+ */
+let list: ReturnType<typeof readList> | undefined;
+const listed = () => (list ??= readList());
+function readList() {
+	const { sites, sample } = JSON.parse(readFileSync(COUNTS, "utf8"));
+	const all = new Map(entries(true).map((tech) => [tech.id, tech]));
+	return technologies
+		.filter((tech) => hasPage(tech.id))
+		.map((tech) => ({
+			id: tech.id,
+			name: tech.name,
+			icon: tech.icon,
+			category: tech.category,
+			path: addressOf(tech.name),
+			top: (sites.counts[tech.id] ?? 0) as number,
+			/** What only its own page says. */
+			detail: {
+				website: tech.website,
+				implies: all.get(tech.id)?.implies,
+				evidence: traces(tech.id),
+				about: ABOUT[tech.id],
+				small: (sample.counts[tech.id] ?? 0) as number,
+			},
+		}))
+		.sort((a, b) => b.top - a.top);
+}
+
 function techPages() {
 	const { sites, sample } = JSON.parse(readFileSync(COUNTS, "utf8"));
 	const { url } = JSON.parse(readFileSync(RANKING, "utf8"));
-	const all: number[] = Object.values(sites.counts);
-	const list = entries(true)
-		.filter((tech) => hasPage(tech.id))
-		.map((tech) => {
-			const top: number = sites.counts[tech.id] ?? 0;
-			return {
-				...tech,
-				path: addressOf(tech.name),
-				evidence: traces(tech.id),
-				about: ABOUT[tech.id],
-				top,
-				small: sample.counts[tech.id] ?? 0,
-				rank: all.filter((count) => count > top).length + 1,
-			};
-		})
-		.sort((a, b) => b.top - a.top);
-	// every technology the pages' numbers name, for its name and logo
-	const known = new Map(technologies.map((tech) => [tech.id, tech]));
+	const list = listed().map((tech) => ({ ...tech, detail: undefined }));
+	// the page says when and how many, and the counts are on each technology
+	const visits = (list: object) => ({ ...list, counts: undefined });
+	return [
+		`export const pages = ${JSON.stringify(list)};`,
+		`export const crawl = ${JSON.stringify({ url, sites: visits(sites), sample: visits(sample) })};`,
+		`export const loadLogos = () => import(${JSON.stringify(LIST_LOGOS)}).then((m) => m.logos);`,
+		`export const numbers = { ${list.map(({ id }) => `${JSON.stringify(id)}: () => import(${JSON.stringify(`${NUMBERS}${id}`)})`).join(", ")} };`,
+	].join("\n");
+}
+
+/** What one technology's page needs that the list doesn't have. */
+function techPage(id: string) {
+	const { page, examples } = numbersOf(id);
+	const colors = lineColors(
+		id,
+		page.peers.map((peer) => peer.id),
+	);
+	const detail = listed().find((tech) => tech.id === id)?.detail;
+	// every technology the page names, for its name and logo
+	const near = nearest(id, listed()).list.map((tech) => tech.id);
 	const tools = Object.fromEntries(
-		[...new Set(list.flatMap(({ id }) => [id, ...named(numbersOf(id).page)]))]
-			.map((id) => known.get(id))
-			.filter((tech) => tech !== undefined)
+		technologies
+			.filter((tech) => [id, ...named(page), ...near].includes(tech.id))
 			.map((tech) => [
 				tech.id,
 				{ name: tech.name, icon: tech.icon ?? tech.id },
 			]),
 	);
-	const { imports, logos } = logoModule(
-		Object.values(tools).map((tool) => tool.icon),
-		"url&no-inline",
-	);
-	const loaders = (module: string) =>
-		`{ ${list.map(({ id }) => `${JSON.stringify(id)}: () => import(${JSON.stringify(`${module}${id}`)})`).join(", ")} }`;
-	// the page says when and how many, and the counts are on each technology
-	const visits = (list: object) => ({ ...list, counts: undefined });
 	return [
-		...imports,
-		`export const pages = ${JSON.stringify(list)};`,
-		`export const crawl = ${JSON.stringify({ url, sites: visits(sites), sample: visits(sample) })};`,
-		`export const logos = ${logos};`,
-		`export const tools = ${JSON.stringify(tools)};`,
-		`export const numbers = ${loaders(NUMBERS)};`,
+		`export const detail = ${JSON.stringify(detail)};`,
+		`export const page = ${JSON.stringify({ ...page, colors, examples, tools })};`,
 	].join("\n");
 }
 
@@ -435,9 +454,10 @@ const ALL = `${CATALOG}/all`;
 const DOCS = `${CATALOG}/docs`;
 const TECH_PAGES = `${CATALOG}/pages`;
 const NUMBERS = `${TECH_PAGES}/numbers/`;
+const LIST_LOGOS = `${TECH_PAGES}/logos`;
 const LOGOS = `${DOCS}/logos/`;
 const RECENT = "recent";
-const MODULES = [CATALOG, ALL, DOCS, TECH_PAGES];
+const MODULES = [CATALOG, ALL, DOCS, TECH_PAGES, LIST_LOGOS];
 const FOLDERS = [LOGOS, NUMBERS];
 
 /** Code that loads one list's logos, by the category's place or by name. */
@@ -475,13 +495,21 @@ const catalog = (): Plugin => ({
 		}
 		if (id === `\0${DOCS}`) return docs();
 		if (id === `\0${TECH_PAGES}`) return techPages();
-		if (id.startsWith(`\0${NUMBERS}`)) {
-			const { page, examples } = numbersOf(id.slice(NUMBERS.length + 1));
-			const colors = lineColors(
-				id.slice(NUMBERS.length + 1),
-				page.peers.map((peer) => peer.id),
+		if (id === `\0${LIST_LOGOS}`) {
+			// in one file for every page, as one for each logo would be hundreds
+			const drawn = new Set(
+				listed().flatMap(({ id }) => [id, ...named(numbersOf(id).page)]),
 			);
-			return `export const page = ${JSON.stringify({ ...page, colors, examples })};`;
+			const { imports, logos } = logoModule(
+				technologies
+					.filter((tech) => drawn.has(tech.id))
+					.map((tech) => tech.icon ?? tech.id),
+				"url&no-inline",
+			);
+			return [...imports, `export const logos = ${logos};`].join("\n");
+		}
+		if (id.startsWith(`\0${NUMBERS}`)) {
+			return techPage(id.slice(NUMBERS.length + 1));
 		}
 		if (id.startsWith(`\0${LOGOS}`)) {
 			return listLogos(id.slice(LOGOS.length + 1));

@@ -1,4 +1,4 @@
-import { pages, type TechPage } from "virtual:catalog/pages";
+import { pages, type Listed } from "virtual:catalog/pages";
 
 /** The page listing every technology that has one of its own. */
 export const INDEX = "/technologies/";
@@ -18,7 +18,7 @@ export { number } from "./words";
 export const share = (count: number, of: number) =>
 	`${((count / of) * 100).toFixed(1)}%`;
 
-export const titleOf = (tech: TechPage) =>
+export const titleOf = (tech: Listed) =>
 	`${tech.name}: how many sites use it, and how to tell · Prisharp`;
 
 /** The day the sites were visited, as "13 December 2026". */

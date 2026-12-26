@@ -16,6 +16,8 @@ test("adult and gambling sites are told by address, words or label", () => {
 		"https://bet365.com/",
 		"https://online-casino.example/",
 		"https://winner.bet/",
+		"https://ja.kissjav.li/",
+		"https://bokep.example/",
 	])
 		assert.equal(unnamed(page(url)), true, url);
 	const site = "https://site.example/";

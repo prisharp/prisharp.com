@@ -15,7 +15,16 @@ export const hasLogo = (name: string) => name in logos;
 export const LogosContext = createContext<Record<string, string>>(logos);
 
 /** A technology's logo, in its dark variant on a dark page when it has one. */
-export function Logo({ name, className }: { name: string; className: string }) {
+export function Logo({
+	name,
+	className,
+	lazy = false,
+}: {
+	name: string;
+	className: string;
+	/** Loaded only near the screen, as in a long list. */
+	lazy?: boolean;
+}) {
 	const dark = useContext(DarkContext);
 	const files = useContext(LogosContext);
 	if (!(name in files)) return null;
@@ -24,6 +33,7 @@ export function Logo({ name, className }: { name: string; className: string }) {
 		<img
 			src={files[variant ? `${name}-dark` : name]}
 			alt=""
+			loading={lazy ? "lazy" : undefined}
 			draggable={false}
 			data-logo
 			className={className}

@@ -11,29 +11,58 @@ export const number = (value: number) => value.toLocaleString("en");
 export const sitesOf = (count: number) =>
 	count === 1 ? "1 site" : `${number(count)} sites`;
 
-/** A share in whole percent, or "under 1%". */
+/** A share in whole percent, or to a tenth under 1%. */
 export const percent = (part: number, of: number) => {
 	const value = of ? (100 * part) / of : 0;
-	return value > 0 && value < 1 ? "<1%" : `${Math.round(value)}%`;
+	if (value === 0 || value >= 0.95) return `${Math.round(value)}%`;
+	return value < 0.05 ? "<0.1%" : `${value.toFixed(1)}%`;
 };
 
 /** One of a category, as a heading calls it. */
 const ONE: Record<string, string> = {
+	"A/B testing": "A/B testing tool",
+	Accessibility: "accessibility tool",
 	"Ads & tags": "ad and tag tool",
 	Analytics: "analytics tool",
 	"App framework": "app framework",
+	Authentication: "sign-in tool",
+	Backend: "backend",
 	"Bot protection": "bot protection",
 	"Build tool": "build tool",
+	CDN: "CDN",
+	CMS: "CMS",
 	"Component library": "component library",
 	"Cookie consent": "cookie consent tool",
+	"CSS framework": "CSS framework",
+	"CSS-in-JS": "CSS-in-JS library",
+	"Customer support": "customer support tool",
+	"E-commerce": "online shop platform",
+	"Email & push": "email and push tool",
 	"Font service": "font service",
+	"Forms & scheduling": "form and survey tool",
 	"Hosting platform": "hosting platform",
 	"Icon set": "icon set",
+	"JS library": "JS library",
+	Language: "server language",
+	Maps: "map tool",
 	Monitoring: "monitoring tool",
+	Payments: "payment tool",
+	Paywall: "paywall",
+	Reviews: "review tool",
+	"Search engine": "site search tool",
+	"Server framework": "server framework",
+	"Site generator": "site generator",
+	Translation: "translation tool",
+	"UI framework": "UI framework",
 	"UI widget": "UI widget",
+	"Video player": "video player",
 	"Web server": "web server",
+	"Website builder": "website builder",
+	"WordPress plugin": "WordPress plugin",
 };
 export const one = (category: string) => ONE[category] ?? category;
+/** Whether a heading can call one of these by name. */
+export const called = (category: string) => Object.hasOwn(ONE, category);
 
 /** Categories a site is said to be made of: a React site, a WordPress site. */
 const MADE = ["UI framework", "App framework", "CMS", "CSS framework"];
@@ -50,6 +79,13 @@ const PLACES = [
 	"ninth ",
 	"tenth ",
 ];
+
+/** A place past the tenth: "21st". */
+function placed(place: number) {
+	const end = { one: "st", two: "nd", few: "rd" } as Record<string, string>;
+	const rule = new Intl.PluralRules("en", { type: "ordinal" }).select(place);
+	return `${place}${end[rule] ?? "th"}`;
+}
 
 /** How many of a technology's sites, as a heading starts. */
 export function many(share: number) {
@@ -90,7 +126,7 @@ export function ranking(tech: Tech, page: Numbers, name: Name): Heading {
 		title:
 			place === 1
 				? `${tech.name} is the ${one(category)} most people use`
-				: `${tech.name} is the ${PLACES[place - 1] ?? `${place}th `}most used ${one(category)}`,
+				: `${tech.name} is the ${PLACES[place - 1] ?? `${placed(place)} `}most used ${one(category)}`,
 		mark: [tech.name],
 		note,
 	};
@@ -113,16 +149,25 @@ export function first(
 		};
 	}
 	// the names people know, else the best placed sites
-	const names = known.length >= 3 ? known : examples;
+	const names = (known.length >= 3 ? known : examples).slice(0, 3);
 	return {
-		title: `${names[0]}, ${names[1]} and ${names[2]} use ${tech.name}`,
+		title: `${new Intl.ListFormat("en-GB").format(names)} ${names.length === 1 ? "uses" : "use"} ${tech.name}`,
 		mark: [tech.name],
 		note,
 	};
 }
 
+/** Fewer sites than this say nothing about where a technology is used more. */
+const ENOUGH = 5;
+
 export function endings(tech: Tech, page: Numbers): Heading {
 	const [top] = page.endings;
+	if (!top || top.on < ENOUGH) {
+		return {
+			title: `Here's where ${tech.name} shows up, by domain`,
+			mark: [tech.name],
+		};
+	}
 	return {
 		title: `${tech.name} is most popular on .${top.end} domains`,
 		mark: [tech.name, `.${top.end}`],
@@ -144,7 +189,23 @@ export function split(tech: Tech, page: Numbers, name: Name): Heading {
 }
 
 /** Two shares, of the top sites and of the smaller ones, side by side. */
-export function sizes(tech: Tech, top: number, small: number): Heading {
+export function sizes(
+	tech: Tech,
+	[topOn, topOf]: [on: number, of: number],
+	[smallOn, smallOf]: [on: number, of: number],
+): Heading {
+	const top = topOn / topOf;
+	const small = smallOn / smallOf;
+	// how far apart the two are, in how much chance alone moves them
+	const all = (topOn + smallOn) / (topOf + smallOf);
+	const chance = Math.sqrt(all * (1 - all) * (1 / topOf + 1 / smallOf));
+	const apart = top >= small * 1.25 || small >= top * 1.25;
+	if (smallOn < ENOUGH || (apart && Math.abs(top - small) < 2 * chance)) {
+		return {
+			title: `Here's ${tech.name} on big sites and small ones`,
+			mark: [tech.name],
+		};
+	}
 	return {
 		title:
 			top >= small * 1.25
