@@ -58,18 +58,5 @@
 				"evidence": "Global: window.history.nuqs.version"
 			}
 		]
-	},
-	"streamdown": {
-		"date": "2026-12-26",
-		"sites": [
-			{
-				"url": "https://docs.perplexity.ai",
-				"evidence": "Element: [data-streamdown]"
-			},
-			{
-				"url": "https://docs.pinecone.io",
-				"evidence": "Element: [data-streamdown]"
-			}
-		]
 	}
 }

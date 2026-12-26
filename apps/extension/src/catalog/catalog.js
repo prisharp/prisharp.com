@@ -2774,17 +2774,6 @@ export const technologies = [
 		signals: [{ js: "marked.setOptions" }],
 	},
 	{
-		id: "streamdown",
-		name: "Streamdown",
-		website: "https://streamdown.ai",
-		npm: "streamdown",
-		category: "JS library",
-		brand: "vercel",
-		implies: ["react"],
-		// what it writes on each piece of the Markdown it renders
-		signals: [{ dom: "[data-streamdown]" }],
-	},
-	{
 		id: "hotkeys-js",
 		name: "hotkeys-js",
 		website: "https://github.com/jaywcjlove/hotkeys-js",

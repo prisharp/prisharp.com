@@ -678,7 +678,6 @@ export const icons = {
 	"decagon": false,
 	"inkeep": false,
 	"number-flow": false,
-	"streamdown": false,
 	"dnd-kit": true,
 	"ariakit": false,
 	"i18next": false,

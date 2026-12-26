@@ -86,7 +86,6 @@ export default [
 	"browser-update",
 	"pako",
 	"marked",
-	"streamdown",
 	"hotkeys-js",
 	"shiki",
 	"trpc",
