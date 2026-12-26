@@ -78,6 +78,7 @@ it("filters the list by name and category, as an address says", () => {
 
 it("writes a share to a tenth", () => {
 	expect(share(1952, 7888)).toBe("24.7%");
+	expect(share(3, 7379)).toBe("<0.1%");
 });
 
 it("writes a fingerprint as the text it matches", () => {

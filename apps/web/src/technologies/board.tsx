@@ -20,6 +20,7 @@ import { crawl, type TechPage } from "virtual:catalog/pages";
 import { Logo, LogosContext } from "@/components/logo";
 import Button from "@/components/ui/button";
 import { COMPANIES } from "./companies";
+import { share as shareOf } from "./head";
 import type { Drawn, Point, Tools } from "./numbers";
 import { FOCUS, tenOf, useOpen } from "./sites";
 import * as words from "./words";
@@ -259,7 +260,7 @@ function Ranking() {
 								<Mark id={f.id} className="w:8 h:8" />
 							</span>
 							<span className="ff:sans fs:3xl lh:1">
-								{((100 * f.count) / page.total).toFixed(1)}%
+								{shareOf(f.count, page.total)}
 							</span>
 							<span className="d:f ai:c g:2 fs:sm c:hint">
 								<i

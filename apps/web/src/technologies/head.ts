@@ -14,9 +14,11 @@ export const pageOf = (path: string) => {
 
 export { number } from "./words";
 
-/** A share of a list's sites, to a tenth: "24.7%". */
-export const share = (count: number, of: number) =>
-	`${((count / of) * 100).toFixed(1)}%`;
+/** A share of a list's sites, to a tenth: "24.7%", or "<0.1%". */
+export function share(count: number, of: number) {
+	const value = (count / of) * 100;
+	return value > 0 && value < 0.05 ? "<0.1%" : `${value.toFixed(1)}%`;
+}
 
 export const titleOf = (tech: Listed) =>
 	`${tech.name}: how many sites use it, and how to tell · Prisharp`;
