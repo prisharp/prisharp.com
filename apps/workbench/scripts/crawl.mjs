@@ -768,7 +768,7 @@ async function report(named) {
 		);
 	}
 	// the site's numbers come from the newest month, also when it's only kept
-	const last = [...ready, ...kept].sort().at(-1);
+	const last = [...ready, ...kept].reduce((a, b) => (a > b ? a : b));
 	for (const month of wanted) await reportMonth(month, month === last);
 	console.log("Run pnpm crawl:keep to push what is in prisharp/crawl.");
 }
