@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Bolt also shows on a site with its own domain, when the site has the "Made in Bolt" badge, the header Bolt's hosting sends or Bolt's share image. Before, only an address on `bolt.host` showed it.
 - A technology's page on prisharp.com names its 10 most visited sites, where it listed every one. The numbers and charts are the same, and those for a part of its sites, such as a domain ending, no longer open a list.
 
 ## [1.6.0] - 2026-12-25
