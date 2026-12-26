@@ -1,4 +1,29 @@
 {
+	"bolt": {
+		"date": "2026-12-26",
+		"sites": [
+			{
+				"url": "https://deepfreezedata.com",
+				"evidence": "Resource: //bolt.new/badge.js"
+			},
+			{
+				"url": "https://americancollisiononline.com",
+				"evidence": "Resource: //bolt.new/badge.js"
+			},
+			{
+				"url": "https://trackthecams.de",
+				"evidence": "Resource: //bolt.new/badge.js"
+			},
+			{
+				"url": "https://squad-post.com",
+				"evidence": "Resource: //bolt.new/badge.js"
+			},
+			{
+				"url": "https://es-garantia-terapia.eurekka.me",
+				"evidence": "Header: x-powered-by"
+			}
+		]
+	},
 	"decagon": {
 		"date": "2026-12-26",
 		"sites": [

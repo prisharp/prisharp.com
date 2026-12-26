@@ -17,6 +17,26 @@ test("AI builders, from what their templates and hosting leave", () => {
 		{ overrides: { url: "https://my-shop.lovable.app/" }, name: "Lovable" },
 		{ overrides: { url: "https://my-shop.bolt.host/" }, name: "Bolt" },
 		{
+			overrides: { headers: { "x-powered-by": "Bolt.new" } },
+			name: "Bolt",
+		},
+		{
+			overrides: { resources: ["https://bolt.new/badge.js?s=0b1c"] },
+			name: "Bolt",
+		},
+		{
+			overrides: {
+				meta: { "og:image": "https://my-shop.com/__bolt/og-image?v=2" },
+			},
+			name: "Bolt",
+		},
+		{
+			overrides: {
+				meta: { "og:image": "https://bolt.new/static/og_default.png" },
+			},
+			name: "Bolt",
+		},
+		{
 			overrides: {
 				resources: ["https://replit.com/public/js/replit-dev-banner.js"],
 			},
@@ -36,7 +56,9 @@ test("AI builders, from what their templates and hosting leave", () => {
 
 test("a site that only links to an AI builder is not built with it", () => {
 	const html =
-		'<a href="https://lovable.dev">Lovable</a> <a href="https://v0.app">v0</a>';
-	const found = names(detect(page({ html }), technologies));
-	assert.ok(!found.includes("Lovable") && !found.includes("v0"));
+		'<a href="https://lovable.dev">Lovable</a> <a href="https://v0.app">v0</a> <a href="https://bolt.new">Bolt</a>';
+	const resources = ["https://bolt.new/blog/cover.png"];
+	const found = names(detect(page({ html, resources }), technologies));
+	for (const name of ["Lovable", "v0", "Bolt"])
+		assert.ok(!found.includes(name), name);
 });
