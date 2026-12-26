@@ -1,34 +1,48 @@
 import { technologies } from "extension/technologies";
 import { icons } from "extension/icons";
-import { crawl, logos, pages } from "virtual:catalog/pages";
+import { crawl, loadLogos, numbers, pages } from "virtual:catalog/pages";
 import { catalog } from "virtual:catalog/docs";
 import { expect, it } from "vite-plus/test";
+import counted from "../../../workbench/crawl/counts.json";
 import { ABOUT } from "./about";
 import { examples } from "./pattern";
+import { filterOf, matching } from "./filter";
 import { pageOf, share } from "./head";
 
-it("gives a page to 50 technologies the catalog has, most used first", () => {
-	expect(Object.keys(ABOUT)).toHaveLength(50);
+// every page's own part, loaded once
+const loaded = Object.fromEntries(
+	await Promise.all(
+		pages.map(async ({ id }) => [id, await numbers[id]()] as const),
+	),
+);
+
+it("gives a page to every technology on 20 top sites, most used first", () => {
 	const ids = technologies.map((tech) => tech.id);
 	for (const id of Object.keys(ABOUT)) expect(ids).toContain(id);
-	expect(pages).toHaveLength(50);
+	expect(pages).toHaveLength(Object.keys(ABOUT).length);
+	const used = Object.entries(counted.sites.counts)
+		.filter(([, count]) => count >= 20)
+		.map(([id]) => id);
+	expect(used.filter((id) => !Object.hasOwn(ABOUT, id))).toEqual([]);
 	const counts = pages.map((tech) => tech.top);
 	expect(counts).toEqual([...counts].sort((a, b) => b - a));
-	expect(pages[0].rank).toBe(1);
 });
 
-it("counts no more sites than opened, and at least one", () => {
+it("counts no more sites than opened, and at least one", async () => {
 	for (const tech of pages) {
 		expect(tech.top, tech.name).toBeGreaterThan(0);
 		expect(tech.top, tech.name).toBeLessThanOrEqual(crawl.sites.opened);
-		expect(tech.small, tech.name).toBeLessThanOrEqual(crawl.sample.opened);
+		const { detail } = loaded[tech.id];
+		expect(detail.small, tech.name).toBeLessThanOrEqual(crawl.sample.opened);
 	}
 });
 
-it("has the logo of each one that has a logo", () => {
+it("has the logo of each one that has a logo", async () => {
+	const logos = await loadLogos();
 	for (const tech of pages) {
 		const icon = tech.icon ?? tech.id;
-		if (icon in icons) expect(logos[icon], tech.name).toBeTruthy();
+		if (!(icon in icons)) continue;
+		expect(logos[icon], tech.name).toBeTruthy();
 	}
 });
 
@@ -49,8 +63,22 @@ it("finds a page by its address, and marks it in the docs' list", () => {
 	).toEqual(Object.keys(ABOUT).sort());
 });
 
+it("filters the list by name and category, as an address says", () => {
+	const names = (search: string) =>
+		matching(pages, filterOf(search)).map((tech) => tech.name);
+	expect(names("")).toHaveLength(pages.length);
+	expect(names("?q=nextjs")).toContain("Next.js");
+	expect(names("?q=NEXT.js")).toContain("Next.js");
+	expect(names("?category=ui-framework")).toContain("React");
+	expect(names("?category=ui-framework")).not.toContain("jQuery");
+	expect(names("?q=vue&category=ui-framework")).toEqual(["Vue"]);
+	expect(names("?q=---")).toEqual([]);
+	expect(names("?category=nothing")).toHaveLength(pages.length);
+});
+
 it("writes a share to a tenth", () => {
 	expect(share(1952, 7888)).toBe("24.7%");
+	expect(share(3, 7379)).toBe("<0.1%");
 });
 
 it("writes a fingerprint as the text it matches", () => {
@@ -64,15 +92,16 @@ it("writes a fingerprint as the text it matches", () => {
 	]);
 });
 
-it("shows no pattern as code, and the value a header is matched by", () => {
+it("shows no pattern as code, and the value a header is matched by", async () => {
 	for (const tech of pages) {
-		for (const { kind, text } of tech.evidence) {
+		const { detail } = loaded[tech.id];
+		for (const { kind, text } of detail.evidence) {
 			if (["Resource", "Script", "Stylesheet", "HTML", "Header"].includes(kind))
 				expect(text, tech.name).not.toMatch(/\(\?|\\|\+\)|\]\*|\]\+/);
 		}
 	}
 	const traces = (id: string) =>
-		pages.find((tech) => tech.id === id)?.evidence.map(({ text }) => text);
+		loaded[id].detail.evidence.map(({ text }) => text);
 	expect(traces("nginx")).toEqual(["server: nginx"]);
 	expect(traces("nextjs")).toContain("x-powered-by: next.js");
 	expect(traces("cloudflare")).toContain("cf-ray");

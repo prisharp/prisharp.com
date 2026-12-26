@@ -14,7 +14,7 @@ import { Code, LINK } from "@/docs/layout";
 import { DarkContext } from "@/theme";
 import { Board, Mark } from "./board";
 import { day, INDEX } from "./head";
-import type { Drawn } from "./numbers";
+import { nearest, type Drawn } from "./numbers";
 import { reportOf } from "./report";
 import { FOCUS, Open, SiteDrawer, type List } from "./sites";
 import { number, percent } from "./words";
@@ -97,33 +97,24 @@ function Tell({ tech }: { tech: TechPage }) {
 	);
 }
 
-/** Other pages: those of its category, or its neighbors by use when it has none. */
+/** Other pages: the closest by use in its category, or in any if it's alone. */
 function Others({ tech }: { tech: TechPage }) {
-	const alike = pages.filter(
-		(other) => other.category === tech.category && other.id !== tech.id,
-	);
-	const at = pages.indexOf(tech);
-	const others =
-		alike.length > 0
-			? alike
-			: pages
-					.slice(Math.max(0, at - 3), at + 4)
-					.filter((other) => other.id !== tech.id);
+	const { alike, more, list } = nearest(tech.id, pages);
 	return (
 		<section className="d:f fd:c g:5 min-w:0">
 			<Title>
-				{alike.length > 0
+				{alike
 					? `More from ${tech.category}`
 					: `About as popular as ${tech.name}`}
 			</Title>
 			<ul className="m:0 p:0 sst:none btw:1 btc:line">
-				{others.map((other) => (
+				{list.map((other) => (
 					<li key={other.id} data-row className="bbw:1 bbc:line">
 						<a
 							href={other.path}
 							className={`d:f ai:c g:3 py:3 fs:sm c:label td:none h:c:accent ${FOCUS}`}
 						>
-							<Mark id={other.id} className="w:6 h:6" />
+							<Mark id={other.id} className="w:6 h:6" lazy />
 							<span className="fg:1 min-w:0 ow:bw">{other.name}</span>
 							<span className="c:hint">
 								{percent(other.top, crawl.sites.opened)}
@@ -133,10 +124,12 @@ function Others({ tech }: { tech: TechPage }) {
 				))}
 			</ul>
 			<a
-				href={INDEX}
+				href={more ? `${INDEX}?category=${slug(tech.category)}` : INDEX}
 				className={`as:fs d:if ai:c g:1 fs:sm c:hint td:none h:c:accent ${FOCUS}`}
 			>
-				The {pages.length} most used technologies
+				{more
+					? `All ${more + list.length + 1} in ${tech.category}`
+					: `The ${pages.length} most used technologies`}
 				<IconArrowRight aria-hidden="true" className="w:4 h:4" />
 			</a>
 		</section>
@@ -189,20 +182,22 @@ export function Technology({ tech, page }: { tech: TechPage; page: Drawn }) {
 									{tech.about}
 								</p>
 								<div className="d:f fw:w g:2 mt:5">
-									<Button
-										shape="none"
-										className={BUTTON}
-										onClick={() =>
-											open({
-												name: tech.name,
-												count: page.count,
-												sites: page.examples[tech.id],
-											})
-										}
-									>
-										See {page.examples[tech.id].length} of {number(page.count)}{" "}
-										sites
-									</Button>
+									{page.examples[tech.id].length > 0 && (
+										<Button
+											shape="none"
+											className={BUTTON}
+											onClick={() =>
+												open({
+													name: tech.name,
+													count: page.count,
+													sites: page.examples[tech.id],
+												})
+											}
+										>
+											See {page.examples[tech.id].length} of{" "}
+											{number(page.count)} sites
+										</Button>
+									)}
 									<Button
 										shape="none"
 										variant="secondary"

@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [prisharp.com/technologies](https://prisharp.com/technologies/) has a page for each technology on at least 20 of the 7,379 top sites that opened: 396 pages, where it had 50. The list can be searched by name and filtered by category, and the address keeps the search. FormatJS (78 sites) and i18next (24) are counted there for the first time.
+- A technology's page links to the 8 of its category closest to it in use, and shares under 1% are written to a tenth. A heading says where a technology is used more only when 5 sites or more back it. 28 more adult and gambling sites are counted without their names.
 - Bolt also shows on a site with its own domain, when the site has the "Made in Bolt" badge, the header Bolt's hosting sends or Bolt's share image. Before, only an address on `bolt.host` showed it.
 - A technology's page on prisharp.com names its 10 most visited sites, where it listed every one. The numbers and charts are the same, and those for a part of its sites, such as a domain ending, no longer open a list.
 

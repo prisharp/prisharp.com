@@ -11,6 +11,13 @@ import {
 } from "./colors";
 import logos from "./colors.json";
 
+// every page's own part, loaded once
+const loaded = Object.fromEntries(
+	await Promise.all(
+		pages.map(async ({ id }) => [id, await numbers[id]()] as const),
+	),
+);
+
 const pair = (css: string) => css.match(/#[\da-f]{6}/g) as [string, string];
 
 it("has the colors of every logo", () => {
@@ -44,7 +51,7 @@ it("takes a logo's next color when its first is taken", () => {
 
 it("draws every line in a color that is seen, and told from the others", async () => {
 	for (const tech of pages) {
-		const { page } = await numbers[tech.id]();
+		const { page } = loaded[tech.id];
 		const colors = page.peers.map((peer) => pair(page.colors[peer.id]));
 		for (const [at, theme] of (["light", "dark"] as const).entries()) {
 			const drawn = colors.map((color) => color[at]);

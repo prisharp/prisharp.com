@@ -4,10 +4,10 @@ import { SkulletProvider } from "skullet/react";
 import { count } from "virtual:catalog";
 import {
 	crawl,
-	logos,
+	loadLogos,
 	numbers,
 	pages,
-	type TechPage,
+	type Detail,
 } from "virtual:catalog/pages";
 import { Band } from "@/components/band";
 import { Footer } from "@/components/footer";
@@ -18,9 +18,10 @@ import { LINK, Text } from "@/docs/layout";
 import { SKELETON } from "@/docs/skeleton";
 import { mount } from "@/mount";
 import { DarkContext, useDark } from "@/theme";
-import { Mark } from "./board";
-import { day, number, pageOf, share } from "./head";
-import type { Drawn } from "./numbers";
+import { ToolsContext } from "./board";
+import { day, number, pageOf } from "./head";
+import type { Drawn, Tools } from "./numbers";
+import { Ranking } from "./ranking";
 import { Technology } from "./technology";
 import "../styles.css";
 
@@ -28,40 +29,6 @@ const VISITED = day(crawl.sites.to);
 
 const QUIET =
 	"as:fs d:if ai:c g:1 fs:sm c:hint td:none h:c:accent fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
-
-/** Links to technologies' pages, with the share of sites each shows on. */
-function Links({ list, className }: { list: TechPage[]; className: string }) {
-	return (
-		<ul className={`m:0 p:0 sst:none btc:line ${className}`}>
-			{list.map((tech) => (
-				<li key={tech.id} className="bbw:1 bbc:line">
-					<a
-						href={tech.path}
-						className="d:f ai:c g:3 py:3 px:2 fs:sm c:label td:none h:bg:raised h:c:accent fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus"
-					>
-						<Mark id={tech.id} className="w:5 h:5" />
-						<span className="fg:1 min-w:0 ow:bw">{tech.name}</span>
-						<span className="d:none c:hint @sm:d:i">{tech.category}</span>
-						<span className="w:16 ta:r c:hint">
-							{share(tech.top, crawl.sites.opened)}
-						</span>
-					</a>
-				</li>
-			))}
-		</ul>
-	);
-}
-
-/** Every page, most used first: down one column, then on in a second. */
-function Ranking() {
-	const half = Math.ceil(pages.length / 2);
-	return (
-		<div className="d:g @lg:gtc:2 @lg:cg:12">
-			<Links list={pages.slice(0, half)} className="btw:1" />
-			<Links list={pages.slice(half)} className="@lg:btw:1" />
-		</div>
-	);
-}
 
 /** Where the numbers come from, and what they leave out. */
 function Source() {
@@ -89,7 +56,7 @@ function Index() {
 					The most used technologies on the web
 				</h1>
 				<p className="m:0 max-w:160 fs:md c:hint lh:5">
-					The {pages.length} that show on the most of{" "}
+					The {pages.length} that show on at least 20 of{" "}
 					{number(crawl.sites.opened)} top sites, with the share of them that
 					use each.
 				</p>
@@ -121,42 +88,66 @@ function Page({ children }: { children: ReactNode }) {
 	);
 }
 
-function Technologies({ page }: { page?: Drawn }) {
+/** What an address's page loads: a technology's own, or the list's logos. */
+export type Loaded = {
+	logos: Record<string, string>;
+	detail?: Detail;
+	page?: Drawn;
+};
+
+const LISTED: Tools = Object.fromEntries(
+	pages.map(({ id, name, icon }) => [id, { name, icon: icon ?? id }]),
+);
+
+function Technologies({ logos, detail, page }: Loaded) {
 	const dark = useDark();
 	const tech = pageOf(location.pathname);
 	return (
 		<DarkContext.Provider value={dark}>
 			<LogosContext.Provider value={logos}>
-				{tech && page ? (
-					<Technology tech={tech} page={page} />
+				{tech && detail && page ? (
+					<ToolsContext.Provider value={page.tools}>
+						<Technology tech={{ ...tech, ...detail }} page={page} />
+					</ToolsContext.Provider>
 				) : (
-					<Page>
-						<Band grow>
-							<article className="d:f fd:c g:12 py:10 px:4 @md:py:14 @md:px:8">
-								<Index />
-							</article>
-						</Band>
-					</Page>
+					<ToolsContext.Provider value={LISTED}>
+						<Page>
+							<Band grow>
+								<article className="d:f fd:c g:12 py:10 px:4 @md:py:14 @md:px:8">
+									<Index />
+								</article>
+							</Band>
+						</Page>
+					</ToolsContext.Provider>
 				)}
 			</LogosContext.Provider>
 		</DarkContext.Provider>
 	);
 }
 
-/** An address's page, with the numbers it draws. */
-export const draw = (page?: Drawn) => (
+/** An address's page, with what it draws. */
+export const draw = (loaded: Loaded) => (
 	<StrictMode>
 		<SkulletProvider mode="system" theme={SKELETON}>
 			<TooltipProvider>
-				<Technologies page={page} />
+				<Technologies {...loaded} />
 			</TooltipProvider>
 		</SkulletProvider>
 	</StrictMode>
 );
 
-// the text the HTML came with stays until the page's numbers are here
+/** What a technology's page draws, or the list of them all. */
+export async function load(id?: string): Promise<Loaded> {
+	const [logos, own] = await Promise.all([
+		loadLogos(),
+		id ? numbers[id]() : undefined,
+	]);
+	return { logos, detail: own?.detail, page: own?.page };
+}
+
+// the text the HTML came with stays until what the page draws is here
 if (!import.meta.env.SSR) {
-	const tech = pageOf(location.pathname);
-	const loading = tech ? numbers[tech.id]() : undefined;
-	void Promise.resolve(loading).then((module) => mount(draw(module?.page)));
+	void load(pageOf(location.pathname)?.id).then((loaded) =>
+		mount(draw(loaded)),
+	);
 }

@@ -21,8 +21,12 @@ const ADDRESS = new RegExp(
 		"javdb|(?:^|[.-])jav(?!a)|(?:^|[.-])av(?:ple|jb)|literotica|mileroticos",
 		"antarvasna|xossipy|elitebabes|babepedia|joyclub|doublelist|megapersonals",
 		"swing\\.com$|fatalmodel|annunci69|doujin|(?:^|\\.)dmm\\.co\\.jp$",
+		"kissjav|kingbokep|bokep|banglachoti|eroprofile|fetlife|gays-cruising",
+		"kkstories|lpsg\\.com|noodlemagazine|socialmediagirls|taktube|yaoi",
+		"xn--mgbkt9eckr|freemasala|maynoe|luticlip|looti\\.net|videy\\.co$|dlsite",
 		// not Essex, Middlesex, dnsexit or a "saas exchange"
 		"(?<!es|us|dle|dn|saa)sex(?!t|ton)",
+		"satta-|ptgaming|thscore|goal7\\.",
 		"casino|poker|slot|sportsbook|betting|judi(?!ci)|togel|apuesta|apostas",
 		"(?:^|[.-])1win|(?:^|[.-])1xb|(?:^|[.-])bet(?=\\d|[.-]|pawa)|cryptobet",
 		// "bet" as the end of a name or as the ending itself, not alphabet or tibet
@@ -46,7 +50,7 @@ const WORDS = new RegExp(
 		].join("|")})\\b`,
 		"порно|казино|букмекер|ставки на спорт|(?<![а-яё])секс(?![а-яё])",
 		"エロ|アダルト|無修正|カジノ|成人(?:视频|視頻|社区|吃瓜)|色情|AV在[线線]|🔞",
-		"سكس|สล็อต|โดจิน|หนังโป๊",
+		"سکس|အပြာကား|سكس|สล็อต|โดจิน|หนังโป๊",
 	].join("|"),
 	"i",
 );

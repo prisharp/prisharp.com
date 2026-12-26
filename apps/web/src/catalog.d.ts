@@ -57,17 +57,28 @@ declare module "virtual:catalog/all" {
 
 /** The technologies with a page of their own, most used first. */
 declare module "virtual:catalog/pages" {
-	export type TechPage = CatalogEntry & {
+	/** What a list of them says. Every page loads all of these, so no more. */
+	export type Listed = {
+		id: string;
+		name: string;
+		icon?: string;
+		category: string;
 		/** Its address: /technologies/next-js/. */
 		path: string;
+		/** How many of the top sites that opened show it. */
+		top: number;
+	};
+	/** What only its own page says. */
+	export type Detail = Pick<
+		CatalogEntry,
+		"website" | "implies" | "evidence"
+	> & {
 		/** What it is, in a sentence or two. */
 		about: string;
-		/** How many of the top sites that opened show it, and of the smaller. */
-		top: number;
+		/** How many of the smaller sites that opened show it. */
 		small: number;
-		/** Its place among every technology, by the top sites it shows on. */
-		rank: number;
 	};
+	export type TechPage = Listed & Detail;
 	type List = {
 		/** How many sites were visited, and how many opened. */
 		sites: number;
@@ -76,17 +87,18 @@ declare module "virtual:catalog/pages" {
 		from: string;
 		to: string;
 	};
-	export const pages: TechPage[];
+	export const pages: Listed[];
 	/** The visits the counts come from: the top sites and the smaller ones. */
 	export const crawl: { url: string; sites: List; sample: List };
-	/** The URL of each logo the pages draw, by file name. */
-	export const logos: Record<string, string>;
-	/** The name and the logo of every technology the pages' numbers name. */
-	export const tools: Record<string, { name: string; icon: string }>;
-	/** Loads the numbers a page draws, by the technology's id. */
+	/** Loads the URL of every logo the pages draw, by file name. */
+	export const loadLogos: () => Promise<Record<string, string>>;
+	/** Loads what a page draws, by the technology's id. */
 	export const numbers: Record<
 		string,
-		() => Promise<{ page: import("./technologies/numbers").Drawn }>
+		() => Promise<{
+			detail: Detail;
+			page: import("./technologies/numbers").Drawn;
+		}>
 	>;
 }
 

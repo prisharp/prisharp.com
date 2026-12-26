@@ -104,6 +104,14 @@ function around(own: string, theme: keyof typeof PAPER) {
 		.map(({ color }) => color);
 }
 
+/** Tints all around the wheel, for a logo whose every shade is taken. */
+const tints = (theme: keyof typeof PAPER) =>
+	[0.6, 0.7, 0.5, 0.8, 0.4].flatMap((lightness) =>
+		Array.from({ length: 12 }, (_, at) => (at * Math.PI) / 6).map((turn) =>
+			seen(hex([lightness, 0.1 * Math.cos(turn), 0.1 * Math.sin(turn)]), theme),
+		),
+	);
+
 function pick(logos: string[][], theme: keyof typeof PAPER) {
 	const picked: string[] = [];
 	for (const logo of logos) {
@@ -113,11 +121,12 @@ function pick(logos: string[][], theme: keyof typeof PAPER) {
 		const free = (color: string) => room(color) >= APART;
 		let color = own.find(free);
 		if (!color) {
-			// the logo's colors are taken: the nearest that is free, or else the
-			// one with the most room
+			// the logo's colors are taken: the nearest that is free, then a tint,
+			// or else the one with the most room
 			const near = around(own[0], theme);
 			color =
 				near.find(free) ??
+				tints(theme).find(free) ??
 				near
 					.map((one) => ({ one, room: room(one) }))
 					.reduce((best, now) => (now.room > best.room ? now : best)).one;

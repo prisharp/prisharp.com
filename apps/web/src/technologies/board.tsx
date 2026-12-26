@@ -16,11 +16,12 @@ import { curveMonotoneX } from "@visx/curve";
 import { localPoint } from "@visx/event";
 import { scaleLinear } from "@visx/scale";
 import { AreaClosed, LinePath } from "@visx/shape";
-import { crawl, tools, type TechPage } from "virtual:catalog/pages";
+import { crawl, type TechPage } from "virtual:catalog/pages";
 import { Logo, LogosContext } from "@/components/logo";
 import Button from "@/components/ui/button";
 import { COMPANIES } from "./companies";
-import type { Drawn, Point } from "./numbers";
+import { share as shareOf } from "./head";
+import type { Drawn, Point, Tools } from "./numbers";
 import { FOCUS, tenOf, useOpen } from "./sites";
 import * as words from "./words";
 import { number, one, percent, sitesOf, type Heading } from "./words";
@@ -28,7 +29,6 @@ import "./board.css";
 
 const CARD = "bg:raised bw:1 bc:rim bs-o:key";
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
-const nameOf = (id: string) => tools[id].name;
 
 /** The technology the board is about, and its numbers. */
 const Current = createContext<{ tech: TechPage; page: Drawn } | null>(null);
@@ -38,12 +38,30 @@ const useBoard = () => {
 	return board;
 };
 
+/** The names of the technologies the page names, by id. */
+const useNames = () => {
+	const { tools } = useBoard().page;
+	return (id: string) => tools[id].name;
+};
+
+/** The name and logo of every technology a page draws, by id. */
+export const ToolsContext = createContext<Tools>({});
+
 /** A technology's logo, or its first letter when it has none. */
-export function Mark({ id, className }: { id: string; className: string }) {
+export function Mark({
+	id,
+	className,
+	lazy,
+}: {
+	id: string;
+	className: string;
+	/** Its file is loaded only near the screen. */
+	lazy?: boolean;
+}) {
 	const files = useContext(LogosContext);
-	const { icon, name } = tools[id];
+	const { icon, name } = useContext(ToolsContext)[id];
 	if (icon in files)
-		return <Logo name={icon} className={`d:b fs:0 ${className}`} />;
+		return <Logo name={icon} lazy={lazy} className={`d:b fs:0 ${className}`} />;
 	return (
 		<span
 			aria-hidden="true"
@@ -160,6 +178,8 @@ const H = 380,
 /** Its share by popularity next to the others of its category, on one scale. */
 function Ranking() {
 	const { tech, page } = useBoard();
+	const named = (id: string) => page.examples[id].length > 0;
+	const nameOf = useNames();
 	// it has the first color, and the others theirs in order
 	const list = page.peers.map((peer) => ({ ...peer, name: nameOf(peer.id) }));
 	const self = list.findIndex((peer) => peer.id === tech.id);
@@ -217,40 +237,45 @@ function Ranking() {
 	return (
 		<>
 			<div data-legend className="bbw:1 bbc:line">
-				{list.map((f, i) => (
-					<button
-						key={f.id}
-						type="button"
-						onClick={() =>
-							open({
-								name: f.name,
-								count: f.count,
-								sites: page.examples[f.id],
-							})
-						}
-						onPointerEnter={() => setHover(i)}
-						onPointerLeave={() => setHover(null)}
-						className={`d:f fd:c g:3 p:4 m:0 bw:0 brw:1 brc:line ta:l c:label ff:mono c:p h:bg:well/50 bg:transparent ${FOCUS}`}
-					>
-						<span className="d:f ai:c jc:sb g:2 w:100%">
-							<Mark id={f.id} className="w:8 h:8" />
-						</span>
-						<span className="ff:sans fs:3xl lh:1">
-							{((100 * f.count) / page.total).toFixed(1)}%
-						</span>
-						<span className="d:f ai:c g:2 fs:sm c:hint">
-							<i
-								aria-hidden="true"
-								className="d:b w:2 h:2"
-								style={{ background: color(i) }}
-							/>
-							{f.name}
-						</span>
-						<span data-more className="fs:xs">
-							{sitesOf(f.count)}
-						</span>
-					</button>
-				))}
+				{list.map((f, i) => {
+					// a rare one's sites can be none it names, with no list to open
+					const Cell = named(f.id) ? "button" : "div";
+					return (
+						<Cell
+							key={f.id}
+							type={named(f.id) ? "button" : undefined}
+							onClick={() =>
+								named(f.id) &&
+								open({
+									name: f.name,
+									count: f.count,
+									sites: page.examples[f.id],
+								})
+							}
+							onPointerEnter={() => setHover(i)}
+							onPointerLeave={() => setHover(null)}
+							className={`d:f fd:c g:3 p:4 m:0 bw:0 brw:1 brc:line ta:l c:label ff:mono bg:transparent ${named(f.id) ? "c:p h:bg:well/50" : ""} ${FOCUS}`}
+						>
+							<span className="d:f ai:c jc:sb g:2 w:100%">
+								<Mark id={f.id} className="w:8 h:8" />
+							</span>
+							<span className="ff:sans fs:3xl lh:1">
+								{shareOf(f.count, page.total)}
+							</span>
+							<span className="d:f ai:c g:2 fs:sm c:hint">
+								<i
+									aria-hidden="true"
+									className="d:b w:2 h:2"
+									style={{ background: color(i) }}
+								/>
+								{f.name}
+							</span>
+							<span data-more={named(f.id) ? "" : undefined} className="fs:xs">
+								{sitesOf(f.count)}
+							</span>
+						</Cell>
+					);
+				})}
 			</div>
 			<div ref={box} className="p:r">
 				<div
@@ -410,7 +435,8 @@ function Endings() {
 	return (
 		<div data-endings className="p:5">
 			{page.endings.map((e) => {
-				const v = Math.round((100 * e.on) / e.sites);
+				// one square at least, where any site shows it
+				const v = Math.max(e.on ? 1 : 0, Math.round((100 * e.on) / e.sites));
 				return (
 					<div key={e.end}>
 						<span className="d:f ai:b jc:sb mb:2 ff:sans fs:xl lh:1">
@@ -447,6 +473,7 @@ const LOOKS = [
 /** How its sites divide by what is built on it, each block as big as its share. */
 function Split() {
 	const { page } = useBoard();
+	const nameOf = useNames();
 	const parts = page.split ?? [];
 	const only = parts.find((part) => part.kind === "only");
 	const said = {
@@ -484,11 +511,11 @@ function Split() {
 	);
 }
 
-/** Fifty ticks, lit up to a share. */
+/** Fifty ticks, lit up to a share: one at least, where there is any. */
 const Ticks = ({ share }: { share: number }) => (
-	<div data-ticks role="img" aria-label={`${Math.round(share * 100)}%`}>
+	<div data-ticks role="img" aria-label={percent(share, 1)}>
 		{Array.from({ length: 50 }, (_, i) =>
-			i < Math.round(share * 50) ? (
+			i < Math.max(share ? 1 : 0, Math.round(share * 50)) ? (
 				<i key={i} data-on="" data-pop="" style={order(i)} />
 			) : (
 				<i key={i} />
@@ -539,6 +566,7 @@ function Sizes() {
 
 function Also() {
 	const { page } = useBoard();
+	const nameOf = useNames();
 	return (
 		<ul className="m:0 p:0 sst:none d:g @c:sm:gtc:2">
 			{page.also.map((t) => (
@@ -565,6 +593,7 @@ function Also() {
 /** What well-known companies use with it. */
 function Companies() {
 	const { page } = useBoard();
+	const nameOf = useNames();
 	if (!page.companies) return null;
 	const { tools: columns, sites } = page.companies;
 	return (
@@ -669,9 +698,10 @@ type Kind =
 	| "companies";
 
 /** A page's tiles, in the order it starts with. */
-export const tilesOf = (page: Drawn): Kind[] => [
+export const tilesOf = (id: string, page: Drawn): Kind[] => [
 	"ranking",
-	"first",
+	// adult and gambling sites aren't named, which can leave none to name
+	...(page.examples[id].length > 0 ? (["first"] as const) : []),
 	"endings",
 	page.split ? "split" : "sizes",
 	"also",
@@ -696,7 +726,8 @@ function saved(tiles: Kind[]): Kind[] {
 }
 
 export function Board({ tech, page }: { tech: TechPage; page: Drawn }) {
-	const start = tilesOf(page);
+	const nameOf = (id: string) => page.tools[id].name;
+	const start = tilesOf(tech.id, page);
 	const [tiles, setTiles] = useState(() => saved(start));
 	const [round, setRound] = useState(0);
 	const keep = (list: Kind[] | null) => {
@@ -738,8 +769,8 @@ export function Board({ tech, page }: { tech: TechPage; page: Drawn }) {
 			() =>
 				words.sizes(
 					tech,
-					page.count / page.total,
-					tech.small / crawl.sample.opened,
+					[page.count, page.total],
+					[tech.small, crawl.sample.opened],
 				),
 			<Sizes />,
 		],
