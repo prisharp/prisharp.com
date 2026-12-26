@@ -450,7 +450,7 @@ export const ABOUT: Record<string, string> = {
 	"google-programmable-search":
 		"Google's search box for a single site, with results from Google's index. It was named Custom Search.",
 	human:
-		"A security company that tells people and bots apart, joined with PerimeterX. Its check asks a visitor to press and hold a button.",
+		"A security company that tells people and bots apart, joined with PerimeterX.",
 	"hls-js":
 		"A JavaScript library that plays HLS video streams in browsers that can't play them by themselves.",
 	firebase:

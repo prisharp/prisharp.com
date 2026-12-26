@@ -155,6 +155,10 @@ it("claims nothing from a handful of sites", () => {
 	expect(words.sizes(tech, [700, 7000], [20, 800]).title).toContain("more");
 	const place = (place: number) =>
 		words.ranking(tech, { ...page, place }, (id) => id).title;
+	expect(place(1)).toContain("Rare is the most used");
+	expect(
+		words.ranking(tech, { ...page, place: 1, count: 100 }, (id) => id).title,
+	).toContain("most people use");
 	expect(place(2)).toContain("second most");
 	expect(place(21)).toContain("21st most");
 	expect(place(42)).toContain("42nd most");

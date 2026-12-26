@@ -109,6 +109,9 @@ export type Heading = {
 	note?: string;
 };
 
+/** Fewer sites than this are too few to speak of what most people use. */
+const MANY = 100;
+
 export function ranking(tech: Tech, page: Numbers, name: Name): Heading {
 	const { category } = tech;
 	const note = `Share of sites using each ${one(category)}, by how popular the site is`;
@@ -124,7 +127,7 @@ export function ranking(tech: Tech, page: Numbers, name: Name): Heading {
 	const place = page.place ?? 1;
 	return {
 		title:
-			place === 1
+			place === 1 && page.count >= MANY
 				? `${tech.name} is the ${one(category)} most people use`
 				: `${tech.name} is the ${PLACES[place - 1] ?? `${placed(place)} `}most used ${one(category)}`,
 		mark: [tech.name],
