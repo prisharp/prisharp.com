@@ -4,7 +4,7 @@ import {
 	hostPermissions,
 	permissions,
 } from "virtual:catalog";
-import { Code, LINK, Text } from "./layout";
+import { Code } from "./layout";
 import { USES } from "./uses";
 
 function Tag({ children }: { children: ReactNode }) {
@@ -35,29 +35,21 @@ function Row({
 
 export function Permissions() {
 	return (
-		<>
-			<ul className="m:0 p:0 sst:none max-w:160 bbw:1 bbc:line">
-				{permissions.map((name) => (
-					<Row
-						key={name}
-						name={<Code>{name}</Code>}
-						use={USES[name]}
-						tag={firefoxPermissions.includes(name) ? undefined : "Chrome only"}
-					/>
-				))}
+		<ul className="m:0 p:0 sst:none max-w:160 bbw:1 bbc:line">
+			{permissions.map((name) => (
 				<Row
-					name={hostPermissions.map((name) => (
-						<Code key={name}>{name}</Code>
-					))}
-					use="Read each page as it loads, to put its count on the toolbar icon. Nothing is sent anywhere."
+					key={name}
+					name={<Code>{name}</Code>}
+					use={USES[name]}
+					tag={firefoxPermissions.includes(name) ? undefined : "Chrome only"}
 				/>
-			</ul>
-			<Text>
-				Everything stays in your browser.{" "}
-				<a href="/privacy/" className={LINK}>
-					Privacy
-				</a>
-			</Text>
-		</>
+			))}
+			<Row
+				name={hostPermissions.map((name) => (
+					<Code key={name}>{name}</Code>
+				))}
+				use="Read each page as it loads, to put its count on the toolbar icon. Nothing is sent anywhere."
+			/>
+		</ul>
 	);
 }

@@ -1,8 +1,52 @@
 // The parts of the catalog the landing page shows. They are picked at build
 // time, so the page's JavaScript stays the same size however many
 // technologies Prisharp learns; the full list is only in `virtual:catalog/all`.
-import { rank } from "./famous";
 import { icons, pictures } from "./marks";
+
+// What the heading types and the marquee shows first. Newer technologies come
+// early, as finding them is what a visitor may not expect, with well-known ones
+// between them, so there is always a name to recognise. React opens the page.
+const FIRST = [
+	"react",
+	"lovable",
+	"shadcn",
+	"nextjs",
+	"tanstack-start",
+	"v0",
+	"tailwind",
+	"supabase",
+	"base-ui",
+	"astro",
+	"bolt",
+	"vercel",
+	"zod",
+	"clerk",
+	"vite",
+	"rolldown",
+	"motion",
+	"stripe",
+	"svelte",
+	"polar",
+	"tanstack-router",
+	"vue",
+	"threejs",
+	"nuxt",
+	"framer",
+	"cloudflare",
+	"solid",
+	"posthog",
+	"shopify",
+	"webflow",
+	"sentry",
+	"figma",
+];
+/** Known for the longest: after everything else, so they show only if there's room. */
+const LAST = ["angular", "wordpress", "bootstrap", "webpack", "jquery"];
+
+const rank = (id: string) => {
+	const first = FIRST.indexOf(id);
+	return first === -1 ? FIRST.length + 1 + LAST.indexOf(id) : first;
+};
 
 /** How many names the heading types, and how many logos the marquee shows. */
 export const TYPED_MAX = 40;
@@ -16,6 +60,7 @@ const BUILT = new Set([
 	"Site generator",
 	"Server framework",
 	"Website builder",
+	"AI builder",
 	"CMS",
 	"E-commerce",
 	"UI framework",
@@ -29,7 +74,7 @@ const BUILT = new Set([
 
 type Entry = { id: string; name: string; icon?: string; category: string };
 
-// best known first; a stable sort keeps the catalog's order among the rest
+// a stable sort keeps the catalog's order among those in neither list
 const ranked = <T extends Entry>(list: T[]) =>
 	[...list].sort((a, b) => rank(a.id) - rank(b.id));
 
@@ -41,7 +86,7 @@ export const typed = <T extends Entry>(list: T[]) =>
 
 /**
  * The technologies the marquee shows: those with a one-color mark from
- * Simple Icons, or a picture of their own logo, best known first.
+ * Simple Icons, or a picture of their own logo, in the same order as the heading.
  */
 export const marquee = <T extends Entry>(
 	list: T[],

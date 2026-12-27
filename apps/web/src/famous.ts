@@ -1,7 +1,8 @@
 // The technologies most people know, in roughly that order. A hand-kept
 // list: no free source ranks frameworks, hosts and payment providers on one
-// scale. The marquee and the heading lead with these, so the first names a
-// visitor sees are ones they use; the rest follow in the catalog's order.
+// scale. The search predicts these before others that match as well; the rest
+// follow in the catalog's order. The landing page has an order of its own, in
+// slices.ts.
 const FAMOUS = [
 	"react",
 	"nextjs",
