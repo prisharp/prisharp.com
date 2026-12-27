@@ -76,6 +76,7 @@ import { detect, probes } from "extension/detect";
 import { categories, technologies } from "extension/technologies";
 import { claims, rank, unclaimed, verdict } from "./candidates.mjs";
 import { writeCombinations } from "./combinations.mjs";
+import { compare, showsPage } from "./compare.mjs";
 import {
 	asMonth,
 	finished,
@@ -107,6 +108,7 @@ const LISTS = { sites: SITES, sample: SAMPLE };
 const REPORT = "../crawl/README.md";
 const COUNTS = "../crawl/counts.json";
 const MONTHS = "../crawl/months/";
+const CHANGES = "../crawl/changes.json";
 const LIVE = "../crawl/live.json";
 export const USER_AGENT =
 	"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
@@ -639,7 +641,8 @@ export async function reader(chromium) {
 
 // One share of the saved sites, read with the whole catalog: what each shows,
 // the day it was visited, and the evidence for `id` when one is asked for.
-async function reportShare(hosts, month, id) {
+// With `comparing`, also what it shows by the rule in compare.mjs.
+async function reportShare(hosts, month, id, comparing) {
 	const { chromium } = await import("playwright");
 	const wanted = probes(technologies);
 	const offline = await reader(chromium);
@@ -660,6 +663,15 @@ async function reportShare(hosts, month, id) {
 			unnamed: unnamed(record),
 			date: record.date.slice(0, 10),
 			ids: found.map((one) => one.id),
+			// what the saved page alone says, to set one month against another
+			alone:
+				comparing && showsPage(record)
+					? detect(
+							rebuild({ ...record, probed: undefined }, wanted, dom),
+							technologies,
+							categories,
+						).map((one) => one.id)
+					: undefined,
 			versions: Object.fromEntries(
 				found.filter((one) => one.version).map((one) => [one.id, one.version]),
 			),
@@ -674,19 +686,26 @@ async function reportShare(hosts, month, id) {
 }
 
 /** The sites saved in a month that opened, by address, with what each shows. */
-async function readMonth(month, hidden = new Set(), id) {
+async function readMonth(month, { hidden = new Set(), id, comparing } = {}) {
 	const here = new Set(saved(month));
 	const hosts = [...new Set([...listed(SITES), ...listed(SAMPLE)])].filter(
 		(host) => here.has(host) && !hidden.has(host),
 	);
-	const read = await shared({ task: "report", month, id }, undefined, hosts);
+	const read = await shared(
+		{ task: "report", month, id, comparing },
+		undefined,
+		hosts,
+	);
 	const sites = new Map(read.flat().map((site) => [site.host, site]));
 	return { hosts, sites };
 }
 
 /** The saved sites that show one technology, with the evidence. */
 async function reportOne(id, month) {
-	const { hosts, sites } = await readMonth(month, holdout(), id);
+	const { hosts, sites } = await readMonth(month, {
+		hidden: holdout(),
+		id,
+	});
 	const matched = hosts.filter((host) => sites.get(host)?.hit);
 	for (const host of matched) {
 		const { version, evidence } = sites.get(host).hit;
@@ -772,13 +791,43 @@ async function report(named) {
 	}
 	// the site's numbers come from the newest month, also when it's only kept
 	const last = [...ready, ...kept].reduce((a, b) => (a > b ? a : b));
-	for (const month of wanted) await reportMonth(month, month === last);
+	// two months are only set against each other when both are read here and now
+	const comparing = wanted.length > 1;
+	const changes = [];
+	let before;
+	for (const month of wanted) {
+		const sites = await reportMonth(month, month === last, comparing);
+		if (!comparing) break;
+		// kept without the rest, as every month's sites would fill the memory
+		const after = new Map(
+			[...sites]
+				.filter(([, { alone }]) => alone)
+				.map(([host, { site, alone }]) => [host, { site, ids: alone }]),
+		);
+		if (before) {
+			changes.push({
+				from: before.month,
+				to: month,
+				sites: compare(listed(SITES), before.pages, after),
+				sample: compare(listed(SAMPLE), before.pages, after),
+			});
+		}
+		before = { month, pages: after };
+	}
+	if (changes.length) {
+		writeFileSync(at(CHANGES), `${JSON.stringify(changes, null, "\t")}\n`);
+		for (const { from, to, sites, sample } of changes)
+			console.log(
+				`${from} to ${to}: compared ${sites.sites} top sites and ${sample.sites} smaller ones that showed their page in both.`,
+			);
+		console.log(`Wrote ${CHANGES.slice(3)}.`);
+	}
 	console.log("Run pnpm crawl:keep to push what is in prisharp/crawl.");
 }
 
 /** Writes what a month's sites show, and the site's own files from the newest. */
-async function reportMonth(month, isNewest) {
-	const { sites } = await readMonth(month);
+async function reportMonth(month, isNewest, comparing) {
+	const { sites } = await readMonth(month, { comparing });
 	const top = table(listed(SITES), sites);
 	const sample = existsSync(at(SAMPLE))
 		? table(listed(SAMPLE), sites)
@@ -797,7 +846,7 @@ async function reportMonth(month, isNewest) {
 		writtenResults({ sites: top.sites, sample: sample?.sites ?? [] }),
 	);
 	console.log(`Wrote crawl/months/${month}.json and ${results}.`);
-	if (!isNewest) return;
+	if (!isNewest) return sites;
 
 	writeFileSync(at(REPORT), readme(top, sample));
 	writeFileSync(at(COUNTS), counts);
@@ -810,6 +859,7 @@ async function reportMonth(month, isNewest) {
 	console.log(
 		`Wrote ${[REPORT, COUNTS].map((path) => path.slice(3)).join(", ")}, crawl/pages.json, crawl/combinations.json and ${SHOWN}.`,
 	);
+	return sites;
 }
 
 /** crawl/README.md, from the tables of both lists. */
@@ -1122,7 +1172,7 @@ if (!isMainThread) {
 			: task === "check"
 				? await checkShare(hosts, month, ids)
 				: task === "report"
-					? await reportShare(hosts, month, workerData.id)
+					? await reportShare(hosts, month, workerData.id, workerData.comparing)
 					: share(hosts, month, sources, only),
 	);
 }
