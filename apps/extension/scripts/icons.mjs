@@ -595,6 +595,7 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   WPFront Scroll Top's and WP-PageNavi's black gets a second file in the panel's
 //   ink.
 // - Guideflow: the drawing guideflow.com serves as its icon.
+// - transitions.dev: the mark its site shows, in the panel's ink.
 // - Checked against each project's own website on 23 December 2026, whose icon
 //   each of these is: Adyen, Apache, Astro, Auth0, BuySellAds, Caddy,
 //   Contentstack, daisyUI, Dynatrace, Elastic, Elementor, Google Maps, GSAP,
@@ -1274,6 +1275,7 @@ const local = {
 	gravityforms: false,
 	wpbakery: false,
 	"coss-ui": true,
+	"transitions-dev": true,
 	sierra: true,
 	formatjs: false,
 	nuqs: true,

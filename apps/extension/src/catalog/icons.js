@@ -670,6 +670,7 @@ export const icons = {
 	"gravityforms": false,
 	"wpbakery": false,
 	"coss-ui": true,
+	"transitions-dev": true,
 	"sierra": true,
 	"formatjs": false,
 	"nuqs": true,

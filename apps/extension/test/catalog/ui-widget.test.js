@@ -532,3 +532,22 @@ test("Number Flow, from its elements, and not from its styles", () => {
 	);
 	assert.ok(!found.includes("Number Flow"), found.join(", "));
 });
+
+test("transitions.dev, from a recipe's markup or its class and styles", () => {
+	const { signals } = technologies.find(
+		(tech) => tech.id === "transitions-dev",
+	);
+	const [pair, single] = signals.map((signal) => `${signal.dom}|`);
+	const css =
+		".t-resize[data-v-4342]{transition:width var(--resize-dur)var(--resize-ease)}";
+	for (const [overrides, expected] of [
+		[{ dom: { [pair]: true } }, true],
+		[{ dom: { [single]: true }, css }, true],
+		// other sites write such classes too, and a stylesheet can hold unused ones
+		[{ dom: { [single]: true }, css: ".t-modal{color:var(--ink)}" }, false],
+		[{ css }, false],
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.equal(found.includes("transitions.dev"), expected);
+	}
+});
