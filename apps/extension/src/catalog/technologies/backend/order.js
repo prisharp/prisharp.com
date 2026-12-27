@@ -1,2 +1,10 @@
 // The order the popup lists Backend in, when a site uses more than one.
-export default ["supabase", "firebase", "pusher", "ip-api", "ipapi", "geojs"];
+export default [
+	"supabase",
+	"firebase",
+	"appwrite",
+	"pusher",
+	"ip-api",
+	"ipapi",
+	"geojs",
+];

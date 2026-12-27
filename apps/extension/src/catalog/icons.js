@@ -723,6 +723,7 @@ export const icons = {
 	"campaign-manager-360": false,
 	"chakraui": false,
 	"chatwoot": false,
+	"appwrite": false,
 	"clerk": false,
 	"cloudflare": false,
 	"cloudinary": false,

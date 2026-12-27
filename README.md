@@ -8,7 +8,7 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 1006 technologies in 44 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 1007 technologies in 44 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 | Category                                                                       | Technologies |
 | ------------------------------------------------------------------------------ | ------------ |
@@ -34,7 +34,7 @@ Prisharp detects 1006 technologies in 44 categories. Open one to see them all on
 | [Hosting platform](https://prisharp.com/docs/technologies/#hosting-platform)   | 21           |
 | [CDN](https://prisharp.com/docs/technologies/#cdn)                             | 17           |
 | [Web server](https://prisharp.com/docs/technologies/#web-server)               | 13           |
-| [Backend](https://prisharp.com/docs/technologies/#backend)                     | 6            |
+| [Backend](https://prisharp.com/docs/technologies/#backend)                     | 7            |
 | [Authentication](https://prisharp.com/docs/technologies/#authentication)       | 16           |
 | [Payments](https://prisharp.com/docs/technologies/#payments)                   | 20           |
 | [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 113          |

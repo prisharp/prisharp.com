@@ -56,6 +56,7 @@ const marks = {
 	"campaign-manager-360": "siGooglecampaignmanager360",
 	chakraui: "siChakraui",
 	chatwoot: "siChatwoot",
+	appwrite: "siAppwrite",
 	clerk: "siClerk",
 	cloudflare: "siCloudflare",
 	cloudinary: "siCloudinary",

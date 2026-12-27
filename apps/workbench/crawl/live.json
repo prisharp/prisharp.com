@@ -1,4 +1,21 @@
 {
+	"appwrite": {
+		"date": "2026-12-27",
+		"sites": [
+			{
+				"url": "https://labellens.com",
+				"evidence": "Script: Appwrite's SDK in its code"
+			},
+			{
+				"url": "https://attendifyapp.vercel.app",
+				"evidence": "Script: Appwrite's SDK in its code"
+			},
+			{
+				"url": "https://expensasaurus.vercel.app",
+				"evidence": "Script: Appwrite's SDK in its code"
+			}
+		]
+	},
 	"bolt": {
 		"date": "2026-12-26",
 		"sites": [
