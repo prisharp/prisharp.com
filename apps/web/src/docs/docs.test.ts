@@ -3,6 +3,7 @@ import { permissions, recentCount } from "virtual:catalog";
 import { catalog, categories, recentLogos } from "virtual:catalog/docs";
 import { expect, it } from "vite-plus/test";
 import { CATEGORIES, LISTS, RECENT } from "./category";
+import { GROUP_NAMES, GROUPS } from "./groups";
 import { CATEGORY_ICONS } from "./icons";
 import { matches, predict } from "./search";
 import { USES } from "./uses";
@@ -75,4 +76,14 @@ it("lists what is in no release yet first, and only while there is any", async (
 	for (const tech of recent) {
 		expect(Object.keys(logos), tech.name).toContain(tech.icon ?? tech.id);
 	}
+});
+
+it("puts every category in one group of the index", () => {
+	const grouped = Object.values(GROUP_NAMES).flat();
+	expect(grouped.sort()).toEqual([...categories].sort());
+	expect(GROUPS.reduce((sum, group) => sum + group.count, 0)).toBe(
+		catalog.length,
+	);
+	// a group named as a category would read as the same thing twice
+	for (const { name } of GROUPS) expect(categories).not.toContain(name);
 });
