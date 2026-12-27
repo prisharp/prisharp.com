@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - CDN: NitroPack
   - Component library: coss ui
   - Cookie consent: Borlabs Cookie
-  - CSS framework: FlatifyCSS, Yumma CSS (version 3)
+  - CSS framework: FlatifyCSS
   - Customer support: Sierra, Decagon, Inkeep
   - JS library: FormatJS, i18next, nuqs, dnd kit
   - Product tours: Arcade, Guideflow
@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [prisharp.com/technologies](https://prisharp.com/technologies/) has a page for each technology on at least 20 of the 7,379 top sites that opened: 396 pages, where it had 50. The list can be searched by name and filtered by category, and the address keeps the search. FormatJS (78 sites) and i18next (24) are counted there for the first time.
 - A technology's page links to the 8 of its category closest to it in use, and shares under 1% are written to a tenth. A heading says where a technology is used more only when 5 sites or more back it. 28 more adult and gambling sites are counted without their names.
 - Bolt also shows on a site with its own domain, when the site has the "Made in Bolt" badge, the header Bolt's hosting sends or Bolt's share image. Before, only an address on `bolt.host` showed it.
+- Stylecent also shows on sites built with version 3 of Yumma CSS, its earlier name. Before, only sites built with version 4 or with Stylecent itself showed it.
 - A technology's page on prisharp.com names its 10 most visited sites, where it listed every one. The numbers and charts are the same, and those for a part of its sites, such as a domain ending, no longer open a list.
 - [prisharp.com/docs/technologies](https://prisharp.com/docs/technologies/) lists its 44 categories in 8 groups, such as Websites & stores and Marketing & analytics, with one group open at a time. On a phone, the docs' pages are in a menu that slides in from the right, where they were in a row under the header, and the technologies are in two columns.
 

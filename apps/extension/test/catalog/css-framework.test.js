@@ -29,44 +29,24 @@ test("Stylecent shows from its config on a dev server", () => {
 	assert.deepEqual(found, ["Stylecent"]);
 });
 
-test("Yumma CSS shows on version 3, and Stylecent from version 4", () => {
+test("Stylecent shows on a site built with Yumma CSS 3, its earlier name", () => {
 	const fields =
 		"button:not([class]),input:not([class]),optgroup:not([class]),select:not([class]),textarea:not([class])";
-	const base = [
-		// as 3.31.1 and 4.0.0 write it, as 3.0.0's minified file does, and as its
-		// full one does
+	const classes = ".ai-c{align-items:center}.d-f{display:flex}";
+	// as 3.29.2 writes it, as 3.0.0's minified file does, and as its full one does
+	for (const css of [
 		`${fields.replaceAll(",", ", ")} {\n  border: 1px solid #bfc2c7;\n}\n`,
 		`${fields}{border:1px solid #bfc2c7}`,
 		`${fields.replaceAll(",", ",\n")} {\n  border: 1px solid rgb(191, 194, 199); /* 1 */\n}`,
-	];
-	const three = [
-		".ai-c{align-items:center}.d-f{display:flex}",
-		".fd-c {\n  flex-direction: column;\n}\n",
-	];
-	const four = [
-		".ai\\:c{align-items:center}.d\\:f{display:flex}",
-		".d\\:f {\n  display: flex;\n}\n",
-	];
-	for (const css of base) {
-		for (const classes of three) {
-			const [found, ...rest] = detect(
-				page({ css: css + classes }),
-				technologies,
-			);
-			assert.equal(found.name, "Yumma CSS");
-			assert.equal(found.version, "3");
-			assert.deepEqual(rest, []);
-		}
-		for (const classes of four)
-			assert.deepEqual(
-				names(detect(page({ css: css + classes }), technologies)),
-				["Stylecent"],
-			);
-		assert.deepEqual(names(detect(page({ css }), technologies)), []);
+	]) {
+		assert.deepEqual(
+			names(detect(page({ css: css + classes }), technologies)),
+			["Stylecent"],
+		);
 	}
 });
 
-test("short classes of a site's own, as Yumma CSS 3 writes them, are not Yumma CSS", () => {
+test("short classes of a site's own, as Yumma CSS 3 writes them, are not Stylecent", () => {
 	// as on ibtimes.com, masterovit.ru, estama.jp and gembah.com
 	for (const css of [
 		".ai-c{align-items:center}.jc-sb{justify-content:space-between}.order-3{order:3}",

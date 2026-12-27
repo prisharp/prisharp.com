@@ -63,7 +63,6 @@ Some of the evidence the fingerprints use, all checked against the packages' own
 | Tailwind                    | `/*! tailwindcss v4.3.3 \| MIT License */` at the top of its CSS                                              |
 | Tailwind Plus               | the `<el-dropdown>`, `<el-dialog>`, `<el-menu>`… elements from `@tailwindplus/elements`                       |
 | Stylecent                   | `.d\:f{display:flex}` in the stylesheet, or `d:f`, `ai:c`, `jc:sb` in the DOM                                 |
-| Yumma CSS                   | the base styles of its version 3 and `.d-f{display:flex}`, both; version 4 shows as Stylecent                 |
 | Lucide, Tabler Icons        | the `lucide` and `tabler-icon` classes their components write on each `<svg>`                                 |
 | Radix Icons                 | `<svg width="15" height="15" viewBox="0 0 15 15">`, the 15 grid only Radix draws on                           |
 | Iconoir                     | `<svg width="1.5em" height="1.5em" color="currentColor">`                                                     |
