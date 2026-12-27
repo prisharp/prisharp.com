@@ -290,6 +290,10 @@ const COUNTS = fileURLToPath(
 const NUMBERED = fileURLToPath(
 	new URL("../workbench/crawl/pages.json", import.meta.url),
 );
+/** What the top sites use together, written by `pnpm combinations` there. */
+const COMBINED = fileURLToPath(
+	new URL("../workbench/crawl/combinations.json", import.meta.url),
+);
 const RANKING = fileURLToPath(
 	new URL("../workbench/crawl/sites.json", import.meta.url),
 );
@@ -413,6 +417,47 @@ function techPages() {
 	].join("\n");
 }
 
+/**
+ * What the trends page draws: every technology on at least 1 in 100 sites of
+ * either list, how many show it, and what the top sites use together.
+ */
+function trends() {
+	const { sites, sample } = JSON.parse(readFileSync(COUNTS, "utf8"));
+	const { url } = JSON.parse(readFileSync(RANKING, "utf8"));
+	const { combinations } = JSON.parse(readFileSync(COMBINED, "utf8")) as {
+		combinations: { ids: string[]; count: number }[];
+	};
+	const together = new Set(combinations.flatMap(({ ids }) => ids));
+	const drawn = technologies
+		.map((tech) => ({
+			id: tech.id,
+			name: tech.name,
+			icon: tech.icon ?? tech.id,
+			category: tech.category,
+			path: hasPage(tech.id) ? addressOf(tech.name) : undefined,
+			top: (sites.counts[tech.id] ?? 0) as number,
+			small: (sample.counts[tech.id] ?? 0) as number,
+		}))
+		.map((tech) => ({
+			...tech,
+			listed:
+				tech.top >= sites.opened / 100 || tech.small >= sample.opened / 100,
+		}))
+		.filter((tech) => tech.listed || together.has(tech.id));
+	const { imports, logos } = logoModule(
+		drawn.map((tech) => tech.icon),
+		"url&no-inline",
+	);
+	const visits = (list: object) => ({ ...list, counts: undefined });
+	return [
+		...imports,
+		`export const logos = ${logos};`,
+		`export const technologies = ${JSON.stringify(drawn)};`,
+		`export const combinations = ${JSON.stringify(combinations)};`,
+		`export const crawl = ${JSON.stringify({ url, sites: visits(sites), sample: visits(sample) })};`,
+	].join("\n");
+}
+
 /** What one technology's page needs that the list doesn't have. */
 function techPage(id: string) {
 	const { page, examples } = numbersOf(id);
@@ -453,11 +498,12 @@ function listLogos(name: string) {
 const ALL = `${CATALOG}/all`;
 const DOCS = `${CATALOG}/docs`;
 const TECH_PAGES = `${CATALOG}/pages`;
+const TRENDS = `${CATALOG}/trends`;
 const NUMBERS = `${TECH_PAGES}/numbers/`;
 const LIST_LOGOS = `${TECH_PAGES}/logos`;
 const LOGOS = `${DOCS}/logos/`;
 const RECENT = "recent";
-const MODULES = [CATALOG, ALL, DOCS, TECH_PAGES, LIST_LOGOS];
+const MODULES = [CATALOG, ALL, DOCS, TECH_PAGES, LIST_LOGOS, TRENDS];
 const FOLDERS = [LOGOS, NUMBERS];
 
 /** Code that loads one list's logos, by the category's place or by name. */
@@ -495,6 +541,7 @@ const catalog = (): Plugin => ({
 		}
 		if (id === `\0${DOCS}`) return docs();
 		if (id === `\0${TECH_PAGES}`) return techPages();
+		if (id === `\0${TRENDS}`) return trends();
 		if (id === `\0${LIST_LOGOS}`) {
 			// in one file for every page, as one for each logo would be hundreds
 			const drawn = new Set(
@@ -529,6 +576,7 @@ export default defineConfig({
 				privacy: fileURLToPath(
 					new URL("./privacy/index.html", import.meta.url),
 				),
+				trends: fileURLToPath(new URL("./trends/index.html", import.meta.url)),
 				media: fileURLToPath(new URL("./media/index.html", import.meta.url)),
 				technologies: fileURLToPath(
 					new URL("./technologies/index.html", import.meta.url),

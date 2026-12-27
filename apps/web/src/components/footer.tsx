@@ -10,6 +10,9 @@ export function Footer() {
 				<a href="/docs/" className={LINK}>
 					Docs
 				</a>
+				<a href="/trends/" className={LINK}>
+					Trends
+				</a>
 				<a href="/privacy/" className={LINK}>
 					Privacy
 				</a>

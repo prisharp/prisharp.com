@@ -102,6 +102,29 @@ declare module "virtual:catalog/pages" {
 	>;
 }
 
+/** What the trends page draws. */
+declare module "virtual:catalog/trends" {
+	export type Trend = {
+		id: string;
+		name: string;
+		/** Its logo's file name. */
+		icon: string;
+		category: string;
+		/** The address of its own page, if it has one. */
+		path?: string;
+		/** How many of the top sites that opened show it, and of the smaller. */
+		top: number;
+		small: number;
+		/** Whether it's on enough sites for the list, not only in a combination. */
+		listed: boolean;
+	};
+	export const technologies: Trend[];
+	/** What the top sites use together, most sites first. */
+	export const combinations: { ids: string[]; count: number }[];
+	export const crawl: typeof import("virtual:catalog/pages").crawl;
+	export const logos: Record<string, string>;
+}
+
 /** The docs' list: every technology with all of its evidence. */
 declare module "virtual:catalog/docs" {
 	export const catalog: (CatalogEntry & {

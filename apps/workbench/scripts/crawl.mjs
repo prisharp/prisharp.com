@@ -75,6 +75,7 @@ import { collect } from "extension/collect";
 import { detect, probes } from "extension/detect";
 import { categories, technologies } from "extension/technologies";
 import { claims, rank, unclaimed, verdict } from "./candidates.mjs";
+import { writeCombinations } from "./combinations.mjs";
 import {
 	asMonth,
 	finished,
@@ -803,8 +804,9 @@ async function reportMonth(month, isNewest) {
 	// loaded here, as only a full report needs the site's own code
 	const { writePages } = await import("./pages.mjs");
 	writePages(which);
+	writeCombinations(which);
 	console.log(
-		`Wrote ${[REPORT, COUNTS].map((path) => path.slice(3)).join(", ")}, crawl/pages.json and ${SHOWN}.`,
+		`Wrote ${[REPORT, COUNTS].map((path) => path.slice(3)).join(", ")}, crawl/pages.json, crawl/combinations.json and ${SHOWN}.`,
 	);
 }
 
