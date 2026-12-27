@@ -29,6 +29,36 @@ test("Stylecent shows from its config on a dev server", () => {
 	assert.deepEqual(found, ["Stylecent"]);
 });
 
+test("Stylecent shows on a site built with Yumma CSS 3, its earlier name", () => {
+	const fields =
+		"button:not([class]),input:not([class]),optgroup:not([class]),select:not([class]),textarea:not([class])";
+	const classes = ".ai-c{align-items:center}.d-f{display:flex}";
+	// as 3.29.2 writes it, as 3.0.0's minified file does, and as its full one does
+	for (const css of [
+		`${fields.replaceAll(",", ", ")} {\n  border: 1px solid #bfc2c7;\n}\n`,
+		`${fields}{border:1px solid #bfc2c7}`,
+		`${fields.replaceAll(",", ",\n")} {\n  border: 1px solid rgb(191, 194, 199); /* 1 */\n}`,
+	]) {
+		assert.deepEqual(
+			names(detect(page({ css: css + classes }), technologies)),
+			["Stylecent"],
+		);
+	}
+});
+
+test("short classes of a site's own, as Yumma CSS 3 writes them, are not Stylecent", () => {
+	// as on ibtimes.com, masterovit.ru, estama.jp and gembah.com
+	for (const css of [
+		".ai-c{align-items:center}.jc-sb{justify-content:space-between}.order-3{order:3}",
+		".ai-c{align-items:center}.d-f{display:flex}.jc-b{justify-content:space-between}.pb-100{padding-bottom:100px}",
+		".ai-c{align-items:center}",
+		".jc-sb{justify-content:space-between}",
+		"textarea:not([class]){border:1px solid #ccc}",
+	]) {
+		assert.deepEqual(names(detect(page({ css }), technologies)), [], css);
+	}
+});
+
 test("Tailwind shows without its banner", () => {
 	// as Next.js minifies Tailwind v4, and as Tailwind v3 resets its variables
 	const v4 =
