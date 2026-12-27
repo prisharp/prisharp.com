@@ -14,7 +14,7 @@ import type { Found } from "@/demo";
 import { REPO } from "@/links";
 import { DarkContext } from "@/theme";
 import { RECENT, useCategory } from "./category";
-import { useColumns } from "./columns";
+import { useColumns, usePhone } from "./columns";
 import { EvidenceDrawer } from "./evidence";
 import { CategoryIndex } from "./index-list";
 import { LINK, Text } from "./layout";
@@ -121,15 +121,14 @@ const Square = ({ color }: { color: string }) => (
 	<span aria-hidden="true" className={`d:ib w:2 h:2 fs:0 ${color}`} />
 );
 
-/** Its mark, in words where the list has one column and the room for them. */
+/** Its mark, which the key over the list explains. */
 function Since({ tech }: { tech: Tech }) {
 	const mark = since(tech);
 	if (!mark) return null;
 	const [color, text] = mark;
 	return (
-		<span title={text} className="d:if ai:c g:2 fs:0 c:hint">
+		<span title={text} className="d:if fs:0">
 			<Square color={color} />
-			<span className="@sm:d:none">{text}</span>
 		</span>
 	);
 }
@@ -142,8 +141,10 @@ function Key({ list }: { list: Tech[] }) {
 			return mark ? [mark] : [];
 		}),
 	);
+	if (marks.size === 0) return null;
 	return (
-		<p className="d:none g:4 m:0 fs:xs c:hint @sm:d:f">
+		// on a phone, a line of its own under the count and the Categories button
+		<p className="or:1 d:f g:4 w:100% m:0 fs:xs c:hint @sm:or:0 @sm:w:auto">
 			{[...marks].map(([color, text]) => (
 				<span key={color} className="d:if ai:c g:2">
 					<Square color={color} />
@@ -232,6 +233,7 @@ export function Technologies() {
 	const [revealed, setRevealed] = useState<string | null>(null);
 	// wider screens have more columns, A to Z down the first and on in the next
 	const columns = useColumns();
+	const phone = usePhone();
 	const full = Math.ceil(shown.length / columns);
 	const partial = waited.current.has(category) && revealed !== category;
 	const tall = partial ? Math.min(full, screenRows()) : full;
@@ -246,7 +248,7 @@ export function Technologies() {
 						tech={found(picked)}
 						page={picked.page}
 						logo={<Logo tech={picked} ready={drawn(picked)} big />}
-						phone={columns === 1}
+						phone={phone}
 						container={page}
 						open={sheet}
 						onOpenChange={(next) => (next ? setSheet(true) : close())}
@@ -254,7 +256,7 @@ export function Technologies() {
 				)}
 
 				<div className="d:f fd:c g:5">
-					<div className="d:f ai:c jc:sb g:3">
+					<div className="d:f fw:w ai:c jc:sb g:3">
 						{/* the page's heading names the category */}
 						<p className="m:0 fs:md c:hint">
 							{shown.length === 1
@@ -289,7 +291,7 @@ export function Technologies() {
 						onReveal={() => setRevealed(category)}
 					>
 						<ul
-							className="m:0 p:0 sst:none d:f fd:c @sm:d:g @sm:gtc:2 @sm:gaf:c @lg:gtc:3"
+							className="m:0 p:0 sst:none d:g gtc:2 cg:2 gaf:c @sm:cg:0 @lg:gtc:3"
 							style={{ gridTemplateRows: `repeat(${tall}, auto)` }}
 						>
 							{rows.map((tech) => {
@@ -303,9 +305,9 @@ export function Technologies() {
 											aria-haspopup="dialog"
 											aria-expanded={here}
 											onClick={() => pick(tech)}
-											className={`w:100% h:auto min-h:10 py:2 g:2 jc:sb ta:l ws:n fw:400 h:bg:raised @sm:px:2 ${here ? "c:accent" : ""}`}
+											className={`w:100% h:auto min-h:10 py:2 px:0 g:2 @sm:px:2 jc:fs @sm:jc:sb ta:l ws:n fw:400 h:bg:raised ${here ? "c:accent" : ""}`}
 										>
-											<span className="d:f ai:c g:3 min-w:0 @sm:g:2">
+											<span className="d:f ai:c g:2 min-w:0">
 												<Logo tech={tech} ready={drawn(tech)} />
 												<span className="fs:sm min-w:0 ow:bw">
 													{tech.name}

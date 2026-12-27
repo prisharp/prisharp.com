@@ -160,7 +160,8 @@ export function Search() {
 				aria-label="Search"
 				onPointerEnter={near}
 				onClick={start}
-				className="fs:0 h:8 w:8 px:0 c:hint h:c:label @md:d:none"
+				// on a phone it comes after the header's main button
+				className="or:1 fs:0 h:8 w:8 px:0 c:hint h:c:label @md:d:none"
 			>
 				<IconSearch aria-hidden="true" className="w:4 h:4" />
 			</Button>

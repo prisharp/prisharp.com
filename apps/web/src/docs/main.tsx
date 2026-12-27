@@ -7,13 +7,15 @@ import {
 	useState,
 	type ReactNode,
 } from "react";
-import { IconArrowRight } from "@tabler/icons-react";
+import { IconArrowRight, IconMenu2 } from "@tabler/icons-react";
 import { SkeletonSuspense, SkulletProvider } from "skullet/react";
 import { count } from "virtual:catalog";
 import { Band } from "@/components/band";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import Badge from "@/components/ui/badge";
+import Button from "@/components/ui/button";
+import Drawer from "@/components/ui/drawer";
 import { TooltipProvider } from "@/components/tooltip";
 import { mount } from "@/mount";
 import { DarkContext, useDark } from "@/theme";
@@ -63,61 +65,129 @@ const pageOf = (path: string): Page =>
 
 const TECHNOLOGIES: Page = "/docs/technologies/";
 
-function Menu({ current }: { current: Page }) {
+/** A docs page's link, as the side menu and the phone's drawer both list it. */
+function PageLink({
+	page,
+	current,
+	className,
+	onPick,
+}: {
+	page: (typeof PAGES)[number];
+	current: Page;
+	className: string;
+	/** Called once it is followed in place, as the phone's drawer closes on it. */
+	onPick?: () => void;
+}) {
 	const go = useContext(GoContext);
+	const here = page.href === current;
+	const Icon = PAGE_ICONS[page.href];
+	return (
+		<a
+			href={page.href}
+			onClick={follow((next) => {
+				onPick?.();
+				go(next);
+			}, page.href)}
+			onPointerEnter={page.href === TECHNOLOGIES ? load : undefined}
+			aria-current={here ? "page" : undefined}
+			className={`d:f ai:c g:2 fs:sm td:none ws:nw fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus ${className} ${
+				here ? "c:accent fw:500" : "c:hint h:c:label"
+			}`}
+		>
+			<Icon aria-hidden="true" className="fs:0 w:4 h:4" />
+			{page.title}
+			{page.href === TECHNOLOGIES && (
+				// the catalog's own count, so it grows with it
+				<Badge size="sm" shape="none">
+					{count}
+				</Badge>
+			)}
+		</a>
+	);
+}
+
+/** The side menu, from the width that has room for it. */
+function Menu({ current }: { current: Page }) {
 	const category = useCategory();
-	// the index makes the menu taller than a screen, so it scrolls with the page
+	// the index can make the menu taller than a screen, so it scrolls with the page
 	const indexed = current === TECHNOLOGIES;
 	return (
 		<nav
 			aria-label="Docs"
-			className="fs:0 bbw:1 bbc:line @md:w:56 @md:bbw:0 @md:brw:1 @md:brc:line"
+			className="d:none fs:0 @md:d:b @md:w:70 @md:brw:1 @md:brc:line"
 		>
 			<ul
-				className={`m:0 p:0 px:1 sst:none d:f ox:auto @md:fd:c @md:px:0 @md:py:10 ${indexed ? "" : "@md:p:st @md:t:0"}`}
+				className={`m:0 p:0 py:10 sst:none d:f fd:c ${indexed ? "" : "p:st t:0"}`}
 			>
-				{PAGES.map((page) => {
-					const here = page.href === current;
-					const Icon = PAGE_ICONS[page.href];
-					return (
-						<li key={page.href} className="fs:0">
-							<a
-								href={page.href}
-								onClick={follow(go, page.href)}
-								onPointerEnter={page.href === TECHNOLOGIES ? load : undefined}
-								aria-current={here ? "page" : undefined}
-								className={`d:f ai:c g:2 py:3 px:2 fs:sm td:none ws:nw fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus @sm:px:3 @md:py:2 @md:px:8 ${
-									here ? "c:accent fw:500" : "c:hint h:c:label"
-								}`}
-							>
-								<Icon aria-hidden="true" className="fs:0 w:4 h:4" />
-								{page.title}
-								{page.href === TECHNOLOGIES && (
-									// the catalog's own count, so it grows with it
-									<Badge size="sm" shape="none">
-										{count}
-									</Badge>
-								)}
-							</a>
-							{page.href === TECHNOLOGIES && indexed && (
-								// on a phone the page's own button opens the index instead
-								<nav
-									aria-label="Categories"
-									className="d:none pt:1 pb:3 @md:d:b @md:pl:6 @md:pr:3"
-								>
-									<CategoryIndex current={category} />
-								</nav>
-							)}
-						</li>
-					);
-				})}
+				{PAGES.map((page) => (
+					<li key={page.href} className="fs:0">
+						<PageLink page={page} current={current} className="py:2 px:8" />
+						{page.href === TECHNOLOGIES && indexed && (
+							<nav aria-label="Categories" className="pt:1 pb:3 pl:5 pr:3">
+								<CategoryIndex current={category} />
+							</nav>
+						)}
+					</li>
+				))}
 			</ul>
 		</nav>
 	);
 }
 
+/** The same pages on a phone, in a drawer from the right that the header opens. */
+function PhoneMenu({
+	current,
+	container,
+}: {
+	current: Page;
+	container: HTMLElement | null;
+}) {
+	const [open, setOpen] = useState(false);
+	return (
+		<Drawer
+			container={container}
+			render={
+				<Button
+					variant="secondary"
+					size="sm"
+					shape="none"
+					aria-label="Open the docs menu"
+				>
+					<IconMenu2 aria-hidden="true" className="w:4 h:4" />
+				</Button>
+			}
+			open={open}
+			onOpenChange={setOpen}
+			side="right"
+			size="sm"
+			shape="none"
+			title="Docs"
+			showClose
+			bar="h:14 px:4"
+			className="or:2 fs:0 w:8 px:0 @md:d:none"
+		>
+			<nav aria-label="Docs">
+				<ul className="m:0 p:0 sst:none d:f fd:c">
+					{PAGES.map((page) => (
+						<li key={page.href}>
+							<PageLink
+								page={page}
+								current={current}
+								className="min-h:11"
+								onPick={() => setOpen(false)}
+							/>
+						</li>
+					))}
+				</ul>
+			</nav>
+		</Drawer>
+	);
+}
+
 function Docs() {
 	const dark = useDark();
+	// the drawer opens inside the docs, so it takes their font and colors
+	const [root, setRoot] = useState<HTMLElement | null>(null);
 	const [current, setCurrent] = useState(() => pageOf(location.pathname));
 	const index = PAGES.findIndex((page) => page.href === current);
 	const { title } = PAGES[index];
@@ -160,11 +230,12 @@ function Docs() {
 		<GoContext.Provider value={go}>
 			<DarkContext.Provider value={dark}>
 				<div
+					ref={setRoot}
 					data-docs
 					className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label"
 				>
 					<Band>
-						<Header />
+						<Header menu={<PhoneMenu current={current} container={root} />} />
 					</Band>
 					<main className="d:f fd:c fg:1">
 						<Band grow className="d:f fd:c @md:fd:r">

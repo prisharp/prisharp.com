@@ -62,7 +62,19 @@ export const PAGE_ICONS: Record<Page, Icon> = {
 	"/docs/permissions/": IconShieldLock,
 };
 
-/** Each category's icon in the technologies' index. */
+/** Each group's icon in the technologies' index. */
+export const GROUP_ICONS: Record<string, Icon> = {
+	"Websites & stores": IconWorldWww,
+	"Code & frameworks": IconCode,
+	"Design & interface": IconPalette,
+	"Page features": IconPuzzle,
+	"Hosting & servers": IconServer2,
+	"Marketing & analytics": IconChartBar,
+	"Business tools": IconBriefcase,
+	"Privacy & security": IconShieldLock,
+};
+
+/** Each category's icon, where the search finds one. */
 export const CATEGORY_ICONS: Record<string, Icon> = {
 	"A/B testing": IconFlask2,
 	"AI builder": IconSparkles,

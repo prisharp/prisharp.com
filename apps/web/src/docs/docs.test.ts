@@ -3,7 +3,8 @@ import { permissions, recentCount } from "virtual:catalog";
 import { catalog, categories, recentLogos } from "virtual:catalog/docs";
 import { expect, it } from "vite-plus/test";
 import { CATEGORIES, LISTS, RECENT } from "./category";
-import { CATEGORY_ICONS } from "./icons";
+import { GROUP_NAMES, GROUPS } from "./groups";
+import { CATEGORY_ICONS, GROUP_ICONS } from "./icons";
 import { matches, predict } from "./search";
 import { USES } from "./uses";
 
@@ -58,9 +59,12 @@ it("predicts the rest of a name, the full name first", () => {
 	expect(names("  ")).toEqual([]);
 });
 
-it("draws an icon for every category in the side menu", () => {
+it("has an icon for every category and every group", () => {
 	for (const name of categories) {
 		expect(CATEGORY_ICONS[name], name).toBeTruthy();
+	}
+	for (const { name } of GROUPS) {
+		expect(GROUP_ICONS[name], name).toBeTruthy();
 	}
 });
 
@@ -75,4 +79,14 @@ it("lists what is in no release yet first, and only while there is any", async (
 	for (const tech of recent) {
 		expect(Object.keys(logos), tech.name).toContain(tech.icon ?? tech.id);
 	}
+});
+
+it("puts every category in one group of the index", () => {
+	const grouped = Object.values(GROUP_NAMES).flat();
+	expect(grouped.sort()).toEqual([...categories].sort());
+	expect(GROUPS.reduce((sum, group) => sum + group.count, 0)).toBe(
+		catalog.length,
+	);
+	// a group named as a category would read as the same thing twice
+	for (const { name } of GROUPS) expect(categories).not.toContain(name);
 });
