@@ -71,6 +71,23 @@
 			}
 		]
 	},
+	"guideflow": {
+		"date": "2026-12-27",
+		"sites": [
+			{
+				"url": "https://www.gorgias.com/product-tour",
+				"evidence": "Resource: //app.guideflow.com/embed/zkl4lw2bjr"
+			},
+			{
+				"url": "https://www.agorapulse.com",
+				"evidence": "Resource: //app.guideflow.com/embed/r3560g0tpv"
+			},
+			{
+				"url": "https://www.docusign.com",
+				"evidence": "Resource: //app.guideflow.com/embed/ok8ye6guqp"
+			}
+		]
+	},
 	"inkeep": {
 		"date": "2026-12-26",
 		"sites": [

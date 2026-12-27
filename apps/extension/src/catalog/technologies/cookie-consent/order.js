@@ -30,4 +30,5 @@ export default [
 	"cookie-information",
 	"cookie-compliance",
 	"gdpr-cookie-compliance",
+	"borlabs-cookie",
 ];

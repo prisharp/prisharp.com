@@ -1257,3 +1257,24 @@ test("Baidu Tongji is not found from the queue Convert's script sets", () => {
 	);
 	assert.ok(!found.includes("Baidu Tongji"), found.join(", "));
 });
+
+test("WP Statistics and Burst Statistics, from their folders", () => {
+	finds([
+		{
+			name: "WP Statistics",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/wp-statistics/assets/js/tracker.js",
+				],
+			},
+		},
+		{
+			name: "Burst Statistics",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/burst-statistics/endpoint.php",
+				],
+			},
+		},
+	]);
+});

@@ -17,4 +17,5 @@ export default [
 	"ddos-guard",
 	"speed-kit",
 	"tencent-edgeone",
+	"nitropack",
 ];

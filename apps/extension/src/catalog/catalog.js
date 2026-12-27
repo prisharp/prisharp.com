@@ -1551,6 +1551,602 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "elementor-pro",
+		name: "Elementor Pro",
+		website: "https://elementor.com/pro/",
+		category: "WordPress plugin",
+		icon: "elementor",
+		implies: ["elementor", "wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/elementor-pro\// },
+			{ js: "elementorProFrontend" },
+		],
+	},
+	{
+		id: "site-kit",
+		name: "Site Kit by Google",
+		website: "https://sitekit.withgoogle.com",
+		category: "WordPress plugin",
+		brand: "google",
+		implies: ["wordpress"],
+		signals: [
+			{ meta: ["generator", /^Site Kit by Google ([\d.]+)/] },
+			{ resource: /\/wp-content\/plugins\/google-site-kit\// },
+		],
+	},
+	{
+		id: "autoptimize",
+		name: "Autoptimize",
+		website: "https://autoptimize.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/autoptimize\// },
+			// the folder it keeps the files it combines in
+			{ resource: /\/wp-content\/cache\/autoptimize\// },
+		],
+	},
+	{
+		id: "max-mega-menu",
+		name: "Max Mega Menu",
+		website: "https://www.megamenu.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its own files, not the library it ships beside them
+			{ resource: /\/wp-content\/plugins\/megamenu(?:-pro)?\/(?!icons\/)/ },
+			// the folder it writes its styles to
+			{ resource: /\/wp-content\/uploads\/(?:sites\/\d+\/)?maxmegamenu\// },
+		],
+	},
+	{
+		id: "the-events-calendar",
+		name: "The Events Calendar",
+		website: "https://theeventscalendar.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its own files, not the library it ships beside them
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:the-events-calendar|events-calendar-pro)\/(?!common\/vendor\/)/,
+			},
+			{ header: ["x-tec-api-version", /^v\d/] },
+		],
+	},
+	{
+		id: "popup-maker",
+		name: "Popup Maker",
+		website: "https://wppopupmaker.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/popup-maker(?:-pro)?\// },
+			// the folder it writes its styles and scripts to
+			{ resource: /\/wp-content\/uploads\/(?:sites\/\d+\/)?pum\/pum-site-/ },
+		],
+	},
+	{
+		id: "litespeed-cache",
+		name: "LiteSpeed Cache",
+		website:
+			"https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/litespeed-cache\// },
+			// the folder it keeps the files it combines in. The LiteSpeed server sends
+			// `x-litespeed-cache` without the plugin too.
+			{
+				resource:
+					/\/wp-content\/litespeed\/(?:css|js|ucss|ccss|localres|avatar)\//,
+			},
+		],
+	},
+	{
+		id: "tablepress",
+		name: "TablePress",
+		website: "https://tablepress.org",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its own files, not the library it ships beside them
+			{
+				resource:
+					/\/wp-content\/plugins\/tablepress(?:-premium)?\/(?![^?]*datatables)/,
+			},
+			{ resource: /\/wp-content\/tablepress-(?:combined|custom)\.min\.css/ },
+		],
+	},
+	{
+		id: "gtm4wp",
+		name: "GTM4WP",
+		website: "https://gtm4wp.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/duracelltomi-google-tag-manager\// },
+			{ js: "gtm4wp_datalayer_name" },
+		],
+	},
+	{
+		id: "advanced-ads",
+		name: "Advanced Ads",
+		website: "https://wpadvancedads.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/advanced-ads(?:-pro|-tracking)?\// },
+		],
+	},
+	{
+		id: "w3-total-cache",
+		name: "W3 Total Cache",
+		website: "https://www.boldgrid.com/w3-total-cache/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/w3-total-cache\// },
+			// the folder it keeps the files it combines in
+			{ resource: /\/wp-content\/cache\/minify\// },
+		],
+	},
+	{
+		id: "kadence-blocks",
+		name: "Kadence Blocks",
+		website: "https://www.kadencewp.com/kadence-blocks/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/kadence-blocks(?:-pro)?\// }],
+	},
+	{
+		id: "monsterinsights",
+		name: "MonsterInsights",
+		website: "https://www.monsterinsights.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/google-analytics-(?:for-wordpress|premium)\//,
+			},
+		],
+	},
+	{
+		id: "gp-premium",
+		name: "GP Premium",
+		website: "https://generatepress.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/gp-premium\// }],
+	},
+	{
+		id: "search-and-filter",
+		name: "Search & Filter",
+		website: "https://searchandfilter.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/search-filter(?:-pro)?\// }],
+	},
+	{
+		id: "translatepress",
+		name: "TranslatePress",
+		website: "https://translatepress.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/translatepress-(?:multilingual|developer|business|personal)\//,
+			},
+		],
+	},
+	{
+		id: "wp-armour",
+		name: "WP Armour",
+		website: "https://wordpress.org/plugins/honeypot/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:honeypot|wp-armour-extended)\/includes\//,
+			},
+		],
+	},
+	{
+		id: "menu-image",
+		name: "Menu Image",
+		website: "https://www.freshlightlab.com/menu-image-wordpress-plugin/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/menu-image\// }],
+	},
+	{
+		id: "google-for-woocommerce",
+		name: "Google for WooCommerce",
+		website: "https://woocommerce.com/products/google-listings-and-ads/",
+		category: "WordPress plugin",
+		brand: "google",
+		implies: ["woocommerce", "wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/google-listings-and-ads\// }],
+	},
+	{
+		id: "page-links-to",
+		name: "Page Links To",
+		website: "https://wordpress.org/plugins/page-links-to/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/page-links-to\// }],
+	},
+	{
+		id: "essential-addons",
+		name: "Essential Addons for Elementor",
+		website: "https://essential-addons.com",
+		category: "WordPress plugin",
+		implies: ["elementor", "wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/essential-addons-(?:for-elementor-lite|elementor)\//,
+			},
+			// the folder it writes each page's files to
+			{
+				resource:
+					/\/wp-content\/uploads\/(?:sites\/\d+\/)?essential-addons-elementor\//,
+			},
+		],
+	},
+	{
+		id: "safe-svg",
+		name: "Safe SVG",
+		website: "https://wordpress.org/plugins/safe-svg/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/safe-svg\// }],
+	},
+	{
+		id: "wp-fastest-cache",
+		name: "WP Fastest Cache",
+		website: "https://www.wpfastestcache.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/wp-fastest-cache(?:-premium)?\// },
+			// the folder it keeps the files it combines in
+			{ resource: /\/wp-content\/cache\/wpfc-minified\// },
+		],
+	},
+	{
+		id: "elementskit",
+		name: "ElementsKit",
+		website: "https://wpmet.com/plugin/elementskit/",
+		category: "WordPress plugin",
+		implies: ["elementor", "wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/elementskit(?:-lite)?\// }],
+	},
+	{
+		id: "download-monitor",
+		name: "Download Monitor",
+		website: "https://www.download-monitor.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/download-monitor\// }],
+	},
+	{
+		id: "wp-popular-posts",
+		name: "WP Popular Posts",
+		website: "https://wordpress.org/plugins/wordpress-popular-posts/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wordpress-popular-posts\// }],
+	},
+	{
+		id: "akismet",
+		name: "Akismet",
+		website: "https://akismet.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/akismet\// }],
+	},
+	{
+		id: "metaslider",
+		name: "MetaSlider",
+		website: "https://www.metaslider.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/ml-slider(?:-pro)?\// }],
+	},
+	{
+		id: "ultimate-addons",
+		name: "Ultimate Addons for Elementor",
+		website: "https://ultimateelementor.com",
+		category: "WordPress plugin",
+		implies: ["elementor", "wordpress"],
+		signals: [
+			// its own files, not the library it ships beside them
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:header-footer-elementor|ultimate-elementor)\/(?!assets\/lib\/)/,
+			},
+		],
+	},
+	{
+		id: "responsive-lightbox",
+		name: "Responsive Lightbox",
+		website: "https://www.dfactory.co/products/responsive-lightbox/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/responsive-lightbox\// }],
+	},
+	{
+		id: "royal-addons",
+		name: "Royal Addons for Elementor",
+		website: "https://royal-elementor-addons.com",
+		category: "WordPress plugin",
+		implies: ["elementor", "wordpress"],
+		signals: [
+			// its own files, not the library it ships beside them
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:royal-elementor-addons|wpr-addons-pro)\/(?!assets\/(?:css|js)\/lib\/lightgallery\/)/,
+			},
+		],
+	},
+	{
+		id: "siteorigin",
+		name: "Page Builder by SiteOrigin",
+		website: "https://siteorigin.com/page-builder/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/siteorigin-panels\// }],
+	},
+	{
+		id: "tagdiv-composer",
+		name: "tagDiv Composer",
+		website: "https://tagdiv.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/td-composer\/(?!assets\/fonts\/)/ },
+		],
+	},
+	{
+		id: "wpfront-scroll-top",
+		name: "WPFront Scroll Top",
+		website: "https://wpfront.com/scroll-top-plugin/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wpfront-scroll-top\// }],
+	},
+	{
+		id: "page-scroll-to-id",
+		name: "Page scroll to id",
+		website: "https://manos.malihu.gr/page-scroll-to-id/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/page-scroll-to-id\// }],
+	},
+	{
+		id: "avada-builder",
+		name: "Avada Builder",
+		website: "https://avada.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/fusion-builder\// }],
+	},
+	{
+		id: "gn-publisher",
+		name: "GN Publisher",
+		website: "https://gnpublisher.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/gn-publisher\// }],
+	},
+	{
+		id: "image-watermark",
+		name: "Image Watermark",
+		website: "https://www.dfactory.co/products/image-watermark/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/image-watermark\// }],
+	},
+	{
+		id: "microsoft-uet-plugin",
+		name: "Microsoft Advertising UET plugin",
+		website:
+			"https://wordpress.org/plugins/microsoft-advertising-universal-event-tracking-uet/",
+		category: "WordPress plugin",
+		brand: "microsoft",
+		icon: "microsoft",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/microsoft-advertising-universal-event-tracking-uet\//,
+			},
+		],
+	},
+	{
+		id: "oxygen-builder",
+		name: "Oxygen",
+		website: "https://oxygenbuilder.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/oxygen\/component-framework\// },
+		],
+	},
+	{
+		id: "quadmenu",
+		name: "QuadMenu",
+		website: "https://quadmenu.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/quadmenu\// }],
+	},
+	{
+		id: "wp-responsive-recent-post-slider",
+		name: "WP Responsive Recent Post Slider",
+		website: "https://wordpress.org/plugins/wp-responsive-recent-post-slider/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/wp-responsive-recent-post-slider\// },
+		],
+	},
+	{
+		id: "wp-show-posts",
+		name: "WP Show Posts",
+		website: "https://wpshowposts.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-show-posts(?:-pro)?\// }],
+	},
+	{
+		id: "post-views-counter",
+		name: "Post Views Counter",
+		website: "https://postviewscounter.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/post-views-counter(?:-pro)?\// },
+		],
+	},
+	{
+		id: "wp-pagenavi",
+		name: "WP-PageNavi",
+		website: "https://lesterchan.net/portfolio/programming/php/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-pagenavi\// }],
+	},
+	{
+		id: "perfmatters",
+		name: "Perfmatters",
+		website: "https://perfmatters.io",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/perfmatters\// },
+			// the folder it keeps fonts and styles in
+			{ resource: /\/wp-content\/cache\/perfmatters\// },
+		],
+	},
+	{
+		id: "breeze",
+		name: "Breeze",
+		website: "https://wordpress.org/plugins/breeze/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/breeze\// },
+			// the folder it keeps the files it combines in
+			{ resource: /\/wp-content\/cache\/breeze-minification\// },
+		],
+	},
+	{
+		id: "siteground-optimizer",
+		name: "SiteGround Speed Optimizer",
+		website: "https://wordpress.org/plugins/sg-cachepress/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/sg-cachepress\// },
+			// the folder it keeps the files it combines in
+			{
+				resource:
+					/\/wp-content\/uploads\/(?:sites\/\d+\/)?siteground-optimizer-assets\//,
+			},
+		],
+	},
+	{
+		id: "formidable-forms",
+		name: "Formidable Forms",
+		website: "https://formidableforms.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/formidable(?:-pro)?\// }],
+	},
+	{
+		id: "flyingpress",
+		name: "FlyingPress",
+		website: "https://flyingpress.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/flying-press\// },
+			// the folder it keeps its files in
+			{ resource: /\/wp-content\/cache\/flying-press\// },
+			{ header: ["x-flying-press-cache", /./] },
+		],
+	},
+	{
+		id: "wp-optimize",
+		name: "WP-Optimize",
+		website: "https://teamupdraft.com/wp-optimize/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/wp-optimize(?:-premium)?\// },
+			// the folder it keeps the files it combines in
+			{ resource: /\/wp-content\/cache\/wpo-minify\// },
+		],
+	},
+	{
+		id: "cleantalk",
+		name: "CleanTalk",
+		website: "https://cleantalk.org",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/cleantalk-spam-protect\// },
+			{ resource: /\/\/(?:fd|moderate)\.cleantalk\.org\// },
+		],
+	},
+	{
+		id: "stop-user-enumeration",
+		name: "Stop User Enumeration",
+		website: "https://fullworksplugins.com/products/stop-user-enumeration/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/stop-user-enumeration\// }],
+	},
+	{
+		id: "wpforms",
+		name: "WPForms",
+		website: "https://wpforms.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/wpforms(?:-lite)?\// },
+			{ dom: "form.wpforms-form" },
+		],
+	},
+	{
+		id: "wordfence",
+		name: "Wordfence",
+		website: "https://www.wordfence.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/wordfence\// },
+			{ resource: /[?&]wordfence_(?:lh|logHuman|syncAttackData)=/ },
+		],
+	},
+	{
+		id: "asset-cleanup",
+		name: "Asset CleanUp",
+		website: "https://wordpress.org/plugins/wp-asset-clean-up/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/wp-asset-clean-up(?:-pro)?\// },
+			// the folder it keeps its files in
+			{ resource: /\/wp-content\/cache\/asset-cleanup\/(?![^?]*font-?awesome)/ },
+		],
+	},
 	// AI builder
 	{
 		id: "v0",
@@ -5216,6 +5812,20 @@ export const technologies = [
 			{ header: ["eo-cache-status", /./] },
 		],
 	},
+	{
+		id: "nitropack",
+		name: "NitroPack",
+		website: "https://nitropack.io",
+		category: "CDN",
+		signals: [
+			{ resource: /\/wp-content\/plugins\/nitropack\// },
+			// its CDN, less the files of other plugins it serves, and what it signs
+			// a page with
+			{ resource: /\/\/cdn-[a-z0-9]+\.nitrocdn\.com\/(?![^?]*\/plugins\/)/ },
+			{ header: ["x-nitro-cache", /^(?:HIT|MISS)/i] },
+			{ meta: ["generator", /^NitroPack/] },
+		],
+	},
 	// Web server
 	{
 		id: "nginx",
@@ -7043,6 +7653,22 @@ export const technologies = [
 				resource: /\/\/tru\.am\/scripts\/|\/\/static\.trueanthem\.com\/scripts\//,
 			},
 		],
+	},
+	{
+		id: "wp-statistics",
+		name: "WP Statistics",
+		website: "https://wp-statistics.com",
+		category: "Analytics",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-statistics\// }],
+	},
+	{
+		id: "burst-statistics",
+		name: "Burst Statistics",
+		website: "https://burst-statistics.com",
+		category: "Analytics",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/burst-(?:statistics|pro)\// }],
 	},
 	// A/B testing
 	{
@@ -10390,6 +11016,14 @@ export const technologies = [
 		category: "Cookie consent",
 		signals: [{ resource: /\/wp-content\/plugins\/gdpr-cookie-compliance\// }],
 	},
+	{
+		id: "borlabs-cookie",
+		name: "Borlabs Cookie",
+		website: "https://borlabs.io/borlabs-cookie/",
+		category: "Cookie consent",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/borlabs-cookie\// }],
+	},
 	// Customer support
 	{
 		id: "help-scout",
@@ -10804,6 +11438,14 @@ export const technologies = [
 			{ resource: /\/\/js\.userflow\.com\// },
 			{ js: "userflow.startFlow" },
 		],
+	},
+	{
+		id: "guideflow",
+		name: "Guideflow",
+		website: "https://www.guideflow.com",
+		category: "Product tours",
+		// the interactive demos a page frames
+		signals: [{ resource: /\/\/app\.guideflow\.com\/(?:embed|player)\/\w+/ }],
 	},
 	// Forms & scheduling
 	{
@@ -11453,6 +12095,17 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/\w+\.usablenet\.com\/pt\// },
 			{ js: "usableNetAssistiveLoaded" },
+		],
+	},
+	{
+		id: "ally",
+		name: "Ally",
+		website: "https://elementor.com/products/ally-web-accessibility/",
+		category: "Accessibility",
+		implies: ["wordpress"],
+		signals: [
+			// its folder keeps the name it had, Pojo Accessibility
+			{ resource: /\/wp-content\/plugins\/pojo-accessibility\// },
 		],
 	},
 ];
