@@ -12,7 +12,7 @@ import { BrowserMarks } from "@/components/browsers";
 import { BROWSER, EDGE, FIREFOX, UNSUPPORTED } from "@/browser";
 import { EDGE_STORE, STORE } from "@/links";
 
-// best known first, as in the marquee, picked at build time
+// in the marquee's order, picked at build time
 const TYPED = typed.map((tech) => tech.name);
 const START = Math.max(0, TYPED.indexOf("React"));
 
@@ -294,14 +294,14 @@ export function Hero({ onName }: { onName?: (name: string) => void }) {
 					</Button>
 				)}
 				<Button
-					id="docs"
+					id="learn"
 					variant="secondary"
 					render={<a href="/docs/" />}
 					nativeButton={false}
 					shape="none"
 					className={ACTION}
 				>
-					Docs <Key>D</Key>
+					Learn more <Key>L</Key>
 				</Button>
 			</div>
 			<GetDialog open={getting} onOpenChange={setGetting} />

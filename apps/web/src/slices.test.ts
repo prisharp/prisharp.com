@@ -24,9 +24,19 @@ it("caps what the landing page ships, however big the catalog", () => {
 	expect(marquee(many, () => true).length).toBe(MARQUEE_MAX);
 });
 
-it("leads with the best known", () => {
+it("opens on React, with newer technologies early and the oldest left to last", () => {
 	expect(typed[0].name).toBe("React");
 	expect(marks[0].id).toBe("react");
+	const names = typed.slice(0, 12).map((tech) => tech.id);
+	const logos = marks.slice(0, 12).map((mark) => mark.id);
+	for (const id of ["lovable", "v0", "bolt", "tanstack-start", "shadcn"]) {
+		expect(names).toContain(id);
+		expect(logos).toContain(id);
+	}
+	for (const id of ["wordpress", "jquery", "bootstrap", "angular", "webpack"]) {
+		expect(names).not.toContain(id);
+		expect(logos).not.toContain(id);
+	}
 });
 
 it("ships the logo of every name the heading types, and no others", () => {

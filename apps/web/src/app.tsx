@@ -42,7 +42,7 @@ const STEPS = [
 	},
 ];
 
-// A and D press the hero's buttons. Typing in a field never triggers them, and
+// A and L press the hero's buttons. Typing in a field never triggers them, and
 // neither does an open dialog, which covers the buttons.
 const press = (id: string) => () => {
 	if (document.querySelector('[role="dialog"][data-open]')) return;
@@ -62,7 +62,7 @@ export function App() {
 	const proof = found(named);
 
 	useHotkey("A", press("install"));
-	useHotkey("D", press("docs"));
+	useHotkey("L", press("learn"));
 
 	return (
 		<DarkContext.Provider value={dark}>

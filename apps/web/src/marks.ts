@@ -48,6 +48,7 @@ import {
 	siTailwindcss,
 	siTanstack,
 	siThreedotjs,
+	siV0,
 	siVercel,
 	siVite,
 	siVitepress,
@@ -55,6 +56,7 @@ import {
 	siWebflow,
 	siWebpack,
 	siWordpress,
+	siZod,
 } from "simple-icons";
 
 type Icon = { path: string; hex: string };
@@ -96,6 +98,8 @@ export const icons: Record<string, Icon> = {
 	bootstrap: siBootstrap,
 	vite: siVite,
 	rolldown: siRolldown,
+	zod: siZod,
+	v0: siV0,
 	webpack: siWebpack,
 	vercel: siVercel,
 	netlify: siNetlify,
@@ -119,4 +123,12 @@ export const icons: Record<string, Icon> = {
  * and in its colors when hovered. Always the same picture, only its color
  * changes.
  */
-export const pictures = ["stylecent", "turbopack", "parcel"];
+export const pictures = [
+	"stylecent",
+	"turbopack",
+	"parcel",
+	"lovable",
+	"bolt",
+	"motion",
+	"polar",
+];
