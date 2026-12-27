@@ -65,6 +65,10 @@ function Index() {
 			<div className="max-w:160">
 				<Source />
 			</div>
+			<a href="/trends/" className={QUIET}>
+				Popular sites next to smaller ones, and what they use together
+				<IconArrowRight aria-hidden="true" className="fs:0 w:4 h:4" />
+			</a>
 			<a href="/docs/technologies/" className={QUIET}>
 				All {count} technologies Prisharp detects
 				<IconArrowRight aria-hidden="true" className="w:4 h:4" />

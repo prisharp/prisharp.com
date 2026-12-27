@@ -14,6 +14,7 @@
 		"crawl": "node scripts/crawl.mjs",
 		"live": "node scripts/live.mjs",
 		"pages": "node scripts/pages.mjs",
+		"combinations": "node scripts/combinations.mjs",
 		"crawl:keep": "node scripts/keep.mjs",
 		"crawl:restore": "node scripts/keep.mjs --restore"
 	},

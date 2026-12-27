@@ -203,8 +203,3 @@
 		mix-blend-mode: screen;
 	}
 }
-/* the browser's own arrow, which the chevron takes the place of */
-[data-select] {
-	appearance: none;
-	border-radius: 0;
-}

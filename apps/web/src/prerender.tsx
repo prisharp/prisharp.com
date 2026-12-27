@@ -10,6 +10,7 @@ import { page as docs } from "./docs/main";
 import { page as home } from "./main";
 import { page as media } from "./media";
 import { page as privacy } from "./privacy";
+import { page as trends } from "./trends/main";
 import { INDEX, number, pageOf, share, titleOf } from "./technologies/head";
 import { draw, load } from "./technologies/main";
 
@@ -20,6 +21,7 @@ const PAGES: Record<string, ReactNode> = {
 	"/docs/technologies/": docs,
 	"/docs/permissions/": docs,
 	"/privacy/": privacy,
+	"/trends/": trends,
 	"/media/": media,
 	[INDEX]: draw(await load()),
 	...Object.fromEntries(
@@ -76,6 +78,7 @@ export const llms = () =>
 		"- [Browsers](https://prisharp.com/docs/browsers/): where it runs and how to install it",
 		"- [Technologies](https://prisharp.com/docs/technologies/): everything it detects",
 		`- [Most used technologies](https://prisharp.com${INDEX}): how many sites use each`,
+		"- [Trends](https://prisharp.com/trends/): what popular sites and smaller ones use, and what they use together",
 		"- [Permissions](https://prisharp.com/docs/permissions/): what it asks the browser for, and why",
 		"- [Privacy](https://prisharp.com/privacy/): what it reads, and what leaves the browser",
 		"",
