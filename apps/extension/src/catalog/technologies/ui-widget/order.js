@@ -53,4 +53,5 @@ export default [
 	"sonner",
 	"vaul",
 	"number-flow",
+	"transitions-dev",
 ];
