@@ -164,7 +164,7 @@ function PhoneMenu({
 			title="Docs"
 			showClose
 			bar="h:14 px:4"
-			className="fs:0 w:8 px:0 @md:d:none"
+			className="or:2 fs:0 w:8 px:0 @md:d:none"
 		>
 			<nav aria-label="Docs">
 				<ul className="m:0 p:0 sst:none d:f fd:c">
