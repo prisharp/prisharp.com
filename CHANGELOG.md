@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - New technologies:
+  - Backend: Appwrite
   - Component library: coss ui
   - CSS framework: FlatifyCSS
   - Customer support: Sierra, Decagon, Inkeep
