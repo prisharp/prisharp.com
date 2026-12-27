@@ -19,7 +19,7 @@ The browser comes from Playwright, a dev dependency of this app only.
 
 `pnpm crawl` visits the top 10,000 sites of a public ranking, the Tranco list kept in [`crawl/sites.json`](crawl/sites.json), once a month each, as an ordinary browser would. For each it saves what the page loaded to a folder for the month, such as `node_modules/.cache/crawl/2026-12`, never committed: its files, headers, the text of its scripts and stylesheets, its HTML, and the names of its globals, classes, attributes and element keys. A full crawl takes about five hours and stops and resumes where it left off; `pnpm crawl --retry` visits again the sites that didn't open. A crawl that runs past the end of its month goes on with `--month`, as `pnpm crawl --month 2027-01`. `pnpm crawl --list sample` visits instead the 1,000 smaller sites in [`crawl/sample.json`](crawl/sample.json), drawn at random from ranks 100,001 to 1,000,000 of the same list by `pnpm crawl --draw <csv>`.
 
-The saved crawl is kept between sessions in a private repository, [`prisharp/crawl`](https://github.com/prisharp/crawl), cloned next to this one: `pnpm crawl:keep` packs the saved sites of every month not yet kept and pushes them, and `pnpm crawl:restore` unpacks the newest month kept whole, or another with `--month 2026-12`. A month takes about 8 GB unpacked.
+The saved crawl is kept between sessions in private repositories: the list of what is kept, which site shows what, and the pages of December 2026 in [`prisharp/crawl`](https://github.com/prisharp/crawl), cloned next to this one, and the pages of each later month in one of its own, such as `prisharp/crawl-2027-01`, as GitHub asks for less than 5 GB in each. Create the month's repository, private, before its first `pnpm crawl:keep`, which packs the saved sites of every month not yet kept and pushes them, and `pnpm crawl:restore` unpacks the newest month kept whole, or another with `--month 2026-12`. A month takes about 8 GB unpacked.
 
 The commands below read the newest month in which every site of both lists was visited, so a crawl under way changes nothing until it ends. `--month` names another. The search, `--unknown`, `--check` and `--report <id>` never read the benchmark's holdout sites.
 
@@ -59,7 +59,8 @@ scripts/
   shown.mjs       which site shows which technology, and which sites aren't named
   pages.mjs       what the technology pages need from that list
   combinations.mjs  which technologies the top sites use together
-  keep.mjs        pack and restore the saved crawl in prisharp/crawl
+  keep.mjs        pack and restore the saved crawl
+  store.mjs       the private repositories it is kept in, one for each month
   bench.mjs       the head-to-head with Wappalyzer
   pick.mjs        the candidate sites for each of the benchmark's groups
   look.mjs        what each later look at a page adds
