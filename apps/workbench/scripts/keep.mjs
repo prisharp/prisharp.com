@@ -43,6 +43,7 @@ import {
 	nextPiece,
 	packed,
 	saved,
+	settled,
 	whole,
 } from "./months.mjs";
 import { STORE } from "./shown.mjs";
@@ -52,6 +53,8 @@ const REMOTE = "https://github.com/prisharp/crawl";
 const INDEX = join(STORE, "pieces.json");
 // plain JSON in one piece: about 14 to 1 under xz, so about 40 MB packed
 const PIECE = 550_000_000;
+// a file bigger than this holds a page, so it isn't read to know that
+const FAILED = 5000;
 
 const git = (...args) => run("git", ["-C", STORE, ...args]);
 
@@ -71,11 +74,24 @@ function keep() {
 	push();
 }
 
+/** What a site's file says of its visit. A failed one's is a line of text. */
+function load(month, host) {
+	const path = `${folder(month)}${host}.json.gz`;
+	return statSync(path).size > FAILED
+		? {}
+		: JSON.parse(gunzipSync(readFileSync(path)));
+}
+
 /** Packs a month's sites not yet kept, and pushes each piece as it's packed. */
 function keepMonth(month, pieces) {
 	const kept = packed(pieces, month);
-	const todo = saved(month).filter((host) => !kept.has(host));
+	const fresh = saved(month).filter((host) => !kept.has(host));
+	const todo = fresh.filter((host) => settled(load(month, host)));
 	console.log(`${month}: ${todo.length} saved sites not yet kept.`);
+	if (fresh.length > todo.length)
+		console.log(
+			`${fresh.length - todo.length} more didn't open and wait for pnpm crawl --retry.`,
+		);
 	if (!todo.length) return;
 	if (month === FIRST) {
 		console.log(`${month} is kept in prisharp/crawl, and takes no more.`);

@@ -12,6 +12,7 @@ import {
 	nextPiece,
 	packed,
 	saved,
+	settled,
 	thisMonth,
 	whole,
 } from "../scripts/months.mjs";
@@ -46,6 +47,12 @@ test("a month still being crawled is never the one read", () => {
 	visit("2027-01", "b.example");
 	assert.equal(newest(SITES, pages), "2027-01");
 	assert.deepEqual(finished(SITES, pages), ["2026-12", "2027-01"]);
+});
+
+test("a site that failed is over only after its second try", () => {
+	assert.equal(settled({ html: "" }), true);
+	assert.equal(settled({ error: "took over 60 seconds" }), false);
+	assert.equal(settled({ error: "took over 60 seconds", again: true }), true);
 });
 
 test("a month is written as a year and a month", () => {
