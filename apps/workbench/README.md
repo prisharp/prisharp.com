@@ -27,6 +27,7 @@ The commands below read the newest month in which every site of both lists was v
 - `pnpm crawl --report <id>` runs the catalog on every saved site, offline, and lists the sites that show one technology, with the evidence. It reads each page as saved, so a technology added after the crawl is checked without visiting any site again.
 - `pnpm colors` reads the colors of every logo in the extension and writes them to `apps/web/src/technologies/colors.json`, for the charts on prisharp.com. Run it after a logo is added or changed.
 - `pnpm crawl --report` writes how many sites show each technology to [`crawl/README.md`](crawl/README.md), the same counts to `crawl/counts.json` and to a file for the month in `crawl/months`, and to [`crawl/pages.json`](crawl/pages.json) the numbers each technology page on prisharp.com draws, with the 10 most visited sites as examples, or half of a technology's sites when it has fewer than 20. The pages are built from `counts.json` and `pages.json`. It reads every finished month again with today's catalog, so all are counted by the same rules, and stops when a kept month isn't on this machine; `--month` reads one alone, and an older one writes only its own files. Which site shows which technology goes to the private `prisharp/crawl`, never here: `shown.json` for the newest month, and `results/2026-12.json` for each month, with both lists, the versions and the day of each visit. `pnpm crawl:keep` pushes them. `pnpm pages` writes `crawl/pages.json` again from that list, without reading the saved sites, after a technology gets a page or a company is added to the pages' table. `pnpm combinations` does the same for [`crawl/combinations.json`](crawl/combinations.json), how many of the top sites use two or three technologies together, which prisharp.com/trends draws. Each site is counted once, though several addresses can lead to it, and adult and gambling sites are counted but not named. One that shows on far more sites than it could is a false positive to look at.
+- With two finished months or more, `pnpm crawl --report` also writes `crawl/changes.json`: how many sites showed each technology in each month and the one before, by the rule in [`scripts/compare.mjs`](scripts/compare.mjs). It counts only sites that showed their own page in both months, not an error or a block page, and only what the saved page says. Say that a technology rose or fell from this file alone, never from the counts of two months in `crawl/months`.
 
 ## Add technologies from the crawl
 
@@ -55,6 +56,7 @@ scripts/
   crawl.mjs       visit, search, report on and check against the saved crawl
   candidates.mjs  what the saved sites load that no technology claims, and the checks
   live.mjs        a technology opened on live sites, for one the crawl has too few of
+  compare.mjs     how a month compares with the one before
   months.mjs      the months of the crawl, on this machine and in prisharp/crawl
   shown.mjs       which site shows which technology, and which sites aren't named
   pages.mjs       what the technology pages need from that list
