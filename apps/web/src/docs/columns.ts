@@ -3,16 +3,19 @@ import { useSyncExternalStore } from "react";
 const WIDE = "(min-width: 64rem)";
 const MIDDLE = "(min-width: 40rem)";
 
-const read = () =>
-	matchMedia(WIDE).matches ? 3 : matchMedia(MIDDLE).matches ? 2 : 1;
+const useMedia = (query: string) =>
+	useSyncExternalStore(
+		(changed) => {
+			const media = matchMedia(query);
+			media.addEventListener("change", changed);
+			return () => media.removeEventListener("change", changed);
+		},
+		() => matchMedia(query).matches,
+		() => false,
+	);
 
-const subscribe = (changed: () => void) => {
-	const queries = [matchMedia(WIDE), matchMedia(MIDDLE)];
-	for (const query of queries) query.addEventListener("change", changed);
-	return () => {
-		for (const query of queries) query.removeEventListener("change", changed);
-	};
-};
+/** How many columns the list of technologies has: three, or two down to a phone. */
+export const useColumns = () => (useMedia(WIDE) ? 3 : 2);
 
-/** How many columns the list of technologies has: three, two, or a phone's one. */
-export const useColumns = () => useSyncExternalStore(subscribe, read, () => 1);
+/** Whether the screen is as narrow as a phone's. */
+export const usePhone = () => !useMedia(MIDDLE);

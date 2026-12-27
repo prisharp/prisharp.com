@@ -114,7 +114,8 @@ export function CategoryIndex({
 											variant="ghost"
 											size="sm"
 											shape="none"
-											className="w:100% jc:sb h:bg:raised"
+											// the one with the category on screen, open or not
+											className={`w:100% jc:sb h:bg:raised ${name === groupOf(current) ? "c:accent" : ""}`}
 										/>
 									}
 								>
@@ -126,7 +127,7 @@ export function CategoryIndex({
 								</Accordion.Trigger>
 							</Accordion.Header>
 							<Accordion.Panel className="o:h h:var(--accordion-panel-height) tp:h tdu:200 ttf:out-quart opening:h:0 closing:h:0 @prm:tp:none">
-								<ul className="m:0 p:0 pl:6 pb:2 sst:none d:f fd:c">
+								<ul className="m:0 p:0 pl:10 pb:2 sst:none d:f fd:c">
 									{categories.map(([category, size]) => (
 										<li key={category}>
 											<Entry

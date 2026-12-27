@@ -31,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bolt also shows on a site with its own domain, when the site has the "Made in Bolt" badge, the header Bolt's hosting sends or Bolt's share image. Before, only an address on `bolt.host` showed it.
 - Stylecent also shows on sites built with version 3 of Yumma CSS, its earlier name. Before, only sites built with version 4 or with Stylecent itself showed it.
 - A technology's page on prisharp.com names its 10 most visited sites, where it listed every one. The numbers and charts are the same, and those for a part of its sites, such as a domain ending, no longer open a list.
-- [prisharp.com/docs/technologies](https://prisharp.com/docs/technologies/) lists its 44 categories in 8 groups, such as Websites & stores and Marketing & analytics, with one group open at a time. On a phone, the docs' pages are in a menu that slides in from the right, where they were in a row under the header.
+- [prisharp.com/docs/technologies](https://prisharp.com/docs/technologies/) lists its 44 categories in 8 groups, such as Websites & stores and Marketing & analytics, with one group open at a time. On a phone, the docs' pages are in a menu that slides in from the right, where they were in a row under the header, and the technologies are in two columns.
 
 ## [1.6.0] - 2026-12-25
 
