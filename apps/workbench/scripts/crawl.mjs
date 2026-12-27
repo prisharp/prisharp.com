@@ -12,7 +12,7 @@
 //                                 1000 sites at random from ranks 100,001 to
 //                                 1,000,000, the same ones for the same list
 //   pnpm crawl --limit 100        only the first 100 sites of the list, to try it
-//   pnpm crawl --retry            visit again the sites that didn't open last time
+//   pnpm crawl --retry            visit again, once, the sites that didn't open
 //   pnpm crawl --search <regex>   list the saved sites where the regex matches,
 //                                 with the text around each match; give several
 //                                 --search to look for each in one pass
@@ -82,6 +82,7 @@ import {
 	folder,
 	newest,
 	saved,
+	settled,
 	thisMonth,
 	whole,
 } from "./months.mjs";
@@ -370,7 +371,7 @@ async function crawl({ retry, limit, list, month }) {
 	const done = new Set(saved(month));
 	const todo = sites.filter((host) => {
 		if (!done.has(host)) return true;
-		return retry && load(host, month).error;
+		return retry && !settled(load(host, month));
 	});
 	console.log(
 		`${todo.length} of ${sites.length} sites to visit, saved under ${month}.`,
@@ -409,6 +410,7 @@ async function crawl({ retry, limit, list, month }) {
 					host,
 					error: message,
 					date: new Date().toISOString(),
+					...(done.has(host) && { again: true }),
 				});
 			}
 			await context.close().catch(() => {});

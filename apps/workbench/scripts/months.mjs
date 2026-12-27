@@ -43,6 +43,13 @@ export const saved = (month, pages = PAGES) =>
 				.sort()
 		: [];
 
+/**
+ * Whether a site's visit is over: it opened, or it failed a second time too. One
+ * that failed once waits for `pnpm crawl --retry`, and isn't packed before it,
+ * as a packed site is not packed again.
+ */
+export const settled = (record) => !record.error || record.again === true;
+
 /** Every site a full month has visited: both lists in crawl/. */
 const everySite = () =>
 	["sites", "sample"].flatMap(
