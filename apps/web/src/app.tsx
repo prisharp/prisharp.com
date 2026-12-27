@@ -34,7 +34,7 @@ const STEPS = [
 					},
 	{
 		title: "Open any site",
-		text: "Prisharp stays out of the way. It reads nothing until you ask.",
+		text: "Prisharp counts what it finds on its icon. Nothing is sent anywhere.",
 	},
 	{
 		title: "Click the icon",
