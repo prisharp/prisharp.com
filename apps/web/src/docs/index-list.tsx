@@ -1,24 +1,48 @@
-import { IconChevronRight } from "@tabler/icons-react";
-import { useId, useState } from "react";
+import { Accordion } from "@base-ui/react/accordion";
+import {
+	IconChevronRight,
+	IconClockPlus,
+	type Icon,
+} from "@tabler/icons-react";
+import { useState } from "react";
 import Button from "@/components/ui/button";
 import { LISTS, RECENT, slug } from "./category";
 import { GROUPS, groupOf } from "./groups";
-import { categoryIcon } from "./icons";
+import { GROUP_ICONS } from "./icons";
 
-/** A list's link, with its count in grey. The one on screen is raised in the accent. */
+/** A count in grey, with room after it for a group's chevron, so all line up. */
+function Count({ count, open }: { count: number; open?: boolean }) {
+	return (
+		<span className="d:f ai:c g:1 fw:400 c:hint">
+			{count}
+			{open === undefined ? (
+				<span className="w:3" />
+			) : (
+				<IconChevronRight
+					aria-hidden="true"
+					className={`fs:0 w:3 h:3 tp:t tdu:200 ttf:out-quart @prm:tp:none ${open ? "ro:18" : ""}`}
+				/>
+			)}
+		</span>
+	);
+}
+
+/** A list's link. The one on screen is raised in the accent. */
 function Entry({
+	icon: Icon,
 	name,
 	count,
 	current,
 	onPick,
 }: {
+	/** Only for what is in no group: a group's icon stands for its categories. */
+	icon?: Icon;
 	name: string;
 	count: number;
 	current: string;
 	onPick?: () => void;
 }) {
 	const here = name === current;
-	const Icon = categoryIcon(name);
 	return (
 		<Button
 			render={<a href={`#${slug(name)}`} />}
@@ -31,10 +55,10 @@ function Entry({
 			className={`w:100% jc:sb fw:400 td:none h:bg:raised ${here ? "c:accent" : "c:label"}`}
 		>
 			<span className="d:f ai:c g:2">
-				<Icon aria-hidden="true" className="fs:0 w:4 h:4" />
+				{Icon && <Icon aria-hidden="true" className="fs:0 w:4 h:4" />}
 				{name}
 			</span>
-			<span className="c:hint">{count}</span>
+			<Count count={count} />
 		</Button>
 	);
 }
@@ -52,8 +76,7 @@ export function CategoryIndex({
 	/** Called once a category is picked, as the phone's drawer closes on it. */
 	onPick?: () => void;
 }) {
-	const id = useId();
-	const [open, setOpen] = useState(() => groupOf(current));
+	const [open, setOpen] = useState<string | undefined>(() => groupOf(current));
 	// a category reached another way, such as back or the search, opens its group
 	const [last, setLast] = useState(current);
 	if (current !== last) {
@@ -62,60 +85,64 @@ export function CategoryIndex({
 	}
 	const recent = LISTS.find(([name]) => name === RECENT);
 	return (
-		<ul className="m:0 p:0 sst:none d:f fd:c">
+		<>
 			{recent && (
 				// a line sets it apart from the categories
-				<li className="pb:2 mb:2 bbw:1 bbc:line">
+				<div className="pb:2 mb:2 bbw:1 bbc:line">
 					<Entry
+						icon={IconClockPlus}
 						name={RECENT}
 						count={recent[1]}
 						current={current}
 						onPick={onPick}
 					/>
-				</li>
+				</div>
 			)}
-			{GROUPS.map(({ name, count, categories }, index) => {
-				const expanded = name === open;
-				const list = `${id}-${index}`;
-				return (
-					<li key={name}>
-						<Button
-							variant="ghost"
-							size="sm"
-							shape="none"
-							aria-expanded={expanded}
-							aria-controls={list}
-							onClick={() => setOpen(expanded ? undefined : name)}
-							className="w:100% jc:sb h:bg:raised"
-						>
-							<span className="d:f ai:c g:2">
-								<IconChevronRight
-									aria-hidden="true"
-									className={`fs:0 w:4 h:4 c:hint ${expanded ? "ro:18" : ""}`}
-								/>
-								{name}
-							</span>
-							<span className="fw:400 c:hint">{count}</span>
-						</Button>
-						<ul
-							id={list}
-							hidden={!expanded}
-							className={`m:0 p:0 pl:3 pb:2 sst:none fd:c ${expanded ? "d:f" : "d:none"}`}
-						>
-							{categories.map(([category, size]) => (
-								<li key={category}>
-									<Entry
-										name={category}
-										count={size}
-										current={current}
-										onPick={onPick}
-									/>
-								</li>
-							))}
-						</ul>
-					</li>
-				);
-			})}
-		</ul>
+			<Accordion.Root
+				value={open ? [open] : []}
+				onValueChange={([name]) => setOpen(name)}
+				className="d:f fd:c"
+			>
+				{GROUPS.map(({ name, count, categories }) => {
+					const Icon = GROUP_ICONS[name];
+					return (
+						<Accordion.Item key={name} value={name}>
+							<Accordion.Header className="m:0 fs:xs">
+								<Accordion.Trigger
+									render={
+										<Button
+											variant="ghost"
+											size="sm"
+											shape="none"
+											className="w:100% jc:sb h:bg:raised"
+										/>
+									}
+								>
+									<span className="d:f ai:c g:2">
+										<Icon aria-hidden="true" className="fs:0 w:4 h:4" />
+										{name}
+									</span>
+									<Count count={count} open={name === open} />
+								</Accordion.Trigger>
+							</Accordion.Header>
+							<Accordion.Panel className="o:h h:var(--accordion-panel-height) tp:h tdu:200 ttf:out-quart opening:h:0 closing:h:0 @prm:tp:none">
+								<ul className="m:0 p:0 pl:6 pb:2 sst:none d:f fd:c">
+									{categories.map(([category, size]) => (
+										<li key={category}>
+											<Entry
+												name={category}
+												count={size}
+												current={current}
+												onPick={onPick}
+											/>
+										</li>
+									))}
+								</ul>
+							</Accordion.Panel>
+						</Accordion.Item>
+					);
+				})}
+			</Accordion.Root>
+		</>
 	);
 }

@@ -4,7 +4,7 @@ import { catalog, categories, recentLogos } from "virtual:catalog/docs";
 import { expect, it } from "vite-plus/test";
 import { CATEGORIES, LISTS, RECENT } from "./category";
 import { GROUP_NAMES, GROUPS } from "./groups";
-import { CATEGORY_ICONS } from "./icons";
+import { CATEGORY_ICONS, GROUP_ICONS } from "./icons";
 import { matches, predict } from "./search";
 import { USES } from "./uses";
 
@@ -59,9 +59,12 @@ it("predicts the rest of a name, the full name first", () => {
 	expect(names("  ")).toEqual([]);
 });
 
-it("draws an icon for every category in the side menu", () => {
+it("has an icon for every category and every group", () => {
 	for (const name of categories) {
 		expect(CATEGORY_ICONS[name], name).toBeTruthy();
+	}
+	for (const { name } of GROUPS) {
+		expect(GROUP_ICONS[name], name).toBeTruthy();
 	}
 });
 

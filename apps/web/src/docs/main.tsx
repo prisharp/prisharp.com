@@ -114,7 +114,7 @@ function Menu({ current }: { current: Page }) {
 	return (
 		<nav
 			aria-label="Docs"
-			className="d:none fs:0 @md:d:b @md:w:67 @md:brw:1 @md:brc:line"
+			className="d:none fs:0 @md:d:b @md:w:70 @md:brw:1 @md:brc:line"
 		>
 			<ul
 				className={`m:0 p:0 py:10 sst:none d:f fd:c ${indexed ? "" : "p:st t:0"}`}
