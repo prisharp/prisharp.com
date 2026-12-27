@@ -7,15 +7,10 @@ export default {
 	signals: [
 		{ file: "/stylecent.config.mjs", content: /stylecent/ },
 		// Property initials, a colon, value initials: no other framework
-		// generates `.d\:f{display:flex}`.
+		// generates `.d\:f{display:flex}`. Yumma CSS 4, its earlier name, writes the
+		// same; version 3 is yumma-css.
 		{
-			css: /\.(?:d\\:(?:f|g|b|if|none)\{display|ai\\:c\{align-items|jc\\:(?:sb|c)\{justify-content)/,
-		},
-		// The base styles of Yumma CSS 3, its earlier name, whose classes such as
-		// `.d-f` other sites also write: a silver border on fields with no class.
-		{
-			css: /textarea:not\(\[class\]\)\s*\{\s*border:\s*1px solid (?:#bfc2c7|rgb\(191,\s*194,\s*199\))/i,
-			label: "Yumma CSS 3 base styles",
+			css: /\.(?:d\\:(?:f|g|b|if|none)\s*\{\s*display|ai\\:c\s*\{\s*align-items|jc\\:(?:sb|c)\s*\{\s*justify-content)/,
 		},
 		{
 			classes: [
