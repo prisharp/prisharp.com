@@ -10,13 +10,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - New technologies:
+  - Accessibility: Ally
+  - Analytics: WP Statistics, Burst Statistics
   - Backend: Appwrite
+  - CDN: NitroPack
   - Component library: coss ui
+  - Cookie consent: Borlabs Cookie
   - CSS framework: FlatifyCSS
   - Customer support: Sierra, Decagon, Inkeep
   - JS library: FormatJS, i18next, nuqs, dnd kit
-  - Product tours: Arcade
+  - Product tours: Arcade, Guideflow
   - UI widget: Number Flow
+  - WordPress plugin: Elementor Pro, Site Kit by Google, Autoptimize, Max Mega Menu, The Events Calendar, Popup Maker, LiteSpeed Cache, TablePress, GTM4WP, Advanced Ads, W3 Total Cache, Kadence Blocks, MonsterInsights, GP Premium, Search & Filter, TranslatePress, WP Armour, Menu Image, Google for WooCommerce, Page Links To, Essential Addons for Elementor, Safe SVG, WP Fastest Cache, ElementsKit, Download Monitor, WP Popular Posts, Akismet, MetaSlider, Ultimate Addons for Elementor, Responsive Lightbox, Royal Addons for Elementor, Page Builder by SiteOrigin, tagDiv Composer, WPFront Scroll Top, Page scroll to id, Avada Builder, GN Publisher, Image Watermark, Microsoft Advertising UET plugin, Oxygen, QuadMenu, WP Responsive Recent Post Slider, WP Show Posts, Post Views Counter, WP-PageNavi, Perfmatters, Breeze, SiteGround Speed Optimizer, Formidable Forms, FlyingPress, WP-Optimize, CleanTalk, Stop User Enumeration, WPForms, Wordfence, Asset CleanUp
 
 ### Changed
 

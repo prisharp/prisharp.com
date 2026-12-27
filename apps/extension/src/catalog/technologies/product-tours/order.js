@@ -8,4 +8,5 @@ export default [
 	"storylane",
 	"arcade",
 	"userflow",
+	"guideflow",
 ];

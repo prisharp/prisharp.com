@@ -118,3 +118,19 @@ test("Arcade, from the demo it frames, and not from its own pages", () => {
 	);
 	assert.ok(!found.includes("Arcade"), found.join(", "));
 });
+
+test("Guideflow, from the demo a page frames, not from its own pages", () => {
+	finds([
+		{
+			name: "Guideflow",
+			page: { resources: ["https://app.guideflow.com/embed/ok8ye6guqp"] },
+		},
+	]);
+	const found = names(
+		detect(
+			page({ resources: ["https://www.guideflow.com/logo.svg"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Guideflow"), found.join(", "));
+});

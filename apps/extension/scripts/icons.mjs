@@ -584,6 +584,17 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   i18next comes from Simple Icons.
 // - coss ui: the icon coss.com serves, its black tile in the panel's ink in
 //   the dark theme.
+// - Phase 29, WordPress plugins: the icon each one's page on wordpress.org
+//   shows, cut to 128px, and one still frame where it moves. Those not sold
+//   there show their own site's: GP Premium (GeneratePress's, in the panel's
+//   ink), Borlabs Cookie, Oxygen, Perfmatters, FlyingPress, Avada Builder and
+//   tagDiv Composer, the last published only at 16px, with a second file in
+//   the panel's ink. Elementor Pro shows Elementor's mark, and Microsoft
+//   Advertising UET plugin Microsoft's. Page Links To and WP Responsive Recent
+//   Post Slider have none, so each is its initial, in the panel's ink.
+//   WPFront Scroll Top's and WP-PageNavi's black gets a second file in the panel's
+//   ink.
+// - Guideflow: the drawing guideflow.com serves as its icon.
 // - Checked against each project's own website on 23 December 2026, whose icon
 //   each of these is: Adyen, Apache, Astro, Auth0, BuySellAds, Caddy,
 //   Contentstack, daisyUI, Dynatrace, Elastic, Elementor, Google Maps, GSAP,
@@ -1272,6 +1283,66 @@ const local = {
 	inkeep: false,
 	"number-flow": false,
 	"dnd-kit": true,
+	"advanced-ads": false,
+	akismet: false,
+	ally: false,
+	"asset-cleanup": false,
+	autoptimize: false,
+	"avada-builder": false,
+	"borlabs-cookie": false,
+	breeze: false,
+	"burst-statistics": false,
+	cleantalk: false,
+	"download-monitor": false,
+	elementskit: false,
+	"essential-addons": false,
+	flyingpress: false,
+	"formidable-forms": false,
+	"gn-publisher": false,
+	"google-for-woocommerce": false,
+	"gp-premium": true,
+	gtm4wp: false,
+	guideflow: false,
+	"image-watermark": false,
+	"kadence-blocks": false,
+	"litespeed-cache": false,
+	"max-mega-menu": false,
+	"menu-image": false,
+	metaslider: false,
+	monsterinsights: false,
+	nitropack: false,
+	"oxygen-builder": false,
+	"page-links-to": true,
+	"page-scroll-to-id": false,
+	perfmatters: false,
+	"popup-maker": false,
+	"post-views-counter": false,
+	quadmenu: false,
+	"responsive-lightbox": false,
+	"royal-addons": false,
+	"safe-svg": false,
+	"search-and-filter": false,
+	"site-kit": false,
+	"siteground-optimizer": false,
+	siteorigin: false,
+	"stop-user-enumeration": false,
+	tablepress: false,
+	"tagdiv-composer": true,
+	"the-events-calendar": false,
+	translatepress: false,
+	"ultimate-addons": false,
+	"w3-total-cache": false,
+	wordfence: false,
+	"wp-armour": false,
+	"wp-fastest-cache": false,
+	"wp-optimize": false,
+	"wp-pagenavi": true,
+	"wp-popular-posts": false,
+	"wp-responsive-recent-post-slider": true,
+	"wp-show-posts": false,
+	"wp-statistics": false,
+	wpforms: false,
+	"wpfront-scroll-top": true,
 };
 
 const render = (name) => {

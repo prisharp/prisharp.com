@@ -113,4 +113,6 @@ export default [
 	"userreport",
 	"blueconic",
 	"true-anthem",
+	"wp-statistics",
+	"burst-statistics",
 ];

@@ -7,4 +7,5 @@ export default [
 	"recite-me",
 	"vlibras",
 	"usablenet",
+	"ally",
 ];

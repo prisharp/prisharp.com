@@ -129,3 +129,18 @@ test("2 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+test("NitroPack, from its plugin, its CDN and what it signs a page with", () => {
+	finds([
+		{
+			name: "NitroPack",
+			page: {
+				resources: [
+					"https://cdn-ildoljb.nitrocdn.com/abc/assets/images/optimized/logo.png",
+				],
+			},
+		},
+		{ name: "NitroPack", page: { headers: { "x-nitro-cache": "HIT" } } },
+		{ name: "NitroPack", page: { meta: { generator: "NitroPack" } } },
+	]);
+});

@@ -132,3 +132,16 @@ test("UsableNet from the crawl of the top 10,000 sites, from what one of them le
 		},
 	]);
 });
+
+test("Ally, from its folder", () => {
+	finds([
+		{
+			name: "Ally",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/pojo-accessibility/assets/build/fonts.css",
+				],
+			},
+		},
+	]);
+});

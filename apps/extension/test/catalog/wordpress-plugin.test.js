@@ -296,3 +296,624 @@ test("look-alikes of Gravity Forms and WPBakery are not them", () => {
 		["WordPress", "Gravity Forms"],
 	);
 });
+
+test("the WordPress plugins of Phase 29, from their folders and what they write", () => {
+	finds([
+		{
+			name: "Elementor Pro",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/elementor-pro/assets/css/widget-nav-menu.min.css",
+				],
+			},
+		},
+		{ name: "Elementor Pro", page: { js: { elementorProFrontend: true } } },
+		{
+			name: "Site Kit by Google",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-contact-form-7-3ac287af84a753cfbaa5.js",
+				],
+			},
+		},
+		{
+			name: "Site Kit by Google",
+			page: { meta: { generator: "Site Kit by Google 1.193.0" } },
+			version: "1.193.0",
+		},
+		{
+			name: "Autoptimize",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/autoptimize/classes/external/js/lazysizes.min.js",
+				],
+			},
+		},
+		{
+			name: "Autoptimize",
+			page: {
+				resources: [
+					"https://example.com/wp-content/cache/autoptimize/js/autoptimize_896b828c5ecd184224d3f1331556a136.js",
+				],
+			},
+		},
+		{
+			name: "Max Mega Menu",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/megamenu/js/maxmegamenu.min.js",
+				],
+			},
+		},
+		{
+			name: "Max Mega Menu",
+			page: {
+				resources: [
+					"https://example.com/wp-content/uploads/maxmegamenu/style.css",
+				],
+			},
+		},
+		{
+			name: "The Events Calendar",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/the-events-calendar/common/build/js/user-agent.js",
+				],
+			},
+		},
+		{
+			name: "The Events Calendar",
+			page: { headers: { "x-tec-api-version": "v1" } },
+		},
+		{
+			name: "Popup Maker",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/popup-maker/dist/packages/block-library-style.css",
+				],
+			},
+		},
+		{
+			name: "Popup Maker",
+			page: {
+				resources: [
+					"https://example.com/wp-content/uploads/pum/pum-site-styles.css",
+				],
+			},
+		},
+		{
+			name: "LiteSpeed Cache",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/litespeed-cache/assets/js/webfontloader.min.js",
+				],
+			},
+		},
+		{
+			name: "TablePress",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/tablepress/css/build/default.css",
+				],
+			},
+		},
+		{
+			name: "GTM4WP",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/duracelltomi-google-tag-manager/build/gtm4wp-form-move-tracker.js",
+				],
+			},
+		},
+		{ name: "GTM4WP", page: { js: { gtm4wp_datalayer_name: true } } },
+		{
+			name: "Advanced Ads",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/advanced-ads/assets/dist/advanced.js",
+				],
+			},
+		},
+		{
+			name: "W3 Total Cache",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/w3-total-cache/pub/js/lazyload.min.js",
+				],
+			},
+		},
+		{
+			name: "W3 Total Cache",
+			page: {
+				resources: ["https://example.com/wp-content/cache/minify/3/2b57e.js"],
+			},
+		},
+		{
+			name: "Kadence Blocks",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/kadence-blocks/dist/style-blocks-rowlayout.css",
+				],
+			},
+		},
+		{
+			name: "MonsterInsights",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/google-analytics-for-wordpress/assets/js/frontend-gtag.min.js",
+				],
+			},
+		},
+		{
+			name: "GP Premium",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/gp-premium/blog/functions/css/style-min.css",
+				],
+			},
+		},
+		{
+			name: "Search & Filter",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/search-filter-pro/public/assets/css/search-filter.min.css",
+				],
+			},
+		},
+		{
+			name: "TranslatePress",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/translatepress-multilingual/assets/images/flags/en_US.png",
+				],
+			},
+		},
+		{
+			name: "WP Armour",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/honeypot/includes/js/wpa.js",
+				],
+			},
+		},
+		{
+			name: "Menu Image",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/menu-image/includes/css/menu-image.css",
+				],
+			},
+		},
+		{
+			name: "Google for WooCommerce",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/google-listings-and-ads/js/build/gtag-events.js",
+				],
+			},
+		},
+		{
+			name: "Page Links To",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/page-links-to/dist/new-tab.js",
+				],
+			},
+		},
+		{
+			name: "Essential Addons for Elementor",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/essential-addons-for-elementor-lite/assets/front-end/js/view/general.min.js",
+				],
+			},
+		},
+		{
+			name: "Essential Addons for Elementor",
+			page: {
+				resources: [
+					"https://example.com/wp-content/uploads/essential-addons-elementor/eael-22800.css",
+				],
+			},
+		},
+		{
+			name: "Safe SVG",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/safe-svg/dist/safe-svg-block-frontend.js",
+				],
+			},
+		},
+		{
+			name: "WP Fastest Cache",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/wp-fastest-cache-premium/pro/images/blank.gif",
+				],
+			},
+		},
+		{
+			name: "WP Fastest Cache",
+			page: {
+				resources: [
+					"https://example.com/wp-content/cache/wpfc-minified/qigg9mbf/c1jh0.css",
+				],
+			},
+		},
+		{
+			name: "ElementsKit",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/elementskit-lite/widgets/init/assets/css/common.css",
+				],
+			},
+		},
+		{
+			name: "Download Monitor",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/download-monitor/assets/css/frontend-tailwind.min.css",
+				],
+			},
+		},
+		{
+			name: "WP Popular Posts",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/wordpress-popular-posts/assets/js/wpp.min.js",
+				],
+			},
+		},
+		{
+			name: "Akismet",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/akismet/_inc/akismet-frontend.js",
+				],
+			},
+		},
+		{
+			name: "MetaSlider",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/ml-slider/admin/assets/dist/css/editor-block.css",
+				],
+			},
+		},
+		{
+			name: "Ultimate Addons for Elementor",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/header-footer-elementor/inc/widgets-css/frontend.css",
+				],
+			},
+		},
+		{
+			name: "Responsive Lightbox",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/responsive-lightbox/assets/swipebox/swipebox.min.css",
+				],
+			},
+		},
+		{
+			name: "Royal Addons for Elementor",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/royal-elementor-addons/assets/css/lib/animations/text-animations.min.css",
+				],
+			},
+		},
+		{
+			name: "Page Builder by SiteOrigin",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/siteorigin-panels/css/front-flex.min.css",
+				],
+			},
+		},
+		{
+			name: "tagDiv Composer",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/td-composer/td-multi-purpose/style.css",
+				],
+			},
+		},
+		{
+			name: "WPFront Scroll Top",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/wpfront-scroll-top/includes/assets/wpfront-scroll-top.min.js",
+				],
+			},
+		},
+		{
+			name: "Page scroll to id",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/page-scroll-to-id/js/page-scroll-to-id.min.js",
+				],
+			},
+		},
+		{
+			name: "Avada Builder",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/fusion-builder/assets/css/media/button-md.min.css",
+				],
+			},
+		},
+		{
+			name: "GN Publisher",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/gn-publisher/assets/css/gn-frontend-gnfollow.min.css",
+				],
+			},
+		},
+		{
+			name: "Image Watermark",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/image-watermark/js/no-right-click.js",
+				],
+			},
+		},
+		{
+			name: "Microsoft Advertising UET plugin",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/microsoft-advertising-universal-event-tracking-uet/js/uet-tag.js",
+				],
+			},
+		},
+		{
+			name: "Oxygen",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/oxygen/component-framework/oxygen.css",
+				],
+			},
+		},
+		{
+			name: "QuadMenu",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/quadmenu/assets/frontend/pscrollbar/perfect-scrollbar.min.css",
+				],
+			},
+		},
+		{
+			name: "WP Responsive Recent Post Slider",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/wp-responsive-recent-post-slider/assets/css/slick.css",
+				],
+			},
+		},
+		{
+			name: "WP Show Posts",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/wp-show-posts/css/wp-show-posts-min.css",
+				],
+			},
+		},
+		{
+			name: "Post Views Counter",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/post-views-counter/css/frontend.css",
+				],
+			},
+		},
+		{
+			name: "WP-PageNavi",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/wp-pagenavi/pagenavi-css.css",
+				],
+			},
+		},
+		{
+			name: "Perfmatters",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/perfmatters/js/lazyload.min.js",
+				],
+			},
+		},
+		{
+			name: "Perfmatters",
+			page: {
+				resources: [
+					"https://example.com/wp-content/cache/perfmatters/www.bfvideo.site/fonts/1a76fef4fe74.google-fonts.min.css",
+				],
+			},
+		},
+		{
+			name: "Breeze",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/breeze/assets/js/js-front-end/breeze-prefetch-links.min.js",
+				],
+			},
+		},
+		{
+			name: "SiteGround Speed Optimizer",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/sg-cachepress/assets/js/lazysizes.min.js",
+				],
+			},
+		},
+		{
+			name: "SiteGround Speed Optimizer",
+			page: {
+				resources: [
+					"https://example.com/wp-content/uploads/siteground-optimizer-assets/siteground-optimizer-combined-js-72e4a3db422ef0710cfbb40d1ada981f.js",
+				],
+			},
+		},
+		{
+			name: "Formidable Forms",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/formidable/css/formidableforms.css",
+				],
+			},
+		},
+		{
+			name: "FlyingPress",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/flying-press/assets/vitals.min.js",
+				],
+			},
+		},
+		{
+			name: "FlyingPress",
+			page: {
+				resources: [
+					"https://example.com/wp-content/cache/flying-press/643120884808.jquery.min.js",
+				],
+			},
+		},
+		{
+			name: "FlyingPress",
+			page: { headers: { "x-flying-press-cache": "HIT" } },
+		},
+		{
+			name: "WP-Optimize",
+			page: {
+				resources: [
+					"https://example.com/wp-content/cache/wpo-minify/1796804802/assets/wpo-minify-header-87f14aac.min.css",
+				],
+			},
+		},
+		{
+			name: "CleanTalk",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/cleantalk-spam-protect/css/cleantalk-public.min.css",
+				],
+			},
+		},
+		{
+			name: "Stop User Enumeration",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/stop-user-enumeration/frontend/js/frontend.js",
+				],
+			},
+		},
+		{
+			name: "WPForms",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/wpforms-lite/assets/js/integrations/elementor/frontend.min.js",
+				],
+			},
+		},
+		{ name: "WPForms", page: { dom: { "form.wpforms-form|": true } } },
+		{
+			name: "Wordfence",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/wordfence/modules/login-security/css/login.1796832765.css",
+				],
+			},
+		},
+		{
+			name: "Asset CleanUp",
+			page: {
+				resources: [
+					"https://example.com/wp-content/cache/asset-cleanup/one/css/item/een-crm__zoho__css__een-crm-zoho-css-vb5fedbd541e8ddf7021ed23111fc73b706c6a9f0.css",
+				],
+			},
+		},
+	]);
+});
+
+test("a folder whose name only starts like a plugin's is not that plugin", () => {
+	const folders = [
+		"elementor-pro",
+		"google-site-kit",
+		"autoptimize",
+		"megamenu",
+		"the-events-calendar",
+		"popup-maker",
+		"litespeed-cache",
+		"tablepress",
+		"duracelltomi-google-tag-manager",
+		"advanced-ads",
+		"w3-total-cache",
+		"kadence-blocks",
+		"google-analytics-for-wordpress",
+		"gp-premium",
+		"search-filter",
+		"translatepress-multilingual",
+		"honeypot",
+		"menu-image",
+		"google-listings-and-ads",
+		"page-links-to",
+		"essential-addons-for-elementor-lite",
+		"safe-svg",
+		"wp-fastest-cache",
+		"elementskit",
+		"download-monitor",
+		"wordpress-popular-posts",
+		"akismet",
+		"ml-slider",
+		"header-footer-elementor",
+		"responsive-lightbox",
+		"royal-elementor-addons",
+		"siteorigin-panels",
+		"td-composer",
+		"wpfront-scroll-top",
+		"page-scroll-to-id",
+		"fusion-builder",
+		"gn-publisher",
+		"image-watermark",
+		"microsoft-advertising-universal-event-tracking-uet",
+		"oxygen",
+		"quadmenu",
+		"wp-responsive-recent-post-slider",
+		"wp-show-posts",
+		"post-views-counter",
+		"wp-pagenavi",
+		"perfmatters",
+		"breeze",
+		"sg-cachepress",
+		"formidable",
+		"flying-press",
+		"wp-optimize",
+		"cleantalk-spam-protect",
+		"stop-user-enumeration",
+		"wpforms",
+		"wordfence",
+		"wp-asset-clean-up",
+	];
+	for (const folder of folders) {
+		const found = names(
+			detect(
+				page({
+					resources: [
+						`https://example.com/wp-content/plugins/${folder}-by-someone/js/main.js`,
+						`https://wordpress.org/plugins/${folder}/`,
+					],
+				}),
+				technologies,
+			),
+		);
+		assert.deepEqual(found, ["WordPress"], folder);
+	}
+});
+
+test("a LiteSpeed server's own header is not LiteSpeed Cache", () => {
+	const found = names(
+		detect(page({ headers: { "x-litespeed-cache": "hit" } }), technologies),
+	);
+	assert.ok(!found.includes("LiteSpeed Cache"), found.join(", "));
+});

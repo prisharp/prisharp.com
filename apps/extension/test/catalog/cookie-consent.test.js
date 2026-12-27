@@ -353,3 +353,16 @@ test("CookieYes from its WordPress plugin, and Cookiebot's own CookieControl nam
 	);
 	assert.ok(!found.includes("Cookie Control"));
 });
+
+test("Borlabs Cookie, from its folder", () => {
+	finds([
+		{
+			name: "Borlabs Cookie",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/borlabs-cookie/assets/javascript/borlabs-cookie-box.DwMUXRwK.min.js",
+				],
+			},
+		},
+	]);
+});
