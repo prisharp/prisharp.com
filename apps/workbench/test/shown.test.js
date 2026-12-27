@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { once, shown, siteOf, unnamed, written } from "../scripts/shown.mjs";
+import {
+	once,
+	shown,
+	siteOf,
+	unnamed,
+	written,
+	writtenResults,
+} from "../scripts/shown.mjs";
 
 const page = (url, html = "") => ({ host: "list.example", url, html });
 
@@ -90,4 +97,37 @@ test("the file has a site to a line, and reads back the same", () => {
 	};
 	assert.deepEqual(JSON.parse(written(data)), data);
 	assert.equal(written(data).split("\n").length, 4);
+});
+
+test("a month's results hold each site's day and versions, a site to a line", () => {
+	const text = writtenResults({
+		sites: [
+			{
+				site: "a.example",
+				rank: 3,
+				date: "2026-12-13",
+				ids: ["react", "next"],
+				versions: { next: "15.1.0" },
+			},
+			{
+				site: "hidden.example",
+				unnamed: true,
+				rank: 4,
+				date: "2026-12-13",
+				ids: ["react"],
+				versions: {},
+			},
+		],
+		sample: [],
+	});
+	assert.deepEqual(JSON.parse(text), {
+		technologies: ["next", "react"],
+		sites: [
+			["a.example", 3, "2026-12-13", [[0, "15.1.0"], [1]]],
+			[null, 4, "2026-12-13", [[1]]],
+		],
+		sample: [],
+	});
+	assert.ok(!text.includes("hidden.example"));
+	assert.equal(text.split("\n").length, 7);
 });

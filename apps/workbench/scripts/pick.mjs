@@ -13,7 +13,8 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { load, random, saved } from "./crawl.mjs";
+import { load, random } from "./crawl.mjs";
+import { newest, saved } from "./months.mjs";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
 const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));
@@ -156,13 +157,14 @@ function pick() {
 			.filter((site) => site.kind)
 			.map((site) => new URL(site.url).hostname.replace(/^www\./, "")),
 	);
-	const here = new Set(saved());
+	const month = newest();
+	const here = new Set(saved(month));
 	const faces = {};
 	for (const [name, hosts] of Object.entries(lists)) {
 		faces[name] = [];
 		for (const host of hosts) {
 			if (!here.has(host) || bench.has(host)) continue;
-			const seen = face(load(host));
+			const seen = face(load(host, month));
 			if (seen) faces[name].push({ ...seen, list: name });
 		}
 	}

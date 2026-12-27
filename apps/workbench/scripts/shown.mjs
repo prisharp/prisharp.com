@@ -11,6 +11,8 @@ export const STORE = fileURLToPath(
 );
 /** Which site shows which technology, kept there and never here. */
 export const SHOWN = `${STORE}shown.json`;
+/** What each site of both lists showed in a month, kept there too. */
+export const resultsPath = (month) => `${STORE}results/${month}.json`;
 
 /** Parts of an address that name an adult or a gambling site. */
 const ADDRESS = new RegExp(
@@ -122,3 +124,35 @@ export const written = ({ technologies, sites }) =>
 	`{"technologies":${JSON.stringify(technologies)},"sites":[\n${sites
 		.map((site) => JSON.stringify(site))
 		.join(",\n")}\n]}\n`;
+
+/**
+ * The text of a month's results, a site to a line: its name, or null for one
+ * that isn't named, its place on its list, the day it was visited, and each
+ * technology's place in the list of technologies, with the version if known.
+ * The place on the list is what tells a site apart from month to month, as the
+ * address it leads to can change.
+ */
+export function writtenResults(lists) {
+	const every = Object.values(lists).flat();
+	const ids = [...new Set(every.flatMap((site) => site.ids))].sort((a, b) =>
+		a < b ? -1 : 1,
+	);
+	const place = new Map(ids.map((id, index) => [id, index]));
+	const line = ({ site, unnamed, rank, date, ids, versions }) =>
+		JSON.stringify([
+			unnamed ? null : site,
+			rank,
+			date,
+			ids
+				.map((id) =>
+					versions[id] ? [place.get(id), versions[id]] : [place.get(id)],
+				)
+				.sort((a, b) => a[0] - b[0]),
+		]);
+	return `{"technologies":${JSON.stringify(ids)}${Object.entries(lists)
+		.map(
+			([name, sites]) =>
+				`,${JSON.stringify(name)}:[\n${sites.map(line).join(",\n")}\n]`,
+		)
+		.join("")}}\n`;
+}

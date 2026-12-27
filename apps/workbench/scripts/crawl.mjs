@@ -1,7 +1,12 @@
-// The crawl: a few thousand popular sites, visited once each, with what each
-// page loaded saved on this machine, to find where a technology is used.
+// The crawl: a few thousand popular sites, visited once a month each, with what
+// each page loaded saved on this machine, to find where a technology is used.
 //
-//   pnpm crawl                    visit every site in crawl/sites.json not yet saved
+//   pnpm crawl                    visit every site in crawl/sites.json not yet
+//                                 saved this month
+//         --month 2027-01         that month's pages instead: to go on with a crawl
+//                                 after its month ended. With any option below, the
+//                                 month to read, or else the newest one in which
+//                                 every site of both lists was visited
 //         --list sample           the sites in crawl/sample.json instead
 //   pnpm crawl --draw <csv>       draw crawl/sample.json from a full Tranco list:
 //                                 1000 sites at random from ranks 100,001 to
@@ -14,12 +19,16 @@
 //         --in <fields>           only in some fields, such as resources,scripts
 //         --list sample           only the sites in crawl/sample.json, or with
 //                                 --list sites only the top sites; both otherwise
-//   pnpm crawl --report           run the catalog on every saved site, offline, and
-//                                 write how many sites show each technology, to
-//                                 crawl/README.md and crawl/counts.json, what
+//   pnpm crawl --report           run today's catalog on every finished month,
+//                                 offline, so all are counted by the same rules.
+//                                 For each, write how many sites show each
+//                                 technology, to crawl/months/, and which site
+//                                 shows which, to results/ in the private
+//                                 prisharp/crawl. From the newest, also write
+//                                 crawl/README.md, crawl/counts.json, what
 //                                 prisharp.com's pages need, to crawl/pages.json,
-//                                 and which site shows which, to shown.json in
-//                                 the private prisharp/crawl
+//                                 and shown.json in prisharp/crawl. With --month,
+//                                 only that month
 //   pnpm crawl --report <id>      the sites that show one technology, with evidence
 //   pnpm crawl --unknown          list what the saved sites load that no technology
 //                                 claims, on 2 or more sites, most sites first:
@@ -41,9 +50,9 @@
 //
 // The sites are the top of a Tranco list, a public ranking kept in the
 // repository so every crawl visits the same ones, and a sample of smaller
-// sites drawn from lower in the same list. Each is visited once, as an
-// ordinary browser would, and what it loaded goes to node_modules/.cache/crawl,
-// never committed.
+// sites drawn from lower in the same list. Each is visited once a month, as an
+// ordinary browser would, and what it loaded goes to a folder for that month in
+// node_modules/.cache/crawl, never committed.
 //
 // A saved site keeps the raw page, not only what today's catalog asks for: its
 // files, headers, the text of its scripts and stylesheets, its HTML, and the
@@ -51,14 +60,9 @@
 // added after the crawl is checked against every saved site without visiting
 // any of them again.
 
-import {
-	existsSync,
-	mkdirSync,
-	readdirSync,
-	readFileSync,
-	writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
 	isMainThread,
@@ -72,24 +76,35 @@ import { detect, probes } from "extension/detect";
 import { categories, technologies } from "extension/technologies";
 import { claims, rank, unclaimed, verdict } from "./candidates.mjs";
 import {
+	asMonth,
+	finished,
+	folder,
+	newest,
+	saved,
+	thisMonth,
+	whole,
+} from "./months.mjs";
+import {
 	once,
+	resultsPath,
 	SHOWN,
 	shown,
 	siteOf,
 	STORE,
 	unnamed,
 	written,
+	writtenResults,
 } from "./shown.mjs";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
 const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));
 
-export const PAGES = at("../node_modules/.cache/crawl/");
 const SITES = "../crawl/sites.json";
 const SAMPLE = "../crawl/sample.json";
 const LISTS = { sites: SITES, sample: SAMPLE };
 const REPORT = "../crawl/README.md";
 const COUNTS = "../crawl/counts.json";
+const MONTHS = "../crawl/months/";
 const LIVE = "../crawl/live.json";
 export const USER_AGENT =
 	"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
@@ -103,13 +118,13 @@ const LIMIT = {
 	nodes: 60_000,
 };
 
-const pathOf = (host) => `${PAGES}${host}.json.gz`;
+const pathOf = (host, month) => `${folder(month)}${host}.json.gz`;
 
-export const save = (host, record) =>
-	writeFileSync(pathOf(host), gzipSync(JSON.stringify(record)));
+const save = (host, month, record) =>
+	writeFileSync(pathOf(host, month), gzipSync(JSON.stringify(record)));
 
-export const load = (host) =>
-	JSON.parse(gunzipSync(readFileSync(pathOf(host))).toString("utf8"));
+export const load = (host, month) =>
+	JSON.parse(gunzipSync(readFileSync(pathOf(host, month))).toString("utf8"));
 
 /** The hosts of a list in crawl/, or none if it isn't there. */
 const listed = (path) => (existsSync(at(path)) ? json(path).sites : []);
@@ -140,19 +155,10 @@ export const inList = (hosts, list) => {
 };
 
 /** The saved sites a new signal may come from: all but the holdout. */
-const readable = (list) => {
+const readable = (list, month) => {
 	const hidden = holdout();
-	return inList(saved(), list).filter((host) => !hidden.has(host));
+	return inList(saved(month), list).filter((host) => !hidden.has(host));
 };
-
-/** Every saved site's host, those that opened and those that didn't. */
-export const saved = () =>
-	existsSync(PAGES)
-		? readdirSync(PAGES)
-				.filter((name) => name.endsWith(".json.gz"))
-				.map((name) => name.slice(0, -".json.gz".length))
-				.sort()
-		: [];
 
 // Runs inside the page: the names a technology could leave, whatever it is.
 // `builtins` are the globals of an empty page, left out. Each global is kept
@@ -356,16 +362,18 @@ function drawSample(csv) {
 	console.log(`Wrote ${SAMPLE.slice(3)}: ${sample.sites.length} sites.`);
 }
 
-async function crawl({ retry, limit, list }) {
+async function crawl({ retry, limit, list, month }) {
 	const { chromium } = await import("playwright");
 	const sites = json(LISTS[list] ?? SITES).sites.slice(0, limit);
-	mkdirSync(PAGES, { recursive: true });
-	const done = new Set(saved());
+	mkdirSync(folder(month), { recursive: true });
+	const done = new Set(saved(month));
 	const todo = sites.filter((host) => {
 		if (!done.has(host)) return true;
-		return retry && load(host).error;
+		return retry && load(host, month).error;
 	});
-	console.log(`${todo.length} of ${sites.length} sites to visit.`);
+	console.log(
+		`${todo.length} of ${sites.length} sites to visit, saved under ${month}.`,
+	);
 
 	const browser = await chromium.launch();
 	const blank = await browser.newPage();
@@ -392,11 +400,15 @@ async function crawl({ retry, limit, list }) {
 						setTimeout(() => reject(new Error("took over 60 seconds")), 60_000),
 					),
 				]);
-				save(host, record);
+				save(host, month, record);
 				opened++;
 			} catch (error) {
 				const message = String(error.message).split("\n")[0];
-				save(host, { host, error: message, date: new Date().toISOString() });
+				save(host, month, {
+					host,
+					error: message,
+					date: new Date().toISOString(),
+				});
 			}
 			await context.close().catch(() => {});
 			if ((index + 1) % 50 === 0)
@@ -624,13 +636,13 @@ export async function reader(chromium) {
 
 // One share of the saved sites, read with the whole catalog: what each shows,
 // the day it was visited, and the evidence for `id` when one is asked for.
-async function reportShare(hosts, id) {
+async function reportShare(hosts, month, id) {
 	const { chromium } = await import("playwright");
 	const wanted = probes(technologies);
 	const offline = await reader(chromium);
 	const read = [];
 	for (const host of hosts) {
-		const record = load(host);
+		const record = load(host, month);
 		if (record.error) continue;
 		const dom = await selectors(offline, record.html ?? "", wanted);
 		const found = detect(
@@ -645,6 +657,9 @@ async function reportShare(hosts, id) {
 			unnamed: unnamed(record),
 			date: record.date.slice(0, 10),
 			ids: found.map((one) => one.id),
+			versions: Object.fromEntries(
+				found.filter((one) => one.version).map((one) => [one.id, one.version]),
+			),
 			hit: tech && {
 				version: tech.version,
 				evidence: tech.evidence.map(({ kind, text }) => `${kind}: ${text}`),
@@ -655,101 +670,164 @@ async function reportShare(hosts, id) {
 	return read;
 }
 
-async function report(id) {
+/** The sites saved in a month that opened, by address, with what each shows. */
+async function readMonth(month, hidden = new Set(), id) {
+	const here = new Set(saved(month));
+	const hosts = [...new Set([...listed(SITES), ...listed(SAMPLE)])].filter(
+		(host) => here.has(host) && !hidden.has(host),
+	);
+	const read = await shared({ task: "report", month, id }, undefined, hosts);
+	const sites = new Map(read.flat().map((site) => [site.host, site]));
+	return { hosts, sites };
+}
+
+/** The saved sites that show one technology, with the evidence. */
+async function reportOne(id, month) {
+	const { hosts, sites } = await readMonth(month, holdout(), id);
+	const matched = hosts.filter((host) => sites.get(host)?.hit);
+	for (const host of matched) {
+		const { version, evidence } = sites.get(host).hit;
+		console.log(
+			`${host}${version ? ` (${version})` : ""}: ${evidence.join("; ")}`,
+		);
+	}
+	console.log(`${matched.length} of ${sites.size} sites, in ${month}.`);
+}
+
+/** How many sites of a list show each technology, and the rows of its table. */
+const table = (list, sites) => {
+	// each site once, though several addresses can lead to it
+	const opened = once(list, sites);
+	const has = opened.map((site) => new Set(site.ids));
+	const rows = technologies
+		.map((tech) => ({
+			tech,
+			count: has.filter((ids) => ids.has(tech.id)).length,
+		}))
+		.sort(
+			(a, b) => b.count - a.count || a.tech.name.localeCompare(b.tech.name),
+		);
+	return {
+		sites: opened,
+		visited: list.length,
+		opened: opened.length,
+		answered: list.filter((host) => sites.has(host)).length,
+		days: opened.map((site) => site.date).sort(),
+		counts: Object.fromEntries(
+			rows
+				.filter((row) => row.count > 0)
+				.map(({ tech, count }) => [tech.id, count]),
+		),
+		none: rows.filter((row) => row.count === 0).length,
+		lines: [
+			"| Technology | Category | Sites |",
+			"| --- | --- | --- |",
+			...rows
+				.filter((row) => row.count > 0)
+				.map(
+					({ tech, count }) => `| ${tech.name} | ${tech.category} | ${count} |`,
+				),
+		],
+	};
+};
+
+/** The same counts for a program to read, as prisharp.com does. */
+const plainCounts = ({ visited, opened, days, counts }) => ({
+	sites: visited,
+	opened,
+	from: days[0],
+	to: days.at(-1),
+	counts,
+});
+
+async function report(named) {
 	// said before the sites are read, which takes minutes
-	if (!id && !existsSync(STORE)) {
+	if (!existsSync(STORE)) {
 		throw new Error(
 			`${STORE} is missing: run pnpm crawl:restore, which needs access to prisharp/crawl`,
 		);
 	}
-	const here = new Set(saved());
-	const hidden = id ? holdout() : new Set();
-	const hosts = [...new Set([...listed(SITES), ...listed(SAMPLE)])].filter(
-		(host) => here.has(host) && !hidden.has(host),
-	);
-	const read = (await shared({ task: "report", id }, undefined, hosts)).flat();
-	// the technologies each saved site shows, then counted per list
-	const shows = new Map(read.map((site) => [site.host, new Set(site.ids)]));
-	const sites = new Map(read.map((site) => [site.host, site]));
-	if (id) {
-		const hits = new Map(read.map((site) => [site.host, site.hit]));
-		const matched = hosts.filter((host) => hits.get(host));
-		for (const host of matched) {
-			const { version, evidence } = hits.get(host);
-			console.log(
-				`${host}${version ? ` (${version})` : ""}: ${evidence.join("; ")}`,
-			);
-		}
-		console.log(`${matched.length} of ${shows.size} sites.`);
-		return;
+	const ready = finished();
+	const wanted = named ? [named] : ready;
+	const absent = wanted.filter((month) => !ready.includes(month));
+	if (!ready.length || absent.length) {
+		throw new Error(
+			`Not every site was visited in ${absent.join(", ") || "any month here: run pnpm crawl:restore"}.`,
+		);
 	}
-	const table = (list) => {
-		// each site once, though several addresses can lead to it
-		const opened = once(list, sites);
-		const has = opened.map((site) => new Set(site.ids));
-		const rows = technologies
-			.map((tech) => ({
-				tech,
-				count: has.filter((ids) => ids.has(tech.id)).length,
-			}))
-			.sort(
-				(a, b) => b.count - a.count || a.tech.name.localeCompare(b.tech.name),
-			);
-		return {
-			sites: opened,
-			opened: opened.length,
-			answered: list.filter((host) => sites.has(host)).length,
-			days: opened.map((site) => site.date).sort(),
-			counts: Object.fromEntries(
-				rows
-					.filter((row) => row.count > 0)
-					.map(({ tech, count }) => [tech.id, count]),
-			),
-			none: rows.filter((row) => row.count === 0).length,
-			lines: [
-				"| Technology | Category | Sites |",
-				"| --- | --- | --- |",
-				...rows
-					.filter((row) => row.count > 0)
-					.map(
-						({ tech, count }) =>
-							`| ${tech.name} | ${tech.category} | ${count} |`,
-					),
-			],
-		};
+	// every month is counted by today's catalog, or the lines between them would
+	// show what was added to it
+	const pieces = `${STORE}pieces.json`;
+	const kept = existsSync(pieces)
+		? whole(JSON.parse(readFileSync(pieces, "utf8")))
+		: [];
+	const missing = kept.filter((month) => !ready.includes(month));
+	if (!named && missing.length) {
+		throw new Error(
+			`Not all of ${missing.join(", ")} is on this machine: run pnpm crawl:restore --month <month> for each, or report one month at a time with --month.`,
+		);
+	}
+	// the site's numbers come from the newest month, also when it's only kept
+	const last = [...ready, ...kept].reduce((a, b) => (a > b ? a : b));
+	for (const month of wanted) await reportMonth(month, month === last);
+	console.log("Run pnpm crawl:keep to push what is in prisharp/crawl.");
+}
+
+/** Writes what a month's sites show, and the site's own files from the newest. */
+async function reportMonth(month, isNewest) {
+	const { sites } = await readMonth(month);
+	const top = table(listed(SITES), sites);
+	const sample = existsSync(at(SAMPLE))
+		? table(listed(SAMPLE), sites)
+		: undefined;
+	const data = {
+		sites: plainCounts(top),
+		...(sample && { sample: plainCounts(sample) }),
 	};
+	const counts = `${JSON.stringify(data, null, "\t")}\n`;
+	mkdirSync(at(MONTHS), { recursive: true });
+	writeFileSync(at(`${MONTHS}${month}.json`), counts);
+	const results = resultsPath(month);
+	mkdirSync(dirname(results), { recursive: true });
+	writeFileSync(
+		results,
+		writtenResults({ sites: top.sites, sample: sample?.sites ?? [] }),
+	);
+	console.log(`Wrote crawl/months/${month}.json and ${results}.`);
+	if (!isNewest) return;
+
+	writeFileSync(at(REPORT), readme(top, sample));
+	writeFileSync(at(COUNTS), counts);
+	const which = shown(top.sites);
+	writeFileSync(SHOWN, written(which));
+	// loaded here, as only a full report needs the site's own code
+	const { writePages } = await import("./pages.mjs");
+	writePages(which);
+	console.log(
+		`Wrote ${[REPORT, COUNTS].map((path) => path.slice(3)).join(", ")}, crawl/pages.json and ${SHOWN}.`,
+	);
+}
+
+/** crawl/README.md, from the tables of both lists. */
+function readme(topTable, sampleTable) {
 	const { list, url } = json(SITES);
-	const top = listed(SITES).filter((host) => here.has(host));
-	const topTable = table(top);
 	const lines = [
 		"# Crawl",
 		"",
 		`How many of the sites in [\`sites.json\`](sites.json), the top ${listed(SITES).length} of Tranco list [${list}](${url}), show each technology, and below, how many of a sample of smaller sites from the same list. Written by \`pnpm crawl --report\` from the pages \`pnpm crawl\` saved; see [\`scripts/crawl.mjs\`](../scripts/crawl.mjs).`,
 		"",
-		`${topTable.answered} of ${top.length} addresses opened, and led to ${topTable.opened} different sites. Each site is counted once. Many of the top addresses are servers with no page of their own, such as CDNs and APIs. Only counts are written here. [\`pages.json\`](pages.json) has the numbers prisharp.com's technology pages draw, with up to 10 example sites for a technology, and \`pnpm crawl --report <id>\` lists the saved sites that show one, with the evidence.`,
+		`${topTable.answered} of ${topTable.visited} addresses opened, and led to ${topTable.opened} different sites. Each site is counted once. Many of the top addresses are servers with no page of their own, such as CDNs and APIs. Only counts are written here. [\`pages.json\`](pages.json) has the numbers prisharp.com's technology pages draw, with up to 10 example sites for a technology, and \`pnpm crawl --report <id>\` lists the saved sites that show one, with the evidence.`,
 		"",
 	];
-	// the same counts for a program to read, as prisharp.com does
-	const plainCounts = ({ opened, days, counts }, sites) => ({
-		sites,
-		opened,
-		from: days[0],
-		to: days.at(-1),
-		counts,
-	});
-	const data = { sites: plainCounts(topTable, top.length) };
 	const sample = existsSync(at(SAMPLE)) ? json(SAMPLE) : undefined;
-	if (sample) {
-		const drawn = sample.sites.filter((host) => here.has(host));
-		const sampleTable = table(drawn);
-		data.sample = plainCounts(sampleTable, drawn.length);
+	if (sampleTable) {
 		lines.push(
 			"- [Top sites](#top-sites)",
 			"- [Smaller sites](#smaller-sites)",
 			"",
 			"## Smaller sites",
 			"",
-			`${sample.sites.length} sites in [\`sample.json\`](sample.json), drawn at random from ranks ${sample.ranks[0].toLocaleString("en")} to ${sample.ranks[1].toLocaleString("en")} of the same list by \`pnpm crawl --draw\`, with seed ${sample.seed}. ${sampleTable.answered} of ${drawn.length} saved addresses opened, and led to ${sampleTable.opened} different sites.`,
+			`${sample.sites.length} sites in [\`sample.json\`](sample.json), drawn at random from ranks ${sample.ranks[0].toLocaleString("en")} to ${sample.ranks[1].toLocaleString("en")} of the same list by \`pnpm crawl --draw\`, with seed ${sample.seed}. ${sampleTable.answered} of ${sampleTable.visited} saved addresses opened, and led to ${sampleTable.opened} different sites.`,
 			...(sample.cost
 				? [
 						"",
@@ -771,25 +849,16 @@ async function report(id) {
 		...topTable.lines,
 		"",
 	);
-	writeFileSync(at(REPORT), lines.join("\n"));
-	writeFileSync(at(COUNTS), `${JSON.stringify(data, null, "\t")}\n`);
-	const which = shown(topTable.sites);
-	writeFileSync(SHOWN, written(which));
-	// loaded here, as only a full report needs the site's own code
-	const { writePages } = await import("./pages.mjs");
-	writePages(which);
-	console.log(
-		`Wrote ${[REPORT, COUNTS].map((path) => path.slice(3)).join(", ")}, crawl/pages.json and ${SHOWN}. Run pnpm crawl:keep to push the last one.`,
-	);
+	return lines.join("\n");
 }
 
 // One share of the saved sites, searched for each regex: what a worker does.
-function share(hosts, sources, only) {
+function share(hosts, month, sources, only) {
 	const regexes = sources.map((source) => new RegExp(source, "i"));
 	const found = [];
 	let opened = 0;
 	for (const host of hosts) {
-		const record = load(host);
+		const record = load(host, month);
 		if (record.error) continue;
 		opened++;
 		for (const [index, regex] of regexes.entries()) {
@@ -802,8 +871,8 @@ function share(hosts, sources, only) {
 
 // Each regex in one pass over the saved sites, as reading them is the slow
 // part, shared out across the machine's cores.
-async function find(sources, only, list) {
-	const shares = await shared({ sources, only }, list);
+async function find(sources, only, list, month) {
+	const shares = await shared({ sources, only, month }, list);
 	const found = shares
 		.flatMap((one) => one.found)
 		.sort((a, b) => a.host.localeCompare(b.host) || a.index - b.index);
@@ -819,12 +888,12 @@ async function find(sources, only, list) {
 }
 
 // One share of the saved sites, with what each shows that nothing claims.
-function unknownShare(hosts) {
+function unknownShare(hosts, month) {
 	const index = claims(technologies);
 	const wanted = probes(technologies);
 	const perSite = [];
 	for (const host of hosts) {
-		const record = load(host);
+		const record = load(host, month);
 		if (record.error) continue;
 		// what's found without reading the page's elements, which needs a browser
 		const ids = detect(rebuild(record, wanted), technologies).map(
@@ -837,7 +906,7 @@ function unknownShare(hosts) {
 
 // Reading every saved site is the slow part: shared out across the cores.
 // They are the ones a new signal may come from, unless `hosts` names them.
-async function shared(data, list, hosts = readable(list)) {
+async function shared(data, list, hosts = readable(list, data.month)) {
 	const workers = Math.max(1, availableParallelism());
 	return Promise.all(
 		Array.from(
@@ -857,19 +926,21 @@ async function shared(data, list, hosts = readable(list)) {
 	);
 }
 
-// a list's own files, so --again never ranks one list from another's sites
-const unknownPath = (list, type) =>
-	at(`../node_modules/.cache/crawl-unknown${list ? `-${list}` : ""}.${type}`);
+// a list's own files for each month, so --again never ranks one from another's
+const unknownPath = (list, month, type) =>
+	at(
+		`../node_modules/.cache/crawl-unknown-${month}${list ? `-${list}` : ""}.${type}`,
+	);
 
-async function unknown(min, again, list) {
-	const path = unknownPath(list, "md");
-	const sitesPath = unknownPath(list, "json");
+async function unknown(min, again, list, month) {
+	const path = unknownPath(list, month, "md");
+	const sitesPath = unknownPath(list, month, "json");
 	// what each site shows, kept so the ranking can be tried again without
 	// reading every site: `--unknown --again`
 	const perSite =
 		again && existsSync(sitesPath)
 			? JSON.parse(readFileSync(sitesPath, "utf8"))
-			: (await shared({ task: "unknown" }, list)).flat();
+			: (await shared({ task: "unknown", month }, list)).flat();
 	mkdirSync(at("../node_modules/.cache/"), { recursive: true });
 	writeFileSync(sitesPath, JSON.stringify(perSite));
 	const rows = rank(perSite, { min });
@@ -891,7 +962,7 @@ async function unknown(min, again, list) {
 	const lines = [
 		"# What no technology claims",
 		"",
-		`Written by \`pnpm crawl --unknown${list ? ` --list ${list}` : ""}\` from ${perSite.length} saved sites: what ${min} or more of them load or show that no technology in the catalog matches.`,
+		`Written by \`pnpm crawl --unknown${list ? ` --list ${list}` : ""}\` from ${perSite.length} sites saved in ${month}: what ${min} or more of them load or show that no technology in the catalog matches.`,
 		"",
 		`## Candidates for new technologies: ${fresh.length}`,
 		"",
@@ -926,7 +997,7 @@ export const alone = (tech, signal) => ({
 
 // One share of the saved sites, checked for each technology in `ids`: on
 // which sites it's found, from which of its signals, and from which files.
-async function checkShare(hosts, ids) {
+async function checkShare(hosts, month, ids) {
 	const targets = technologies.filter((tech) => ids.includes(tech.id));
 	// they, and the technologies they need found before they can be
 	const needed = new Set(
@@ -944,7 +1015,7 @@ async function checkShare(hosts, ids) {
 	const hits = Object.fromEntries(ids.map((id) => [id, []]));
 	let opened = 0;
 	for (const host of hosts) {
-		const record = load(host);
+		const record = load(host, month);
 		if (record.error) continue;
 		opened++;
 		const dom = offline
@@ -976,7 +1047,7 @@ async function checkShare(hosts, ids) {
 	return { opened, hits };
 }
 
-async function check(ids) {
+async function check(ids, month) {
 	const missing = ids.filter(
 		(id) => !technologies.some((tech) => tech.id === id),
 	);
@@ -987,7 +1058,7 @@ async function check(ids) {
 		process.exitCode = 1;
 		return;
 	}
-	const shares = await shared({ task: "check", ids });
+	const shares = await shared({ task: "check", ids, month });
 	const opened = shares.reduce((total, one) => total + one.opened, 0);
 	const failed = [];
 	const recorded = json(LIVE);
@@ -1040,15 +1111,15 @@ async function check(ids) {
 }
 
 if (!isMainThread) {
-	const { task, hosts, sources, only, ids } = workerData;
+	const { task, hosts, month, sources, only, ids } = workerData;
 	parentPort.postMessage(
 		task === "unknown"
-			? unknownShare(hosts)
+			? unknownShare(hosts, month)
 			: task === "check"
-				? await checkShare(hosts, ids)
+				? await checkShare(hosts, month, ids)
 				: task === "report"
-					? await reportShare(hosts, workerData.id)
-					: share(hosts, sources, only),
+					? await reportShare(hosts, month, workerData.id)
+					: share(hosts, month, sources, only),
 	);
 }
 
@@ -1059,16 +1130,25 @@ if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
 		const index = args.indexOf(name);
 		return index === -1 ? undefined : (args[index + 1] ?? "");
 	};
+	const named = args.includes("--month")
+		? asMonth(option("--month"))
+		: undefined;
 	if (args.includes("--search")) {
 		const sources = args.flatMap((arg, index) =>
 			arg === "--search" ? [args[index + 1]] : [],
 		);
-		await find(sources, option("--in")?.split(","), option("--list"));
+		await find(
+			sources,
+			option("--in")?.split(","),
+			option("--list"),
+			named ?? newest(),
+		);
 	} else if (args.includes("--unknown")) {
 		await unknown(
 			Number(option("--min")) || 2,
 			args.includes("--again"),
 			option("--list"),
+			named ?? newest(),
 		);
 	} else if (args.includes("--check")) {
 		// several at once, as reading the saved sites is the slow part:
@@ -1077,17 +1157,20 @@ if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
 			args.flatMap((arg, index) =>
 				arg === "--check" ? args[index + 1].split(",").filter(Boolean) : [],
 			),
+			named ?? newest(),
 		);
 	} else if (args.includes("--draw")) {
 		drawSample(option("--draw"));
 	} else if (args.includes("--report")) {
 		const id = option("--report");
-		await report(id && !id.startsWith("--") ? id : undefined);
+		if (id && !id.startsWith("--")) await reportOne(id, named ?? newest());
+		else await report(named);
 	} else {
 		await crawl({
 			retry: args.includes("--retry"),
 			limit: Number(option("--limit")) || undefined,
 			list: option("--list"),
+			month: named ?? thisMonth(),
 		});
 	}
 }
