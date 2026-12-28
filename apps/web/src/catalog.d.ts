@@ -1,3 +1,6 @@
+/** That it is shutting down, or no longer supported: see `endingOf`. */
+type Ending = { label: string; date: string; source: string };
+
 /** A technology Prisharp detects, without the fingerprints. */
 type CatalogEntry = {
 	id: string;
@@ -7,6 +10,7 @@ type CatalogEntry = {
 	website: string;
 	/** The name of the brand it is grouped under in the popup, when it has one. */
 	brand?: string;
+	ending?: Ending;
 	/** The names of what it brings in. */
 	implies: string[];
 	/** Up to three traces Prisharp looks for, without values; all of them in the docs. */
@@ -71,7 +75,7 @@ declare module "virtual:catalog/pages" {
 	/** What only its own page says. */
 	export type Detail = Pick<
 		CatalogEntry,
-		"website" | "implies" | "evidence"
+		"website" | "ending" | "implies" | "evidence"
 	> & {
 		/** What it is, in a sentence or two. */
 		about: string;

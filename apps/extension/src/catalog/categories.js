@@ -36,6 +36,13 @@
 // in `x-powered-by`, carries a `note` the popup shows beside it, since a
 // header can be out of date.
 //
+// A technology that is shutting down, or that its makers no longer support,
+// says so in `ending`: a `label`, "Shutting down" or "No longer supported",
+// the `date`, and the address of the official page that says so as `source`.
+// Shutting down takes its last day, as "2027-03-31", and becomes "Shut down"
+// by itself the day after; no longer supported takes the month it ended, as
+// "2022-01". An old version of one still supported is not marked.
+//
 // A technology that is an npm package names it in `npm`, for "Copy the
 // list" to copy. Services, hosts and CDNs have none.
 //

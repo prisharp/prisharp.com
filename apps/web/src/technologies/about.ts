@@ -661,7 +661,7 @@ export const ABOUT: Record<string, string> = {
 	solid:
 		"A UI framework with components written like React's. It updates only the parts of the page that depend on a changed value.",
 	angularjs:
-		"Google's first framework for building apps in the browser, from 2010. Its support ended in January 2022.",
+		"Google's first framework for building apps in the browser, from 2010.",
 	imask:
 		"A JavaScript library that keeps what is typed in a field in a set form, such as a phone number or a date.",
 	loadcss:

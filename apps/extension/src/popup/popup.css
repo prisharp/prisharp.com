@@ -300,12 +300,20 @@ hr {
   cursor: pointer;
 }
 
+.c\:warn {
+  color: light-dark(oklch(0.515 0.137 50), oklch(0.82 0.123 59));
+}
+
 .c\:white {
   color: #ffffff;
 }
 
 .cg\:2 {
   column-gap: .5rem;
+}
+
+.cg\:3 {
+  column-gap: .75rem;
 }
 
 .cs\:ld {
@@ -612,6 +620,10 @@ hr {
   padding-top: .25rem;
 }
 
+.pt\:3 {
+  padding-top: .75rem;
+}
+
 .px\:1 {
   padding-inline: .25rem;
 }
@@ -626,6 +638,10 @@ hr {
 
 .py\:1 {
   padding-block: .25rem;
+}
+
+.rg\:1 {
+  row-gap: .25rem;
 }
 
 .ta\:l {

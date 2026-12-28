@@ -12,6 +12,7 @@ export interface Found {
 	website: string;
 	icon: string;
 	brand?: string;
+	ending?: Ending;
 	implies: string[];
 	evidence: Evidence[];
 }

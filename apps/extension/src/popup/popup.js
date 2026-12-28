@@ -2,6 +2,7 @@ import { blocked, idle, show as badge } from "../background/badge.js";
 import { collect, offers } from "../page/collect.js";
 import { detect, merge, probes } from "../engine/detect.js";
 import { recall, remember } from "../background/looks.js";
+import { endingOf } from "../engine/ending.js";
 import { grouped } from "./groups.js";
 import { icons } from "../catalog/icons.js";
 import { markdown } from "./markdown.js";
@@ -376,6 +377,14 @@ function view(tech, { back, badge, tags, heading }, row, from = home) {
 	website.href = tech.website;
 	website.textContent = `${hostOf(tech.website)} ↗`;
 
+	const ending = endingOf(tech);
+	$("ending").hidden = !ending;
+	if (ending) {
+		$("ending-text").textContent = ending.text;
+		$("ending-source").href = ending.source;
+		$("ending-source").textContent = `${hostOf(ending.source)} ↗`;
+	}
+
 	copyEvidence.onclick = () =>
 		copied(
 			copyEvidence,
@@ -514,18 +523,21 @@ function paintOffers() {
 	else resize(() => (offersLink.hidden = hide));
 }
 
-// A technology in a group: its logo and name, which opens its evidence.
+// A technology in a group: its logo and name, which opens its evidence, and
+// under the name whether it is shutting down or no longer supported.
 function cell(tech, all) {
+	const ending = endingOf(tech);
 	const button = document.createElement("button");
 	button.type = "button";
 	button.className = CELL;
 	button.setAttribute(
 		"aria-label",
-		`${label(tech)}, ${tech.category}. Show the evidence`,
+		`${[label(tech), ending?.label, tech.category].filter(Boolean).join(", ")}. Show the evidence`,
 	);
 	const name = document.createElement("span");
 	name.className = "min-w:0 ow:bw";
 	name.textContent = tech.name;
+	if (ending) name.append(tag(ending.label, "d:b fs:xs c:warn"));
 	button.append(icon(tech, "w:6 h:6"), name);
 	button.addEventListener("click", () => open(tech, all, button));
 	const item = document.createElement("li");

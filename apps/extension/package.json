@@ -8,6 +8,7 @@
 	"exports": {
 		"./technologies": "./src/catalog/catalog.js",
 		"./detect": "./src/engine/detect.js",
+		"./ending": "./src/engine/ending.js",
 		"./collect": "./src/page/collect.js",
 		"./icons": "./src/catalog/icons.js",
 		"./symbols": "./src/popup/symbols.js",

@@ -46,6 +46,9 @@ export default defineConfig({
 			// the one accent: the threads, the main action, "built with?"
 			accent: { light: "#2b44ff", dark: "#8394ff" },
 
+			// one that is shutting down, or no longer supported
+			warn: { light: "#a34a00", dark: "#ffb070" },
+
 			// the mark's sky: a step lighter than the accent, so its two tones stay apart
 			logo: { light: "#8394ff", dark: "#b7c2ff" },
 

@@ -5,6 +5,7 @@ import {
 	IconFlag,
 } from "@tabler/icons-react";
 import { crawl, pages, type TechPage } from "virtual:catalog/pages";
+import { Ending } from "@/components/ending";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import Threads from "@/components/threads";
@@ -178,6 +179,7 @@ export function Technology({ tech, page }: { tech: TechPage; page: Drawn }) {
 										{tech.category}
 									</a>
 								</p>
+								<Ending tech={tech} className="mt:4" />
 								<p className="m:0 mt:4 max-w:140 fs:sm c:hint lh:6">
 									{tech.about}
 								</p>

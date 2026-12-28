@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A label on a technology that is shutting down or that its makers no longer support, in the popup and on prisharp.com, with the date and a link to the official page that says so. Lemon Squeezy is shutting down on 31 March 2027, and AngularJS has not been supported since January 2022.
 - New technologies:
   - Accessibility: Ally
   - Ads & tags: Refersion

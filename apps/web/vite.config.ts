@@ -168,6 +168,7 @@ function entries(all = false) {
 		category: tech.category,
 		brand: tech.brand && brandNames.get(tech.brand),
 		website: tech.website,
+		ending: tech.ending,
 		implies: (tech.implies ?? []).map((id) => names.get(id) ?? id),
 		evidence: (tech.signals as Signal[])
 			.flatMap((signal) =>
@@ -394,6 +395,7 @@ function readList() {
 			/** What only its own page says. */
 			detail: {
 				website: tech.website,
+				ending: tech.ending,
 				implies: all.get(tech.id)?.implies,
 				evidence: traces(tech.id),
 				about: ABOUT[tech.id],
