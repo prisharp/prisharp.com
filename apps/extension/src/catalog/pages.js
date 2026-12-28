@@ -27,6 +27,7 @@ export const pages = new Map([
 	["arc-xp", "arc-xp"],
 	["typo3", "typo3"],
 	["hubspot-cms", "hubspot-cms"],
+	["sitecore", "sitecore"],
 	["shopify", "shopify"],
 	["elementor", "elementor"],
 	["yoast", "yoast-seo"],
