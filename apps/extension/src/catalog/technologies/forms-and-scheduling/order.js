@@ -18,4 +18,8 @@ export default [
 	"basin",
 	"digioh",
 	"optinmonster",
+	"shopify-forms",
+	"hulk-form-builder",
+	"powerful-form-builder",
+	"getsitecontrol",
 ];

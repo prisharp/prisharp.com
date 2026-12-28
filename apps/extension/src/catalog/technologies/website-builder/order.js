@@ -9,4 +9,5 @@ export default [
 	"gitbook",
 	"mintlify",
 	"tilda",
+	"pagefly",
 ];

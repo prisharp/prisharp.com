@@ -270,3 +270,82 @@ test("Loop Returns is not found from its own site", () => {
 	);
 	assert.ok(!found.includes("Loop Returns"), found.join(", "));
 });
+
+test("store apps, from their files and the globals they set", () => {
+	finds([
+		{ name: "STOQ", page: { js: { _RestockRocketConfig: true } } },
+
+		{ name: "Kbite", page: { js: { cartbiteMainJsUrl: true } } },
+		{
+			name: "InStockNotify",
+			page: {
+				resources: [
+					"https://instocknotify-dzaqfaaeb4bpezf5.z01.azurefd.net/stencil/4b13cce033b64d8d90289732bd0790cf.min.js",
+				],
+			},
+		},
+		{ name: "InStockNotify", page: { js: { InStockNotifyApp: true } } },
+		{
+			name: "Redo",
+			page: {
+				resources: [
+					"https://shopify-extension.getredo.com/main.js?widget_id=a826ylnvze5aoaa",
+				],
+			},
+		},
+		{
+			name: "Redo",
+			page: {
+				resources: ["https://shopify-cdn.getredo.com/widgets/autocheck/"],
+			},
+		},
+		{
+			name: "Smile.io",
+			page: {
+				resources: [
+					"https://js.smile.io/v1/smile-shopify.js?shop=example.myshopify.com",
+				],
+			},
+		},
+		{
+			name: "Smile.io",
+			page: {
+				resources: ["https://js.smile.io/v1/smile-bigcommerce-DlUOAYHf.js"],
+			},
+		},
+
+		{
+			name: "Whatmore",
+			page: { resources: ["https://data.whatmore.ai/event_metrics/bulk"] },
+		},
+		{ name: "Whatmore", page: { js: { whatmorePdpCarouselEvents: true } } },
+	]);
+});
+
+test("store apps are not found from another app's files, or a page that shows their logos", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://cdn.shopify.com/extensions/01a28388-b515-7d06-a7f1-cb2d507c2942/restock-alerts-12/assets/restock.js",
+					"https://cdn.shopify.com/extensions/01a28388-b515-7d06-a7f1-cb2d507c2942/cartly-90/assets/embed.js",
+					"https://shop-files.azurefd.net/stencil/app.min.js",
+					"https://www.getredo.com/logo.svg",
+					"https://smile.io/integrations/wordmarks/shopify.svg",
+					"https://www.whatmore.ai/logo.svg",
+				],
+				js: {},
+			}),
+			technologies,
+		),
+	);
+	for (const name of [
+		"STOQ",
+		"Kbite",
+		"InStockNotify",
+		"Redo",
+		"Smile.io",
+		"Whatmore",
+	])
+		assert.ok(!found.includes(name), name);
+});

@@ -54,4 +54,5 @@ export default [
 	"vaul",
 	"number-flow",
 	"transitions-dev",
+	"instafeed",
 ];

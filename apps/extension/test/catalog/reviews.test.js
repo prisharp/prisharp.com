@@ -91,3 +91,34 @@ test("Foursixty from its gallery script, Klaviyo Reviews from its app's flag", (
 	assert.ok(found.includes("Klaviyo"));
 	assert.ok(!found.includes("Klaviyo Reviews"));
 });
+
+test("REVIEWS.io, from its widgets, its reviews and its Shopify app", () => {
+	finds([
+		{
+			name: "REVIEWS.io",
+			page: {
+				resources: ["https://widget.reviews.io/rating-snippet/dist.css"],
+			},
+		},
+		{
+			name: "REVIEWS.io",
+			page: {
+				resources: ["https://api.reviews.io/reviews?store=www.example.com"],
+			},
+		},
+		{ name: "REVIEWS.io", page: { js: { reviewsIoStore: true } } },
+	]);
+});
+
+test("Ali Reviews, whose host ends the same, is not REVIEWS.io", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://imgs.alireviews.io/images/resize?url=a.jpg"],
+				js: {},
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["REVIEWS.io"]) assert.ok(!found.includes(name), name);
+});

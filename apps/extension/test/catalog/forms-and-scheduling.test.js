@@ -193,3 +193,58 @@ test("OptinMonster is not found from its own site, or another file on its hosts"
 	);
 	assert.ok(!found.includes("OptinMonster"), found.join(", "));
 });
+
+test("form and popup apps, from their files and the globals they set", () => {
+	finds([
+		{ name: "Shopify Forms", page: { js: { ShopifyForms: true } } },
+
+		{
+			name: "Hulk Form Builder",
+			page: {
+				resources: [
+					"https://formbuilder.hulkapps.com/skeletopapp.js?shop=example.myshopify.com",
+				],
+			},
+		},
+		{ name: "Hulk Form Builder", page: { js: { hulkFormBuilder: true } } },
+		{
+			name: "Powerful Contact Form Builder",
+			page: { js: { globoFormbuilder: true } },
+		},
+		{
+			name: "Getsitecontrol",
+			page: { resources: ["https://l.getsitecontrol.com/xwk62237.js"] },
+		},
+		{
+			name: "Getsitecontrol",
+			page: {
+				resources: ["https://widgets.getsitecontrol.com/94230/script.js"],
+			},
+		},
+		{ name: "Getsitecontrol", page: { js: { GSC_COUNTDOWN_WIDGETS: true } } },
+	]);
+});
+
+test("another app's forms are not those apps", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://cdn.shopify.com/extensions/01a28388-b515-7d06-a7f1-cb2d507c2942/forms-12/assets/app.js",
+					"https://cdn.shopify.com/extensions/01a28388-b515-7d06-a7f1-cb2d507c2942/form-builder-12/assets/form-builder-script.js",
+					"https://shop.example/modules/powerfulformgenerator/views/js/contact-form-enhanced.js",
+					"https://getsitecontrol.com/images/logo.svg",
+				],
+				js: {},
+			}),
+			technologies,
+		),
+	);
+	for (const name of [
+		"Shopify Forms",
+		"Hulk Form Builder",
+		"Powerful Contact Form Builder",
+		"Getsitecontrol",
+	])
+		assert.ok(!found.includes(name), name);
+});

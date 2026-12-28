@@ -11,4 +11,5 @@ export default [
 	"bazaarvoice",
 	"powerreviews",
 	"foursixty",
+	"reviews-io",
 ];

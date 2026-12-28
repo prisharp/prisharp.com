@@ -1589,3 +1589,29 @@ test("Tolstoy Comments from the crawl of the top 10,000 sites, from what one of 
 		},
 	]);
 });
+
+test("Refersion, from its affiliate tracker", () => {
+	finds([
+		{
+			name: "Refersion",
+			page: { resources: ["https://cdn.refersion.com/refersion.js"] },
+		},
+		{
+			name: "Refersion",
+			page: { resources: ["https://tracking.refersion.com/start"] },
+		},
+	]);
+});
+
+test("a function that waits for Refersion is not Refersion", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.refersion.com/logo.svg"],
+				js: { site_guardRefersionPageload: true },
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["Refersion"]) assert.ok(!found.includes(name), name);
+});

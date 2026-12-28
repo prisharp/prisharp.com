@@ -10,4 +10,5 @@ export default [
 	"sift",
 	"fingerprintjs",
 	"clickcease",
+	"blockify",
 ];
