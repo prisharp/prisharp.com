@@ -8,6 +8,8 @@
 //   js        a global path exists:            { js: "next.version", version: true }
 //             (`value` is a regex its value must match)
 //   jsPrefix  a global name starts with this:  { jsPrefix: "webpackChunk" }
+//             (`except` lists names that don't count, whole, or by their start
+//             with a `*` at the end; one prefix has one such list)
 //   dom       a selector matches:              { dom: "[ng-version]", attr: "ng-version" }
 //             (`attr` or `prop` reads the version off the element)
 //   domKey    an element carries an expando:   { domKey: "__reactFiber$" }

@@ -19,6 +19,7 @@ export function probes(technologies) {
 		attrPrefix: new Set(),
 		classes: new Set(),
 	};
+	const except = {};
 	const dom = new Map();
 	const script = new Map();
 	const file = new Map();
@@ -30,6 +31,7 @@ export function probes(technologies) {
 		]) {
 			if (signal.js) found.js.add(signal.js);
 			if (signal.jsPrefix) found.jsPrefix.add(signal.jsPrefix);
+			if (signal.except) except[signal.jsPrefix] = signal.except;
 			if (signal.domKey) {
 				found[signal.exact ? "domKeyExact" : "domKey"].add(signal.domKey);
 			}
@@ -61,6 +63,7 @@ export function probes(technologies) {
 	return {
 		js: [...found.js],
 		jsPrefix: [...found.jsPrefix],
+		except,
 		domKey: [...found.domKey],
 		domKeyExact: [...found.domKeyExact],
 		attrPrefix: [...found.attrPrefix],

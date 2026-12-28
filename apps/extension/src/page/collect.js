@@ -169,7 +169,17 @@ export async function collect(probes) {
 	const globals = Object.getOwnPropertyNames(window);
 	const jsPrefix = [];
 	for (const prefix of probes.jsPrefix) {
-		const name = globals.find((global) => global.startsWith(prefix));
+		// the first name that counts, past those a signal leaves out
+		const except = probes.except?.[prefix] ?? [];
+		const name = globals.find(
+			(global) =>
+				global.startsWith(prefix) &&
+				!except.some((one) =>
+					one.endsWith("*")
+						? global.startsWith(one.slice(0, -1))
+						: global === one,
+				),
+		);
 		if (name === undefined) continue;
 		jsPrefix.push(prefix);
 		where.jsPrefix[prefix] = name;

@@ -549,7 +549,7 @@ function report(runs, verdicts, aliases) {
 		"",
 		"What Prisharp and Wappalyzer each find on the sites in [`sites.json`](sites.json), judged against verdicts checked by hand in [`verdicts.json`](verdicts.json), by the rules in [`DEFINITIONS.md`](DEFINITIONS.md). Written by `pnpm bench`; see [`scripts/bench.mjs`](../scripts/bench.mjs) for how it's counted. How the sites were picked, and the hand audit, are in [`SITES.md`](SITES.md).",
 		"",
-		`Run on ${first.date}, Prisharp ${json("../../extension/manifest.json").version} against Wappalyzer ${first.wappalyzer}. Each site was opened twice, once refusing its cookie banner and once accepting it.`,
+		`Run on ${first.date}, Prisharp ${json("../../extension/manifest.json").version} against Wappalyzer ${first.wappalyzer}. Each site was opened twice, once refusing its cookie banner and once accepting it.${first.reread ? ` ${first.reread}` : ""}`,
 		"",
 	];
 	for (const { results } of judged) {

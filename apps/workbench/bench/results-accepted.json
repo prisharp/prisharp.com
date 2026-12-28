@@ -2,6 +2,7 @@
 	"wappalyzer": "6.12.16",
 	"date": "2026-12-25",
 	"mode": "accepted",
+	"reread": "Webpack was read again on 2026-12-28 from the pages saved in that run, by the rule that leaves out embedded scripts.",
 	"sites": {
 		"https://vercel.com/": {
 			"consent": {
@@ -9025,9 +9026,6 @@
 					"name": "Adobe Fonts"
 				},
 				{
-					"name": "Webpack"
-				},
-				{
 					"name": "Amazon Web Services"
 				},
 				{
@@ -9284,9 +9282,6 @@
 				},
 				{
 					"name": "Goober"
-				},
-				{
-					"name": "Webpack"
 				},
 				{
 					"name": "Cloudflare"
@@ -9888,9 +9883,6 @@
 				},
 				{
 					"name": "Google Fonts"
-				},
-				{
-					"name": "Webpack"
 				},
 				{
 					"name": "Cloudflare"
@@ -13102,9 +13094,6 @@
 					"name": "Turbopack"
 				},
 				{
-					"name": "Webpack"
-				},
-				{
 					"name": "Amazon Web Services"
 				},
 				{
@@ -13723,9 +13712,6 @@
 					"name": "Google Fonts"
 				},
 				{
-					"name": "Webpack"
-				},
-				{
 					"name": "Cloudflare"
 				},
 				{
@@ -13975,9 +13961,6 @@
 				},
 				{
 					"name": "Google Fonts"
-				},
-				{
-					"name": "Webpack"
 				},
 				{
 					"name": "Google Analytics"
@@ -14391,9 +14374,6 @@
 				{
 					"name": "Tailwind",
 					"version": "3.4.17"
-				},
-				{
-					"name": "Webpack"
 				},
 				{
 					"name": "Cloudflare"
@@ -15760,9 +15740,6 @@
 					"name": "Google Fonts"
 				},
 				{
-					"name": "Webpack"
-				},
-				{
 					"name": "Cloudflare"
 				},
 				{
@@ -16595,9 +16572,6 @@
 					"name": "Google Fonts"
 				},
 				{
-					"name": "Webpack"
-				},
-				{
 					"name": "Cloudflare"
 				},
 				{
@@ -16731,9 +16705,6 @@
 				},
 				{
 					"name": "Turbopack"
-				},
-				{
-					"name": "Webpack"
 				},
 				{
 					"name": "Amazon Web Services"
@@ -16879,9 +16850,6 @@
 				},
 				{
 					"name": "Turbopack"
-				},
-				{
-					"name": "Webpack"
 				},
 				{
 					"name": "Fastly"
@@ -18503,9 +18471,6 @@
 					"name": "js-cookie"
 				},
 				{
-					"name": "Webpack"
-				},
-				{
 					"name": "Cloudflare"
 				},
 				{
@@ -18824,9 +18789,6 @@
 					"name": "LazySizes"
 				},
 				{
-					"name": "Webpack"
-				},
-				{
 					"name": "Cloudflare"
 				},
 				{
@@ -18908,9 +18870,6 @@
 				},
 				{
 					"name": "Zod"
-				},
-				{
-					"name": "Webpack"
 				},
 				{
 					"name": "Parcel"
@@ -22610,9 +22569,6 @@
 				},
 				{
 					"name": "Turbopack"
-				},
-				{
-					"name": "Webpack"
 				},
 				{
 					"name": "Vercel"

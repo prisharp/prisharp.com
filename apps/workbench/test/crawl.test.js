@@ -89,6 +89,27 @@ test("what the catalog read at crawl time wins over the raw page", () => {
 	assert.ok(found.includes("Complianz 7.6.8"));
 });
 
+test("a saved site shows Webpack from its own global, not from an embedded script's", () => {
+	const wanted = probes(technologies);
+	const shows = (...globals) =>
+		names(
+			detect(
+				rebuild(
+					{
+						...record,
+						globals: Object.fromEntries(globals.map((name) => [name, true])),
+					},
+					wanted,
+				),
+				technologies,
+			),
+		).includes("Webpack");
+	assert.equal(shows("webpackChunkStripeJSouter"), false);
+	assert.equal(shows("webpackChunk:NRBA-1.324.1.PROD"), false);
+	assert.equal(shows("webpackChunkStripeJSouter", "webpackChunk_N_E"), true);
+	assert.equal(shows("webpackChunk"), true);
+});
+
 test("a page's own security policy is taken out before it's read again", () => {
 	const html =
 		'<head><meta http-equiv="Content-Security-Policy" content="require-trusted-types-for \'script\'"><title>x</title></head>';

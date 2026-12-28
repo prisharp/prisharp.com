@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Webpack no longer shows on a page where only another company's embedded script was built with it, such as Stripe's payment script or a cookie banner. It still shows when the site's own code was.
 - In the box that adds Prisharp to a browser, on [prisharp.com](https://prisharp.com), "Permissions" starts where the checkboxes above it start and no longer touches its list. The dots in the box are square.
 
 ## [1.6.0] - 2026-12-25

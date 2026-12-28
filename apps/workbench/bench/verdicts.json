@@ -1442,9 +1442,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_redotech_redo_shopify_extension",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_redotech_redo_shopify_extension is Redo's and webpackJsonpConsentmo Consentmo's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -1938,8 +1938,8 @@
 		},
 		"Webpack": {
 			"verdict": "present",
-			"evidence": "global window.webpackChunk:NRBA-1.325.1.PROD",
-			"checked": "2026-12-19"
+			"evidence": "global window.webpackChunk_N_E",
+			"checked": "2026-12-28"
 		},
 		"Akamai": {
 			"verdict": "present",
@@ -3402,9 +3402,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkDestination",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkDestination and webpackJsonp_name_Integration are Segment's, webpackChunk_customerio_cdp_analytics_browser Customer.io's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -5159,9 +5159,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkDidomi",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkDidomi is Didomi's",
+			"checked": "2026-12-28"
 		},
 		"Envoy": {
 			"verdict": "present",
@@ -5560,8 +5560,8 @@
 		},
 		"Webpack": {
 			"verdict": "present",
-			"evidence": "global window.webpackChunkDidomi",
-			"checked": "2026-12-19"
+			"evidence": "global window.webpackChunk_roots_bud_sage",
+			"checked": "2026-12-28"
 		},
 		"Amazon CloudFront": {
 			"verdict": "present",
@@ -7001,9 +7001,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkDidomi",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkDidomi is Didomi's, webpackChunkwonderpush_javascript_sdk WonderPush's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -7636,9 +7636,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_osano_cmp_consent_manager",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_osano_cmp_consent_manager is Osano's, webpackChunk_rechargeapps_unified_widget Recharge's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -8031,9 +8031,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkgloboFormbuilder",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkgloboFormbuilder is Powerful Contact Form Builder's, webpackChunkwhatmorelive_react Whatmore's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -8156,9 +8156,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunksamitaProductLabels",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunksamitaProductLabels is a Shopify app's, from cdn.shopify.com/extensions, webpackChunk_klaviyo_onsite_modules Klaviyo's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -8322,9 +8322,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_klaviyo_onsite_modules",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_klaviyo_onsite_modules is Klaviyo's",
+			"checked": "2026-12-28"
 		},
 		"Apache HTTP Server": {
 			"verdict": "present",
@@ -8529,9 +8529,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkUniqueName_affirm_js",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkUniqueName_affirm_js is Affirm's, webpackChunk_klaviyo_onsite_modules Klaviyo's, webpackJsonpConsentmo Consentmo's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -8705,9 +8705,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkstoqCore",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkstoqCore is STOQ's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -8854,9 +8854,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkstoqCore",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkstoqCore is STOQ's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -8991,9 +8991,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_klaviyo_onsite_modules",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_klaviyo_onsite_modules is Klaviyo's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -9145,9 +9145,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkwidget",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkwidget is accessiBe's, webpackChunk_klaviyo_onsite_modules Klaviyo's, webpackChunk_redotech_redo_shopify_extension Redo's, __swymWebpackJsonp Swym's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -11237,8 +11237,8 @@
 		},
 		"Webpack": {
 			"verdict": "present",
-			"evidence": "global window.webpackChunk_osano_cmp_consent_manager",
-			"checked": "2026-12-19"
+			"evidence": "global window.webpackChunk_N_E",
+			"checked": "2026-12-28"
 		},
 		"Vercel": {
 			"verdict": "present",
@@ -11359,9 +11359,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkNRBA",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkNRBA is New Relic's, webpackChunkStripeJSouter Stripe's",
+			"checked": "2026-12-28"
 		},
 		"Amazon S3": {
 			"verdict": "present",
@@ -11948,9 +11948,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_ion_builder_server",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_ion_builder_server is CaliberMind's",
+			"checked": "2026-12-28"
 		},
 		"Marketo": {
 			"verdict": "present",
@@ -12033,9 +12033,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkwidget",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkwidget is accessiBe's",
+			"checked": "2026-12-28"
 		},
 		"Google Analytics": {
 			"verdict": "present",
@@ -12375,9 +12375,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_segment_analytics_next",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_segment_analytics_next and webpackJsonp_name_Integration are Segment's, webpackChunkom_api_js OptinMonster's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -12772,8 +12772,8 @@
 		},
 		"Webpack": {
 			"verdict": "present",
-			"evidence": "global window.webpackChunkadserverclient",
-			"checked": "2026-12-19"
+			"evidence": "global window.webpackChunk, from the site's Webflow files",
+			"checked": "2026-12-28"
 		},
 		"Akamai": {
 			"verdict": "present",
@@ -13157,9 +13157,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunktrecs",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunktrecs is Taboola's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -13298,9 +13298,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkdisco_web",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkdisco_web is Headliner's, webpackChunk_ua_web_sdk_internal Airship's, WAFQualtricsWebpackJsonP-cloud-2.64.1-0 Qualtrics'",
+			"checked": "2026-12-28"
 		},
 		"jsDelivr": {
 			"verdict": "present",
@@ -13731,9 +13731,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunktcplayer",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunktcplayer is from yaas-b-s.performoo.com, a video player's script",
+			"checked": "2026-12-28"
 		},
 		"Amazon S3": {
 			"verdict": "present",
@@ -14021,9 +14021,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_marfeel_marfeel_sdk",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_marfeel_marfeel_sdk is Marfeel's, webpackChunkhbdbrk flashb.id's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -14166,9 +14166,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk:NRBA-1.281.0.PROD",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk:NRBA-1.281.0.PROD is New Relic's",
+			"checked": "2026-12-28"
 		},
 		"Campaign Manager 360": {
 			"verdict": "absent",
@@ -14240,9 +14240,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_marfeel_marfeel_sdk",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_marfeel_marfeel_sdk is Marfeel's, mnjsWebpackJsonp Media.net's",
+			"checked": "2026-12-28"
 		},
 		"Fastly": {
 			"verdict": "present",
@@ -15699,9 +15699,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_marfeel_marfeel_sdk",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_marfeel_marfeel_sdk is Marfeel's",
+			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
 			"verdict": "present",
@@ -16027,9 +16027,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_contentpass_sdk",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_contentpass_sdk is contentpass's, webpackChunk_cleverpush_cleverpush_js_sdk CleverPush's",
+			"checked": "2026-12-28"
 		},
 		"Parcel": {
 			"verdict": "present",
@@ -18230,8 +18230,8 @@
 		},
 		"Webpack": {
 			"verdict": "present",
-			"evidence": "global window.webpackChunk_termly_web_resource_blocker",
-			"checked": "2026-12-19"
+			"evidence": "global window.webpackChunk_sqs_polyfiller, from Squarespace, which the site is made with",
+			"checked": "2026-12-28"
 		},
 		"Rspack": {
 			"verdict": "present",
@@ -18903,9 +18903,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunkvector_pixel",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkvector_pixel is Vector's",
+			"checked": "2026-12-28"
 		},
 		"Google Analytics": {
 			"verdict": "present",
@@ -20130,9 +20130,9 @@
 			"checked": "2026-12-19"
 		},
 		"Webpack": {
-			"verdict": "present",
-			"evidence": "global window.webpackChunk_kinescope_player",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_kinescope_player is Kinescope's",
+			"checked": "2026-12-28"
 		},
 		"Yandex Metrica": {
 			"verdict": "present",
