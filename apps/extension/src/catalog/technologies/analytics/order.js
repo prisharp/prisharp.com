@@ -115,4 +115,10 @@ export default [
 	"true-anthem",
 	"wp-statistics",
 	"burst-statistics",
+	"salesforce-marketing-cloud",
+	"rd-station",
+	"mautic",
+	"dynamics-365-marketing",
+	"lead-forensics",
+	"albacross",
 ];

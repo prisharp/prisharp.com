@@ -14,7 +14,9 @@ const simple = await import("simple-icons");
 const marks = {
 	ariakit: "siAriakit",
 	i18next: "siI18next",
+	emarsys: "siSap",
 	kentico: "siKentico",
+	mautic: "siMautic",
 	sitecore: "siSitecore",
 	sitefinity: "siProgress",
 	stencil: "siStencil",
@@ -604,6 +606,10 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   tile), OpenCms and CivicPlus their sites' PNGs, the last with a second file
 //   whose grey is the panel's ink. Sitefinity shows Progress's mark, and
 //   Optimizely CMS Optimizely's.
+// - Phase 32, marketing tools: Customer.io is the drawing its site serves as its
+//   icon, and ActiveCampaign, Albacross, Lead Forensics, MoEngage, RD Station
+//   and WebEngage their sites' PNGs, cut to 128px. Emarsys shows SAP's mark, as
+//   its own site does.
 // - Checked against each project's own website on 23 December 2026, whose icon
 //   each of these is: Adyen, Apache, Astro, Auth0, BuySellAds, Caddy,
 //   Contentstack, daisyUI, Dynatrace, Elastic, Elementor, Google Maps, GSAP,
@@ -1375,6 +1381,13 @@ const local = {
 	opencms: false,
 	plone: false,
 	terminalfour: false,
+	activecampaign: false,
+	albacross: false,
+	"customer-io": false,
+	"lead-forensics": false,
+	moengage: false,
+	"rd-station": false,
+	webengage: false,
 };
 
 const render = (name) => {

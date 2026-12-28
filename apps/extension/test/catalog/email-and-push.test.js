@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { finds, names, page } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("shops, help centers, forms, reviews and newsletters", () => {
 	finds([
@@ -214,4 +214,110 @@ test("Boomtrain is not found from its own site, or another file on its hosts", (
 		detect(page({ resources: ["https://boomtrain.com/"] }), technologies),
 	);
 	assert.ok(!found.includes("Boomtrain"), found.join(", "));
+});
+
+test("MoEngage, WebEngage, ActiveCampaign, Customer.io and Emarsys, from their scripts and globals", () => {
+	const from = (...resources) => ({ resources });
+	finds([
+		{
+			name: "MoEngage",
+			page: from(
+				"https://cdn.moengage.com/release/dc_2/moe_webSdk.min.latest.js",
+			),
+		},
+		{
+			name: "MoEngage",
+			page: from("https://cdn.moengage.com/webpush/moe_webSdk.min.latest.js"),
+		},
+		{ name: "MoEngage", page: { js: { "Moengage.getSdkVersion": true } } },
+		{
+			name: "WebEngage",
+			page: from("https://ssl.widgets.webengage.com/js/webengage-min-v-6.0.js"),
+		},
+		{
+			name: "ActiveCampaign",
+			page: from("https://diffuser-cdn.app-us1.com/diffuser/diffuser.js"),
+		},
+		{
+			name: "ActiveCampaign",
+			page: from(
+				"https://prism.app-us1.com/?a=478502367&u=https%3A%2F%2Fwww.speedtest.net%2F",
+			),
+		},
+		{
+			name: "ActiveCampaign",
+			page: from("https://mbyoastbv.activehosted.com/f/embed.php?id=44"),
+		},
+		{
+			name: "ActiveCampaign",
+			page: from(
+				"https://example.com/wp-content/plugins/activecampaign-subscription-forms/site_tracking.js?ver=7.2",
+			),
+		},
+		{
+			name: "Customer.io",
+			page: from("https://assets.customer.io/assets/track-eu.js"),
+		},
+		{
+			name: "Customer.io",
+			page: from("https://assets.customer.io/assets/in-app.js"),
+		},
+		{
+			name: "Customer.io",
+			page: from(
+				"https://cdp.customer.io/v1/analytics-js/snippet/dbf32ad527c3ea9ea171/analytics.min.js",
+			),
+		},
+		{
+			name: "Customer.io",
+			page: from(
+				"https://cdp-eu.customer.io/v1/projects/556d5dfb93f675808ff8/settings",
+			),
+		},
+		{
+			name: "Emarsys",
+			page: from(
+				"https://cdn.scarabresearch.com/js/1DB03320839888D3/scarab-v2.js",
+			),
+		},
+		{
+			name: "Emarsys",
+			page: from(
+				"https://assets.emarsys.net/web-emarsys-sdk/4.5.0/web-emarsys-sdk.js",
+			),
+		},
+		{ name: "Emarsys", page: { js: { "Scarab.setMerchantId": true } } },
+	]);
+});
+
+test("look-alikes of MoEngage, WebEngage, ActiveCampaign, Customer.io and Emarsys claim none of them", () => {
+	const none = [
+		"MoEngage",
+		"WebEngage",
+		"ActiveCampaign",
+		"Customer.io",
+		"Emarsys",
+	];
+	const found = names(
+		detect(
+			page({
+				resources: [
+					// logos of a tool a company works with, and the tools' own pages
+					"https://www.branch.io/wp-content/uploads/2026/02/moengage-logo.svg",
+					"https://cdn.fcglcdn.com/brainbees/php/js/internalwebengage.min.js",
+					"https://www.activecampaign.com/dist/favicon-32x32.png",
+					"https://customer.io/_next/static/css/5a0b11bab9905672.css",
+					"https://emarsys.com/favicon.ico",
+				],
+				// the queues and settings a site writes before a script loads
+				js: { vgo: true, _cio: true, ScarabQueue: true, moe: true },
+				script: scripts(
+					'e.webengage="webengage",e.moengage="moengage",{"customer.io":1,"scarabresearch.com":1,"app-us1.com":1}',
+				),
+				html: "<p>Move from ActiveCampaign, Customer.io or Emarsys.</p>",
+			}),
+			technologies,
+		),
+	).filter((name) => none.includes(name));
+	assert.deepEqual(found, []);
 });

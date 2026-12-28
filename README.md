@@ -8,7 +8,7 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 1097 technologies in 44 categories. See them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 1109 technologies in 44 categories. See them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 <!-- technologies:end -->
 

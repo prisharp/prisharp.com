@@ -1278,3 +1278,136 @@ test("WP Statistics and Burst Statistics, from their folders", () => {
 		},
 	]);
 });
+
+test("6 marketing tools from the crawl, from the scripts, globals and elements they leave", () => {
+	const from = (...resources) => ({ resources });
+	finds([
+		{
+			name: "Salesforce Marketing Cloud",
+			page: from("https://10973357.collect.igodigital.com/collect.js"),
+		},
+		{
+			name: "Salesforce Marketing Cloud",
+			page: { js: { "_etmc.setOrgId": true } },
+		},
+		{
+			name: "RD Station",
+			page: from(
+				"https://d335luupugsy2.cloudfront.net/js/loader-scripts/d053e337-dc40-412f-94f2-3aec5239708c-loader.js",
+			),
+		},
+		{
+			name: "RD Station",
+			page: from(
+				"https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js",
+			),
+		},
+		{
+			name: "RD Station",
+			page: { js: { RDStationTrackingCodeChecker: true } },
+		},
+		{ name: "Mautic", page: { js: { MauticTrackingObject: "mt" } } },
+		{
+			name: "Dynamics 365 Marketing",
+			page: from(
+				"https://mktdplp102cdn.azureedge.net/public/latest/js/ws-tracking.js?v=1.78.2008.0",
+			),
+		},
+		{
+			name: "Dynamics 365 Marketing",
+			page: from(
+				"https://mktdplp102cdn.azureedge.net/public/latest/js/form-loader.js?v=1.69.1065.0",
+			),
+		},
+		{
+			name: "Dynamics 365 Marketing",
+			page: { dom: { ".d365-mkt-config|": true } },
+		},
+		{
+			name: "Albacross",
+			page: from("https://serve.albacross.com/track.js"),
+		},
+		{ name: "Albacross", page: { js: { _nQc: "89930110" } } },
+		{
+			name: "Lead Forensics",
+			page: from("https://secure.leadforensics.com/js/55042.js"),
+		},
+		{
+			name: "Lead Forensics",
+			page: from(
+				"https://consortiumtradeagency.com/Track/Capture.aspx?retType=js&trk_jshv=1&trk_uid=&trk_user=812646&trk_sw=1280",
+			),
+		},
+		{
+			name: "Lead Forensics",
+			page: {
+				script: scripts('var t=null,u="lfuuid=",r,i,n;try{for(r=document.co'),
+			},
+		},
+		// the copy it serves with Webeo, its sister product
+		{
+			name: "Lead Forensics",
+			page: { script: scripts("var i=window.__webeoLfClientId||173995") },
+		},
+		// the script and the image of the same code, which only count together
+		{
+			name: "Lead Forensics",
+			page: {
+				resources: ["https://secure.intelligentdatawisdom.com/js/788945.js"],
+				html: '<noscript><img alt="" src="https://secure.intelligentdatawisdom.com/788945.png" style="display:none;"/></noscript>',
+			},
+		},
+		{
+			name: "Lead Forensics",
+			page: {
+				resources: ["https://secure.norm0care.com/js/173995.js"],
+				html: '<noscript><img alt="" src=https://secure.norm0care.com/173995.png style="display:none;" /></noscript>',
+			},
+		},
+	]);
+});
+
+test("look-alikes of the 6 marketing tools claim none of them", () => {
+	const none = [
+		"Salesforce Marketing Cloud",
+		"RD Station",
+		"Mautic",
+		"Dynamics 365 Marketing",
+		"Albacross",
+		"Lead Forensics",
+	];
+	const claims = (overrides) =>
+		names(detect(page(overrides), technologies)).filter((name) =>
+			none.some((one) => name.startsWith(one)),
+		);
+	assert.deepEqual(
+		claims({
+			resources: [
+				// another company's analytics, and an Adobe Launch file about it
+				"https://agent.marketingcloudfx.com/mcfx.js",
+				"https://www.pwc.com/content/pwc/script/us/en/adobe-launch/salesforce/sfmc-integration.js",
+				"https://d111111abcdef8.cloudfront.net/js/loader-scripts/a-loader.js",
+				"https://example.com/mtc.js",
+				"https://cdn.appdynamics.com/adrum/adrum-24.4.0.4454.js",
+				"https://albacross.com/logo.svg",
+				// a numbered script alone, as other tools have
+				"https://secure.example.com/js/265845.js",
+				"https://cdn.optimizely.com/js/5042415468281856.js",
+				"https://www.leadforensics.com/wp-content/uploads/logo.png",
+				"https://example.com/Track/Capture.aspx?id=4",
+			],
+			// the queue a site sets before the script loads, and Alibaba's images
+			js: { _etmc: true, _et_img_542006: true, _nQc: "en" },
+			script: scripts(
+				'v.getMarketingCloudVisitorID();var a={"d335luupugsy2.cloudfront.net":1,"mautic.com":1,"albacross.com":1,"secure.leadforensics.com":["Analytics"]}',
+			),
+			html: "<p>We connect Mautic, RD Station, Albacross and Lead Forensics.</p>",
+		}),
+		[],
+	);
+	// a numbered image alone
+	assert.deepEqual(
+		claims({ html: '<img src="https://www.example.com/788945.png">' }),
+		[],
+	);
+});

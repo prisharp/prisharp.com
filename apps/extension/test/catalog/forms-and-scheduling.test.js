@@ -248,3 +248,34 @@ test("another app's forms are not those apps", () => {
 	])
 		assert.ok(!found.includes(name), name);
 });
+
+test("Zoho Forms, from a form it hosts and the script beside it", () => {
+	finds([
+		{
+			name: "Zoho Forms",
+			page: {
+				resources: [
+					"https://forms.zohopublic.com/corporaciontelecampus/form/PROGRAMAS/formperma/VUHjqKwPaVdi",
+				],
+			},
+		},
+		{
+			name: "Zoho Forms",
+			page: { resources: ["https://forms.zoho.com/js/zf_gclid.js"] },
+		},
+	]);
+	// Zoho's other tools
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://salesiq.zohopublic.com/widget",
+					"https://crm.zoho.com/crm/javascript/zcga.js",
+					"https://ma.zoho.com/hub/js/WebsiteAutomation.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Zoho Forms"), found.join(", "));
+});

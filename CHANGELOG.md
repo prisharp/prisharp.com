@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New technologies:
   - Accessibility: Ally
   - Ads & tags: Refersion
-  - Analytics: WP Statistics, Burst Statistics
+  - Analytics: WP Statistics, Burst Statistics, Salesforce Marketing Cloud, RD Station, Mautic, Dynamics 365 Marketing, Lead Forensics, Albacross
   - Backend: Appwrite
   - Bot protection: Blockify
   - CDN: NitroPack
@@ -22,7 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - CSS framework: FlatifyCSS
   - Customer support: Sierra, Decagon, Inkeep
   - E-commerce: STOQ, Kbite, InStockNotify, Redo, Smile.io, Whatmore
-  - Forms & scheduling: Shopify Forms, Hulk Form Builder, Powerful Contact Form Builder, Getsitecontrol
+  - Email & push: MoEngage, WebEngage, ActiveCampaign, Customer.io, Emarsys
+  - Forms & scheduling: Shopify Forms, Hulk Form Builder, Powerful Contact Form Builder, Getsitecontrol, Zoho Forms
   - JS library: FormatJS, i18next, nuqs, dnd kit
   - Product tours: Arcade, Guideflow
   - Reviews: REVIEWS.io
