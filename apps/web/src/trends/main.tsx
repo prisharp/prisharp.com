@@ -201,7 +201,7 @@ function Used() {
 			<Text>
 				Only technologies on at least 1 in 100 of the popular sites or of the
 				smaller ones are here. Only {number(crawl.sample.opened)} smaller sites
-				opened, so a few sites more or less can move their share.
+				showed their page, so a few sites more or less can move their share.
 			</Text>
 		</section>
 	);
@@ -272,16 +272,17 @@ function Counted() {
 					Tranco list
 				</a>
 				, a public ranking, on {day(crawl.sites.to)}, and{" "}
-				{number(crawl.sites.opened)} different sites opened. Those are the
-				popular ones. The smaller ones are {number(crawl.sample.sites)} drawn at
-				random from places 100,001 to 1,000,000, visited on{" "}
-				{day(crawl.sample.to)}, and {number(crawl.sample.opened)} opened.
+				{number(crawl.sites.opened)} different sites showed theirs. Those are
+				the popular ones. The smaller ones are {number(crawl.sample.sites)}{" "}
+				drawn at random from places 100,001 to 1,000,000, visited on{" "}
+				{day(crawl.sample.to)}, and {number(crawl.sample.opened)} showed their
+				page.
 			</Text>
 			<Text>
-				The real numbers are higher. Only home pages were read, sites that block
-				automated visits are missing, and a tool that runs only on the server
-				leaves nothing to see. None of this comes from people who use the
-				extension.
+				The real numbers are higher. Only home pages were read, sites that
+				answered with an error or blocked the visit are left out, and a tool
+				that runs only on the server leaves nothing to see. None of this comes
+				from people who use the extension.
 			</Text>
 			<Text>
 				{MONTH} is the first month counted. Once the same sites are visited

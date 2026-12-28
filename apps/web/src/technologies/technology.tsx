@@ -225,8 +225,9 @@ export function Technology({ tech, page }: { tech: TechPage; page: Drawn }) {
 						<div className="d:f fw:w ai:c jc:sb g:4 mt:8 fs:sm c:hint lh:6">
 							<p className="m:0 max-w:180">
 								<strong className="fw:500 c:label">Updated {VISITED}.</strong>{" "}
-								From the home pages of {number(page.total)} sites, opened from
-								the {number(crawl.sites.sites)} most visited addresses of the{" "}
+								From the home pages of {number(page.total)} sites that showed
+								theirs, from the {number(crawl.sites.sites)} most visited
+								addresses of the{" "}
 								<a href={crawl.url} className={LINK}>
 									Tranco list
 								</a>

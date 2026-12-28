@@ -126,8 +126,7 @@ export function Ranking() {
 				</div>
 			) : (
 				<p className="m:0 py:6 btw:1 bbw:1 btc:line bbc:line fs:md c:hint lh:6">
-					Nothing here by that name. Only technologies on at least 20 of the
-					sites are listed.{" "}
+					Nothing here by that name. Only the most used technologies are listed.{" "}
 					<a href="/docs/technologies/" className={LINK}>
 						See everything Prisharp detects
 					</a>
