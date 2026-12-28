@@ -2201,8 +2201,8 @@
 		},
 		"Webpack": {
 			"verdict": "present",
-			"evidence": "global window.webpackChunkConcertAds",
-			"checked": "2026-12-19"
+			"evidence": "global window.webpackChunkConcertAds, from Concert, the ad network of its publisher, Vox Media",
+			"checked": "2026-12-28"
 		},
 		"Fastly": {
 			"verdict": "present",
@@ -5054,9 +5054,9 @@
 		},
 		"Webpack": {
 			"verdict": "present",
-			"evidence": "Audit: global __webpack_public_path__",
+			"evidence": "Audit: https://inmaricopa.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.4, and global __webpack_public_path__",
 			"audit": true,
-			"checked": "2026-12-19"
+			"checked": "2026-12-28"
 		},
 		"core-js": {
 			"verdict": "present",
@@ -8992,7 +8992,7 @@
 		},
 		"Webpack": {
 			"verdict": "absent",
-			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_klaviyo_onsite_modules is Klaviyo's",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_klaviyo_onsite_modules is Klaviyo's; __webpack_nonce__ is set by Varify's script, https://app.varify.io/varify.js",
 			"checked": "2026-12-28"
 		},
 		"Cloudflare": {
@@ -11360,7 +11360,7 @@
 		},
 		"Webpack": {
 			"verdict": "absent",
-			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkNRBA is New Relic's, webpackChunkStripeJSouter Stripe's",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkNRBA is New Relic's, webpackChunkStripeJSouter Stripe's; __webpack_hash__ is set by Next.js built with Turbopack",
 			"checked": "2026-12-28"
 		},
 		"Amazon S3": {
@@ -14167,7 +14167,7 @@
 		},
 		"Webpack": {
 			"verdict": "absent",
-			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk:NRBA-1.281.0.PROD is New Relic's",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk:NRBA-1.281.0.PROD is New Relic's; __webpack_hash__ is set by Next.js built with Turbopack",
 			"checked": "2026-12-28"
 		},
 		"Campaign Manager 360": {
@@ -14241,7 +14241,7 @@
 		},
 		"Webpack": {
 			"verdict": "absent",
-			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_marfeel_marfeel_sdk is Marfeel's, mnjsWebpackJsonp Media.net's",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_marfeel_marfeel_sdk is Marfeel's, mnjsWebpackJsonp Media.net's; __webpack_hash__ is set by Next.js built with Turbopack",
 			"checked": "2026-12-28"
 		},
 		"Fastly": {
@@ -16028,7 +16028,7 @@
 		},
 		"Webpack": {
 			"verdict": "absent",
-			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_contentpass_sdk is contentpass's, webpackChunk_cleverpush_cleverpush_js_sdk CleverPush's",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunk_contentpass_sdk is contentpass's, webpackChunk_cleverpush_cleverpush_js_sdk CleverPush's; __webpack_nonce__ is set by Varify's script, https://app.varify.io/varify.js",
 			"checked": "2026-12-28"
 		},
 		"Parcel": {
@@ -18904,7 +18904,7 @@
 		},
 		"Webpack": {
 			"verdict": "absent",
-			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkvector_pixel is Vector's",
+			"evidence": "Only other companies' embedded scripts leave a Webpack global: webpackChunkvector_pixel is Vector's; __webpack_hash__ is set by Next.js built with Turbopack",
 			"checked": "2026-12-28"
 		},
 		"Google Analytics": {
