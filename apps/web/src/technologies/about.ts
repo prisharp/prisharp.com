@@ -768,4 +768,6 @@ export const ABOUT: Record<string, string> = {
 		"A WordPress plugin for tables. They are edited like a spreadsheet, without code, and can be sorted and searched on the page.",
 	"post-views-counter":
 		"A WordPress plugin that counts how many times each post was viewed, and can show the number on the post.",
+	sitecore:
+		"A commercial content management system built on Microsoft's .NET, with a cloud version. Large organizations use it to run several sites and languages from one place.",
 };

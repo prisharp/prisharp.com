@@ -556,7 +556,16 @@ export function rebuild(record, wanted, dom = {}) {
 		url: record.url,
 		js,
 		jsPrefix: wanted.jsPrefix.filter((prefix) =>
-			names.some((name) => name.startsWith(prefix)),
+			names.some(
+				(name) =>
+					name.startsWith(prefix) &&
+					// the names a signal leaves out, as `collect` reads them
+					!wanted.except?.[prefix]?.some((one) =>
+						one.endsWith("*")
+							? name.startsWith(one.slice(0, -1))
+							: name === one,
+					),
+			),
 		),
 		dom: { ...dom, ...record.probed?.dom },
 		domKey: [

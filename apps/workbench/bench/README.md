@@ -2,7 +2,7 @@
 
 What Prisharp and Wappalyzer each find on the sites in [`sites.json`](sites.json), judged against verdicts checked by hand in [`verdicts.json`](verdicts.json), by the rules in [`DEFINITIONS.md`](DEFINITIONS.md). Written by `pnpm bench`; see [`scripts/bench.mjs`](../scripts/bench.mjs) for how it's counted. How the sites were picked, and the hand audit, are in [`SITES.md`](SITES.md).
 
-Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was opened twice, once refusing its cookie banner and once accepting it.
+Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was opened twice, once refusing its cookie banner and once accepting it. Webpack was read again on 2026-12-28 from the pages saved in that run, by the rule that leaves out embedded scripts.
 
 - **Cookies refused:** 192 of 192 sites opened. A banner's button was seen on 36 of them, and the "refuse" button clicked on 21. The search for a banner was given up on after 15 seconds on 5.
 - **Cookies accepted:** 190 of 192 sites opened. A banner's button was seen on 32 of them, and the "accept" button clicked on 29. The search for a banner was given up on after 15 seconds on 2.
@@ -13,19 +13,19 @@ Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was open
 
 | Run                          | Precision | Recall | Right | Wrong | Missed | Versions right     | Versions unchecked | Unverified |
 | ---------------------------- | --------- | ------ | ----- | ----- | ------ | ------------------ | ------------------ | ---------- |
-| Prisharp, cookies refused    | 98.3%     | 92.7%  | 1754  | 31    | 139    | 97.2% (313 of 322) | 65                 | 59         |
-| Wappalyzer, cookies refused  | 94.1%     | 73.0%  | 1381  | 86    | 512    | 94.6% (229 of 242) | 183                | 322        |
-| Prisharp, cookies accepted   | 98.0%     | 92.5%  | 1758  | 36    | 142    | 97.2% (313 of 322) | 63                 | 61         |
-| Wappalyzer, cookies accepted | 93.8%     | 71.4%  | 1356  | 89    | 544    | 94.5% (224 of 237) | 165                | 325        |
+| Prisharp, cookies refused    | 98.0%     | 92.6%  | 1746  | 36    | 139    | 97.2% (313 of 322) | 65                 | 59         |
+| Wappalyzer, cookies refused  | 94.1%     | 73.3%  | 1381  | 86    | 504    | 94.6% (229 of 242) | 183                | 322        |
+| Prisharp, cookies accepted   | 97.7%     | 92.5%  | 1749  | 41    | 142    | 97.2% (313 of 322) | 63                 | 61         |
+| Wappalyzer, cookies accepted | 93.8%     | 71.7%  | 1356  | 89    | 535    | 94.5% (224 of 237) | 165                | 325        |
 
 ### Holdout: 76 sites
 
 | Run                          | Precision | Recall | Right | Wrong | Missed | Versions right     | Versions unchecked | Unverified |
 | ---------------------------- | --------- | ------ | ----- | ----- | ------ | ------------------ | ------------------ | ---------- |
-| Prisharp, cookies refused    | 98.1%     | 95.1%  | 1177  | 23    | 61     | 97.1% (232 of 239) | 36                 | 35         |
-| Wappalyzer, cookies refused  | 94.8%     | 75.8%  | 938   | 51    | 300    | 94.2% (179 of 190) | 130                | 274        |
-| Prisharp, cookies accepted   | 98.1%     | 95.4%  | 1190  | 23    | 58     | 97.9% (235 of 240) | 38                 | 34         |
-| Wappalyzer, cookies accepted | 95.1%     | 76.3%  | 952   | 49    | 296    | 95.3% (182 of 191) | 133                | 283        |
+| Prisharp, cookies refused    | 97.6%     | 95.0%  | 1161  | 29    | 61     | 97.1% (232 of 239) | 36                 | 35         |
+| Wappalyzer, cookies refused  | 94.8%     | 76.8%  | 938   | 51    | 284    | 94.2% (179 of 190) | 130                | 274        |
+| Prisharp, cookies accepted   | 97.7%     | 95.3%  | 1174  | 28    | 58     | 97.9% (235 of 240) | 38                 | 34         |
+| Wappalyzer, cookies accepted | 95.1%     | 77.3%  | 952   | 49    | 280    | 95.3% (182 of 191) | 133                | 283        |
 
 - **Precision:** right ÷ (right + wrong).
 - **Recall:** right ÷ everything confirmed present: what at least one tool found, and on the 15 audited sites, what the audit saw that neither found.
@@ -41,17 +41,17 @@ Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was open
 
 | Group                                                      | Set     | Sites | Prisharp precision | Prisharp recall | Wappalyzer precision | Wappalyzer recall | Unverified |
 | ---------------------------------------------------------- | ------- | ----- | ------------------ | --------------- | -------------------- | ----------------- | ---------- |
-| Well-known sites, picked by hand                           | test    | 40    | 99.4%              | 98.6%           | 94.5%                | 71.7%             | 77         |
+| Well-known sites, picked by hand                           | test    | 40    | 99.0%              | 98.6%           | 94.5%                | 72.0%             | 77         |
 | Small WordPress sites                                      | test    | 11    | 99.3%              | 86.1%           | 95.5%                | 75.9%             | 89         |
-| Small WordPress sites                                      | holdout | 11    | 98.3%              | 93.0%           | 95.8%                | 86.0%             | 56         |
-| Shopify and WooCommerce stores                             | test    | 11    | 95.1%              | 86.9%           | 89.3%                | 71.7%             | 70         |
-| Shopify and WooCommerce stores                             | holdout | 11    | 97.9%              | 93.1%           | 93.1%                | 77.2%             | 84         |
-| B2B software marketing sites                               | test    | 11    | 98.8%              | 94.0%           | 95.3%                | 72.2%             | 40         |
-| B2B software marketing sites                               | holdout | 11    | 96.7%              | 94.9%           | 95.9%                | 75.9%             | 73         |
+| Small WordPress sites                                      | holdout | 11    | 97.7%              | 93.0%           | 95.8%                | 86.5%             | 56         |
+| Shopify and WooCommerce stores                             | test    | 11    | 93.7%              | 86.7%           | 89.3%                | 72.9%             | 70         |
+| Shopify and WooCommerce stores                             | holdout | 11    | 96.6%              | 92.9%           | 93.1%                | 78.8%             | 84         |
+| B2B software marketing sites                               | test    | 11    | 98.7%              | 94.0%           | 95.3%                | 72.5%             | 40         |
+| B2B software marketing sites                               | holdout | 11    | 96.7%              | 94.9%           | 95.9%                | 76.6%             | 73         |
 | News and media                                             | test    | 11    | 98.1%              | 89.9%           | 93.0%                | 74.3%             | 51         |
-| News and media                                             | holdout | 11    | 99.1%              | 97.5%           | 95.1%                | 73.1%             | 47         |
-| Sites in German, Japanese, Portuguese, Russian and Chinese | test    | 10    | 99.1%              | 91.5%           | 97.8%                | 76.9%             | 17         |
-| Sites in German, Japanese, Portuguese, Russian and Chinese | holdout | 10    | 99.0%              | 95.2%           | 94.7%                | 68.6%             | 15         |
+| News and media                                             | holdout | 11    | 98.3%              | 97.4%           | 95.1%                | 75.3%             | 47         |
+| Sites in German, Japanese, Portuguese, Russian and Chinese | test    | 10    | 99.1%              | 91.4%           | 97.8%                | 77.6%             | 17         |
+| Sites in German, Japanese, Portuguese, Russian and Chinese | holdout | 10    | 99.0%              | 95.2%           | 94.7%                | 69.2%             | 15         |
 | Small-business sites made with website builders            | test    | 11    | 95.1%              | 89.0%           | 95.0%                | 69.7%             | 25         |
 | Small-business sites made with website builders            | holdout | 11    | 97.4%              | 95.0%           | 96.9%                | 79.0%             | 24         |
 | Developer and documentation sites                          | test    | 11    | 98.8%              | 90.4%           | 97.3%                | 75.5%             | 12         |
@@ -61,20 +61,20 @@ Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was open
 
 | Group                                                      | Set     | Sites | Prisharp precision | Prisharp recall | Wappalyzer precision | Wappalyzer recall | Unverified |
 | ---------------------------------------------------------- | ------- | ----- | ------------------ | --------------- | -------------------- | ----------------- | ---------- |
-| Well-known sites, picked by hand                           | test    | 40    | 99.2%              | 98.6%           | 94.0%                | 69.6%             | 76         |
+| Well-known sites, picked by hand                           | test    | 40    | 98.9%              | 98.6%           | 94.0%                | 69.8%             | 76         |
 | Small WordPress sites                                      | test    | 11    | 98.7%              | 87.3%           | 95.5%                | 73.4%             | 88         |
-| Small WordPress sites                                      | holdout | 11    | 98.3%              | 93.5%           | 96.4%                | 87.0%             | 56         |
-| Shopify and WooCommerce stores                             | test    | 11    | 94.7%              | 86.2%           | 89.2%                | 73.3%             | 72         |
-| Shopify and WooCommerce stores                             | holdout | 11    | 97.2%              | 94.2%           | 92.5%                | 75.8%             | 82         |
-| B2B software marketing sites                               | test    | 11    | 98.6%              | 94.7%           | 95.0%                | 66.5%             | 39         |
-| B2B software marketing sites                               | holdout | 11    | 97.0%              | 95.0%           | 95.8%                | 76.2%             | 83         |
+| Small WordPress sites                                      | holdout | 11    | 97.7%              | 93.5%           | 96.4%                | 87.5%             | 56         |
+| Shopify and WooCommerce stores                             | test    | 11    | 93.3%              | 86.0%           | 89.2%                | 74.5%             | 72         |
+| Shopify and WooCommerce stores                             | holdout | 11    | 96.0%              | 94.1%           | 92.5%                | 77.3%             | 82         |
+| B2B software marketing sites                               | test    | 11    | 98.6%              | 94.7%           | 95.0%                | 66.8%             | 39         |
+| B2B software marketing sites                               | holdout | 11    | 97.0%              | 94.9%           | 95.8%                | 77.1%             | 83         |
 | News and media                                             | test    | 11    | 98.2%              | 90.2%           | 93.6%                | 74.9%             | 54         |
-| News and media                                             | holdout | 11    | 99.5%              | 97.7%           | 95.7%                | 69.7%             | 43         |
-| Sites in German, Japanese, Portuguese, Russian and Chinese | test    | 10    | 99.1%              | 91.5%           | 97.8%                | 77.8%             | 18         |
-| Sites in German, Japanese, Portuguese, Russian and Chinese | holdout | 10    | 100.0%             | 94.7%           | 97.6%                | 71.1%             | 18         |
+| News and media                                             | holdout | 11    | 99.1%              | 97.7%           | 95.7%                | 71.6%             | 43         |
+| Sites in German, Japanese, Portuguese, Russian and Chinese | test    | 10    | 99.1%              | 91.4%           | 97.8%                | 78.4%             | 18         |
+| Sites in German, Japanese, Portuguese, Russian and Chinese | holdout | 10    | 100.0%             | 94.7%           | 97.6%                | 71.7%             | 18         |
 | Small-business sites made with website builders            | test    | 11    | 93.8%              | 83.3%           | 93.5%                | 66.7%             | 25         |
 | Small-business sites made with website builders            | holdout | 11    | 97.5%              | 95.9%           | 97.0%                | 80.2%             | 25         |
-| Developer and documentation sites                          | test    | 11    | 97.9%              | 92.2%           | 96.1%                | 72.5%             | 14         |
+| Developer and documentation sites                          | test    | 11    | 97.9%              | 92.1%           | 96.1%                | 73.3%             | 14         |
 | Developer and documentation sites                          | holdout | 11    | 98.1%              | 97.2%           | 92.0%                | 74.1%             | 10         |
 
 ## By category, cookies refused
@@ -89,7 +89,7 @@ Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was open
 | Authentication     | 100.0%             | 100.0%          | 90.9%                | 66.7%             |
 | Backend            | 100.0%             | 83.3%           | 100.0%               | 66.7%             |
 | Bot protection     | 100.0%             | 96.9%           | 82.9%                | 90.6%             |
-| Build tool         | 100.0%             | 97.6%           | 100.0%               | 29.9%             |
+| Build tool         | 90.1%              | 97.1%           | 100.0%               | 36.9%             |
 | CDN                | 100.0%             | 98.0%           | 97.6%                | 82.0%             |
 | CMS                | 100.0%             | 95.5%           | 100.0%               | 80.6%             |
 | Code editor        | –                  | 0.0%            | 0.0%                 | 0.0%              |
@@ -110,7 +110,7 @@ Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was open
 | Language           | 100.0%             | 87.5%           | 100.0%               | 87.5%             |
 | Maps               | 100.0%             | 100.0%          | 100.0%               | 100.0%            |
 | Monitoring         | 100.0%             | 97.4%           | 100.0%               | 84.6%             |
-| Other              | –                  | 0.0%            | 82.1%                | 98.6%             |
+| Other              | –                  | 0.0%            | 81.0%                | 98.5%             |
 | Payments           | 100.0%             | 100.0%          | 100.0%               | 82.2%             |
 | Paywall            | 100.0%             | 85.7%           | 100.0%               | 28.6%             |
 | Product tours      | 100.0%             | 100.0%          | –                    | 0.0%              |
@@ -124,7 +124,7 @@ Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was open
 | Video player       | 100.0%             | 93.3%           | 88.5%                | 76.7%             |
 | Web server         | 100.0%             | 100.0%          | 93.5%                | 89.6%             |
 | Website builder    | 100.0%             | 91.7%           | 100.0%               | 95.8%             |
-| WordPress plugin   | 100.0%             | 82.1%           | 100.0%               | 89.6%             |
+| WordPress plugin   | 100.0%             | 76.4%           | 100.0%               | 90.3%             |
 
 ## Prisharp, cookies refused: false positives
 
@@ -135,6 +135,7 @@ Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was open
 - LinkedIn Insight Tag (eufylife.com, infura.io)
 - Microsoft Advertising (sangoma.net, wyze.com, vapestore.co.uk, eufylife.com, plesk.com, livescience.com, foreignaffairs.com, biprecherche.com, tradedoubler.com)
 - TikTok Pixel (eufylife.com, infura.io)
+- Webpack (allbirds.com, bolt.new, pratico-pratiques.com, wyze.com, crashgate.jp, wellbeinn.com, therabody.eu, hinatalife.com, ivycityco.com, cbsnews.com, andhrajyothy.com)
 - X Pixel (eufylife.com, infura.io)
 
 ## Prisharp, cookies refused: false negatives
@@ -578,7 +579,7 @@ Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was open
 - VK Open API (itmexpo.ru)
 - VueUse (vite.dev)
 - Waypoints (udoym.edu.do, declic.ro, persistentcasting.com, military.com)
-- Webpack (figma.com, supabase.com, allbirds.com, kyliecosmetics.com, nike.com, theverge.com, theguardian.com, techcrunch.com, wired.com, overreacted.io, bolt.new, guedelon.fr, 105.net, tourdesuisse.ch, pratico-pratiques.com, fecanbaloncesto.com, wyze.com, comfrt.com, crashgate.jp, wellbeinn.com, pushd.com, august.com, therabody.eu, hinatalife.com, vee-collective.com, ivycityco.com, persistentcasting.com, livechatenterprise.com, f5.com, eepurl.com, xero.com, aditude.io, algolianet.com, sportschau.de, inmaricopa.com, newatlas.com, cbsnews.com, andhrajyothy.com, mariefrance.fr, sbs.com.au, time.com, nishinippon.co.jp, irishtimes.com, macworld.com, purepeople.com, livescience.com, morgenpost.de, foreignaffairs.com, kurier.at, chip.de, united-domains.de, wpscdn.cn, whatspos.com, wiki.gg, digimedia.com, podscribe.com, linkplay.com, snapkit.com, ipinfo.io)
+- Webpack (figma.com, supabase.com, kyliecosmetics.com, nike.com, theverge.com, theguardian.com, techcrunch.com, wired.com, overreacted.io, guedelon.fr, 105.net, tourdesuisse.ch, fecanbaloncesto.com, comfrt.com, persistentcasting.com, livechatenterprise.com, f5.com, eepurl.com, sportschau.de, inmaricopa.com, nishinippon.co.jp, irishtimes.com, macworld.com, purepeople.com, livescience.com, morgenpost.de, united-domains.de, wpscdn.cn, whatspos.com, wiki.gg, digimedia.com, podscribe.com, linkplay.com, snapkit.com, ipinfo.io)
 - Wix (wiki.gg)
 - WordPress (guedelon.fr, openexo.com, crashgate.jp, livechatenterprise.com, nishinippon.co.jp, united-domains.de, kamigame.jp, suumo.jp)
 - WordPress Multisite (cloudinary.com)
@@ -606,6 +607,7 @@ Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was open
 - LinkedIn Insight Tag (eufylife.com, infura.io)
 - Microsoft Advertising (sangoma.net, wyze.com, vapestore.co.uk, eufylife.com, plesk.com, livescience.com, foreignaffairs.com, biprecherche.com, tradedoubler.com)
 - TikTok Pixel (eufylife.com, infura.io)
+- Webpack (allbirds.com, bolt.new, pratico-pratiques.com, wyze.com, crashgate.jp, wellbeinn.com, therabody.eu, hinatalife.com, ivycityco.com, cbsnews.com)
 - X Pixel (eufylife.com, infura.io)
 
 ## Prisharp, cookies accepted: false negatives
@@ -1057,7 +1059,7 @@ Run on 2026-12-25, Prisharp 1.6.0 against Wappalyzer 6.12.16. Each site was open
 - VK Open API (itmexpo.ru)
 - VueUse (vite.dev)
 - Waypoints (udoym.edu.do, declic.ro, persistentcasting.com, military.com)
-- Webpack (figma.com, supabase.com, allbirds.com, kyliecosmetics.com, nike.com, theverge.com, theguardian.com, techcrunch.com, wired.com, overreacted.io, bolt.new, guedelon.fr, 105.net, tourdesuisse.ch, pratico-pratiques.com, fecanbaloncesto.com, wyze.com, comfrt.com, crashgate.jp, wellbeinn.com, pushd.com, august.com, therabody.eu, hinatalife.com, vee-collective.com, ivycityco.com, persistentcasting.com, livechatenterprise.com, f5.com, eepurl.com, xero.com, cloudinary.com, aditude.io, algolianet.com, sportschau.de, inmaricopa.com, newatlas.com, cbsnews.com, mariefrance.fr, sbs.com.au, time.com, nishinippon.co.jp, irishtimes.com, macworld.com, purepeople.com, livescience.com, morgenpost.de, foreignaffairs.com, kurier.at, chip.de, united-domains.de, whatspos.com, wiki.gg, digimedia.com, podscribe.com, youradchoices.ca, snapkit.com, netbird.io, ipinfo.io)
+- Webpack (figma.com, supabase.com, kyliecosmetics.com, nike.com, theverge.com, theguardian.com, techcrunch.com, wired.com, overreacted.io, guedelon.fr, 105.net, tourdesuisse.ch, fecanbaloncesto.com, comfrt.com, persistentcasting.com, livechatenterprise.com, f5.com, eepurl.com, sportschau.de, inmaricopa.com, nishinippon.co.jp, irishtimes.com, macworld.com, purepeople.com, livescience.com, morgenpost.de, united-domains.de, whatspos.com, wiki.gg, digimedia.com, podscribe.com, youradchoices.ca, snapkit.com, ipinfo.io)
 - Wix (wiki.gg)
 - WordPress (guedelon.fr, openexo.com, crashgate.jp, livechatenterprise.com, nishinippon.co.jp, united-domains.de, kamigame.jp, suumo.jp)
 - WordPress VIP (techcrunch.com)
@@ -1934,7 +1936,7 @@ Well-known sites, picked by hand, test set.
 | Tailwind           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts       | ✓                 |                     | ✓                  |                      | present      |
 | Vite               | ✓                 |                     | ✓                  |                      | present      |
-| Webpack            | ✓                 |                     | ✓                  |                      | present      |
+| Webpack            | ✓                 |                     | ✓                  |                      | absent       |
 | Cloudflare         | ✓                 |                     | ✓                  |                      | present      |
 | PayPal             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Shop Pay           | ✓                 |                     | ✓                  |                      | present      |
@@ -2512,7 +2514,7 @@ Well-known sites, picked by hand, test set.
 | UnoCSS                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Goober                | ✓                 |                     | ✓                  |                      | present      |
 | Google Fonts          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack               | ✓                 |                     | ✓                  |                      | present      |
+| Webpack               | ✓                 |                     | ✓                  |                      | absent       |
 | Cloudflare            | ✓                 |                     | ✓                  |                      | present      |
 | Sign in with Google   | ✓                 |                     | ✓                  |                      | present      |
 | Google Analytics      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3229,7 +3231,7 @@ Small WordPress sites, holdout.
 | Slick                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Bootstrap            | 4.6.0             | 4.6.0               | 4.6.0              | 4.6.0                | present      |
 | Google Fonts         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack              | ✓                 |                     | ✓                  |                      | present      |
+| Webpack              | ✓                 |                     | ✓                  |                      | absent       |
 | Cloudflare           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3447,7 +3449,7 @@ Shopify and WooCommerce stores, holdout.
 | RxJS                  | ✓                 |                     | ✓                  |                      | present      |
 | Splide                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack               | ✓                 |                     | ✓                  |                      | present      |
+| Webpack               | ✓                 |                     | ✓                  |                      | absent       |
 | Cloudflare            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | PayPal                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Venmo                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3639,7 +3641,7 @@ Shopify and WooCommerce stores, test set.
 | Swiper                  | 11.2.10           | 11.0.5              | 11.2.10            | 11.0.5               | present      |
 | styled-components       | 5.3.9             | 5.3.9               | 5.3.9              | 5.3.9                | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack                 | ✓                 |                     | ✓                  |                      | present      |
+| Webpack                 | ✓                 |                     | ✓                  |                      | absent       |
 | Cloudflare              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Hosted Libraries | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3681,7 +3683,7 @@ Shopify and WooCommerce stores, holdout.
 | Flickity               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Goober                 | ✓                 |                     | ✓                  |                      | present      |
-| Webpack                | ✓                 |                     | ✓                  |                      | present      |
+| Webpack                | ✓                 |                     | ✓                  |                      | absent       |
 | Cloudflare             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | PayPal                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Shop Pay               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3735,7 +3737,6 @@ Shopify and WooCommerce stores, holdout.
 | Goober                      | ✓                 |                     | ✓                  |                      | present      |
 | Google Fonts                | ✓                 |                     | ✓                  |                      | present      |
 | Adobe Fonts                 | ✓                 |                     | ✓                  |                      | present      |
-| Webpack                     | ✓                 |                     | ✓                  |                      | present      |
 | Amazon Web Services         | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Amazon CloudFront           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Apache HTTP Server          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3794,7 +3795,6 @@ Shopify and WooCommerce stores, test set.
 | Owl Carousel        | ✓                 |                     | ✓                  |                      | present      |
 | Tailwind            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Goober              | ✓                 |                     | ✓                  |                      | present      |
-| Webpack             | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | cdnjs               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3848,7 +3848,7 @@ Shopify and WooCommerce stores, holdout.
 | core-js              | 3.37.0            | 3.37.0              | 3.37.0             | 3.37.0               | present      |
 | Slick                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Swiper               | 11.2.6            | ✓                   | 11.2.6             | ✓                    | present      |
-| Webpack              | ✓                 |                     | ✓                  |                      | present      |
+| Webpack              | ✓                 |                     | ✓                  |                      | absent       |
 | Cloudflare           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | PayPal               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Shop Pay             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3895,7 +3895,7 @@ Shopify and WooCommerce stores, test set.
 | Splide                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | styled-components       | 5.3.9             | 5.3.9               | 5.3.9              | 5.3.9                | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack                 | ✓                 |                     | ✓                  |                      | present      |
+| Webpack                 | ✓                 |                     | ✓                  |                      | absent       |
 | Cloudflare              | ✓                 |                     | ✓                  |                      | present      |
 | Google Hosted Libraries | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Shop Pay                | ✓                 |                     | ✓                  | ✓                    | present      |
@@ -3932,7 +3932,6 @@ Shopify and WooCommerce stores, holdout.
 | Tailwind             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Goober               | ✓                 |                     | ✓                  |                      | present      |
 | Google Fonts         | ✓                 |                     | ✓                  |                      | present      |
-| Webpack              | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | unpkg                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3982,7 +3981,7 @@ Shopify and WooCommerce stores, test set.
 | Tailwind                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Goober                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack                 | ✓                 |                     | ✓                  |                      | present      |
+| Webpack                 | ✓                 |                     | ✓                  |                      | absent       |
 | Cloudflare              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Hosted Libraries | ✓                 |                     | ✓                  |                      | present      |
 | PayPal                  | ✓                 |                     | ✓                  |                      | present      |
@@ -4747,7 +4746,6 @@ B2B software marketing sites, holdout.
 | Day.js                     | ✓                 |                     | ✓                  |                      | present      |
 | styled-components          | 6.1.18            | 6.1.18              | 6.1.18             | 6.1.18               | present      |
 | Turbopack                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack                    | ✓                 |                     | ✓                  |                      | present      |
 | Amazon Web Services        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon S3                  | ✓                 |                     | ✓                  |                      | present      |
 | Akamai                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -4919,7 +4917,6 @@ B2B software marketing sites, holdout.
 | Signals                             |                   | ✓                   |                    | ✓                    | unverified   |
 | unpkg                               |                   | ✓                   |                    | ✓                    | unverified   |
 | Video.js                            |                   | ✓                   |                    | ✓                    | unverified   |
-| Webpack                             |                   |                     | ✓                  |                      | present      |
 | Marketo                             |                   |                     | ✓                  | 165                  | present      |
 | CaliberMind                         |                   |                     | ✓                  | ✓                    | present      |
 | Google Ads                          |                   |                     | ✓                  |                      | present      |
@@ -4947,7 +4944,6 @@ B2B software marketing sites, holdout.
 | core-js               | 3.0.1             | 3.0.1               | 3.0.1              | 3.0.1                | present      |
 | Lenis                 | 1.1.9             | 1.1.9               | 1.1.9              | 1.1.9                | present      |
 | Google Fonts          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack               | ✓                 |                     | ✓                  |                      | present      |
 | Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Microsoft Clarity     | 0.8.78            | 0.8.78              | 0.8.82-beta        | ✓                    | present      |
 | HubSpot Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -5048,7 +5044,6 @@ B2B software marketing sites, test set.
 | Slick                                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Splide                                 | ✓                 | 4.1.4               | ✓                  | 4.1.4                | present      |
 | Tailwind                               | 3.4.17            | ✓                   | 3.4.17             | ✓                    | present      |
-| Webpack                                | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare                             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr                               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics                       | ✓                 | GA4                 | ✓                  | GA4                  | present      |
@@ -5384,7 +5379,6 @@ News and media, holdout.
 | Flickity                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook SDK for JavaScript | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack                     | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon Web Services         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon CloudFront           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -5423,7 +5417,7 @@ News and media, holdout.
 | core-js                                    | 3.48.0            | 3.48.0              | 3.48.0             | 3.48.0               | present      |
 | RequireJS                                  | 2.3.5             | 2.3.5               | 2.3.5              | 2.3.5                | present      |
 | Tailwind                                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack                                    | ✓                 |                     | ✓                  |                      | present      |
+| Webpack                                    | ✓                 |                     | ✓                  |                      | absent       |
 | jsDelivr                                   | ✓                 |                     | ✓                  |                      | present      |
 | Varnish                                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Chartbeat                                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -5536,7 +5530,7 @@ Couldn't be opened with cookies accepted: page.goto: Timeout 30000ms exceeded.
 | jQuery                        | 3.6.0             | 3.6.0               |                    |                      | present      |
 | Swiper                        | ✓                 | ✓                   |                    |                      | present      |
 | Google Fonts                  | ✓                 | ✓                   |                    |                      | present      |
-| Webpack                       | ✓                 |                     |                    |                      | present      |
+| Webpack                       | ✓                 |                     |                    |                      | absent       |
 | Amazon Web Services           | ✓                 | ✓                   |                    |                      | present      |
 | Amazon S3                     | ✓                 | ✓                   |                    |                      | present      |
 | Amazon CloudFront             | ✓                 | ✓                   |                    |                      | present      |
@@ -5615,7 +5609,6 @@ News and media, holdout.
 | vanilla-lazyload    | ✓                 |                     | ✓                  |                      | present      |
 | detectIncognito     | ✓                 |                     | ✓                  |                      | present      |
 | Google Fonts        | ✓                 |                     | ✓                  |                      | present      |
-| Webpack             | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | unpkg               | ✓                 |                     | ✓                  |                      | present      |
 | Marfeel             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -5652,7 +5645,6 @@ News and media, holdout.
 | MUI                               | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Emotion                           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Turbopack                         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack                           | ✓                 |                     | ✓                  |                      | present      |
 | Amazon Web Services               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Chartbeat                         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | New Relic                         | 1.281.0           | ✓                   | 1.281.0            | ✓                    | present      |
@@ -5688,7 +5680,6 @@ News and media, holdout.
 | Goober                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Lucide                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Turbopack                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack                   | ✓                 |                     | ✓                  |                      | present      |
 | Fastly                    | ✓                 |                     | ✓                  | ✓                    | present      |
 | jsDelivr                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics          | ✓                 | GA4                 | ✓                  | GA4                  | present      |
@@ -6073,7 +6064,6 @@ News and media, holdout.
 | Drupal                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jQuery                   | 4.0.0             | 4.0.0               | 4.0.0              | 4.0.0                | present      |
 | js-cookie                | ✓                 |                     | ✓                  |                      | present      |
-| Webpack                  | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Varnish                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics         | ✓                 | GA4                 | ✓                  | GA4                  | present      |
@@ -6152,7 +6142,6 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, test set.
 | ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Preact             | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | LazySizes          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack            | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Cloud       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Envoy              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -6177,7 +6166,6 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, holdout.
 | Preact                    | ✓                 |                     | ✓                  |                      | unverified   |
 | core-js                   | 3.10.2            | 3.10.2              | 3.10.2             | 3.10.2               | present      |
 | Zod                       | ✓                 |                     | ✓                  |                      | present      |
-| Webpack                   | ✓                 |                     | ✓                  |                      | present      |
 | Parcel                    | ✓                 |                     | ✓                  |                      | present      |
 | Auth0                     | ✓                 |                     | ✓                  |                      | present      |
 | Snowplow                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -7193,7 +7181,6 @@ Developer and documentation sites, test set.
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                  |                   | ✓                   |                    | ✓                    | out of scope |
-| Webpack              |                   |                     | ✓                  |                      | present      |
 | Google Analytics     |                   |                     | ✓                  | ✓                    | present      |
 | Microsoft Clarity    |                   |                     | 0.8.82-beta        |                      | present      |
 | Matomo               |                   |                     | ✓                  | ✓                    | present      |

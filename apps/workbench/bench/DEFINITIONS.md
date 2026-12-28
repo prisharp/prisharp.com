@@ -17,6 +17,8 @@ A host, CDN or web server counts for a site only when it serves the site's own p
 
 A library that runs inside another company's script, such as RxJS inside Amplitude's, is present on the page that loads that script. Hosts, CDNs and servers follow the rule above instead.
 
+Webpack is the exception, as it says how a script was built and not what the page runs. It is present when a Webpack global comes from the site's own code, its publisher's, the platform it is made with, such as Squarespace, or a plugin whose files the site serves, such as Elementor. It is absent when every Webpack global on the page comes from a script another company supplies, such as Stripe's, Klaviyo's or a Shopify app's, even one the site serves from its own address. A global that can't be traced to another company counts as the site's own. `__webpack_hash__` alone shows nothing: Next.js sets it, empty, when it is built with Turbopack. The rule doesn't depend on which scripts Prisharp knows: a site where it still names Webpack from one it doesn't know is counted as wrong.
+
 A tag's queue alone, such as `window.uetq` or `window._taboola` set up by the site's own code while the tag's file never loads, is not the tag.
 
 A technology that another one cannot run without is present when that one is: React with Next.js, Vite with Astro or VitePress, Algolia with Algolia DocSearch.
@@ -62,6 +64,7 @@ The category is the one Prisharp's catalog gives the technology. A name outside 
 - Each site is opened twice, in two runs: once refusing its cookie banner and once accepting it. Every site starts with no cookies.
 - Three seconds after the page loads, the run looks for the banner's button, in the page and in its frames: first by the ids and classes of the common consent tools (OneTrust, Cookiebot, Didomi, CookieYes, Complianz, Usercentrics, TrustArc, Osano, Quantcast, Google's own), then by a button whose whole label says "Reject all" or "Accept all", in English and in the languages of the test set. It clicks the one for its run and waits two seconds more. A banner with no button for the run, such as one with only "OK", is noted and left alone. The search is given up on after 15 seconds, and that is noted too. Each site's result records whether a banner's button was seen and the label clicked.
 - Each site is then read once Wappalyzer's findings have held still for three seconds, or after fifteen.
+- A finding can be read again from the saved pages when a rule changes, without visiting the sites. `reread` in the results says which and when, and the README repeats it.
 - What each site loaded is saved, on the machine that ran the benchmark, to `node_modules/.cache/bench/<run>/<host>.json`: the files it requested, the headers of the page and of the first response from each host, its globals and its HTML. Verdicts are checked against that file, and each one quotes the file, header, global or markup it rests on, so it can be read without the file.
 - One verdict holds for both runs. A technology that loads only once cookies are accepted is present: in the refused run, neither tool should find it, and so it is not counted there.
 
