@@ -553,3 +553,258 @@ test("HubSpot CMS is not found on a site that only hosts forms and images with H
 		[],
 	);
 });
+
+test("12 CMSs from the crawl, from the headers, tags, globals and addresses of sites built with them", () => {
+	const at = (url) => ({ resources: [`https://example.com${url}`] });
+	finds([
+		{
+			name: "Bitrix",
+			page: {
+				headers: {
+					"x-powered-cms":
+						"Bitrix Site Manager (489b697de8cc4fa24c30147c6c15d719)",
+				},
+			},
+		},
+		{
+			name: "Bitrix",
+			page: {
+				headers: { p3p: 'policyref="/bitrix/p3p.xml", CP="NON DSP COR"' },
+			},
+		},
+		{
+			name: "Bitrix",
+			page: at("/bitrix/cache/css/s1/main/page_1c5a427d/page.css?179673198"),
+		},
+		{
+			name: "Bitrix",
+			page: at("/local/templates/shop/components/bitrix/menu/top/style.css"),
+		},
+		{
+			name: "Sitecore",
+			page: at("/en-za/-/media/images/icon-tag.svg?la=en-gb&hash=CE947204"),
+		},
+		{ name: "Sitecore", page: at("/-/Media/ScAssets/Images/favicon.ico") },
+		{
+			name: "Sitecore",
+			page: at("/holidays/cms/media/-/jssmedia/Project/Cookie.ashx"),
+		},
+		{
+			name: "Sitecore",
+			page: {
+				resources: [
+					"https://edge.sitecorecloud.io/avidtech-d6a2e9a9/media/images/homepage/2026/hero.jpg",
+				],
+			},
+		},
+		{
+			name: "Sitecore",
+			page: at("/sitecore/api/layout/placeholder/jss?placeholderName=jss-main"),
+		},
+		{
+			name: "Sitecore",
+			page: {
+				js: { "__NEXT_DATA__.props.pageProps.layoutData.sitecore": true },
+			},
+		},
+		{
+			name: "Plone",
+			page: { meta: { generator: "Plone - http://plone.com" } },
+		},
+		{
+			name: "Plone",
+			version: "6",
+			page: { meta: { generator: "Plone 6 - https://plone.org" } },
+		},
+		{
+			name: "Plone",
+			page: { headers: { "x-cache-rule": "plone.content.folderView" } },
+		},
+		{ name: "Plone", page: at("/++plone++castle/less/public/print.css") },
+		{
+			name: "Optimizely CMS",
+			page: at("/globalassets/partner-logos/amazon-3.svg?rmode=max"),
+		},
+		{
+			name: "Optimizely CMS",
+			page: at(
+				"/cdn-cgi/image/width=96,height=96,format=webp/globalassets/hero.png",
+			),
+		},
+		{
+			name: "Optimizely CMS",
+			page: at("/contentassets/d6a6a6f6a0ea4b8c8f969e5c63dd7596/outline.svg"),
+		},
+		{
+			name: "Optimizely CMS",
+			page: {
+				resources: ["https://dl.episerver.net/13.6.1/epi-util/find.js"],
+			},
+		},
+		{
+			name: "Ibexa",
+			version: "4",
+			page: { headers: { "x-powered-by": "Ibexa Open Source v4" } },
+		},
+		{
+			name: "Ibexa",
+			version: "3",
+			page: { headers: { "x-powered-by": "Ibexa Experience v3" } },
+		},
+		{
+			name: "CivicPlus",
+			page: at("/ImageRepository/Document?documentID=7127"),
+		},
+		{
+			name: "CivicPlus",
+			page: at("/ImageRepository/Document?documentId=79618"),
+		},
+		{ name: "Liferay", page: { js: { "Liferay.ThemeDisplay": true } } },
+		{
+			name: "Liferay",
+			page: {
+				headers: { "liferay-portal": "Liferay Digital Experience Platform" },
+			},
+		},
+		{
+			name: "Liferay",
+			version: "7.1.10",
+			page: {
+				headers: {
+					"liferay-portal":
+						"Liferay Digital Experience Platform 7.1.10 GA1 (Judson / Build 7110)",
+				},
+			},
+		},
+		{ name: "Liferay", page: { headers: { "liferay-portal": "" } } },
+		{
+			name: "Magnolia",
+			page: { headers: { "x-magnolia-registration": "Registered" } },
+		},
+		{
+			name: "Magnolia",
+			page: at("/.resources/dhl/webresources/assets/icons/favicon-32x32.png"),
+		},
+		{
+			name: "Magnolia",
+			page: at("/c/.imaging/flex/jcr:9f6892b5-7ad0-4218-be93-749d31821d5a/a"),
+		},
+		{
+			name: "Sitefinity",
+			version: "14.4.8153.0",
+			page: { meta: { generator: "Sitefinity 14.4.8153.0 DX" } },
+		},
+		{
+			name: "Sitefinity",
+			page: at(
+				"/Frontend-Assembly/Telerik.Sitefinity.Frontend.Search/Mvc/Scripts/SearchBox/Search-box.min.js",
+			),
+		},
+		{
+			name: "Sitefinity",
+			page: at("/Frontend-Assembly/SitefinityWebApp/Mvc/Scripts/language.js"),
+		},
+		{
+			name: "Kentico",
+			page: at("/_content/Kentico.Content.Web.Rcl/Scripts/jquery-3.5.1.js"),
+		},
+		{
+			name: "Kentico",
+			page: at("/Kentico.Resource/Activities/KenticoActivityLogger/Logger.js"),
+		},
+		{
+			name: "Kentico",
+			page: at("/CMSPages/GetResource.ashx?stylesheetname=main"),
+		},
+		{
+			name: "Kentico",
+			page: at("/getmedia/da2a242a-c54e-4af7-9704-0c0fc2523cdb/logo.png"),
+		},
+		{
+			name: "OpenCms",
+			version: "22.0.30",
+			page: { headers: { server: "OpenCms/22.0.30" } },
+		},
+		{
+			name: "Terminalfour",
+			page: { meta: { generator: "Terminalfour" } },
+		},
+		{
+			name: "Terminalfour",
+			page: {
+				resources: [
+					"https://pxl01-tcdie.terminalfour.net/prod01/channel_3/media/tcd/homepage/image.jpg",
+				],
+			},
+		},
+	]);
+});
+
+test("look-alikes of the 12 CMSs claim none of them", () => {
+	const none = [
+		"Bitrix",
+		"Sitecore",
+		"Plone",
+		"Optimizely CMS",
+		"Ibexa",
+		"CivicPlus",
+		"Liferay",
+		"Magnolia",
+		"Sitefinity",
+		"Kentico",
+		"OpenCms",
+		"Terminalfour",
+	];
+	const claims = (overrides) =>
+		detect(page(overrides), technologies)
+			.map(({ name }) => name)
+			.filter((name) => none.includes(name));
+	assert.deepEqual(
+		claims({
+			resources: [
+				// the Bitrix24 chat and form, on any site, and from a company's own
+				// Bitrix24
+				"https://cdn-ru.bitrix24.ru/b3713987/crm/site_button/loader_33_fwgwrg.js",
+				"https://doctor61.bitrix24.ru/bitrix/js/imopenlines/widget/script.min.js",
+				"https://bitrix24.ivideon.com/bitrix/js/crm/site/form/dist/app.bundle.min.js",
+				// a library a template carries
+				"https://example.com/bitrix/templates/shop/css/bootstrap.css",
+				// Sitecore's store for media, which other CMSs read too
+				"https://tvg-p-001.sitecorecontenthub.cloud/api/public/content/icon.svg",
+				"https://example.com/search?from=/-/media/a.png",
+				// a tag manager's profile named for the CMS a site had
+				"https://tags.rfa.org/rfa-plone/prod/utag.js",
+				// Optimizely's A/B testing and product recommendations
+				"https://cdn.optimizely.com/js/5042415468281856.js",
+				"https://lgeprod.uswe01.productrecs.episerver.net/tracker/tracker.page",
+				"https://example.com/contentassets/images/a.svg",
+				"https://example.com/ImageRepository/logo.png",
+				// Liferay's analytics
+				"https://analytics-js-cdn.liferay.com/",
+				// another app's .resources folder, on nikkei.com
+				"https://www.nikkei.com/.resources/k-components/logo/masthead.rev-b8cf30e.png",
+				// Telerik's controls, and Sitefinity's analytics
+				"https://example.com/Telerik.Web.UI.WebResource.axd?_TSM_HiddenField_=a",
+				"https://cdn.insight.sitefinity.com/sdk/sitefinity-insight-client.min.3.1.44.js",
+				"https://example.com/getmedia/logo.png",
+				"https://www.federalreserve.gov/js/t4-nav-controller.js",
+				"https://www.terminalfour.com/media/logo.svg",
+			],
+		}),
+		[],
+	);
+	assert.deepEqual(
+		claims({
+			headers: {
+				"content-security-policy":
+					"connect-src https://bitrix.info https://*.sitecorecloud.io https://*.civicplus.com",
+				server: "nginx",
+				"x-powered-by": "PHP/8.3",
+			},
+			meta: { generator: "Plonebook" },
+			js: { "BX.WidgetBitrixVue": true },
+			html: "<p>We move sites from Sitecore, Liferay, Kentico, Magnolia, Plone and OpenCms.</p>",
+		}),
+		[],
+	);
+});

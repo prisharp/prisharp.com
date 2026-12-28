@@ -14,6 +14,9 @@ const simple = await import("simple-icons");
 const marks = {
 	ariakit: "siAriakit",
 	i18next: "siI18next",
+	kentico: "siKentico",
+	sitecore: "siSitecore",
+	sitefinity: "siProgress",
 	stencil: "siStencil",
 	"apollo-client": "siApollographql",
 	polymer: "siPolymerproject",
@@ -596,6 +599,11 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   ink.
 // - Guideflow: the drawing guideflow.com serves as its icon.
 // - transitions.dev: the mark its site shows, in the panel's ink.
+// - Phase 31, CMSs: Bitrix, Plone and Terminalfour are the drawings their sites
+//   serve as their icons, and Ibexa, Liferay, Magnolia (without its white
+//   tile), OpenCms and CivicPlus their sites' PNGs, the last with a second file
+//   whose grey is the panel's ink. Sitefinity shows Progress's mark, and
+//   Optimizely CMS Optimizely's.
 // - Checked against each project's own website on 23 December 2026, whose icon
 //   each of these is: Adyen, Apache, Astro, Auth0, BuySellAds, Caddy,
 //   Contentstack, daisyUI, Dynatrace, Elastic, Elementor, Google Maps, GSAP,
@@ -1359,6 +1367,14 @@ const local = {
 	"wp-statistics": false,
 	wpforms: false,
 	"wpfront-scroll-top": true,
+	bitrix: false,
+	civicplus: true,
+	ibexa: false,
+	liferay: false,
+	magnolia: false,
+	opencms: false,
+	plone: false,
+	terminalfour: false,
 };
 
 const render = (name) => {
