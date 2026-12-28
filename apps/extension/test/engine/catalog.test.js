@@ -114,7 +114,7 @@ test("every logo the manifest names is a file", async () => {
 	}
 });
 
-test("the README lists every technology, as pnpm readme writes it", () => {
+test("the README counts every technology, as pnpm readme writes it", () => {
 	const text = readFileSync(README, "utf8");
 	assert.equal(text, readme(text), "run pnpm readme");
 });

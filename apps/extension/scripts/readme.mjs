@@ -1,8 +1,7 @@
-// Writes how many technologies Prisharp detects, in total and in a table by
-// category, each linked to its list on prisharp.com, into the repository's README between the technologies markers, from
-// src/catalog. The full list lives on prisharp.com, so the README
-// stays short as the list grows. A test fails when the two drift, so run
-// `pnpm readme` after adding a technology.
+// Writes how many technologies Prisharp detects, and in how many categories,
+// into the repository's README between the technologies markers, from
+// src/catalog. The full list lives on prisharp.com. A test fails when the two
+// drift, so run `pnpm readme` after adding a technology.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -17,41 +16,14 @@ const END = "<!-- technologies:end -->";
 
 const DOCS = "https://prisharp.com/docs/technologies/";
 
-// A category's name as it reads in the docs' address, as apps/web writes it.
-const slug = (name) =>
-	name
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-|-$/g, "");
-
 export function list() {
-	const rows = categories
-		.map((category) => [
-			category,
-			technologies.filter((tech) => tech.category === category).length,
-		])
-		.filter(([, count]) => count)
-		.map(([category, count]) => [
-			`[${category}](${DOCS}#${slug(category)})`,
-			String(count),
-		]);
-
-	// columns padded to one width, as the formatter writes Markdown tables
-	const table = [["Category", "Technologies"], ...rows];
-	const widths = [0, 1].map((column) =>
-		Math.max(...table.map((row) => row[column].length)),
-	);
-	const line = ([name, count]) =>
-		`| ${name.padEnd(widths[0])} | ${count.padEnd(widths[1])} |`;
+	const used = new Set(technologies.map((tech) => tech.category));
+	const count = categories.filter((category) => used.has(category)).length;
 
 	return [
 		START,
 		"",
-		`Prisharp detects ${technologies.length} technologies in ${rows.length} categories. Open one to see them all on [prisharp.com](${DOCS}).`,
-		"",
-		line(table[0]),
-		`| ${"-".repeat(widths[0])} | ${"-".repeat(widths[1])} |`,
-		...rows.map(line),
+		`Prisharp detects ${technologies.length} technologies in ${count} categories. See them all on [prisharp.com](${DOCS}).`,
 		"",
 		END,
 	].join("\n");
