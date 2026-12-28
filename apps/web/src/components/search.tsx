@@ -1,3 +1,4 @@
+import { Button as Press } from "@base-ui/react/button";
 import { Input } from "@base-ui/react/input";
 import {
 	IconArrowDown,
@@ -230,8 +231,7 @@ export function Search() {
 						<div className="p:a l:0 r:0 t:calc(100%+0.25rem) zi:20 d:f bw:1 bc:rim bg:raised bs-o:pop fs:sm">
 							{shown ? (
 								<>
-									<button
-										type="button"
+									<Press
 										tabIndex={-1}
 										onMouseDown={hold}
 										onClick={open}
@@ -246,7 +246,7 @@ export function Search() {
 												{shown.tech.kind}
 											</span>
 										</span>
-									</button>
+									</Press>
 									{matches.length > 1 && (
 										<span className="d:f ai:c g:1 px:3 c:hint fs:xs ws:nw">
 											<span className="pr:1">
@@ -256,9 +256,8 @@ export function Search() {
 												{ label: "Previous", by: -1, Arrow: IconArrowUp },
 												{ label: "Next", by: 1, Arrow: IconArrowDown },
 											].map(({ label, by, Arrow }) => (
-												<button
+												<Press
 													key={label}
-													type="button"
 													tabIndex={-1}
 													aria-label={label}
 													onMouseDown={hold}
@@ -266,7 +265,7 @@ export function Search() {
 													className={`${KEY} m:0 c:p h:c:accent @pc:h:8 @pc:px:2`}
 												>
 													<Arrow aria-hidden="true" className="w:3 h:3" />
-												</button>
+												</Press>
 											))}
 										</span>
 									)}

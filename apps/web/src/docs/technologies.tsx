@@ -8,6 +8,7 @@ import {
 	store,
 } from "virtual:catalog/docs";
 import { LogosContext } from "@/components/logo";
+import { Tooltip } from "@/components/tooltip";
 import Button from "@/components/ui/button";
 import Drawer from "@/components/ui/drawer";
 import type { Found } from "@/demo";
@@ -127,9 +128,11 @@ function Since({ tech }: { tech: Tech }) {
 	if (!mark) return null;
 	const [color, text] = mark;
 	return (
-		<span title={text} className="d:if fs:0">
-			<Square color={color} />
-		</span>
+		<Tooltip label={text}>
+			<span className="d:if fs:0">
+				<Square color={color} />
+			</span>
+		</Tooltip>
 	);
 }
 
