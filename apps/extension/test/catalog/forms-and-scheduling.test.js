@@ -279,3 +279,35 @@ test("Zoho Forms, from a form it hosts and the script beside it", () => {
 	);
 	assert.ok(!found.includes("Zoho Forms"), found.join(", "));
 });
+
+test("Unbounce, from the account's script or the bundle it loads", () => {
+	finds([
+		{
+			name: "Unbounce",
+			page: {
+				resources: ["https://98b8a73955ab4a12b10e414798039ea3.js.ubembed.com/"],
+			},
+		},
+		{
+			name: "Unbounce",
+			page: {
+				resources: [
+					"https://assets.ubembed.com/universalscript/releases/v0.189.0/bundle.js",
+				],
+			},
+		},
+	]);
+	// its logo in a list of integrations, Hotjar's setting for it, which every
+	// site with Hotjar carries, and a cookie banner that names its host
+	const found = names(
+		detect(
+			page({
+				resources: ["https://example.com/logos/unbounce.png"],
+				js: { "hjSiteSettings.integrations.unbounce": true },
+				html: "<div>canva.com<br>js.ubembed.com<br>linkedin.com</div>",
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Unbounce"), found.join(", "));
+});
