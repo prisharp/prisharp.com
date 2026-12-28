@@ -21,7 +21,7 @@
 		"validate": "stylecent lint",
 		"icons": "node scripts/icons.mjs",
 		"icons:compare": "node scripts/compare-icons.mjs",
-		"catalog": "node scripts/catalog.mjs",
+		"catalog": "node scripts/catalog.mjs && node scripts/pages.mjs",
 		"test": "vp test run",
 		"zip": "stylecent build && node scripts/zip.mjs",
 		"readme": "node scripts/readme.mjs"

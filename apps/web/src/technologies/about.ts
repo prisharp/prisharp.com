@@ -2,7 +2,8 @@
  * What each technology with a page of its own is, in a sentence or two. This
  * list decides which have one: those on at least 20 of the top sites in the
  * crawl of December 2026. An address stays once it's published, so a technology
- * that drops under 20 keeps its page.
+ * that drops under 20 keeps its page. Run `pnpm catalog` in apps/extension after
+ * adding one, so the popup links to it.
  */
 export const ABOUT: Record<string, string> = {
 	"google-tag-manager":

@@ -7,7 +7,7 @@ import { REPO } from "@/links";
 import { mount } from "@/mount";
 import "./styles.css";
 
-const UPDATED = "December 25, 2026";
+const UPDATED = "December 28, 2026";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
 	return (
@@ -101,6 +101,12 @@ function Privacy() {
 								asks no other server for them. What it found on a tab is kept in
 								the browser's memory, with that page's address, until that tab
 								loads another page or closes, or the browser closes.
+							</Text>
+							<Text>
+								The popup's links open only when you click them. A technology's
+								link opens its page on prisharp.com, or its official website if
+								it has none there. That is an ordinary visit to that website,
+								and the address says nothing about the page you were looking at.
 							</Text>
 						</Section>
 
