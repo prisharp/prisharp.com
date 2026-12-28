@@ -25,6 +25,8 @@ export default defineConfig({
 			rim: { light: "#c7cbd5", dark: "#2f3542" },
 			well: { light: "#eaecf1", dark: "#0a0c10" },
 			accent: { light: "#2b44ff", dark: "#8394ff" },
+			// one that is shutting down, or no longer supported
+			warn: { light: "#a34a00", dark: "#ffb070" },
 			logo: { light: "#8394ff", dark: "#b7c2ff" },
 			"on-fill": { light: "#ffffff", dark: "#0d0f14" },
 			// the edge of a filled key

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
+import { LABELS } from "../../src/engine/ending.js";
 import { brands, categories, technologies } from "../../src/catalog/catalog.js";
 import {
 	CATALOG,
@@ -21,6 +22,25 @@ test("every technology is well formed", () => {
 		for (const id of [...(tech.implies ?? []), ...(tech.requires ?? [])]) {
 			assert.ok(ids.has(id), `${tech.id} points at ${id}, which exists`);
 		}
+	}
+});
+
+test("every ending has a label, a date and a source", () => {
+	const dates = {
+		"Shutting down": /^\d{4}-\d{2}-\d{2}$/,
+		"No longer supported": /^\d{4}-\d{2}$/,
+	};
+	assert.deepEqual(Object.keys(dates), LABELS);
+	const ending = technologies.filter((tech) => tech.ending);
+	assert.ok(ending.length > 0);
+	for (const { id, ending: one } of ending) {
+		assert.ok(LABELS.includes(one.label), `${id} has a label`);
+		assert.match(one.date, dates[one.label], `${id} has a date`);
+		// a day that isn't in the calendar, such as 31 February, moves
+		const day = new Date(one.date);
+		assert.ok(!Number.isNaN(day.getTime()), `${id}'s date is real`);
+		assert.ok(day.toISOString().startsWith(one.date), `${id}'s date is real`);
+		assert.equal(new URL(one.source).protocol, "https:", `${id} has a source`);
 	}
 });
 

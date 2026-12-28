@@ -1,5 +1,6 @@
 import { IconArrowUpRight } from "@tabler/icons-react";
 import type { ReactNode } from "react";
+import { Ending } from "@/components/ending";
 import { FRAMED, FRAMED_BAR, useLines } from "@/components/frame";
 import { EvidenceItem, GREY } from "@/components/panel";
 import Drawer from "@/components/ui/drawer";
@@ -68,6 +69,7 @@ export function EvidenceDrawer({
 						</span>
 					))}
 				</p>
+				<Ending tech={tech} />
 				<div className="d:f fd:c g:3">
 					<p className="m:0 fs:sm c:hint">
 						{count === 1 ? "The one trace" : `The ${count} traces`} it looks for

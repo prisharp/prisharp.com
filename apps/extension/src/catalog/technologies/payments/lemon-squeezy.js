@@ -4,6 +4,11 @@ export default {
 	website: "https://www.lemonsqueezy.com",
 	category: "Payments",
 	icon: "lemonsqueezy",
+	ending: {
+		label: "Shutting down",
+		date: "2027-03-31",
+		source: "https://docs.lemonsqueezy.com/migration/faq",
+	},
 	signals: [
 		{
 			resource:

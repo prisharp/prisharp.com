@@ -83,6 +83,7 @@ A browser sees only what a site ships. Build tools and server code leave no trac
 1. Add a file named after its id to its category's folder, as `src/catalog/technologies/<category>/<id>.js`, exporting its entry: `export default { id, name, website, category, signals }`. The signal kinds are listed at the top of [`src/catalog/categories.js`](src/catalog/categories.js). Check the evidence against the package itself: install it, build a small app, and look for what reaches the browser.
 2. Add its id to that folder's `order.js`, where it should list in the popup among the others in its category.
    When it comes from a company or product family already in `brands` at the end of `categories.js`, add `brand: "<brand id>"` after its category. A brand is added there once two technologies share it.
+   When it is shutting down, or its makers no longer support it, add `ending` with the label, the date and the official page that says so. Its two labels are described at the top of `categories.js`.
 3. Add a test of what it is found from, and of a look-alike that is not it, to `test/catalog/<category>.test.js`.
 
 Then:

@@ -7,6 +7,7 @@ import {
 	recentLogos,
 	store,
 } from "virtual:catalog/docs";
+import { EndingLabel } from "@/components/ending";
 import { LogosContext } from "@/components/logo";
 import { Tooltip } from "@/components/tooltip";
 import Button from "@/components/ui/button";
@@ -314,6 +315,7 @@ export function Technologies() {
 												<Logo tech={tech} ready={drawn(tech)} />
 												<span className="fs:sm min-w:0 ow:bw">
 													{tech.name}
+													<EndingLabel tech={tech} />
 													{/* all of these are dev only, so each says its category */}
 													{category === RECENT && (
 														<span className="d:b fs:xs c:hint">
