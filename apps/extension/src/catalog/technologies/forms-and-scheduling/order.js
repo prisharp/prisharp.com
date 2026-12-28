@@ -22,4 +22,5 @@ export default [
 	"hulk-form-builder",
 	"powerful-form-builder",
 	"getsitecontrol",
+	"zoho-forms",
 ];

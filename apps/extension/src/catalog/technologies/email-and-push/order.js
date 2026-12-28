@@ -14,4 +14,9 @@ export default [
 	"mailchimp",
 	"pushly",
 	"boomtrain",
+	"moengage",
+	"webengage",
+	"activecampaign",
+	"customer-io",
+	"emarsys",
 ];

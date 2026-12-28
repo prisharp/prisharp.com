@@ -7921,6 +7921,97 @@ export const technologies = [
 		implies: ["wordpress"],
 		signals: [{ resource: /\/wp-content\/plugins\/burst-(?:statistics|pro)\// }],
 	},
+	{
+		id: "salesforce-marketing-cloud",
+		name: "Salesforce Marketing Cloud",
+		website: "https://www.salesforce.com/marketing/",
+		category: "Analytics",
+		brand: "salesforce",
+		icon: "salesforce",
+		signals: [
+			// its collect script, at a host named for the account, and what the script
+			// adds to the queue a site sets before it loads
+			{ resource: /\/\/\d+\.collect\.igodigital\.com\/collect\.js/ },
+			{ js: "_etmc.setOrgId" },
+		],
+	},
+	{
+		id: "rd-station",
+		name: "RD Station",
+		website: "https://www.rdstation.com",
+		category: "Analytics",
+		signals: [
+			// the script a site's account loads, and the tracking and forms it brings
+			{
+				resource:
+					/\/\/d335luupugsy2\.cloudfront\.net\/js\/(?:loader-scripts|lead-tracking|rdstation-forms|rdstation-popups)\//,
+			},
+			{ js: "RDStationTrackingCodeChecker" },
+		],
+	},
+	{
+		id: "mautic",
+		name: "Mautic",
+		website: "https://mautic.org",
+		category: "Analytics",
+		// each company runs its own copy, on its own host: its snippet names the
+		// function that sends a visit
+		signals: [{ js: "MauticTrackingObject" }],
+	},
+	{
+		id: "dynamics-365-marketing",
+		name: "Dynamics 365 Marketing",
+		website:
+			"https://www.microsoft.com/en-us/dynamics-365/products/customer-insights",
+		category: "Analytics",
+		brand: "microsoft",
+		icon: "microsoft",
+		signals: [
+			// its visit tracker and the loader of its forms
+			{
+				resource:
+					/\/\/mktdplp102cdn\.azureedge\.net\/public\/[\w./-]+\/js\/(?:ws-tracking|form-loader)\.js/,
+			},
+			{ dom: ".d365-mkt-config" },
+		],
+	},
+	{
+		id: "lead-forensics",
+		name: "Lead Forensics",
+		website: "https://www.leadforensics.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/secure\.leadforensics\.com\/js\/\d+\.js/ },
+			// the visit it reports, whichever of its many domains the script is on
+			{ resource: /\/Track\/Capture\.aspx\?(?:[^#]*&)?trk_user=\d/ },
+			{
+				script: /["'`]lfuuid=["'`]|webeoLfClientId[|]{2}/,
+				label: "Lead Forensics' visitor id",
+			},
+			// the two halves of the code a site pastes, on one of those domains: the
+			// script and the image for a browser without scripts, each named for the
+			// account's number. Neither says enough alone
+			{
+				resource: /^https:\/\/(?:secure|www)\.[\w-]+\.com\/js\/\d{5,6}\.js$/,
+				weight: 50,
+			},
+			{
+				html: /<img[^>]+src="?https:\/\/(?:secure|www)\.[\w-]+\.com\/\d{5,6}\.png["?\s]/,
+				weight: 50,
+			},
+		],
+	},
+	{
+		id: "albacross",
+		name: "Albacross",
+		website: "https://albacross.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/serve\.albacross\.com\/track\.js/ },
+			// the account it reports to
+			{ js: "_nQc", value: /^\d{8}$/ },
+		],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -11968,6 +12059,14 @@ export const technologies = [
 			{ js: "GSC_COUNTDOWN_WIDGETS" },
 		],
 	},
+	{
+		id: "zoho-forms",
+		name: "Zoho Forms",
+		website: "https://www.zoho.com/forms/",
+		category: "Forms & scheduling",
+		icon: "zoho",
+		signals: [{ resource: /\/\/forms\.zoho(?:public)?\.[a-z.]+\// }],
+	},
 	// Hiring
 	{
 		id: "greenhouse",
@@ -12295,6 +12394,70 @@ export const technologies = [
 				resource:
 					/\/\/cdn\.boomtrain\.com\/p13n\/|\/\/events\.api\.boomtrain\.com\/event\//,
 			},
+		],
+	},
+	{
+		id: "moengage",
+		name: "MoEngage",
+		website: "https://www.moengage.com",
+		category: "Email & push",
+		signals: [
+			{ resource: /\/\/cdn\.moengage\.com\/[\w./-]+\/moe_webSdk/ },
+			{ js: "Moengage.getSdkVersion" },
+		],
+	},
+	{
+		id: "webengage",
+		name: "WebEngage",
+		website: "https://webengage.com",
+		category: "Email & push",
+		signals: [
+			{
+				resource:
+					/\/\/(?:ssl\.)?widgets\.(?:\w+\.)?webengage\.com\/js\/webengage-min/,
+			},
+		],
+	},
+	{
+		id: "activecampaign",
+		name: "ActiveCampaign",
+		website: "https://www.activecampaign.com",
+		category: "Email & push",
+		signals: [
+			// its site tracking, a form it hosts, and its own WordPress plugin
+			{
+				resource:
+					/\/\/(?:diffuser-cdn\.app-us1\.com\/diffuser\/|prism\.app-us1\.com\/?\?)/,
+			},
+			{ resource: /\/\/[\w-]+\.activehosted\.com\/f\/embed\.php/ },
+			{ resource: /\/plugins\/activecampaign-subscription-forms\// },
+		],
+	},
+	{
+		id: "customer-io",
+		name: "Customer.io",
+		website: "https://customer.io",
+		category: "Email & push",
+		signals: [
+			// its first tracker and in-app messages, then its newer data pipelines
+			{ resource: /\/\/assets\.customer\.io\/assets\/(?:track|in-app)/ },
+			{
+				resource:
+					/\/\/cdp(?:-eu)?\.customer\.io\/v1\/(?:analytics-js|projects)\//,
+			},
+		],
+	},
+	{
+		id: "emarsys",
+		name: "Emarsys",
+		website: "https://emarsys.com",
+		category: "Email & push",
+		signals: [
+			// its tracker, once Scarab Research's, and its web push
+			{ resource: /\/\/(?:cdn|static)\.scarabresearch\.com\/(?:js|wpjs)\// },
+			{ resource: /\/\/assets\.emarsys\.net\/web-emarsys-sdk\// },
+			// the same tracker from a site's own host
+			{ js: "Scarab.setMerchantId" },
 		],
 	},
 	// Translation
