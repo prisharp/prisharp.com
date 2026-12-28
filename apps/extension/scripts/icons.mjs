@@ -1394,6 +1394,7 @@ const local = {
 	webengage: false,
 	learndash: true,
 	xenforo: false,
+	unbounce: true,
 };
 
 const render = (name) => {

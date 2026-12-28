@@ -771,6 +771,7 @@ export const icons = {
 	"webengage": false,
 	"learndash": true,
 	"xenforo": false,
+	"unbounce": true,
 	"blogger": false,
 	"vbulletin": false,
 	"ariakit": false,

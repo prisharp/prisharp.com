@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Customer support: Sierra, Decagon, Inkeep
   - E-commerce: STOQ, Kbite, InStockNotify, Redo, Smile.io, Whatmore
   - Email & push: MoEngage, WebEngage, ActiveCampaign, Customer.io, Emarsys
-  - Forms & scheduling: Shopify Forms, Hulk Form Builder, Powerful Contact Form Builder, Getsitecontrol, Zoho Forms
+  - Forms & scheduling: Shopify Forms, Hulk Form Builder, Powerful Contact Form Builder, Getsitecontrol, Zoho Forms, Unbounce
   - JS library: FormatJS, i18next, nuqs, dnd kit
   - Product tours: Arcade, Guideflow
   - Reviews: REVIEWS.io
