@@ -8,7 +8,6 @@ import {
 	ORDERS,
 	ranked,
 	smallShare,
-	together,
 	topShare,
 } from "./trends";
 
@@ -55,11 +54,4 @@ it("counts no combination on more sites than any one of its technologies", () =>
 			expect(count, used.join()).toBeLessThanOrEqual(top[id]);
 		}
 	}
-});
-
-it("reads the combinations with one technology from that one", () => {
-	const list = together("tailwind");
-	expect(list.length).toBeGreaterThan(0);
-	for (const { tools } of list) expect(tools[0].id).toBe("tailwind");
-	expect(together()).toHaveLength(combinations.length);
 });

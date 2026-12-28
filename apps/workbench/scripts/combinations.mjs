@@ -1,5 +1,6 @@
 // Which technologies the top sites use together, two or three at a time, for
-// prisharp.com/trends: only how many sites show each combination, never which.
+// prisharp.com/combinations: how many sites show each, and up to 10 of them as
+// examples, only from the sites crawl/pages.json already names.
 //
 //   pnpm combinations    write crawl/combinations.json from the list in
 //                        prisharp/crawl, as `pnpm crawl --report` does
@@ -7,11 +8,14 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { technologies } from "extension/technologies";
+import { examples, read } from "../../web/src/technologies/numbers.ts";
 import { SHOWN } from "./shown.mjs";
 
 const FILE = fileURLToPath(
 	new URL("../crawl/combinations.json", import.meta.url),
 );
+
+const PAGES = fileURLToPath(new URL("../crawl/pages.json", import.meta.url));
 
 /** What a site is built on. Each combination has one of these, named first. */
 const BASES = new Set([
@@ -138,12 +142,30 @@ function tally(keys) {
 	return counts;
 }
 
-/** Writes crawl/combinations.json from the full list of sites. */
-export function writeCombinations({ technologies: ids, sites }) {
-	const found = combinations(
-		sites.map((site) => site[3].map((place) => ids[place])),
-		technologies,
+/**
+ * The most visited sites that show all of a combination, by the rules of a
+ * technology's examples, and none that crawl/pages.json doesn't name already.
+ */
+export function namedFor(ids, sites, named) {
+	const mine = sites.filter((site) => ids.every((id) => site.on.has(id)));
+	return examples(
+		ids[0],
+		mine.map((site) => (named.has(site.host) ? site : { ...site, host: null })),
 	);
+}
+
+/** Writes crawl/combinations.json from the full list of sites. Run after crawl/pages.json is written. */
+export function writeCombinations(shown) {
+	const sites = read(shown);
+	const named = new Set(
+		Object.values(JSON.parse(readFileSync(PAGES, "utf8")).examples).flatMap(
+			(list) => list.map(([host]) => host),
+		),
+	);
+	const found = combinations(
+		sites.map((site) => [...site.on]),
+		technologies,
+	).map((one) => ({ ...one, sites: namedFor(one.ids, sites, named) }));
 	writeFileSync(
 		FILE,
 		`{"opened":${sites.length},"combinations":[\n${found

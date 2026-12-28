@@ -419,17 +419,52 @@ function techPages() {
 	].join("\n");
 }
 
+type Combined = {
+	ids: string[];
+	count: number;
+	sites: [host: string, rank: number][];
+};
+const combined = (): Combined[] =>
+	JSON.parse(readFileSync(COMBINED, "utf8")).combinations;
+
+/** How many combinations the trends page shows, before the link to all of them. */
+const TASTE = 5;
+
 /**
  * What the trends page draws: every technology on at least 1 in 100 sites of
- * either list, how many show it, and what the top sites use together.
+ * either list, how many show it, and the most used combinations.
  */
 function trends() {
+	const all = combined();
+	const combinations = all
+		.slice(0, TASTE)
+		.map(({ ids, count }) => ({ ids, count }));
+	return [
+		...counted(
+			new Set(combinations.flatMap(({ ids }) => ids)),
+			(tech) => tech.listed,
+		),
+		`export const combinations = ${JSON.stringify(combinations)};`,
+		`export const combined = ${all.length};`,
+	].join("\n");
+}
+
+/** What the combinations page draws: each, with the sites named for it. */
+function combinationsPage() {
+	const combinations = combined();
+	return [
+		...counted(new Set(combinations.flatMap(({ ids }) => ids))),
+		`export const combinations = ${JSON.stringify(combinations)};`,
+	].join("\n");
+}
+
+/** These technologies and any others asked for, with their counts and logos, and the visits. */
+function counted(
+	ids: Set<string>,
+	also: (tech: { listed: boolean }) => boolean = () => false,
+) {
 	const { sites, sample } = JSON.parse(readFileSync(COUNTS, "utf8"));
 	const { url } = JSON.parse(readFileSync(RANKING, "utf8"));
-	const { combinations } = JSON.parse(readFileSync(COMBINED, "utf8")) as {
-		combinations: { ids: string[]; count: number }[];
-	};
-	const together = new Set(combinations.flatMap(({ ids }) => ids));
 	const drawn = technologies
 		.map((tech) => ({
 			id: tech.id,
@@ -445,7 +480,7 @@ function trends() {
 			listed:
 				tech.top >= sites.opened / 100 || tech.small >= sample.opened / 100,
 		}))
-		.filter((tech) => tech.listed || together.has(tech.id));
+		.filter((tech) => ids.has(tech.id) || also(tech));
 	const { imports, logos } = logoModule(
 		drawn.map((tech) => tech.icon),
 		"url&no-inline",
@@ -455,9 +490,8 @@ function trends() {
 		...imports,
 		`export const logos = ${logos};`,
 		`export const technologies = ${JSON.stringify(drawn)};`,
-		`export const combinations = ${JSON.stringify(combinations)};`,
 		`export const crawl = ${JSON.stringify({ url, sites: visits(sites), sample: visits(sample) })};`,
-	].join("\n");
+	];
 }
 
 /** What one technology's page needs that the list doesn't have. */
@@ -501,11 +535,20 @@ const ALL = `${CATALOG}/all`;
 const DOCS = `${CATALOG}/docs`;
 const TECH_PAGES = `${CATALOG}/pages`;
 const TRENDS = `${CATALOG}/trends`;
+const COMBINATIONS = `${CATALOG}/combinations`;
 const NUMBERS = `${TECH_PAGES}/numbers/`;
 const LIST_LOGOS = `${TECH_PAGES}/logos`;
 const LOGOS = `${DOCS}/logos/`;
 const RECENT = "recent";
-const MODULES = [CATALOG, ALL, DOCS, TECH_PAGES, LIST_LOGOS, TRENDS];
+const MODULES = [
+	CATALOG,
+	ALL,
+	DOCS,
+	TECH_PAGES,
+	LIST_LOGOS,
+	TRENDS,
+	COMBINATIONS,
+];
 const FOLDERS = [LOGOS, NUMBERS];
 
 /** Code that loads one list's logos, by the category's place or by name. */
@@ -544,6 +587,7 @@ const catalog = (): Plugin => ({
 		if (id === `\0${DOCS}`) return docs();
 		if (id === `\0${TECH_PAGES}`) return techPages();
 		if (id === `\0${TRENDS}`) return trends();
+		if (id === `\0${COMBINATIONS}`) return combinationsPage();
 		if (id === `\0${LIST_LOGOS}`) {
 			// in one file for every page, as one for each logo would be hundreds
 			const drawn = new Set(
@@ -579,6 +623,9 @@ export default defineConfig({
 					new URL("./privacy/index.html", import.meta.url),
 				),
 				trends: fileURLToPath(new URL("./trends/index.html", import.meta.url)),
+				combinations: fileURLToPath(
+					new URL("./combinations/index.html", import.meta.url),
+				),
 				media: fileURLToPath(new URL("./media/index.html", import.meta.url)),
 				technologies: fileURLToPath(
 					new URL("./technologies/index.html", import.meta.url),

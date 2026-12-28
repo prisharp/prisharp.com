@@ -1,11 +1,6 @@
-import {
-	combinations,
-	crawl,
-	technologies,
-	type Trend,
-} from "virtual:catalog/trends";
+import { crawl, technologies, type Trend } from "virtual:catalog/trends";
 
-const byId = new Map(technologies.map((tech) => [tech.id, tech]));
+export const byId = new Map(technologies.map((tech) => [tech.id, tech]));
 
 /** Its shares of the sites that showed their page, from 0 to 1. */
 export const topShare = (tech: Trend) => tech.top / crawl.sites.opened;
@@ -35,22 +30,3 @@ export const CATEGORIES = [
 export const MOST = Math.max(
 	...ranked(FIRST).flatMap((tech) => [topShare(tech), smallShare(tech)]),
 );
-
-export type Together = { tools: Trend[]; count: number };
-
-/** What the top sites use together, all of it or only with one technology. */
-export const together = (id = ""): Together[] =>
-	combinations
-		.filter(({ ids }) => !id || ids.includes(id))
-		.map(({ ids, count }) => ({
-			// the one asked for first, so each line reads from it
-			tools: (id ? [id, ...ids.filter((other) => other !== id)] : ids).map(
-				(id) => byId.get(id) as Trend,
-			),
-			count,
-		}));
-
-/** The technologies in any combination, A to Z. */
-export const TOGETHER = [...new Set(combinations.flatMap(({ ids }) => ids))]
-	.map((id) => byId.get(id) as Trend)
-	.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));

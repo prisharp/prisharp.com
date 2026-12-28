@@ -123,8 +123,26 @@ declare module "virtual:catalog/trends" {
 		listed: boolean;
 	};
 	export const technologies: Trend[];
-	/** What the top sites use together, most sites first. */
+	/** The few combinations on the most top sites, and how many there are in all. */
 	export const combinations: { ids: string[]; count: number }[];
+	export const combined: number;
+	export const crawl: typeof import("virtual:catalog/pages").crawl;
+	export const logos: Record<string, string>;
+}
+
+/** What the combinations page draws. */
+declare module "virtual:catalog/combinations" {
+	export type Trend = import("virtual:catalog/trends").Trend;
+	export type Combined = {
+		ids: string[];
+		/** How many of the top sites show all of them, and the few that are named. */
+		count: number;
+		sites: import("./technologies/numbers").Example[];
+	};
+	/** Every technology in a combination. */
+	export const technologies: Trend[];
+	/** What the top sites use together, most sites first. */
+	export const combinations: Combined[];
 	export const crawl: typeof import("virtual:catalog/pages").crawl;
 	export const logos: Record<string, string>;
 }
