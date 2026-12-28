@@ -159,10 +159,13 @@ const OPTIONS: Option[] = [
 
 const PERMISSIONS = (FIREFOX ? firefoxPermissions : permissions).join(", ");
 
-// a row of the sheet: a radio or a gap, the key, then the value
+// a row of the sheet: a radio if it has one, the key, then the value
 const ROW = "d:f ai:c g:3 px:5 py:3 btw:1 bc:line fs:sm";
-// the key's column, wide enough for "Permissions"
+// the key's column, beside a radio
 const KEY = "w:20 fs:0 c:hint";
+// the same column in a row with no radio: its key starts where the radios do,
+// and its value where theirs do
+const WIDE_KEY = "w:28 fs:0 c:hint";
 
 // a square radio, as in the popup's settings: a white key, lit in the accent
 // with a white dot when picked
@@ -235,7 +238,7 @@ function GetDialog({
 							<span className="d:f ai:c g:2 c:label min-w:0">
 								<span
 									aria-hidden="true"
-									className={`d:ib w:2 h:2 br:9999 fs:0 ${option.dot}`}
+									className={`d:ib w:2 h:2 fs:0 ${option.dot}`}
 								/>
 								<span className="to:e ws:nw o:h">{option.text}</span>
 							</span>
@@ -243,8 +246,7 @@ function GetDialog({
 					))}
 				</RadioGroup>
 				<div className={ROW}>
-					<span aria-hidden="true" className="w:5 fs:0" />
-					<span className={KEY}>Permissions</span>
+					<span className={WIDE_KEY}>Permissions</span>
 					<span className="min-w:0 c:label">{PERMISSIONS}</span>
 				</div>
 			</div>

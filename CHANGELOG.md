@@ -42,6 +42,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A technology's page on prisharp.com names its 10 most visited sites, where it listed every one. The numbers and charts are the same, and those for a part of its sites, such as a domain ending, no longer open a list.
 - [prisharp.com/docs/technologies](https://prisharp.com/docs/technologies/) lists its 44 categories in 8 groups, such as Websites & stores and Marketing & analytics, with one group open at a time. On a phone, the docs' pages are in a menu that slides in from the right, where they were in a row under the header, and the technologies are in two columns.
 
+### Fixed
+
+- In the box that adds Prisharp to a browser, on [prisharp.com](https://prisharp.com), "Permissions" starts where the checkboxes above it start and no longer touches its list. The dots in the box are square.
+
 ## [1.6.0] - 2026-12-25
 
 Prisharp now detects 995 technologies, 39 more than 1.5.0, in a popup with a new design. It asks for access to every site when it is installed, for the count on its icon, so the browser may ask people who already have it to accept that before it runs again.
