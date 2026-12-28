@@ -1,6 +1,6 @@
 # Prisharp
 
-See what any site is built with, and the evidence for each. A Chromium extension drawn like one of Chrome's own panels: click the Prisharp mark in the toolbar for the list of technologies on the page, then open one to see what gave it away and to visit its site.
+See what any site is built with, and the evidence for each. A Chromium extension drawn like one of Chrome's own panels: click the Prisharp mark in the toolbar for the list of technologies on the page, then open one to see what gave it away and to read more about it.
 
 ## Install
 
@@ -20,7 +20,7 @@ As each page loads, the number of technologies on it shows in a circle in the up
 
 The popup is drawn in prisharp.com's style, the same in Chrome and Firefox: Outfit for its text, the site's Instrument Serif for the Prisharp logotype, Geist Mono for the code it quotes as evidence, the site's cool greys and its one cobalt accent, light and dark, on raised cards with square corners. Its colors live in [`stylecent.config.mjs`](stylecent.config.mjs), copied from [`apps/web/stylecent.config.mjs`](../web/stylecent.config.mjs) under the same names. The three fonts ship in [`fonts`](fonts) (SIL Open Font License, Latin only), and its icons are [Tabler Icons](https://tabler.io/icons) (MIT), the set prisharp.com uses, in [`src/popup/symbols.js`](src/popup/symbols.js). The home page draws the popup's evidence page with the same classes and icons ([`apps/web/src/components/panel.tsx`](../web/src/components/panel.tsx)).
 
-The popup opens on the site's address and how many technologies it is built with, then a card for each group: Code, Content, Hosting, Features, Analytics, Marketing and Protection. [`src/popup/groups.js`](src/popup/groups.js) says which categories each group holds, and a test fails when a category has none. A closed card shows its name, how many it holds and its first five logos; a click opens it in place, with its technologies two to a row, each one's logo and name. Every group starts open when they all fit in 600px, the tallest Chrome draws a popup, and closed when they don't. Opening a technology shows its name and a link to its site, with its version, category, brand and what it brings in as tags, and "What the server reports" beside one read from what the server says about itself, such as PHP in `x-powered-by`; then every match Prisharp found in the page on a card of its own, the matched text in the accent. Back or Escape returns to the list. Site checks open on a page of their own, from a row at the foot of the list with how many of the ten were found, beside the button for the settings.
+The popup opens on the site's address and how many technologies it is built with, then a card for each group: Code, Content, Hosting, Features, Analytics, Marketing and Protection. [`src/popup/groups.js`](src/popup/groups.js) says which categories each group holds, and a test fails when a category has none. A closed card shows its name, how many it holds and its first five logos; a click opens it in place, with its technologies two to a row, each one's logo and name. Every group starts open when they all fit in 600px, the tallest Chrome draws a popup, and closed when they don't. Opening a technology shows its name and a link to its page on prisharp.com, or to its official website when it has none ([`src/popup/link.js`](src/popup/link.js)), with its version, category, brand and what it brings in as tags, and "What the server reports" beside one read from what the server says about itself, such as PHP in `x-powered-by`; then every match Prisharp found in the page on a card of its own, the matched text in the accent. Back or Escape returns to the list. Site checks open on a page of their own, from a row at the foot of the list with how many of the ten were found, beside the button for the settings.
 
 "Site checks" show what a site has that isn't a technology, each with a ticked box when found and an empty one when not: Open Graph tags, an X card, an RSS or Atom feed, a web app manifest, a service worker, a sitemap, `robots.txt`, structured data, a favicon and an Apple touch icon. Opening one shows the tag, link or line it was found from, and a link to learn more; Back returns to its page. Most come from the page itself; `robots.txt` and `sitemap.xml` take one request each, to the site's own address, with the same short timeout as the rest. `offers` in [`src/page/collect.js`](src/page/collect.js) reads them and [`src/engine/offers.js`](src/engine/offers.js) works out what they mean. The count on the toolbar icon never reads them.
 
@@ -90,7 +90,7 @@ Then:
 
 ```bash
 pnpm install
-pnpm catalog    # write src/catalog/catalog.js, the one file the extension loads
+pnpm catalog    # write src/catalog/catalog.js, which the extension loads, and pages.js
 pnpm icons      # when svgl has a logo for it: add it to scripts/icons.mjs first
 pnpm readme     # count it in the repository's README
 pnpm test       # vp test run
@@ -116,9 +116,10 @@ src/
     technologies/<category>/<id>.js       one technology per file
     technologies/<category>/order.js      the order a category lists in
     catalog.js                            generated by pnpm catalog
+    pages.js                              generated by pnpm catalog: which have a page on prisharp.com
     icons.js                              generated by pnpm icons
 assets/         icons/ (the extension's and each technology's logo), fonts/
-scripts/        catalog, icons, compare-icons, readme, zip, firefox
+scripts/        catalog, pages, icons, compare-icons, readme, zip, firefox
 test/
   engine/       detection rules and catalog-wide checks
   catalog/      one test file per category

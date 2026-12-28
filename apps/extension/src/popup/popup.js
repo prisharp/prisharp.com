@@ -5,6 +5,7 @@ import { recall, remember } from "../background/looks.js";
 import { endingOf } from "../engine/ending.js";
 import { grouped } from "./groups.js";
 import { icons } from "../catalog/icons.js";
+import { linkOf } from "./link.js";
 import { markdown } from "./markdown.js";
 import { offered } from "../engine/offers.js";
 import { outline } from "../page/outline.js";
@@ -357,7 +358,7 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 
 // The page for one technology, or one site check: its name and
 // badge, its tags, every match, and a link to learn more.
-function view(tech, { back, badge, tags, heading }, row, from = home) {
+function view(tech, { back, badge, tags, heading, link }, row, from = home) {
 	$("back-label").textContent = back;
 	$("back").setAttribute("aria-label", `Back to ${back}`);
 	$("name").textContent = tech.name;
@@ -374,8 +375,8 @@ function view(tech, { back, badge, tags, heading }, row, from = home) {
 	);
 
 	const website = $("website");
-	website.href = tech.website;
-	website.textContent = `${hostOf(tech.website)} ↗`;
+	website.href = link;
+	website.textContent = `${hostOf(link)} ↗`;
 
 	const ending = endingOf(tech);
 	$("ending").hidden = !ending;
@@ -428,6 +429,7 @@ function open(tech, all, row) {
 			badge: icon(tech, "w:6 h:6"),
 			tags,
 			heading: "Found in the page",
+			link: linkOf(tech),
 		},
 		row,
 	);
@@ -441,6 +443,7 @@ function openOffer(item, row) {
 			badge: null,
 			tags: [tag(item.summary, ACCENT_CHIP)],
 			heading: "What was found",
+			link: item.website,
 		},
 		row,
 		offersPage,

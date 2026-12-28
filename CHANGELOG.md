@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- In the popup, a technology's details link to its page on prisharp.com when it has one, as 402 do. The others link to their official website, as before.
 - [prisharp.com](https://prisharp.com) shows newer technologies early in its heading and its row of logos, such as Lovable, v0, Bolt, TanStack Start and shadcn/ui, with well-known ones between them. Its Docs button now says Learn more, with L as its key. Its second step says that Prisharp counts what it finds on its icon and sends nothing, where it said that nothing is read until you ask.
 - [prisharp.com/trends](https://prisharp.com/trends/) shows how many of 5,274 popular sites and 628 smaller ones use each technology, side by side, and which technologies the popular ones use together, from the December 2026 visits.
 - [prisharp.com/technologies](https://prisharp.com/technologies/) has a page for each technology on at least 20 of the 5,274 top sites that showed their page: 402 pages, where it had 50. Sites that answered with an error or a block page are no longer counted. Turnstile was mostly on block pages, and goes from 537 sites to 98. The list can be searched by name and filtered by category, and the address keeps the search. FormatJS (78 sites) and i18next (24) are counted there for the first time.
