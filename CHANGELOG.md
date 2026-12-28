@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Backend: Appwrite
   - Bot protection: Blockify
   - CDN: NitroPack
+  - CMS: Sitecore, Liferay, Bitrix, Plone, Magnolia, Optimizely CMS, Sitefinity, Kentico, Terminalfour, Ibexa, CivicPlus, OpenCms
   - Component library: coss ui
   - Cookie consent: Borlabs Cookie
   - CSS framework: FlatifyCSS

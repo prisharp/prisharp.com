@@ -1164,6 +1164,155 @@ export const technologies = [
 			{ header: ["x-hs-content-id", /./] },
 		],
 	},
+	{
+		id: "sitecore",
+		name: "Sitecore",
+		website: "https://www.sitecore.com",
+		category: "CMS",
+		signals: [
+			// its media library, and the one its headless sites read
+			{ resource: /^https?:\/\/[^?#]*\/-\/(?:jss)?media\//i },
+			{ resource: /\/\/edge\.sitecorecloud\.io\/[^/?#]+\/media\// },
+			{ resource: /\/sitecore\/api\/layout\// },
+			// the layout a headless page made with Next.js is drawn from
+			{ js: "__NEXT_DATA__.props.pageProps.layoutData.sitecore" },
+		],
+	},
+	{
+		id: "liferay",
+		name: "Liferay",
+		website: "https://www.liferay.com",
+		category: "CMS",
+		signals: [
+			// sent empty when the site hides which edition it runs
+			{
+				header: [
+					"liferay-portal",
+					/^(?:Liferay [A-Za-z ]*(?:Platform|Portal)(?: (\d[\d.]*))?)?/,
+				],
+			},
+			{ js: "Liferay.ThemeDisplay" },
+		],
+	},
+	{
+		id: "bitrix",
+		name: "Bitrix",
+		website: "https://www.1c-bitrix.ru",
+		category: "CMS",
+		signals: [
+			{ header: ["x-powered-cms", /^Bitrix Site Manager/] },
+			{ header: ["p3p", /\/bitrix\/p3p\.xml/] },
+			// a site's own cache, and its template's copy of Bitrix's components.
+			// The Bitrix24 chat and forms, which any site can load, come from
+			// /bitrix/js/ instead
+			{ resource: /\/bitrix\/cache\/(?:css|js)\// },
+			{
+				resource: /\/(?:bitrix|local)\/templates\/[^/?#]+\/components\/bitrix\//,
+			},
+		],
+	},
+	{
+		id: "plone",
+		name: "Plone",
+		website: "https://plone.org",
+		category: "CMS",
+		signals: [
+			{ meta: ["generator", /^Plone(?: (\d[\d.]*))? - https?:\/\/plone\./] },
+			{ header: ["x-cache-rule", /^plone\./] },
+			{ resource: /\/\+\+plone\+\+/ },
+		],
+	},
+	{
+		id: "magnolia",
+		name: "Magnolia",
+		website: "https://www.magnolia-cms.com",
+		category: "CMS",
+		signals: [
+			{ header: ["x-magnolia-registration", /./] },
+			// the files of one of its modules. Other software has a /.resources/
+			// folder too, without webresources in it
+			{ resource: /\/\.resources\/[^/?#]+\/webresources\// },
+			// its resized images
+			{ resource: /\/\.imaging\/(?:default|flex|focalpoint|stk)\// },
+		],
+	},
+	{
+		id: "optimizely-cms",
+		name: "Optimizely CMS",
+		website: "https://www.optimizely.com/products/content-management/",
+		category: "CMS",
+		icon: "optimizely",
+		signals: [
+			// the folders for files shared by every page, and for one page's own,
+			// named for its id
+			{ resource: /^https?:\/\/[^/]+\/(?:[^?#]+\/)?globalassets\// },
+			{ resource: /\/contentassets\/[0-9a-f]{32}\// },
+			// its search, from when it was called Episerver
+			{ resource: /\/epi-util\/find\.js/ },
+		],
+	},
+	{
+		id: "sitefinity",
+		name: "Sitefinity",
+		website: "https://www.progress.com/sitefinity-cms",
+		category: "CMS",
+		signals: [
+			{ meta: ["generator", /^Sitefinity (\d[\d.]*)/] },
+			{
+				resource: /\/Frontend-Assembly\/(?:Telerik\.Sitefinity|SitefinityWebApp)/,
+			},
+		],
+	},
+	{
+		id: "kentico",
+		name: "Kentico",
+		website: "https://www.kentico.com",
+		category: "CMS",
+		signals: [
+			{ resource: /\/Kentico\.(?:Content\.Web\.Rcl|Resource|Activities)\// },
+			{ resource: /\/CMSPages\/GetResource\.ashx/ },
+			// its media library: a folder for each file, named for its id
+			{ resource: /\/getmedia\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\//i },
+		],
+	},
+	{
+		id: "terminalfour",
+		name: "Terminalfour",
+		website: "https://www.terminalfour.com",
+		category: "CMS",
+		signals: [
+			{ meta: ["generator", /^Terminalfour/i] },
+			// the host that resizes and serves a site's images
+			{ resource: /\/\/pxl\d*-[\w-]+\.terminalfour\.net\// },
+		],
+	},
+	{
+		id: "ibexa",
+		name: "Ibexa",
+		website: "https://www.ibexa.co",
+		category: "CMS",
+		signals: [
+			// its edition, such as Open Source or Experience, and major version
+			{ header: ["x-powered-by", /^Ibexa (?:[A-Za-z]+ )*v(\d+)/] },
+		],
+	},
+	{
+		id: "civicplus",
+		name: "CivicPlus",
+		website: "https://www.civicplus.com",
+		category: "CMS",
+		signals: [
+			// where it keeps a site's images, each by its number
+			{ resource: /\/ImageRepository\/Document\?documentID=\d+/i },
+		],
+	},
+	{
+		id: "opencms",
+		name: "OpenCms",
+		website: "https://www.opencms.org",
+		category: "CMS",
+		signals: [{ header: ["server", /^OpenCms\/(\d[\d.]*)/] }],
+	},
 	// E-commerce
 	{
 		id: "shopify",
