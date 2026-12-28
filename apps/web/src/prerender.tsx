@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { count } from "virtual:catalog";
 import { catalog } from "virtual:catalog/docs";
 import { crawl, pages } from "virtual:catalog/pages";
+import { page as combinations } from "./combinations/main";
 import { CATEGORIES } from "./docs/category";
 import { page as docs } from "./docs/main";
 import { page as home } from "./main";
@@ -22,6 +23,7 @@ const PAGES: Record<string, ReactNode> = {
 	"/docs/permissions/": docs,
 	"/privacy/": privacy,
 	"/trends/": trends,
+	"/combinations/": combinations,
 	"/media/": media,
 	[INDEX]: draw(await load()),
 	...Object.fromEntries(
@@ -78,7 +80,8 @@ export const llms = () =>
 		"- [Browsers](https://prisharp.com/docs/browsers/): where it runs and how to install it",
 		"- [Technologies](https://prisharp.com/docs/technologies/): everything it detects",
 		`- [Most used technologies](https://prisharp.com${INDEX}): how many sites use each`,
-		"- [Trends](https://prisharp.com/trends/): what popular sites and smaller ones use, and what they use together",
+		"- [Trends](https://prisharp.com/trends/): what popular sites and smaller ones use",
+		"- [Combinations](https://prisharp.com/combinations/): which technologies popular sites use together, and how many use each combination",
 		"- [Permissions](https://prisharp.com/docs/permissions/): what it asks the browser for, and why",
 		"- [Privacy](https://prisharp.com/privacy/): what it reads, and what leaves the browser",
 		"",

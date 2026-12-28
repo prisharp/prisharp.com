@@ -1,27 +1,32 @@
 import { type ReactNode, StrictMode, useState } from "react";
 import { Meter } from "@base-ui/react/meter";
 import { IconArrowRight } from "@tabler/icons-react";
-import { crawl, logos, type Trend } from "virtual:catalog/trends";
+import {
+	combinations,
+	combined,
+	crawl,
+	logos,
+	type Trend,
+} from "virtual:catalog/trends";
 import { Band } from "@/components/band";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { Logo, LogosContext } from "@/components/logo";
-import Button from "@/components/ui/button";
+import { LogosContext } from "@/components/logo";
 import Select from "@/components/ui/select";
 import { LINK, Text } from "@/docs/layout";
+import { Combination, More, Name, Title } from "@/combinations/row";
 import { mount } from "@/mount";
 import { DarkContext, useDark } from "@/theme";
 import { day, share } from "@/technologies/head";
-import { number, percent, sitesOf } from "@/technologies/words";
+import { number, sitesOf } from "@/technologies/words";
 import {
+	byId,
 	CATEGORIES,
 	FIRST,
 	MOST,
 	ORDERS,
 	ranked,
 	smallShare,
-	TOGETHER,
-	together,
 	topShare,
 } from "./trends";
 import "../styles.css";
@@ -34,59 +39,6 @@ const MONTH = day(crawl.sites.to).replace(/^\d+ /, "");
 
 /** A choice kept under the name it shows. */
 const same = (name: string) => ({ value: name, label: name });
-
-function Title({ children }: { children: ReactNode }) {
-	return <h2 className="m:0 ff:sans fw:400 fs:3xl lh:2">{children}</h2>;
-}
-
-/** A technology's logo, or its first letter when it has none. */
-function Mark({ tech }: { tech: Trend }) {
-	if (tech.icon in logos)
-		return <Logo name={tech.icon} lazy className="d:b fs:0 w:5 h:5" />;
-	return (
-		<span
-			aria-hidden="true"
-			className="d:f ai:c jc:c fs:0 w:5 h:5 bg:well c:hint fs:sm"
-		>
-			{tech.name[0]}
-		</span>
-	);
-}
-
-/** Its name, as a link when it has a page of its own. */
-function Name({ tech }: { tech: Trend }) {
-	const name = (
-		<>
-			<Mark tech={tech} />
-			<span className="min-w:0 ow:bw">{tech.name}</span>
-		</>
-	);
-	const look = "d:if ai:c g:2 min-w:0 fs:sm c:label";
-	if (!tech.path) return <span className={look}>{name}</span>;
-	return (
-		<a
-			href={tech.path}
-			className={`${look} td:none h:c:accent fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus`}
-		>
-			{name}
-		</a>
-	);
-}
-
-/** The rest of a list, a press away. */
-function More({ count, onClick }: { count: number; onClick: () => void }) {
-	return (
-		<Button
-			variant="secondary"
-			size="sm"
-			shape="none"
-			className="as:fs"
-			onClick={onClick}
-		>
-			Show all {count}
-		</Button>
-	);
-}
 
 /** The colors of the two lists: the accent, and the quiet grey beside it. */
 const POPULAR = "bg:accent";
@@ -187,56 +139,27 @@ function Used() {
 	);
 }
 
-/** What the popular sites use together, two or three at a time. */
+/** The combinations on the most popular sites, and the way to all of them. */
 function Together() {
-	const [id, setId] = useState("");
-	const [all, setAll] = useState(false);
-	const list = together(id);
-	const shown = all ? list : list.slice(0, SOME);
 	return (
 		<section className="d:f fd:c g:5">
 			<Title>Here&rsquo;s what popular sites use together</Title>
-			<Select
-				label="Used with"
-				options={[
-					{ value: "", label: "Any technology" },
-					...TOGETHER.map(({ id, name }) => ({ value: id, label: name })),
-				]}
-				value={id}
-				onChange={setId}
-			/>
 			<ul className="m:0 p:0 sst:none btw:1 btc:line">
-				{shown.map(({ tools, count }) => (
-					<li
-						key={tools.map((tech) => tech.id).join()}
-						className="d:f ai:c jc:sb g:4 py:3 bbw:1 bbc:line"
-					>
-						<span className="d:f fw:w ai:c g:2 min-w:0">
-							{tools.map((tech, index) => (
-								<span key={tech.id} className="d:if ai:c g:2 min-w:0">
-									{index > 0 && <span className="c:hint">+</span>}
-									<Name tech={tech} />
-								</span>
-							))}
-						</span>
-						<span className="fs:0 ta:r fs:sm">
-							{sitesOf(count)}
-							<span className="d:b fs:xs c:hint">
-								{percent(count, tools[0].top)} of {tools[0].name}
-							</span>
-						</span>
-					</li>
+				{combinations.map(({ ids, count }) => (
+					<Combination
+						key={ids.join()}
+						tools={ids.map((id) => byId.get(id) as Trend)}
+						count={count}
+					/>
 				))}
 			</ul>
-			{list.length > shown.length && (
-				<More count={list.length} onClick={() => setAll(true)} />
-			)}
-			<Text>
-				These are what a site is built on, such as Next.js or WordPress, and
-				what goes with it. Each is on at least 20 sites, and shows up together
-				at least twice as often as by chance. What always comes along, such as
-				React with Next.js, is left out.
-			</Text>
+			<a
+				href="/combinations/"
+				className="as:fs d:if ai:c g:1 fs:sm c:hint td:none h:c:accent fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+			>
+				All {combined} combinations
+				<IconArrowRight aria-hidden="true" className="w:4 h:4" />
+			</a>
 		</section>
 	);
 }

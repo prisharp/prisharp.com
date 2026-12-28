@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { combinations } from "../scripts/combinations.mjs";
+import { combinations, namedFor } from "../scripts/combinations.mjs";
 
 const catalog = [
 	{ id: "react", category: "UI framework" },
@@ -64,4 +64,21 @@ test("two that meet no more often than by chance are left out", () => {
 test("a combination needs something the site is built on, and enough sites", () => {
 	assert.deepEqual(found(sites([5, "icons", "tailwind"])), []);
 	assert.deepEqual(found(sites([1, "react", "tailwind"])), []);
+});
+
+test("a combination names only sites that are named already, and at most half", () => {
+	const site = (host, ...on) => ({ host, rank: 1, on: new Set(on) });
+	const list = [
+		site("private.com", "react", "tailwind"),
+		site(null, "react", "tailwind"),
+		site("a.com", "react", "tailwind"),
+		site("react-only.com", "react"),
+		site("b.com", "react", "tailwind"),
+		site("c.com", "react", "tailwind"),
+	];
+	const named = new Set(["a.com", "b.com", "c.com", "react-only.com"]);
+	assert.deepEqual(namedFor(["react", "tailwind"], list, named), [
+		["a.com", 1],
+		["b.com", 1],
+	]);
 });

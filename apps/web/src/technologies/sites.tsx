@@ -22,6 +22,7 @@ export const tenOf = (named: number, count: number) =>
 export function SiteDrawer({
 	list,
 	visited,
+	note = `The most visited ones. Found on their home pages on ${visited}.`,
 	container,
 	open,
 	onOpenChange,
@@ -29,6 +30,8 @@ export function SiteDrawer({
 	list: List | null;
 	/** The day the sites were visited. */
 	visited: string;
+	/** What the sites are, under the title. */
+	note?: string;
 	container: HTMLElement;
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
@@ -49,7 +52,7 @@ export function SiteDrawer({
 					? `${list.name}: ${number(list.sites.length)} of ${sitesOf(list.count)}`
 					: ""
 			}
-			description={`The most visited ones. Found on their home pages on ${visited}.`}
+			description={note}
 		>
 			{list && (
 				<div className="d:f fd:c g:4">
