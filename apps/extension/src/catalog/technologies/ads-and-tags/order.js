@@ -166,4 +166,5 @@ export default [
 	"vibe",
 	"primis",
 	"openx",
+	"refersion",
 ];

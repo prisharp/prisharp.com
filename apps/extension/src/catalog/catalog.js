@@ -780,6 +780,14 @@ export const technologies = [
 			{ js: "Tilda.sendEventToStatistics" },
 		],
 	},
+	{
+		id: "pagefly",
+		name: "PageFly",
+		website: "https://pagefly.io",
+		category: "Website builder",
+		// pages built in its Shopify app, from the settings they keep
+		signals: [{ js: "PAGEFLY" }],
+	},
 	// CMS
 	{
 		id: "wordpress",
@@ -1329,6 +1337,61 @@ export const technologies = [
 		category: "E-commerce",
 		// the shop's returns portal, which Loop hosts on its own domain
 		signals: [{ dom: "a[href*='.loopreturns.com/']" }],
+	},
+	{
+		id: "stoq",
+		name: "STOQ",
+		website: "https://www.stoqapp.com",
+		category: "E-commerce",
+		// back in stock alerts and preorders, once called Restock Rocket, as its
+		// settings still are
+		signals: [{ js: "_RestockRocketConfig" }],
+	},
+	{
+		id: "kbite",
+		name: "Kbite",
+		website: "https://apps.shopify.com/cartbite",
+		category: "E-commerce",
+		// back in stock alerts, once called Cartbite, as its settings still are
+		signals: [{ js: "cartbiteMainJsUrl" }],
+	},
+	{
+		id: "instocknotify",
+		name: "InStockNotify",
+		website: "https://www.instocknotify.com",
+		category: "E-commerce",
+		// back in stock emails for BigCommerce, from a script named after the shop
+		signals: [
+			{ resource: /\/\/instocknotify-[\w-]+(?:\.\w+)?\.azurefd\.net\// },
+			{ js: "InStockNotifyApp" },
+		],
+	},
+	{
+		id: "redo",
+		name: "Redo",
+		website: "https://redo.com",
+		category: "E-commerce",
+		// returns and package protection, from the hosts its Shopify app loads
+		signals: [{ resource: /\/\/shopify-(?:extension|cdn)\.getredo\.com\// }],
+	},
+	{
+		id: "smile",
+		name: "Smile.io",
+		website: "https://smile.io",
+		category: "E-commerce",
+		// a shop's loyalty program
+		signals: [{ resource: /\/\/js\.smile\.io\// }],
+	},
+	{
+		id: "whatmore",
+		name: "Whatmore",
+		website: "https://www.whatmore.ai",
+		category: "E-commerce",
+		// shoppable videos, from the events its Shopify app sends
+		signals: [
+			{ resource: /\/\/(?:data|consumer)\.whatmore\.ai\// },
+			{ js: "whatmorePdpCarouselEvents" },
+		],
 	},
 	// WordPress plugin
 	{
@@ -4232,6 +4295,20 @@ export const technologies = [
 			{
 				css: /\.t-(resize|text-swap|dropdown|modal|toast)\b[^{}]{0,80}\{[^{}]{0,300}var\(--\1-(?:dur|ease|open|open-dur|close-dur|blur)\b/,
 				weight: 50,
+			},
+		],
+	},
+	{
+		id: "instafeed",
+		name: "Instafeed",
+		website: "https://apps.shopify.com/instafeed",
+		category: "UI widget",
+		// the Instagram feed Mintt Studio makes for Shopify, which serves its
+		// TikTok feed from the same hosts
+		signals: [
+			{
+				resource:
+					/\/\/(?:cdn|storage)\.nfcube\.com\/instafeed-|\/\/instafeed\.nfcube\.com\//,
 			},
 		],
 	},
@@ -9885,6 +9962,14 @@ export const technologies = [
 		// the ids it shares through Google Ad Manager when a site turns that on
 		signals: [{ resource: /\/\/oa\.openxcdn\.net\/esp\.js/ }],
 	},
+	{
+		id: "refersion",
+		name: "Refersion",
+		website: "https://www.refersion.com",
+		category: "Ads & tags",
+		// its affiliate tracker
+		signals: [{ resource: /\/\/(?:cdn|tracking)\.refersion\.com\// }],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -10712,6 +10797,21 @@ export const technologies = [
 		category: "Bot protection",
 		// its script that spots fake ad clicks
 		signals: [{ resource: /\/\/www\.clickcease\.com\/monitor\/stat\.js/ }],
+	},
+	{
+		id: "blockify",
+		name: "Blockify",
+		website: "https://blockifyapp.com",
+		category: "Bot protection",
+		// blocks countries, addresses and bots on a store: the script tag it adds,
+		// and the hosts it reads a visitor from
+		signals: [
+			{ dom: "#blockifyScriptTag" },
+			{
+				resource:
+					/\/\/media\.synctrack\.io\/megamind-fraud\/blockify|\/\/(?:fraud|fingerprint)\.blockifyapp\.com\//,
+			},
+		],
 	},
 	// Cookie consent
 	{
@@ -11679,6 +11779,46 @@ export const technologies = [
 		// its pop-up script
 		signals: [{ resource: /\/\/a\.omappapi\.com\/app\/js\/api\.min\.js/ }],
 	},
+	{
+		id: "shopify-forms",
+		name: "Shopify Forms",
+		website: "https://www.shopify.com/forms",
+		category: "Forms & scheduling",
+		icon: "shopify",
+		// Shopify's own app for forms and popups
+		signals: [{ js: "ShopifyForms" }],
+	},
+	{
+		id: "hulk-form-builder",
+		name: "Hulk Form Builder",
+		website: "https://www.hulkapps.com/products/shopify-form-builder-app",
+		category: "Forms & scheduling",
+		// its Shopify app, or the script it loaded before that
+		signals: [
+			{ resource: /\/\/formbuilder\.hulkapps\.com\// },
+			{ js: "hulkFormBuilder" },
+		],
+	},
+	{
+		id: "powerful-form-builder",
+		name: "Powerful Contact Form Builder",
+		website: "https://powerfulform.com",
+		category: "Forms & scheduling",
+		// its Shopify app, by Globo
+		signals: [{ js: "globoFormbuilder" }],
+	},
+	{
+		id: "getsitecontrol",
+		name: "Getsitecontrol",
+		website: "https://getsitecontrol.com",
+		category: "Forms & scheduling",
+		// popups and forms, from its own hosts, or the countdown timer of its
+		// Shopify app
+		signals: [
+			{ resource: /\/\/(?:l|s2|st|widgets)\.getsitecontrol\.com\// },
+			{ js: "GSC_COUNTDOWN_WIDGETS" },
+		],
+	},
 	// Hiring
 	{
 		id: "greenhouse",
@@ -11854,6 +11994,17 @@ export const technologies = [
 		category: "Reviews",
 		// its galleries of shoppers' photos, from the script that draws them
 		signals: [{ resource: /\/\/foursixty\.com\/media\/scripts\/fs\.embed\./ }],
+	},
+	{
+		id: "reviews-io",
+		name: "REVIEWS.io",
+		website: "https://www.reviews.io",
+		category: "Reviews",
+		// its widgets and reviews, or the settings of its Shopify app
+		signals: [
+			{ resource: /\/\/(?:widget|assets|api)\.reviews\.(?:io|co\.uk)\// },
+			{ js: "reviewsIoStore" },
+		],
 	},
 	// Email & push
 	{

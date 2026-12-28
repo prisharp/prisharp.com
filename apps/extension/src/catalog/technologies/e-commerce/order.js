@@ -16,4 +16,10 @@ export default [
 	"global-e",
 	"yotpo-loyalty",
 	"loop-returns",
+	"stoq",
+	"kbite",
+	"instocknotify",
+	"redo",
+	"smile",
+	"whatmore",
 ];

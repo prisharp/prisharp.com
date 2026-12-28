@@ -551,3 +551,39 @@ test("transitions.dev, from a recipe's markup or its class and styles", () => {
 		assert.equal(found.includes("transitions.dev"), expected);
 	}
 });
+
+test("Instafeed, from its script and its styles", () => {
+	finds([
+		{
+			name: "Instafeed",
+			page: {
+				resources: [
+					"https://cdn.nfcube.com/instafeed-8b0381da7751230dd4d61b6d9abc5c07.js?shop=example.myshopify.com",
+				],
+			},
+		},
+		{
+			name: "Instafeed",
+			page: {
+				resources: ["https://instafeed.nfcube.com/cdn/instafeed-17.9.0.css"],
+			},
+		},
+	]);
+});
+
+test("the TikTok feed from the same hosts, and the Instafeed.js library, are not Instafeed", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://cdn.nfcube.com/tiktok-7fb1bb244a00161746417be05eaa7bd8.js",
+					"https://tiktok.nfcube.com/cdn/tiktok-3.2.1.css",
+					"https://shop.example/js/instafeed.min.js",
+				],
+				js: {},
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["Instafeed"]) assert.ok(!found.includes(name), name);
+});

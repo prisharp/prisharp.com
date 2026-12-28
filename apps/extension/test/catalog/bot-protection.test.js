@@ -72,3 +72,32 @@ test("ClickCease is not found from its own site, or another file on its hosts", 
 	);
 	assert.ok(!found.includes("ClickCease"), found.join(", "));
 });
+
+test("Blockify, from its script tag and its fingerprint", () => {
+	finds([
+		{ name: "Blockify", page: { dom: { "#blockifyScriptTag|": true } } },
+		{
+			name: "Blockify",
+			page: {
+				resources: [
+					"https://media.synctrack.io/megamind-fraud/blockify-fp/v3.8.6/sdk.js?key=fp_pk_1",
+				],
+			},
+		},
+	]);
+});
+
+test("another Shopify app whose folder is called main is not Blockify", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://cdn.shopify.com/extensions/01a28388-b515-7d06-a7f1-cb2d507c2942/main-12/assets/app-embed.js",
+				],
+				js: {},
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["Blockify"]) assert.ok(!found.includes(name), name);
+});

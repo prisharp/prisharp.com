@@ -21,3 +21,22 @@ test("Tilda from the crawl of the top 10,000 sites, from what one of them left",
 		},
 	]);
 });
+
+test("PageFly, from the global its Shopify app sets", () => {
+	finds([{ name: "PageFly", page: { js: { PAGEFLY: true } } }]);
+});
+
+test("PageFly's logo on another site is not PageFly", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://cdn.prod.website-files.com/5ffa9cb4/6846be94_pagefly-logo.svg",
+				],
+				js: {},
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["PageFly"]) assert.ok(!found.includes(name), name);
+});
