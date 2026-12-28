@@ -73,4 +73,5 @@ export default [
 	"wpforms",
 	"wordfence",
 	"asset-cleanup",
+	"learndash",
 ];

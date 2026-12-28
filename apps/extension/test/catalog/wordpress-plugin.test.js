@@ -917,3 +917,25 @@ test("a LiteSpeed server's own header is not LiteSpeed Cache", () => {
 	);
 	assert.ok(!found.includes("LiteSpeed Cache"), found.join(", "));
 });
+
+test("LearnDash, from its own files and not those of an add-on for it", () => {
+	const claims = (address) =>
+		names(
+			detect(
+				page({ resources: [`https://example.com${address}`] }),
+				technologies,
+			),
+		);
+	assert.deepEqual(
+		claims(
+			"/wp-content/plugins/sfwd-lms/themes/ld30/assets/css/learndash.min.css",
+		).sort(),
+		["LearnDash", "WordPress"],
+	);
+	assert.deepEqual(
+		claims(
+			"/wp-content/plugins/uncanny-learndash-toolkit/src/assets/frontend/dist/bundle.min.css",
+		),
+		["WordPress"],
+	);
+});

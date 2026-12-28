@@ -1313,6 +1313,42 @@ export const technologies = [
 		category: "CMS",
 		signals: [{ header: ["server", /^OpenCms\/(\d[\d.]*)/] }],
 	},
+	{
+		id: "blogger",
+		name: "Blogger",
+		website: "https://www.blogger.com",
+		category: "CMS",
+		brand: "google",
+		signals: [
+			{ meta: ["generator", /^blogger$/i] },
+			// the styles and scripts of a blog's own widgets. Images from Blogger's
+			// store, which any site can show, come from other hosts
+			{ resource: /\/\/www\.blogger\.com\/static\/v1\/widgets\// },
+			// the namespace its templates are written in
+			{ dom: "html[xmlns\\:expr$='://www.google.com/2005/gml/expr']" },
+		],
+	},
+	{
+		id: "vbulletin",
+		name: "vBulletin",
+		website: "https://www.vbulletin.com",
+		category: "CMS",
+		signals: [
+			{ meta: ["generator", /^vBulletin (\d[\d.]*)/] },
+			{ resource: /\/clientscript\/vbulletin_(?:global|important)\.(?:js|css)/ },
+		],
+	},
+	{
+		id: "xenforo",
+		name: "XenForo",
+		website: "https://xenforo.com",
+		category: "CMS",
+		// the id of every page's root element, XenForo in its first version
+		signals: [
+			{ dom: "html#XF[data-app]", attr: "data-xf" },
+			{ dom: "html#XenForo" },
+		],
+	},
 	// E-commerce
 	{
 		id: "shopify",
@@ -2358,6 +2394,14 @@ export const technologies = [
 			// the folder it keeps its files in
 			{ resource: /\/wp-content\/cache\/asset-cleanup\/(?![^?]*font-?awesome)/ },
 		],
+	},
+	{
+		id: "learndash",
+		name: "LearnDash",
+		website: "https://www.learndash.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/sfwd-lms\// }],
 	},
 	// AI builder
 	{
