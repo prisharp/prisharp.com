@@ -12,15 +12,6 @@ Prisharp detects 1097 technologies in 44 categories. See them all on [prisharp.c
 
 <!-- technologies:end -->
 
-## Load the dev version
-
-The dev version is the extension as it is on `main`, ahead of the store and not yet released. It may have bugs, so use the store version for everyday browsing.
-
-1. On [prisharp.com](https://prisharp.com), open the menu beside "Add to Chrome" and choose "Download the dev version (.zip)", or press Shift+A.
-2. Unzip it.
-3. Open `chrome://extensions` and turn on Developer mode.
-4. Click "Load unpacked" and choose the folder.
-
 ## Develop
 
 A [Vite+](https://viteplus.dev) monorepo:
