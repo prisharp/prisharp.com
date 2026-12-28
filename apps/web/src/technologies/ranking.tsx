@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { IconChevronDown, IconSearch, IconX } from "@tabler/icons-react";
+import { IconSearch, IconX } from "@tabler/icons-react";
 import { crawl, pages, type Listed } from "virtual:catalog/pages";
 import Button from "@/components/ui/button";
 import Field from "@/components/ui/field";
+import Select from "@/components/ui/select";
 import { LINK } from "@/docs/layout";
 import { slug } from "@/slug";
 import { Mark } from "./board";
@@ -81,26 +82,18 @@ export function Ranking() {
 					value={query}
 					onChange={(event) => set({ query: event.currentTarget.value })}
 				/>
-				<span className="p:r d:f ai:c w:100% @sm:w:72">
-					<select
-						aria-label="Category"
-						value={category}
-						onChange={(event) => set({ category: event.target.value })}
-						data-select
-						className="w:100% h:9 pl:3 pr:9 m:0 bg:field bs-o:key c:label ff:mono fs:md @sm:fs:sm bw:1 bc:rim c:p fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
-					>
-						<option value="">All categories</option>
-						{CATEGORIES.map(({ name, count }) => (
-							<option key={name} value={name}>
-								{name} ({count})
-							</option>
-						))}
-					</select>
-					<IconChevronDown
-						aria-hidden="true"
-						className="p:a r:3 w:4 h:4 c:hint pe:none"
-					/>
-				</span>
+				<Select
+					label="Category"
+					options={[
+						{ value: "", label: "All categories" },
+						...CATEGORIES.map(({ name, count }) => ({
+							value: name,
+							label: `${name} (${count})`,
+						})),
+					]}
+					value={category}
+					onChange={(category) => set({ category })}
+				/>
 				<p role="status" className="m:0 fs:sm c:hint @sm:ml:auto">
 					{list.length === 1 ? "1 technology" : `${list.length} technologies`}
 				</p>

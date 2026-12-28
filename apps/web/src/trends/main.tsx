@@ -1,11 +1,12 @@
 import { type ReactNode, StrictMode, useState } from "react";
-import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
+import { IconArrowRight } from "@tabler/icons-react";
 import { crawl, logos, type Trend } from "virtual:catalog/trends";
 import { Band } from "@/components/band";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Logo, LogosContext } from "@/components/logo";
 import Button from "@/components/ui/button";
+import Select from "@/components/ui/select";
 import { LINK, Text } from "@/docs/layout";
 import { mount } from "@/mount";
 import { DarkContext, useDark } from "@/theme";
@@ -30,39 +31,11 @@ const SOME = 20;
 /** The month of the visits, as "December 2026". */
 const MONTH = day(crawl.sites.to).replace(/^\d+ /, "");
 
+/** A choice kept under the name it shows. */
+const same = (name: string) => ({ value: name, label: name });
+
 function Title({ children }: { children: ReactNode }) {
 	return <h2 className="m:0 ff:sans fw:400 fs:3xl lh:2">{children}</h2>;
-}
-
-/** A menu to pick one from, drawn as the site's other fields. */
-function Select({
-	label,
-	value,
-	onChange,
-	children,
-}: {
-	label: string;
-	value: string;
-	onChange: (value: string) => void;
-	children: ReactNode;
-}) {
-	return (
-		<span className="p:r d:f ai:c w:100% @sm:w:72">
-			<select
-				aria-label={label}
-				value={value}
-				onChange={(event) => onChange(event.target.value)}
-				data-select
-				className="w:100% h:9 pl:3 pr:9 m:0 bg:field bs-o:key c:label ff:mono fs:md @sm:fs:sm bw:1 bc:rim c:p fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
-			>
-				{children}
-			</select>
-			<IconChevronDown
-				aria-hidden="true"
-				className="p:a r:3 w:4 h:4 c:hint pe:none"
-			/>
-		</span>
-	);
 }
 
 /** A technology's logo, or its first letter when it has none. */
@@ -153,17 +126,21 @@ function Used() {
 		<section className="d:f fd:c g:5">
 			<Title>Here&rsquo;s what popular sites and smaller ones use</Title>
 			<div className="d:f fd:c g:3 @sm:fd:r">
-				<Select label="Order" value={order} onChange={setOrder}>
-					{Object.keys(ORDERS).map((name) => (
-						<option key={name}>{name}</option>
-					))}
-				</Select>
-				<Select label="Category" value={category} onChange={setCategory}>
-					<option value="">All categories</option>
-					{CATEGORIES.map((name) => (
-						<option key={name}>{name}</option>
-					))}
-				</Select>
+				<Select
+					label="Order"
+					options={Object.keys(ORDERS).map(same)}
+					value={order}
+					onChange={setOrder}
+				/>
+				<Select
+					label="Category"
+					options={[
+						{ value: "", label: "All categories" },
+						...CATEGORIES.map(same),
+					]}
+					value={category}
+					onChange={setCategory}
+				/>
 			</div>
 			<table className="w:100% bc:c">
 				<thead>
@@ -216,14 +193,15 @@ function Together() {
 	return (
 		<section className="d:f fd:c g:5">
 			<Title>Here&rsquo;s what popular sites use together</Title>
-			<Select label="Used with" value={id} onChange={setId}>
-				<option value="">Any technology</option>
-				{TOGETHER.map((tech) => (
-					<option key={tech.id} value={tech.id}>
-						{tech.name}
-					</option>
-				))}
-			</Select>
+			<Select
+				label="Used with"
+				options={[
+					{ value: "", label: "Any technology" },
+					...TOGETHER.map(({ id, name }) => ({ value: id, label: name })),
+				]}
+				value={id}
+				onChange={setId}
+			/>
 			<ul className="m:0 p:0 sst:none btw:1 btc:line">
 				{shown.map(({ tools, count }) => (
 					<li
