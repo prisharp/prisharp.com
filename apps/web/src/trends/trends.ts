@@ -7,7 +7,7 @@ import {
 
 const byId = new Map(technologies.map((tech) => [tech.id, tech]));
 
-/** Its shares of the sites that opened, from 0 to 1. */
+/** Its shares of the sites that showed their page, from 0 to 1. */
 export const topShare = (tech: Trend) => tech.top / crawl.sites.opened;
 export const smallShare = (tech: Trend) => tech.small / crawl.sample.opened;
 

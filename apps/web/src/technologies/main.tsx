@@ -41,9 +41,10 @@ function Source() {
 			</a>
 			, a public ranking, on {VISITED}, and of {number(crawl.sample.sites)}{" "}
 			smaller sites drawn at random from lower in it, on {day(crawl.sample.to)}.
-			The shares are of the sites that opened, and addresses that lead to the
-			same site count once. Only the home page was read, so a technology used on
-			a site's other pages is not counted.
+			The shares are of the sites that showed their page, not an error or a
+			block page, and addresses that lead to the same site count once. Only the
+			home page was read, so a technology used on a site's other pages is not
+			counted.
 		</Text>
 	);
 }
@@ -56,9 +57,9 @@ function Index() {
 					The most used technologies on the web
 				</h1>
 				<p className="m:0 max-w:160 fs:md c:hint lh:5">
-					The {pages.length} that show on at least 20 of{" "}
-					{number(crawl.sites.opened)} top sites, with the share of them that
-					use each.
+					{pages.length} of the most used, counted on{" "}
+					{number(crawl.sites.opened)} popular sites, with the share of them
+					that use each.
 				</p>
 			</header>
 			<Ranking />

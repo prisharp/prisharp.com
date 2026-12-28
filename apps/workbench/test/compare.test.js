@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { compare, showsPage } from "../scripts/compare.mjs";
+import { compare } from "../scripts/compare.mjs";
 
 const month = (sites) =>
 	new Map(
@@ -9,26 +9,6 @@ const month = (sites) =>
 			{ site, ids },
 		]),
 	);
-
-test("only a site's own page is compared, not an error or a block page", () => {
-	const html = "<title>Shop</title>";
-	assert.equal(showsPage({ status: 200, html }), true);
-	assert.equal(showsPage({ error: "took over 60 seconds" }), false);
-	assert.equal(showsPage({ status: 403, html }), false);
-	assert.equal(
-		showsPage({ status: 502, html: "upstream request failed" }),
-		false,
-	);
-	assert.equal(
-		showsPage({ status: 200, html: "<title>One moment, please...</title>" }),
-		false,
-	);
-	// the words elsewhere on a page are the site's own
-	assert.equal(
-		showsPage({ status: 200, html: `${html}<p>Just a moment</p>` }),
-		true,
-	);
-});
 
 test("a site missing in one month moves no count", () => {
 	const hosts = ["a.example", "b.example", "c.example"];

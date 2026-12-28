@@ -24,7 +24,7 @@ export type Site = {
 export type Point = [rank: number, on: number, of: number];
 
 export type Numbers = {
-	/** The sites that opened. */
+	/** The sites that showed their page. */
 	total: number;
 	/** The sites that show it, and how many of the 100 best placed do. */
 	count: number;

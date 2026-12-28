@@ -65,7 +65,7 @@ declare module "virtual:catalog/pages" {
 		category: string;
 		/** Its address: /technologies/next-js/. */
 		path: string;
-		/** How many of the top sites that opened show it. */
+		/** How many of the top sites that showed their page have it. */
 		top: number;
 	};
 	/** What only its own page says. */
@@ -75,12 +75,12 @@ declare module "virtual:catalog/pages" {
 	> & {
 		/** What it is, in a sentence or two. */
 		about: string;
-		/** How many of the smaller sites that opened show it. */
+		/** How many of the smaller sites that showed their page have it. */
 		small: number;
 	};
 	export type TechPage = Listed & Detail;
 	type List = {
-		/** How many sites were visited, and how many opened. */
+		/** How many sites were visited, and how many showed their page. */
 		sites: number;
 		opened: number;
 		/** The first and last day of the visits, as 2026-12-13. */
@@ -112,7 +112,7 @@ declare module "virtual:catalog/trends" {
 		category: string;
 		/** The address of its own page, if it has one. */
 		path?: string;
-		/** How many of the top sites that opened show it, and of the smaller. */
+		/** How many of the top sites that showed their page have it, and of the smaller. */
 		top: number;
 		small: number;
 		/** Whether it's on enough sites for the list, not only in a combination. */

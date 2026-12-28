@@ -74,9 +74,10 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { collect } from "extension/collect";
 import { detect, probes } from "extension/detect";
 import { categories, technologies } from "extension/technologies";
+import { passing, showsPage } from "./answer.mjs";
 import { claims, rank, unclaimed, verdict } from "./candidates.mjs";
 import { writeCombinations } from "./combinations.mjs";
-import { compare, showsPage } from "./compare.mjs";
+import { compare } from "./compare.mjs";
 import {
 	asMonth,
 	finished,
@@ -298,6 +299,8 @@ async function visit(context, host, builtins) {
 		waitUntil: "load",
 		timeout: 30_000,
 	});
+	const status = response?.status() ?? 0;
+	if (passing(status)) throw new Error(`answered ${status}`);
 	// analytics and chat widgets come a few seconds after the page loads
 	await page.waitForTimeout(3000);
 	const snapshot = await page.evaluate(collect, probes(technologies));
@@ -306,7 +309,7 @@ async function visit(context, host, builtins) {
 	return {
 		host,
 		url: page.url(),
-		status: response?.status() ?? 0,
+		status,
 		date: new Date().toISOString().slice(0, 10),
 		// the page's own response, which a HEAD request may not get all of; the
 		// collector's, as the extension reads them, come first
@@ -649,7 +652,7 @@ async function reportShare(hosts, month, id, comparing) {
 	const read = [];
 	for (const host of hosts) {
 		const record = load(host, month);
-		if (record.error) continue;
+		if (!showsPage(record)) continue;
 		const dom = await selectors(offline, record.html ?? "", wanted);
 		const found = detect(
 			rebuild(record, wanted, dom),
@@ -664,14 +667,13 @@ async function reportShare(hosts, month, id, comparing) {
 			date: record.date.slice(0, 10),
 			ids: found.map((one) => one.id),
 			// what the saved page alone says, to set one month against another
-			alone:
-				comparing && showsPage(record)
-					? detect(
-							rebuild({ ...record, probed: undefined }, wanted, dom),
-							technologies,
-							categories,
-						).map((one) => one.id)
-					: undefined,
+			alone: comparing
+				? detect(
+						rebuild({ ...record, probed: undefined }, wanted, dom),
+						technologies,
+						categories,
+					).map((one) => one.id)
+				: undefined,
 			versions: Object.fromEntries(
 				found.filter((one) => one.version).map((one) => [one.id, one.version]),
 			),
@@ -685,7 +687,7 @@ async function reportShare(hosts, month, id, comparing) {
 	return read;
 }
 
-/** The sites saved in a month that opened, by address, with what each shows. */
+/** The sites saved in a month that showed their page, by address, with what each shows. */
 async function readMonth(month, { hidden = new Set(), id, comparing } = {}) {
 	const here = new Set(saved(month));
 	const hosts = [...new Set([...listed(SITES), ...listed(SAMPLE)])].filter(
@@ -870,7 +872,7 @@ function readme(topTable, sampleTable) {
 		"",
 		`How many of the sites in [\`sites.json\`](sites.json), the top ${listed(SITES).length} of Tranco list [${list}](${url}), show each technology, and below, how many of a sample of smaller sites from the same list. Written by \`pnpm crawl --report\` from the pages \`pnpm crawl\` saved; see [\`scripts/crawl.mjs\`](../scripts/crawl.mjs).`,
 		"",
-		`${topTable.answered} of ${topTable.visited} addresses opened, and led to ${topTable.opened} different sites. Each site is counted once. Many of the top addresses are servers with no page of their own, such as CDNs and APIs. Only counts are written here. [\`pages.json\`](pages.json) has the numbers prisharp.com's technology pages draw, with up to 10 example sites for a technology, and \`pnpm crawl --report <id>\` lists the saved sites that show one, with the evidence.`,
+		`${topTable.answered} of ${topTable.visited} addresses showed a page of their own, and led to ${topTable.opened} different sites. Each site is counted once. One that answered with an error or a block page is left out, and many of the top addresses are servers with no page, such as CDNs and APIs. Only counts are written here. [\`pages.json\`](pages.json) has the numbers prisharp.com's technology pages draw, with up to 10 example sites for a technology, and \`pnpm crawl --report <id>\` lists the saved sites that show one, with the evidence.`,
 		"",
 	];
 	const sample = existsSync(at(SAMPLE)) ? json(SAMPLE) : undefined;
@@ -881,7 +883,7 @@ function readme(topTable, sampleTable) {
 			"",
 			"## Smaller sites",
 			"",
-			`${sample.sites.length} sites in [\`sample.json\`](sample.json), drawn at random from ranks ${sample.ranks[0].toLocaleString("en")} to ${sample.ranks[1].toLocaleString("en")} of the same list by \`pnpm crawl --draw\`, with seed ${sample.seed}. ${sampleTable.answered} of ${sampleTable.visited} saved addresses opened, and led to ${sampleTable.opened} different sites.`,
+			`${sample.sites.length} sites in [\`sample.json\`](sample.json), drawn at random from ranks ${sample.ranks[0].toLocaleString("en")} to ${sample.ranks[1].toLocaleString("en")} of the same list by \`pnpm crawl --draw\`, with seed ${sample.seed}. ${sampleTable.answered} of ${sampleTable.visited} saved addresses showed a page of their own, and led to ${sampleTable.opened} different sites.`,
 			...(sample.cost
 				? [
 						"",

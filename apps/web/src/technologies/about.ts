@@ -755,4 +755,16 @@ export const ABOUT: Record<string, string> = {
 		"A set of JavaScript libraries for apps in several languages, best known for react-intl. They write messages, dates and numbers the way each language does.",
 	i18next:
 		"A JavaScript library for apps in several languages. It keeps the texts in files and picks the right one for each visitor.",
+	"site-kit":
+		"Google's own WordPress plugin. It adds Google's tags to a site, such as Analytics and AdSense, and shows their numbers in the WordPress dashboard.",
+	"elementor-pro":
+		"The paid version of Elementor, the page builder for WordPress. It adds forms, popups, and templates for headers, footers and shop pages.",
+	gtm4wp:
+		"A WordPress plugin that adds Google Tag Manager to a site, and tells it about the page and the visitor, such as the post's category or what is in the cart.",
+	"page-links-to":
+		"A WordPress plugin that makes a page or post lead to another address, on the same site or elsewhere.",
+	tablepress:
+		"A WordPress plugin for tables. They are edited like a spreadsheet, without code, and can be sorted and searched on the page.",
+	"post-views-counter":
+		"A WordPress plugin that counts how many times each post was viewed, and can show the number on the post.",
 };

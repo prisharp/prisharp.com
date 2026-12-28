@@ -56,6 +56,7 @@ scripts/
   crawl.mjs       visit, search, report on and check against the saved crawl
   candidates.mjs  what the saved sites load that no technology claims, and the checks
   live.mjs        a technology opened on live sites, for one the crawl has too few of
+  answer.mjs      whether a site showed its own page, or an error or a block page
   compare.mjs     how a month compares with the one before
   months.mjs      the months of the crawl, on this machine and in prisharp/crawl
   shown.mjs       which site shows which technology, and which sites aren't named
