@@ -1,3 +1,4 @@
+import { Toggle } from "@base-ui/react/toggle";
 import { count, marks as slice } from "virtual:catalog";
 import {
 	type CSSProperties,
@@ -162,11 +163,10 @@ export function Marquee() {
 						))}
 					</div>
 				</div>
-				<button
-					type="button"
-					aria-pressed={paused}
+				<Toggle
+					pressed={paused}
 					aria-label="Pause the technologies"
-					onClick={() => setPaused(!paused)}
+					onPressedChange={setPaused}
 					className="d:f ai:c jc:c fs:0 w:8 h:8 bw:1 bc:rim bg:raised bs-o:key c:label c:p h:bg:well fv:os:s fv:ow:3 fv:oo:0 fv:oc:focus/40 fv:bc:focus @prm:d:none"
 				>
 					<svg
@@ -181,7 +181,7 @@ export function Marquee() {
 							<path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" />
 						)}
 					</svg>
-				</button>
+				</Toggle>
 			</div>
 		</section>
 	);

@@ -1,4 +1,5 @@
 import { type ReactNode, StrictMode, useState } from "react";
+import { Meter } from "@base-ui/react/meter";
 import { IconArrowRight } from "@tabler/icons-react";
 import { crawl, logos, type Trend } from "virtual:catalog/trends";
 import { Band } from "@/components/band";
@@ -92,10 +93,11 @@ const POPULAR = "bg:accent";
 const SMALLER = "bg:hint";
 
 const Bar = ({ value, color }: { value: number; color: string }) => (
-	<span
-		className={`d:b h:1 ${color}`}
-		style={{ width: `${(100 * value) / MOST}%` }}
-	/>
+	<Meter.Root value={value} max={MOST}>
+		<Meter.Track className="h:1">
+			<Meter.Indicator className={color} />
+		</Meter.Track>
+	</Meter.Root>
 );
 
 function Key({ color, children }: { color: string; children: ReactNode }) {
@@ -161,10 +163,11 @@ function Used() {
 						<tr key={tech.id} className="bbw:1 bbc:line">
 							<th scope="row" className="w:100% p:0 py:3 va:t ta:l fw:400">
 								<Name tech={tech} />
-								<span aria-hidden="true" className="d:f fd:c g:1 mt:2">
+								{/* the figures beside them say the same */}
+								<div aria-hidden="true" className="d:f fd:c g:1 mt:2">
 									<Bar value={topShare(tech)} color={POPULAR} />
 									<Bar value={smallShare(tech)} color={SMALLER} />
-								</span>
+								</div>
 							</th>
 							<Figure count={tech.top} of={crawl.sites.opened} />
 							<Figure count={tech.small} of={crawl.sample.opened} />

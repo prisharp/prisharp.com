@@ -9,6 +9,8 @@ import {
 	type MouseEvent,
 	type ReactNode,
 } from "react";
+import { Button as Press } from "@base-ui/react/button";
+import { Meter } from "@base-ui/react/meter";
 import { DragDropProvider } from "@dnd-kit/react";
 import { isSortable, useSortable } from "@dnd-kit/react/sortable";
 import { IconCheck } from "@tabler/icons-react";
@@ -19,6 +21,7 @@ import { AreaClosed, LinePath } from "@visx/shape";
 import { crawl, type TechPage } from "virtual:catalog/pages";
 import { Logo, LogosContext } from "@/components/logo";
 import Button from "@/components/ui/button";
+import { Scroll } from "@/components/ui/style";
 import { COMPANIES } from "./companies";
 import { share as shareOf } from "./head";
 import type { Drawn, Point, Tools } from "./numbers";
@@ -239,11 +242,10 @@ function Ranking() {
 			<div data-legend className="bbw:1 bbc:line">
 				{list.map((f, i) => {
 					// a rare one's sites can be none it names, with no list to open
-					const Cell = named(f.id) ? "button" : "div";
+					const Cell = named(f.id) ? Press : "div";
 					return (
 						<Cell
 							key={f.id}
-							type={named(f.id) ? "button" : undefined}
 							onClick={() =>
 								named(f.id) &&
 								open({
@@ -443,10 +445,12 @@ function Endings() {
 							<span>.{e.end}</span>
 							<span className="c:hint">{percent(e.on, e.sites)}</span>
 						</span>
-						<div
+						<Meter.Root
 							data-waffle
-							role="img"
-							aria-label={`${percent(e.on, e.sites)} of .${e.end} sites`}
+							aria-label={`.${e.end} sites`}
+							value={e.on}
+							max={e.sites}
+							getAriaValueText={() => percent(e.on, e.sites)}
 						>
 							{Array.from({ length: 100 }, (_, i) =>
 								i < v ? (
@@ -455,7 +459,7 @@ function Endings() {
 									<i key={i} data-empty="" />
 								),
 							)}
-						</div>
+						</Meter.Root>
 						<span className="d:b mt:2 fs:xs c:hint">{sitesOf(e.on)}</span>
 					</div>
 				);
@@ -512,8 +516,14 @@ function Split() {
 }
 
 /** Fifty ticks, lit up to a share: one at least, where there is any. */
-const Ticks = ({ share }: { share: number }) => (
-	<div data-ticks role="img" aria-label={percent(share, 1)}>
+const Ticks = ({ label, share }: { label: string; share: number }) => (
+	<Meter.Root
+		data-ticks
+		aria-label={label}
+		value={share}
+		max={1}
+		getAriaValueText={() => percent(share, 1)}
+	>
 		{Array.from({ length: 50 }, (_, i) =>
 			i < Math.max(share ? 1 : 0, Math.round(share * 50)) ? (
 				<i key={i} data-on="" data-pop="" style={order(i)} />
@@ -521,7 +531,7 @@ const Ticks = ({ share }: { share: number }) => (
 				<i key={i} />
 			),
 		)}
-	</div>
+	</Meter.Root>
 );
 
 /** Its share of the top sites next to its share of the smaller ones. */
@@ -557,7 +567,7 @@ function Sizes() {
 							{number(row.on)} of {number(row.of)}
 						</span>
 					</p>
-					<Ticks share={row.on / row.of} />
+					<Ticks label={row.name} share={row.on / row.of} />
 				</div>
 			))}
 		</div>
@@ -581,7 +591,7 @@ function Also() {
 									{percent(t.count, page.count)}
 								</span>
 							</p>
-							<Ticks share={t.count / page.count} />
+							<Ticks label={nameOf(t.id)} share={t.count / page.count} />
 						</div>
 					</div>
 				</li>
@@ -597,7 +607,7 @@ function Companies() {
 	if (!page.companies) return null;
 	const { tools: columns, sites } = page.companies;
 	return (
-		<div className="ox:auto">
+		<Scroll axis="x">
 			<table
 				className="w:100% min-w:240 fs:sm"
 				style={{ borderCollapse: "collapse" }}
@@ -654,7 +664,7 @@ function Companies() {
 					))}
 				</tbody>
 			</table>
-		</div>
+		</Scroll>
 	);
 }
 

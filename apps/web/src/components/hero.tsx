@@ -6,6 +6,8 @@ import {
 	typed,
 	zip,
 } from "virtual:catalog";
+import { Radio } from "@base-ui/react/radio";
+import { RadioGroup } from "@base-ui/react/radio-group";
 import Button from "@/components/ui/button";
 import Dialog from "@/components/ui/dialog";
 import { BrowserMarks } from "@/components/browsers";
@@ -165,9 +167,10 @@ const KEY = "w:20 fs:0 c:hint";
 // a square radio, as in the popup's settings: a white key, lit in the accent
 // with a white dot when picked
 const RADIO =
-	"a:none d:b m:0 w:5 h:5 bw:1 bc:rim bg:raised bs-o:key c:i tp:a tdu:200 @prm:tp:none c:bg:fill c:bi-lg:b c:bc:fill-edge c:bs-o:lit fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"p:r d:b fs:0 w:5 h:5 bw:1 c:i tp:a tdu:200 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+const LIT = "bg:fill bi-lg:b bc:fill-edge bs-o:lit";
 const DOT =
-	"p:a t:calc(0.375rem) l:calc(0.375rem) w:2 h:2 bg:white pe:none tp:a tdu:200 ttf:out-back @prm:tp:none";
+	"p:a t:calc(0.375rem-1px) l:calc(0.375rem-1px) w:2 h:2 bg:white pe:none tp:a tdu:200 ttf:out-back @prm:tp:none";
 
 /**
  * Where to get Prisharp for this browser, as a short sheet: its store, the
@@ -201,7 +204,12 @@ function GetDialog({
 		>
 			{/* rows run edge to edge, between rules */}
 			<div className="d:f fd:c mx:-5 mt:1 bbw:1 bc:line">
-				<div role="radiogroup" aria-label="Version" className="d:f fd:c">
+				<RadioGroup
+					aria-label="Version"
+					value={source}
+					onValueChange={(next) => setSource(next as Source)}
+					className="d:f fd:c"
+				>
 					{OPTIONS.map((option) => (
 						<label
 							key={option.value}
@@ -209,21 +217,20 @@ function GetDialog({
 								source === option.value ? "bg:well" : "h:bg:well/50"
 							}`}
 						>
-							<span className="p:r d:f fs:0">
-								<input
-									type="radio"
-									name="source"
-									value={option.value}
-									checked={source === option.value}
-									disabled={option.disabled}
-									onChange={() => setSource(option.value)}
-									className={RADIO}
+							<Radio.Root
+								value={option.value}
+								disabled={option.disabled}
+								className={({ checked }) =>
+									`${RADIO} ${checked ? LIT : "bc:rim bg:raised bs-o:key"}`
+								}
+							>
+								<Radio.Indicator
+									keepMounted
+									className={({ checked }) =>
+										`${DOT} ${checked ? "" : "o:0 s:0"}`
+									}
 								/>
-								<span
-									aria-hidden="true"
-									className={`${DOT} ${source === option.value ? "" : "o:0 s:0"}`}
-								/>
-							</span>
+							</Radio.Root>
 							<span className={KEY}>{option.key}</span>
 							<span className="d:f ai:c g:2 c:label min-w:0">
 								<span
@@ -234,7 +241,7 @@ function GetDialog({
 							</span>
 						</label>
 					))}
-				</div>
+				</RadioGroup>
 				<div className={ROW}>
 					<span aria-hidden="true" className="w:5 fs:0" />
 					<span className={KEY}>Permissions</span>

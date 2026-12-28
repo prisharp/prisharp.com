@@ -324,12 +324,12 @@ export function Scroll({
       <ScrollArea.Viewport className={merge("f:1 min-h:0 os:none", viewport)}>{children}</ScrollArea.Viewport>
       {axis !== "x" && (
         <ScrollArea.Scrollbar orientation="vertical" className={`${BAR} jc:c w:2 py:1`}>
-          <ScrollArea.Thumb className="w:1 br:9999 bg:hint/50" />
+          <ScrollArea.Thumb className="w:1 bg:hint/50" />
         </ScrollArea.Scrollbar>
       )}
       {axis !== "y" && (
         <ScrollArea.Scrollbar orientation="horizontal" className={`${BAR} ai:c h:2 px:1`}>
-          <ScrollArea.Thumb className="h:1 br:9999 bg:hint/50" />
+          <ScrollArea.Thumb className="h:1 bg:hint/50" />
         </ScrollArea.Scrollbar>
       )}
     </ScrollArea.Root>
