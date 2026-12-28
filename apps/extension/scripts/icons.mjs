@@ -12,6 +12,8 @@ const simple = await import("simple-icons");
 // Icon name, then its Simple Icons mark, drawn in the brand's own color. The
 // marks share one 24px grid, so they sit alike in the popup's boxes.
 const marks = {
+	blogger: "siBlogger",
+	vbulletin: "siVbulletin",
 	ariakit: "siAriakit",
 	i18next: "siI18next",
 	emarsys: "siSap",
@@ -610,6 +612,8 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   icon, and ActiveCampaign, Albacross, Lead Forensics, MoEngage, RD Station
 //   and WebEngage their sites' PNGs, cut to 128px. Emarsys shows SAP's mark, as
 //   its own site does.
+// - Phase 33, forums, blogs and courses: XenForo is its site's PNG, and LearnDash
+//   the mark its site shows, Liquid Web's, with a second file in the panel's ink.
 // - Checked against each project's own website on 23 December 2026, whose icon
 //   each of these is: Adyen, Apache, Astro, Auth0, BuySellAds, Caddy,
 //   Contentstack, daisyUI, Dynatrace, Elastic, Elementor, Google Maps, GSAP,
@@ -1388,6 +1392,8 @@ const local = {
 	moengage: false,
 	"rd-station": false,
 	webengage: false,
+	learndash: true,
+	xenforo: false,
 };
 
 const render = (name) => {

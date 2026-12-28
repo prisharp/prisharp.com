@@ -43,4 +43,7 @@ export default [
 	"ibexa",
 	"civicplus",
 	"opencms",
+	"blogger",
+	"vbulletin",
+	"xenforo",
 ];

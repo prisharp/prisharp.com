@@ -808,3 +808,64 @@ test("look-alikes of the 12 CMSs claim none of them", () => {
 		[],
 	);
 });
+
+test("Blogger, vBulletin and XenForo, from their tags, files and root element", () => {
+	const template = "html[xmlns\\:expr$='://www.google.com/2005/gml/expr']|";
+	finds([
+		{ name: "Blogger", page: { meta: { generator: "blogger" } } },
+		{
+			name: "Blogger",
+			page: {
+				resources: [
+					"https://www.blogger.com/static/v1/widgets/2569955319-widgets.js",
+				],
+			},
+		},
+		{ name: "Blogger", page: { dom: { [template]: true } } },
+		{
+			name: "vBulletin",
+			version: "3.8.7",
+			page: { meta: { generator: "vBulletin 3.8.7 Beta 1" } },
+		},
+		{
+			name: "vBulletin",
+			page: {
+				resources: [
+					"https://example.com/clientscript/vbulletin_global.js?v=387",
+				],
+			},
+		},
+		{
+			name: "XenForo",
+			version: "2.3",
+			page: { dom: { "html#XF[data-app]|data-xf": "2.3" } },
+		},
+		{ name: "XenForo", page: { dom: { "html#XF[data-app]|data-xf": true } } },
+		{ name: "XenForo", page: { dom: { "html#XenForo|": true } } },
+	]);
+});
+
+test("look-alikes of Blogger, vBulletin and XenForo claim none of them", () => {
+	const none = ["Blogger", "vBulletin", "XenForo"];
+	const found = detect(
+		page({
+			meta: { generator: "Bloggerbox" },
+			resources: [
+				// images from Blogger's store, and another site's feed on blogspot
+				"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgnPnsEg7s8/logo.png",
+				"https://4.bp.blogspot.com/-ZOyTm3Ui1xk/WJ-sjSON6GI/s400/logo.gif",
+				"https://pyfound.blogspot.com/feeds/posts/default?alt=rss",
+				"https://www.blogger.com/about/favicon/apple-touch-icon-57x57.png",
+				// a password script copied from vBulletin
+				"https://example.com/js/vbulletin_md5.js",
+			],
+			js: { XF: true, vB: true },
+			// Adobe Experience Manager's experience fragments
+			html: '<div data-xf-path="/content/experience-fragments/us/header"></div><p>From vBulletin or XenForo to Blogger.</p>',
+		}),
+		technologies,
+	)
+		.map(({ name }) => name)
+		.filter((name) => none.includes(name));
+	assert.deepEqual(found, []);
+});
