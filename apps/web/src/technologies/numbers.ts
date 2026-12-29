@@ -13,7 +13,7 @@ export type Shown = {
 type Known = { id: string; category: string; implies?: string[] };
 
 export type Site = {
-	/** Its name, or none for an adult or a gambling site. */
+	/** Its name, or none where it is counted but not to be named. */
 	host: string | null;
 	ending: string;
 	rank: number;

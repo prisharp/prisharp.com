@@ -133,7 +133,7 @@ test("a list keeps only its own sites, and no list keeps them all", () => {
 	const first = (name) =>
 		JSON.parse(
 			readFileSync(new URL(`../crawl/${name}.json`, import.meta.url), "utf8"),
-		).sites[0];
+		).sites.find(Boolean);
 	const [top, small] = [first("sites"), first("sample")];
 	const hosts = [top, small, "elsewhere.example"];
 	assert.deepEqual(inList(hosts, "sample"), [small]);

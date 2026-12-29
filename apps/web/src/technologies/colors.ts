@@ -127,7 +127,7 @@ function pick(logos: string[][], theme: keyof typeof PAPER) {
 			color =
 				near.find(free) ??
 				tints(theme).find(free) ??
-				near
+				[...near, ...tints(theme)]
 					.map((one) => ({ one, room: room(one) }))
 					.reduce((best, now) => (now.room > best.room ? now : best)).one;
 		}

@@ -1,10 +1,17 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "vite-plus/test";
 import {
 	asMonth,
+	everySite,
 	finished,
 	folder,
 	months,
@@ -76,4 +83,14 @@ test("the pieces packed before the months were kept apart are December's", () =>
 	assert.equal(nextPiece(pieces, "2027-01"), "2027-01/0002.tar.xz");
 	assert.equal(nextPiece(pieces, "2026-12"), "0003.tar.xz");
 	assert.deepEqual(whole(pieces, SITES), ["2026-12"]);
+});
+
+test("the place of a site left out is no site to visit", () => {
+	const sites = everySite();
+	assert.ok(sites.every((host) => typeof host === "string"));
+	const list = JSON.parse(
+		readFileSync(new URL("../crawl/sites.json", import.meta.url), "utf8"),
+	).sites;
+	assert.equal(list.length, 10_000);
+	assert.ok(list.includes(null));
 });

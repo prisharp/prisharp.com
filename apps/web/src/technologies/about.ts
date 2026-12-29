@@ -2,7 +2,8 @@
  * What each technology with a page of its own is, in a sentence or two. This
  * list decides which have one: those on at least 20 of the top sites in the
  * crawl of December 2026. An address stays once it's published, so a technology
- * that drops under 20 keeps its page. Run `pnpm catalog` in apps/extension after
+ * that drops under 20 keeps its page. One that drops to none has nothing to
+ * show: its address leads to the list, in vercel.json. Run `pnpm catalog` in apps/extension after
  * adding one, so the popup links to it.
  */
 export const ABOUT: Record<string, string> = {
@@ -285,8 +286,6 @@ export const ABOUT: Record<string, string> = {
 		"An analytics service for publishers, owned by Automattic, the company behind WordPress.com. It shows how articles are read.",
 	alpinejs:
 		"A small framework that adds behavior to a page through attributes in its HTML.",
-	exoclick:
-		"An ad network from Barcelona. Many of the sites that use it are adult ones.",
 	pubmatic:
 		"An ad platform for publishers. It sells their ad spaces to advertisers through automatic auctions.",
 	waypoints:
@@ -474,7 +473,6 @@ export const ABOUT: Record<string, string> = {
 		"A service from Sweden that measures, with short surveys, whether an ad campaign changed what people think of a brand.",
 	axios:
 		"A JavaScript library for sending requests to a server, in the browser and in Node.js.",
-	trafficstars: "An ad network. Many of the sites that use it are adult ones.",
 	json3:
 		"A JavaScript library that adds JSON to browsers from before they had it.",
 	addtoany: "A set of buttons for sharing a page on social networks.",
@@ -770,4 +768,38 @@ export const ABOUT: Record<string, string> = {
 		"A WordPress plugin that counts how many times each post was viewed, and can show the number on the post.",
 	sitecore:
 		"A commercial content management system built on Microsoft's .NET, with a cloud version. Large organizations use it to run several sites and languages from one place.",
+	imagesloaded:
+		"A JavaScript library that tells when the images on a page have loaded, often used before laying them out in a grid.",
+	icomoon:
+		"A set of icons, and an app that turns chosen icons into a font or an SVG file for a site.",
+	"ad-shield":
+		"A service for publishers that shows ads to people who use an ad blocker.",
+	acquia:
+		"A hosting platform for sites built with Drupal. Its co-founder, Dries Buytaert, created Drupal.",
+	"aws-waf":
+		"Amazon's web application firewall. It checks requests before they reach a site, and can ask a visitor's browser to pass a challenge or a CAPTCHA.",
+	istio:
+		"An open source service mesh. It handles the traffic between the services a site runs on, often in Kubernetes, through the Envoy proxy.",
+	handlebars:
+		"A JavaScript library for templates. It fills in the placeholders in a piece of HTML with a page's data.",
+	uswds:
+		"The United States government's design system: components, styles and guidelines for federal websites.",
+	"adobe-dynamic-media":
+		"Adobe's service for images and video. It makes the size and format each page asks for from one original. It was called Scene7.",
+	"cookie-consent":
+		"An open source cookie banner that a site adds with one script. Osano looks after it.",
+	qrator:
+		"A service that filters traffic to protect sites from attacks that try to overload them, and from bots.",
+	blazy:
+		"A JavaScript library that loads images only when they are about to be seen.",
+	clipboardjs:
+		"A JavaScript library that copies text to the clipboard, such as with a Copy button.",
+	wowjs:
+		"A JavaScript library that starts an animation when a visitor scrolls to an element. It is often used with Animate.css.",
+	"module-federation":
+		"A way to build a site from parts that are built and released apart, and share code when the page runs. It started in Webpack 5.",
+	"a11y-dialog":
+		"A small JavaScript library for dialogs that work with a keyboard and a screen reader.",
+	"salesforce-chat":
+		"Salesforce's chat for customer support. Visitors write to a bot or an agent, and the talk is kept with the customer's record.",
 };

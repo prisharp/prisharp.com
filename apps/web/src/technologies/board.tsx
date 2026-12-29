@@ -540,7 +540,7 @@ function Sizes() {
 	const rows = [
 		{
 			name: "Big sites",
-			note: "The 10,000 most visited",
+			note: "From the 10,000 most visited",
 			on: page.count,
 			of: page.total,
 		},
@@ -710,7 +710,7 @@ type Kind =
 /** A page's tiles, in the order it starts with. */
 export const tilesOf = (id: string, page: Drawn): Kind[] => [
 	"ranking",
-	// adult and gambling sites aren't named, which can leave none to name
+	// a page stays when few sites are left, which can leave none to name
 	...(page.examples[id].length > 0 ? (["first"] as const) : []),
 	"endings",
 	page.split ? "split" : "sizes",
