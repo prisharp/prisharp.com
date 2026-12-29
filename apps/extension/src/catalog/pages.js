@@ -29,6 +29,7 @@ export const pages = new Map([
 	["hubspot-cms", "hubspot-cms"],
 	["sitecore", "sitecore"],
 	["shopify", "shopify"],
+	["hello-elementor", "hello-elementor"],
 	["elementor", "elementor"],
 	["yoast", "yoast-seo"],
 	["rankmath", "rank-math"],

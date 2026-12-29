@@ -7,6 +7,7 @@ import {
 	IconBrandCss3,
 	IconBrandJavascript,
 	IconBrandWordpress,
+	IconBrush,
 	IconBriefcase,
 	IconBrowser,
 	IconBuilding,
@@ -120,6 +121,7 @@ export const CATEGORY_ICONS: Record<string, Icon> = {
 	"Web server": IconServer2,
 	"Website builder": IconBuilding,
 	"WordPress plugin": IconBrandWordpress,
+	"WordPress theme": IconBrush,
 };
 
 /** A category's icon, the recently added's, or a plain one for a category added since. */

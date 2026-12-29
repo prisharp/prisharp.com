@@ -1,0 +1,23 @@
+// The order the popup lists WordPress theme in, when a site uses more than one.
+export default [
+	"hello-elementor",
+	"divi",
+	"generatepress",
+	"bricks",
+	"astra",
+	"genesis",
+	"kadence",
+	"avada",
+	"salient",
+	"twenty-twenty-five",
+	"jannah",
+	"blocksy",
+	"woodmart",
+	"newspaper",
+	"zox-news",
+	"siteorigin-corp",
+	"twenty-twenty",
+	"enfold",
+	"neve",
+	"oceanwp",
+];

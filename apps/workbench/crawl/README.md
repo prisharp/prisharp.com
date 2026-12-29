@@ -13,7 +13,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10,000 of Tranco li
 
 Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a time, and 0.84 MB saved a site, so about 71 minutes and 0.84 GB for all 1000. The run took 85 minutes and saved 670 MB.
 
-908 of 1702 technologies show on none of them.
+914 of 1722 technologies show on none of them.
 
 | Technology                                            | Category           | Sites |
 | ----------------------------------------------------- | ------------------ | ----- |
@@ -186,6 +186,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Cookie-Script                                         | Cookie consent     | 6     |
 | Google Translate                                      | Translation        | 6     |
 | Gravity Forms                                         | WordPress plugin   | 6     |
+| Hello Elementor                                       | WordPress theme    | 6     |
 | Hulk Form Builder                                     | Forms & scheduling | 6     |
 | Lightbox                                              | UI widget          | 6     |
 | OpenResty                                             | Web server         | 6     |
@@ -206,6 +207,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | bLazy                                                 | JS library         | 5     |
 | Complianz                                             | Cookie consent     | 5     |
 | Crazy Egg                                             | Analytics          | 5     |
+| GeneratePress                                         | WordPress theme    | 5     |
 | Google API Client                                     | JS library         | 5     |
 | Handlebars                                            | JS library         | 5     |
 | HubSpot CMS                                           | CMS                | 5     |
@@ -235,6 +237,8 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | AB Tasty                                              | A/B testing        | 4     |
 | Advanced Ads                                          | WordPress plugin   | 4     |
 | Amplitude                                             | Analytics          | 4     |
+| Astra                                                 | WordPress theme    | 4     |
+| Avada                                                 | WordPress theme    | 4     |
 | Awin                                                  | Ads & tags         | 4     |
 | Baidu Tongji                                          | Analytics          | 4     |
 | Borlabs Cookie                                        | Cookie consent     | 4     |
@@ -245,6 +249,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | DDoS-Guard                                            | CDN                | 4     |
 | Google Interactive Media Ads                          | Ads & tags         | 4     |
 | Hammer.js                                             | JS library         | 4     |
+| Kadence                                               | WordPress theme    | 4     |
 | lightGallery                                          | UI widget          | 4     |
 | loadCSS                                               | JS library         | 4     |
 | Lottie                                                | JS library         | 4     |
@@ -284,6 +289,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Avada Builder                                         | WordPress plugin   | 3     |
 | Azure Front Door                                      | CDN                | 3     |
 | Bazaarvoice                                           | Reviews            | 3     |
+| Blocksy                                               | WordPress theme    | 3     |
 | Bootstrap Icons                                       | Icon set           | 3     |
 | Brevo                                                 | Email & push       | 3     |
 | ClickCease                                            | Bot protection     | 3     |
@@ -298,7 +304,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | DataTables                                            | UI widget          | 3     |
 | detectIncognito                                       | JS library         | 3     |
 | Didomi                                                | Cookie consent     | 3     |
-| Divi                                                  | WordPress plugin   | 3     |
+| Divi                                                  | WordPress theme    | 3     |
 | Embla Carousel                                        | UI widget          | 3     |
 | Equativ                                               | Ads & tags         | 3     |
 | FileSaver.js                                          | JS library         | 3     |
@@ -354,6 +360,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Trustindex                                            | Reviews            | 3     |
 | TYPO3                                                 | CMS                | 3     |
 | Vercel Analytics                                      | Analytics          | 3     |
+| Woodmart                                              | WordPress theme    | 3     |
 | WP Armour                                             | WordPress plugin   | 3     |
 | WP Statistics                                         | Analytics          | 3     |
 | Yandex Advertising Network                            | Ads & tags         | 3     |
@@ -415,6 +422,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Inspectlet                                            | Analytics          | 2     |
 | InStockNotify                                         | E-commerce         | 2     |
 | Intelligems                                           | A/B testing        | 2     |
+| Jannah                                                | WordPress theme    | 2     |
 | JetEngine                                             | WordPress plugin   | 2     |
 | Joomla                                                | CMS                | 2     |
 | js-sha256                                             | JS library         | 2     |
@@ -429,6 +437,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Mustache.js                                           | JS library         | 2     |
 | Naver Analytics                                       | Analytics          | 2     |
 | Nette                                                 | Server framework   | 2     |
+| Newspaper                                             | WordPress theme    | 2     |
 | Number Flow                                           | UI widget          | 2     |
 | Okendo                                                | Reviews            | 2     |
 | OptinMonster                                          | Forms & scheduling | 2     |
@@ -479,6 +488,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Tocca.js                                              | JS library         | 2     |
 | Tolstoy                                               | Video player       | 2     |
 | Turbo                                                 | UI framework       | 2     |
+| Twenty Twenty                                         | WordPress theme    | 2     |
 | Typed.js                                              | JS library         | 2     |
 | Typography.com                                        | Font service       | 2     |
 | UAParser.js                                           | JS library         | 2     |
@@ -544,6 +554,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Botfaqtor                                             | Bot protection     | 1     |
 | Braze                                                 | Email & push       | 1     |
 | Breeze                                                | WordPress plugin   | 1     |
+| Bricks                                                | WordPress theme    | 1     |
 | browser-update.org                                    | JS library         | 1     |
 | Burst Statistics                                      | Analytics          | 1     |
 | CallRail                                              | Analytics          | 1     |
@@ -672,11 +683,13 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Monotype Fonts                                        | Font service       | 1     |
 | Mux                                                   | Video player       | 1     |
 | Myra                                                  | Bot protection     | 1     |
+| Neve                                                  | WordPress theme    | 1     |
 | NeverBounce                                           | Email & push       | 1     |
 | NiCE CXone                                            | Customer support   | 1     |
 | NitroPack                                             | CDN                | 1     |
 | Numeral.js                                            | JS library         | 1     |
 | Nunjucks                                              | JS library         | 1     |
+| OceanWP                                               | WordPress theme    | 1     |
 | Oktopost                                              | Analytics          | 1     |
 | optAd360                                              | Ads & tags         | 1     |
 | Optimizely CMS                                        | CMS                | 1     |
@@ -771,6 +784,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | TrueVault                                             | Cookie consent     | 1     |
 | Trusted Shops                                         | Reviews            | 1     |
 | Trustmary                                             | Reviews            | 1     |
+| Twenty Twenty-Five                                    | WordPress theme    | 1     |
 | Typesense                                             | Search engine      | 1     |
 | UIkit                                                 | CSS framework      | 1     |
 | UIS                                                   | Analytics          | 1     |
@@ -814,7 +828,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 
 ## Top sites
 
-164 of 1702 technologies show on none of them.
+168 of 1722 technologies show on none of them.
 
 | Technology                                            | Category           | Sites |
 | ----------------------------------------------------- | ------------------ | ----- |
@@ -1170,6 +1184,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | clipboard.js                                          | JS library         | 24    |
 | Convert                                               | A/B testing        | 24    |
 | GfK                                                   | Analytics          | 24    |
+| Hello Elementor                                       | WordPress theme    | 24    |
 | LINE Tag                                              | Ads & tags         | 24    |
 | Oracle Eloqua                                         | Analytics          | 24    |
 | Skimlinks                                             | Ads & tags         | 24    |
@@ -1399,7 +1414,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Captify                                               | Ads & tags         | 10    |
 | Clickagy                                              | Ads & tags         | 10    |
 | Customer.io                                           | Email & push       | 10    |
-| Divi                                                  | WordPress plugin   | 10    |
+| Divi                                                  | WordPress theme    | 10    |
 | ES Module Shims                                       | JS library         | 10    |
 | Fundraise Up                                          | Payments           | 10    |
 | HUMAN Malvertising Defense                            | Ads & tags         | 10    |
@@ -1526,6 +1541,8 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Embla Carousel                                        | UI widget          | 7     |
 | Factors.ai                                            | Analytics          | 7     |
 | Fides                                                 | Cookie consent     | 7     |
+| GeneratePress                                         | WordPress theme    | 7     |
+| Genesis                                               | WordPress theme    | 7     |
 | Gladly                                                | Customer support   | 7     |
 | Glider.js                                             | UI widget          | 7     |
 | i-mobile                                              | Ads & tags         | 7     |
@@ -1609,6 +1626,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | ProseMirror                                           | Code editor        | 6     |
 | React Three Fiber                                     | JS library         | 6     |
 | ReadSpeaker                                           | Accessibility      | 6     |
+| Rust                                                  | Language           | 6     |
 | Shiki                                                 | JS library         | 6     |
 | Sitefinity                                            | CMS                | 6     |
 | Smush                                                 | WordPress plugin   | 6     |
@@ -1629,11 +1647,13 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | AD EBiS                                               | Analytics          | 5     |
 | Aditude                                               | Ads & tags         | 5     |
 | AdPushup                                              | Ads & tags         | 5     |
+| Astra                                                 | WordPress theme    | 5     |
 | Azion                                                 | CDN                | 5     |
 | Basis                                                 | Ads & tags         | 5     |
 | Batch                                                 | Email & push       | 5     |
 | Better Auth                                           | Authentication     | 5     |
 | BlockAdBlock                                          | JS library         | 5     |
+| Bricks                                                | WordPress theme    | 5     |
 | Carbon                                                | Component library  | 5     |
 | Cleave.js                                             | JS library         | 5     |
 | Clerk                                                 | Authentication     | 5     |
@@ -1782,6 +1802,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | ReachDeck                                             | Accessibility      | 4     |
 | Recurly                                               | Payments           | 4     |
 | Rockerbox                                             | Ads & tags         | 4     |
+| Salient                                               | WordPress theme    | 4     |
 | SearchGov                                             | Search engine      | 4     |
 | SearchWP                                              | WordPress plugin   | 4     |
 | Servicepipe                                           | Bot protection     | 4     |
@@ -1829,6 +1850,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Asset CleanUp                                         | WordPress plugin   | 3     |
 | Astra Pro                                             | WordPress plugin   | 3     |
 | Audiohook                                             | Analytics          | 3     |
+| Avada                                                 | WordPress theme    | 3     |
 | beehiiv                                               | Email & push       | 3     |
 | Better Stack                                          | Monitoring         | 3     |
 | Bhashini                                              | Translation        | 3     |
@@ -1952,6 +1974,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Tradedoubler                                          | Ads & tags         | 3     |
 | transitions.dev                                       | UI widget          | 3     |
 | Trendemon                                             | Analytics          | 3     |
+| Twenty Twenty-Five                                    | WordPress theme    | 3     |
 | Typeform                                              | Forms & scheduling | 3     |
 | UberMenu                                              | WordPress plugin   | 3     |
 | UIkit                                                 | CSS framework      | 3     |
@@ -2003,6 +2026,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Blackbaud                                             | Payments           | 2     |
 | Blackfire                                             | Monitoring         | 2     |
 | Blitz                                                 | CMS                | 2     |
+| Blocksy                                               | WordPress theme    | 2     |
 | Bluecore                                              | Analytics          | 2     |
 | Botfaqtor                                             | Bot protection     | 2     |
 | Breeze                                                | WordPress plugin   | 2     |
@@ -2024,6 +2048,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Dynamics 365 Marketing                                | Analytics          | 2     |
 | Efilli                                                | Cookie consent     | 2     |
 | EmbedPress                                            | WordPress plugin   | 2     |
+| Enfold                                                | WordPress theme    | 2     |
 | Eskimi                                                | Ads & tags         | 2     |
 | esm.sh                                                | CDN                | 2     |
 | Evidon                                                | Cookie consent     | 2     |
@@ -2072,6 +2097,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Jotform                                               | Forms & scheduling | 2     |
 | Juicer                                                | UI widget          | 2     |
 | Just Detect Adblock                                   | JS library         | 2     |
+| Kadence                                               | WordPress theme    | 2     |
 | Koala                                                 | Analytics          | 2     |
 | Kochava                                               | Analytics          | 2     |
 | Kount                                                 | Bot protection     | 2     |
@@ -2164,6 +2190,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Simple CAPTCHA with Cloudflare Turnstile              | WordPress plugin   | 2     |
 | Site Search 360                                       | Search engine      | 2     |
 | Site24x7                                              | Monitoring         | 2     |
+| SiteOrigin Corp                                       | WordPress theme    | 2     |
 | SiteOrigin Widgets Bundle                             | WordPress plugin   | 2     |
 | Slideout.js                                           | UI widget          | 2     |
 | SockJS                                                | JS library         | 2     |
@@ -2211,6 +2238,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Yellow.ai                                             | Customer support   | 2     |
 | Yett                                                  | Cookie consent     | 2     |
 | Zoho Forms                                            | Forms & scheduling | 2     |
+| Zox News                                              | WordPress theme    | 2     |
 | Adcash                                                | Ads & tags         | 1     |
 | Adsterra                                              | Ads & tags         | 1     |
 | Affiliatly                                            | Ads & tags         | 1     |
@@ -2271,6 +2299,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Inkeep                                                | Customer support   | 1     |
 | InstantClick                                          | JS library         | 1     |
 | Instaread                                             | Video player       | 1     |
+| Jannah                                                | WordPress theme    | 1     |
 | JetSmartFilters                                       | WordPress plugin   | 1     |
 | Joinchat                                              | WordPress plugin   | 1     |
 | Jssor Slider                                          | UI widget          | 1     |
@@ -2283,6 +2312,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Minty                                                 | E-commerce         | 1     |
 | Mithril                                               | UI framework       | 1     |
 | Nette                                                 | Server framework   | 1     |
+| Neve                                                  | WordPress theme    | 1     |
 | NeverBounce                                           | Email & push       | 1     |
 | Olark                                                 | Customer support   | 1     |
 | Open Props                                            | CSS framework      | 1     |

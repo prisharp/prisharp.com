@@ -29,6 +29,19 @@
 			}
 		]
 	},
+	"arcgis": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://msc.fema.gov/portal/home",
+				"evidence": "Resource: //js.arcgis.com/3"
+			},
+			{
+				"url": "https://apps.nationalmap.gov/viewer/",
+				"evidence": "Resource: //js.arcgis.com/5"
+			}
+		]
+	},
 	"bolt": {
 		"date": "2026-12-26",
 		"sites": [
@@ -88,6 +101,19 @@
 			}
 		]
 	},
+	"enfold": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://iqm.com",
+				"evidence": "Theme: wp-theme-enfold wp-child-theme-enfold-child"
+			},
+			{
+				"url": "https://mildnerlab.utu.fi",
+				"evidence": "Theme: wp-theme-enfold"
+			}
+		]
+	},
 	"flatifycss": {
 		"date": "2026-12-26",
 		"sites": [
@@ -135,6 +161,19 @@
 			}
 		]
 	},
+	"neve": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://cordbloodbank.com",
+				"evidence": "Theme: wp-theme-neve wp-child-theme-neve-child-master"
+			},
+			{
+				"url": "https://autism.ie",
+				"evidence": "Theme: wp-theme-neve wp-child-theme-neve-child"
+			}
+		]
+	},
 	"nuqs": {
 		"date": "2026-12-26",
 		"sites": [
@@ -145,6 +184,19 @@
 			{
 				"url": "https://www.ingresso.com",
 				"evidence": "Global: window.history.nuqs.version"
+			}
+		]
+	},
+	"oceanwp": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://www.goldenwonder.com",
+				"evidence": "Theme: wp-theme-oceanwp wp-child-theme-oceanwp-child"
+			},
+			{
+				"url": "https://www.adminbyrequest.com",
+				"evidence": "Theme: wp-theme-oceanwp"
 			}
 		]
 	},
@@ -199,6 +251,19 @@
 			}
 		]
 	},
+	"sovrn": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://electrek.co",
+				"evidence": "Resource: //cdn.viglink.com/api/vglnk.js"
+			},
+			{
+				"url": "https://www.head-fi.org",
+				"evidence": "Resource: //cdn.viglink.com/api/vglnk.js"
+			}
+		]
+	},
 	"untitled-ui": {
 		"date": "2026-12-29",
 		"sites": [
@@ -213,32 +278,6 @@
 			{
 				"url": "https://auctanium.vercel.app",
 				"evidence": "Element: [class~='shadow-xs-skeumorphic']"
-			}
-		]
-	},
-	"sovrn": {
-		"date": "2026-12-29",
-		"sites": [
-			{
-				"url": "https://electrek.co",
-				"evidence": "Resource: //cdn.viglink.com/api/vglnk.js"
-			},
-			{
-				"url": "https://www.head-fi.org",
-				"evidence": "Resource: //cdn.viglink.com/api/vglnk.js"
-			}
-		]
-	},
-	"arcgis": {
-		"date": "2026-12-29",
-		"sites": [
-			{
-				"url": "https://msc.fema.gov/portal/home",
-				"evidence": "Resource: //js.arcgis.com/3"
-			},
-			{
-				"url": "https://apps.nationalmap.gov/viewer/",
-				"evidence": "Resource: //js.arcgis.com/5"
 			}
 		]
 	}

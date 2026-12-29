@@ -11,6 +11,7 @@ export const GROUP_NAMES: Record<string, string[]> = {
 		"E-commerce",
 		"Website builder",
 		"WordPress plugin",
+		"WordPress theme",
 	],
 	"Code & frameworks": [
 		"App framework",

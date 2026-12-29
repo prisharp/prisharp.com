@@ -355,6 +355,8 @@ export const ABOUT: Record<string, string> = {
 		"A Russian service that counts a site's visitors. It is known for the small counter it shows at the foot of a page.",
 	elementor:
 		"A page builder for WordPress: pages are put together by dragging blocks, without code.",
+	"hello-elementor":
+		"A plain WordPress theme by the makers of Elementor. It adds little styling of its own, so the look of a page comes from the page builder.",
 	wpml: "A WordPress plugin for running one site in several languages.",
 	prism: "A small JavaScript library that colors code on a page by its syntax.",
 	gemius:
