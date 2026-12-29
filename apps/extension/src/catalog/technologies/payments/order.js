@@ -20,4 +20,7 @@ export default [
 	"shop-pay",
 	"apple-pay",
 	"fundraise-up",
+	"blackbaud",
+	"recurly",
+	"amazon-pay",
 ];

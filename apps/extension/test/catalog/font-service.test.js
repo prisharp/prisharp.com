@@ -99,3 +99,41 @@ test("2 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Typography.com",
+			page: {
+				resources: [
+					"https://cloud.typography.com/7583334/7611592/css/fonts.css",
+				],
+			},
+		},
+		{
+			name: "MyFonts",
+			page: { resources: ["https://hello.myfonts.net/count/372e74"] },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Typography.com",
+			page: { resources: ["https://www.typography.com/css/fonts.css"] },
+		},
+		{
+			name: "MyFonts",
+			page: { resources: ["https://www.myfonts.com/count/372e74"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

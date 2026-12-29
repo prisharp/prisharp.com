@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { names, page } from "../helpers.js";
+import { names, page, finds } from "../helpers.js";
 
 test(".NET shows from its runtime, and IIS alone is not enough", () => {
 	const found = (overrides) => names(detect(page(overrides), technologies));
@@ -77,6 +77,58 @@ test("look-alikes of platforms and frameworks are not them", () => {
 		assert.ok(
 			!found.some((found) => found.startsWith(name)),
 			`${name} not in ${found.join(", ")}`,
+		);
+	}
+});
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "WebMarkupMin",
+			page: { headers: { "x-html-minification-powered-by": "WebMarkupMin" } },
+		},
+		{
+			name: "Zope",
+			page: {
+				headers: {
+					server: "Zope/(2.13.24, python 2.7.12, linux2) ZServer/1.1",
+				},
+			},
+		},
+		{
+			name: "Zope",
+			page: {
+				headers: {
+					"x-powered-by": "Zope (www.zope.dev), Python (www.python.org)",
+				},
+			},
+		},
+		{ name: "Nette", page: { js: { "Nette.validateControl": true } } },
+		{ name: "Django", page: { js: { "django.pluralidx": true } } },
+		{ name: "Apache Wicket", page: { js: { "Wicket.DOM": true } } },
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "WebMarkupMin",
+			page: { headers: { "x-html-minification-powered-by": "html-minifier" } },
+		},
+		{
+			name: "Zope",
+			page: { headers: { "x-powered-by": "Python (www.python.org)" } },
+		},
+		{ name: "Nette", page: { js: { Nette: true } } },
+		{ name: "Django", page: { js: { django: true } } },
+		{ name: "Apache Wicket", page: { js: { Wicket: true } } },
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
 		);
 	}
 });

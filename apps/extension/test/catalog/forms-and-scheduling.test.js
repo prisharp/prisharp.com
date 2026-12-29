@@ -311,3 +311,261 @@ test("Unbounce, from the account's script or the bundle it loads", () => {
 	);
 	assert.ok(!found.includes("Unbounce"), found.join(", "));
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "LeanData",
+			page: {
+				resources: ["https://cdn.leandata.com/js-snippet/ld-book-v2.js"],
+			},
+		},
+		{
+			name: "UX Feedback",
+			page: { resources: ["https://cdn.uxfeedback.ru/6.13.0/widget.js"] },
+		},
+		{
+			name: "Netigate Digital",
+			page: { resources: ["https://deploy.mopinion.com/js/pastease.js"] },
+		},
+		{
+			name: "Qualaroo",
+			page: { resources: ["https://cl.qualaroo.com/ki.js/75336/hEg.js"] },
+		},
+		{
+			name: "iPerceptions",
+			page: { resources: ["https://universal.iperceptions.com/wrapper.js"] },
+		},
+		{
+			name: "Iterate",
+			page: { resources: ["https://platform.iteratehq.com/loader.js"] },
+		},
+		{
+			name: "Forsta Digital Feedback",
+			page: {
+				resources: [
+					"https://digitalfeedback.euro.confirmit.com/api/digitalfeedback/static/v34/intercept-survey.js",
+				],
+			},
+		},
+		{
+			name: "Popupsmart",
+			page: { resources: ["https://cdn.popupsmart.com/bundle.js"] },
+		},
+		{ name: "Poptin", page: { resources: ["https://cdn.popt.in/pixel.js"] } },
+		{
+			name: "Hello Bar",
+			page: { resources: ["https://my.hellobar.com/modules-v2.js"] },
+		},
+		{
+			name: "Sleeknote",
+			page: {
+				resources: ["https://sleeknotecustomerscripts.sleeknote.com/39950.js"],
+			},
+		},
+		{
+			name: "Formstack",
+			page: { resources: ["https://www.formstack.com/js/fsa.js"] },
+		},
+		{
+			name: "Formstack",
+			page: {
+				resources: [
+					"https://degovforms.formstack.com/forms/js.php/portal_feedback",
+				],
+			},
+		},
+		{ name: "POWR", page: { resources: ["https://www.powr.io/powr.js"] } },
+		{
+			name: "Upsellit",
+			page: { resources: ["https://www.upsellit.com/active/aaa.jsp"] },
+		},
+		{
+			name: "SaleCycle",
+			page: {
+				resources: ["https://s.salecycle.com/dyson_group_one/bundle.js"],
+			},
+		},
+		{
+			name: "Recurly Engage",
+			page: {
+				resources: [
+					"https://2e5567a8-b7dd-4f2f-b97e-e43268059a3a.redfastlabs.com/assets/redfast.js",
+				],
+			},
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "LeanData",
+			page: { resources: ["https://www.leandata.com/js/ld-book.js"] },
+		},
+		{
+			name: "UX Feedback",
+			page: {
+				resources: ["https://example.com/cdn.uxfeedback.ru/6.13.0/widget.js"],
+			},
+		},
+		{
+			name: "UX Feedback",
+			page: { resources: ["https://uxfeedback.ru/assets/app.js"] },
+		},
+		{
+			name: "Netigate Digital",
+			page: {
+				resources: ["https://example.com/deploy.mopinion.com/js/pastease.js"],
+			},
+		},
+		{
+			name: "Netigate Digital",
+			page: { resources: ["https://mopinion.com/assets/app.js"] },
+		},
+		{
+			name: "Qualaroo",
+			page: {
+				resources: ["https://example.com/cl.qualaroo.com/ki.js/75336/hEg.js"],
+			},
+		},
+		{
+			name: "Qualaroo",
+			page: { resources: ["https://qualaroo.com/assets/app.js"] },
+		},
+		{
+			name: "iPerceptions",
+			page: {
+				resources: [
+					"https://example.com/universal.iperceptions.com/wrapper.js",
+				],
+			},
+		},
+		{
+			name: "iPerceptions",
+			page: { resources: ["https://emplifi.io/assets/app.js"] },
+		},
+		{
+			name: "Iterate",
+			page: {
+				resources: ["https://example.com/platform.iteratehq.com/loader.js"],
+			},
+		},
+		{
+			name: "Iterate",
+			page: { resources: ["https://iteratehq.com/assets/app.js"] },
+		},
+		{
+			name: "Forsta Digital Feedback",
+			page: {
+				resources: [
+					"https://example.com/digitalfeedback.euro.confirmit.com/api/digitalfeedback/static/v34/intercept-survey.js",
+				],
+			},
+		},
+		{
+			name: "Forsta Digital Feedback",
+			page: { resources: ["https://www.forsta.com/assets/app.js"] },
+		},
+		{
+			name: "Popupsmart",
+			page: { resources: ["https://example.com/cdn.popupsmart.com/bundle.js"] },
+		},
+		{
+			name: "Popupsmart",
+			page: { resources: ["https://popupsmart.com/assets/app.js"] },
+		},
+		{
+			name: "Poptin",
+			page: { resources: ["https://example.com/cdn.popt.in/pixel.js"] },
+		},
+		{
+			name: "Poptin",
+			page: { resources: ["https://www.poptin.com/assets/app.js"] },
+		},
+		{
+			name: "Hello Bar",
+			page: {
+				resources: ["https://example.com/my.hellobar.com/modules-v2.js"],
+			},
+		},
+		{
+			name: "Hello Bar",
+			page: { resources: ["https://www.hellobar.com/assets/app.js"] },
+		},
+		{
+			name: "Sleeknote",
+			page: {
+				resources: [
+					"https://example.com/sleeknotecustomerscripts.sleeknote.com/39950.js",
+				],
+			},
+		},
+		{
+			name: "Sleeknote",
+			page: { resources: ["https://sleeknote.com/assets/app.js"] },
+		},
+		{
+			name: "Formstack",
+			page: { resources: ["https://www.formstack.com/assets/site.js"] },
+		},
+		{
+			name: "Formstack",
+			page: { resources: ["https://example.com/www.formstack.com/js/fsa.js"] },
+		},
+		{
+			name: "Formstack",
+			page: { resources: ["https://www.formstack.com/assets/app.js"] },
+		},
+		{
+			name: "POWR",
+			page: { resources: ["https://example.com/www.powr.io/powr.js"] },
+		},
+		{
+			name: "POWR",
+			page: { resources: ["https://www.powr.io/assets/app.js"] },
+		},
+		{
+			name: "Upsellit",
+			page: {
+				resources: ["https://example.com/www.upsellit.com/active/aaa.jsp"],
+			},
+		},
+		{
+			name: "Upsellit",
+			page: { resources: ["https://us.upsellit.com/assets/app.js"] },
+		},
+		{
+			name: "SaleCycle",
+			page: {
+				resources: [
+					"https://example.com/s.salecycle.com/dyson_group_one/bundle.js",
+				],
+			},
+		},
+		{
+			name: "SaleCycle",
+			page: { resources: ["https://www.salecycle.com/assets/app.js"] },
+		},
+		{
+			name: "Recurly Engage",
+			page: {
+				resources: [
+					"https://example.com/2e5567a8-b7dd-4f2f-b97e-e43268059a3a.redfastlabs.com/assets/redfast.js",
+				],
+			},
+		},
+		{
+			name: "Recurly Engage",
+			page: { resources: ["https://recurly.com/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

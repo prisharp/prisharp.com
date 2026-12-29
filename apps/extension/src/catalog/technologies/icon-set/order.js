@@ -14,4 +14,7 @@ export default [
 	"ionicons",
 	"iconify",
 	"material-symbols",
+	"lineicons",
+	"lordicon",
+	"icomoon",
 ];

@@ -94,3 +94,36 @@ test("styles written for an editor, with none on the page, are not one", () => {
 	);
 	assert.deepEqual(found, []);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Quill",
+			page: { js: { "Quill.sources": true, "Quill.version": "1.3.7" } },
+		},
+		{ name: "TinyMCE", page: { js: { "tinymce.majorVersion": true } } },
+		{ name: "CKEditor", page: { js: { "CKEDITOR.version": "4.3.3" } } },
+		{ name: "CKEditor", page: { js: { CKEDITOR_VERSION: "43.3.1" } } },
+		{
+			name: "MediumEditor",
+			page: { js: { "MediumEditor.getEditorFromElement": true } },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{ name: "Quill", page: { js: { Quill: true } } },
+		{ name: "TinyMCE", page: { js: { tinymce: true } } },
+		{ name: "CKEditor", page: { js: { CKEDITOR: true } } },
+		{ name: "MediumEditor", page: { js: { MediumEditor: true } } },
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

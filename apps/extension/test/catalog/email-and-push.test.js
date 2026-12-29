@@ -321,3 +321,442 @@ test("look-alikes of MoEngage, WebEngage, ActiveCampaign, Customer.io and Emarsy
 	).filter((name) => none.includes(name));
 	assert.deepEqual(found, []);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "CleverPush",
+			page: {
+				resources: [
+					"https://static.cleverpush.com/channel/loader/4Dc5cYweSTjQ74PY5.js",
+				],
+			},
+		},
+		{
+			name: "PushPushGo",
+			page: {
+				resources: [
+					"https://s-eu-1.pushpushgo.com/js/67f90b52c84b017524baf0a8.js",
+				],
+			},
+		},
+		{
+			name: "WonderPush",
+			page: {
+				resources: [
+					"https://cdn.by.wonderpush.com/sdk/1.1.49.0/wonderpush.min.js",
+				],
+			},
+		},
+		{
+			name: "Batch",
+			page: { resources: ["https://via.batch.com/v4/bootstrap.min.js"] },
+		},
+		{ name: "Batch", page: { js: { batchSDK: true } } },
+		{
+			name: "PushAlert",
+			page: {
+				resources: [
+					"https://cdn.pushalert.co/integrate_7e0b1c3410bba9efa0515a61d385a8a0.js",
+				],
+			},
+		},
+		{
+			name: "PushEngage",
+			page: {
+				resources: [
+					"https://clientcdn.pushengage.com/sdks/pushengage-web-sdk.js",
+				],
+			},
+		},
+		{
+			name: "Subscribers",
+			page: {
+				resources: ["https://cdn.subscribers.com/assets/subscribers.js"],
+			},
+		},
+		{
+			name: "Feedify",
+			page: {
+				resources: ["https://cdn.feedify.net/getjs/feedbackembad-min-3.0.js"],
+			},
+		},
+		{
+			name: "Aimtell",
+			page: {
+				resources: ["https://cdn.aimtell.com/trackpush/trackpush.min.js"],
+			},
+		},
+		{
+			name: "iZooto",
+			page: {
+				resources: [
+					"https://cdn.izooto.com/scripts/c9f8d2b38118e02a670466b9dde70a81902a4383.js",
+				],
+			},
+		},
+		{
+			name: "Gravitec",
+			page: {
+				resources: [
+					"https://cdn.gravitec.net/storage/c7f46f75bfb52ede8977582903c836c8/client.js",
+				],
+			},
+		},
+		{
+			name: "Netmera",
+			page: {
+				resources: [
+					"https://ntm.netmera-web.com/container/analytic-web-milliyet.js",
+				],
+			},
+		},
+		{
+			name: "D·engage",
+			page: {
+				resources: [
+					"https://pcdn.dengage.com/p/push/266/ef6c4826-d0e6-c289-dcb8-1ab05fd25f82/dengage_sdk_loader.js",
+				],
+			},
+		},
+		{ name: "Appier", page: { resources: ["https://jscdn.appier.net/aa.js"] } },
+		{
+			name: "Appier",
+			page: {
+				resources: ["https://apnjp.c.appier.net/pb/0wHT9JDiP3SOXZd/pb.js"],
+			},
+		},
+		{
+			name: "Optimove",
+			page: { resources: ["https://sdk.optimove.net/websdk/"] },
+		},
+		{
+			name: "Acoustic",
+			page: {
+				resources: ["https://www.sc.pages03.net/lp/static/js/iMAWebCookie.js"],
+			},
+		},
+		{
+			name: "Higher Logic Thrive Marketing",
+			page: { resources: ["https://cdn.informz.net/web_trk/sp.js"] },
+		},
+		{
+			name: "govDelivery",
+			page: {
+				resources: ["https://content.govdelivery.com/overlay/js/18563.js"],
+			},
+		},
+		{
+			name: "Movable Ink",
+			page: { resources: ["https://dhfm3psl.micpn.com/p/js/1.js"] },
+		},
+		{
+			name: "SparkLoop",
+			page: { resources: ["https://js.sparkloop.app/team_d05f5749d84d.js"] },
+		},
+		{
+			name: "Likr",
+			page: { resources: ["https://avivid.likr.tw/api/subscribe_core.min.js"] },
+		},
+		{
+			name: "Adrenalead",
+			page: { resources: ["https://notifpush.com/scripts/nadz-sdk.js"] },
+		},
+		{
+			name: "NeverBounce",
+			page: {
+				resources: ["https://cdn.neverbounce.com/widget/dist/NeverBounce.js"],
+			},
+		},
+		{
+			name: "Movable Ink Da Vinci",
+			page: { resources: ["https://track.coherentpath.com/v1/track.js"] },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "CleverPush",
+			page: {
+				resources: [
+					"https://example.com/static.cleverpush.com/channel/loader/4Dc5cYweSTjQ74PY5.js",
+				],
+			},
+		},
+		{
+			name: "CleverPush",
+			page: { resources: ["https://cleverpush.com/assets/app.js"] },
+		},
+		{
+			name: "PushPushGo",
+			page: {
+				resources: [
+					"https://example.com/s-eu-1.pushpushgo.com/js/67f90b52c84b017524baf0a8.js",
+				],
+			},
+		},
+		{
+			name: "PushPushGo",
+			page: { resources: ["https://pushpushgo.com/assets/app.js"] },
+		},
+		{
+			name: "WonderPush",
+			page: {
+				resources: [
+					"https://example.com/cdn.by.wonderpush.com/sdk/1.1.49.0/wonderpush.min.js",
+				],
+			},
+		},
+		{
+			name: "WonderPush",
+			page: { resources: ["https://www.wonderpush.com/assets/app.js"] },
+		},
+		{
+			name: "Batch",
+			page: {
+				resources: ["https://example.com/via.batch.com/v4/bootstrap.min.js"],
+			},
+		},
+		{ name: "Batch", page: { resources: ["https://batch.com/assets/app.js"] } },
+		{
+			name: "PushAlert",
+			page: {
+				resources: [
+					"https://example.com/cdn.pushalert.co/integrate_7e0b1c3410bba9efa0515a61d385a8a0.js",
+				],
+			},
+		},
+		{
+			name: "PushAlert",
+			page: { resources: ["https://pushalert.co/assets/app.js"] },
+		},
+		{
+			name: "PushEngage",
+			page: {
+				resources: [
+					"https://example.com/clientcdn.pushengage.com/sdks/pushengage-web-sdk.js",
+				],
+			},
+		},
+		{
+			name: "PushEngage",
+			page: { resources: ["https://www.pushengage.com/assets/app.js"] },
+		},
+		{
+			name: "Subscribers",
+			page: {
+				resources: [
+					"https://example.com/cdn.subscribers.com/assets/subscribers.js",
+				],
+			},
+		},
+		{
+			name: "Subscribers",
+			page: { resources: ["https://subscribers.com/assets/app.js"] },
+		},
+		{
+			name: "Feedify",
+			page: {
+				resources: [
+					"https://example.com/cdn.feedify.net/getjs/feedbackembad-min-3.0.js",
+				],
+			},
+		},
+		{
+			name: "Feedify",
+			page: { resources: ["https://feedify.net/assets/app.js"] },
+		},
+		{
+			name: "Aimtell",
+			page: {
+				resources: [
+					"https://example.com/cdn.aimtell.com/trackpush/trackpush.min.js",
+				],
+			},
+		},
+		{
+			name: "Aimtell",
+			page: { resources: ["https://aimtell.com/assets/app.js"] },
+		},
+		{
+			name: "iZooto",
+			page: {
+				resources: [
+					"https://example.com/cdn.izooto.com/scripts/c9f8d2b38118e02a670466b9dde70a81902a4383.js",
+				],
+			},
+		},
+		{
+			name: "iZooto",
+			page: { resources: ["https://izooto.com/assets/app.js"] },
+		},
+		{
+			name: "Gravitec",
+			page: {
+				resources: [
+					"https://example.com/cdn.gravitec.net/storage/c7f46f75bfb52ede8977582903c836c8/client.js",
+				],
+			},
+		},
+		{
+			name: "Gravitec",
+			page: { resources: ["https://gravitec.net/assets/app.js"] },
+		},
+		{
+			name: "Netmera",
+			page: {
+				resources: [
+					"https://example.com/ntm.netmera-web.com/container/analytic-web-milliyet.js",
+				],
+			},
+		},
+		{
+			name: "Netmera",
+			page: { resources: ["https://netmera.com/assets/app.js"] },
+		},
+		{
+			name: "D·engage",
+			page: {
+				resources: [
+					"https://example.com/pcdn.dengage.com/p/push/266/ef6c4826-d0e6-c289-dcb8-1ab05fd25f82/dengage_sdk_loader.js",
+				],
+			},
+		},
+		{
+			name: "D·engage",
+			page: { resources: ["https://dengage.com/assets/app.js"] },
+		},
+		{
+			name: "Appier",
+			page: { resources: ["https://gocm.c.appier.net/pubmatic?uid=abc"] },
+		},
+		{
+			name: "Appier",
+			page: { resources: ["https://example.com/jscdn.appier.net/aa.js"] },
+		},
+		{
+			name: "Appier",
+			page: { resources: ["https://www.appier.com/assets/app.js"] },
+		},
+		{
+			name: "Optimove",
+			page: { resources: ["https://example.com/sdk.optimove.net/websdk/"] },
+		},
+		{
+			name: "Optimove",
+			page: { resources: ["https://www.optimove.com/assets/app.js"] },
+		},
+		{
+			name: "Acoustic",
+			page: {
+				resources: [
+					"https://example.com/www.sc.pages03.net/lp/static/js/iMAWebCookie.js",
+				],
+			},
+		},
+		{
+			name: "Acoustic",
+			page: { resources: ["https://www.acoustic.com/assets/app.js"] },
+		},
+		{
+			name: "Higher Logic Thrive Marketing",
+			page: {
+				resources: ["https://example.com/cdn.informz.net/web_trk/sp.js"],
+			},
+		},
+		{
+			name: "Higher Logic Thrive Marketing",
+			page: { resources: ["https://www.higherlogic.com/assets/app.js"] },
+		},
+		{
+			name: "govDelivery",
+			page: {
+				resources: [
+					"https://example.com/content.govdelivery.com/overlay/js/18563.js",
+				],
+			},
+		},
+		{
+			name: "govDelivery",
+			page: { resources: ["https://granicus.com/assets/app.js"] },
+		},
+		{
+			name: "Movable Ink",
+			page: { resources: ["https://dhfm3psl.micpn.com/p/cp/abc/i.gif"] },
+		},
+		{
+			name: "Movable Ink",
+			page: { resources: ["https://example.com/dhfm3psl.micpn.com/p/js/1.js"] },
+		},
+		{
+			name: "Movable Ink",
+			page: { resources: ["https://movableink.com/assets/app.js"] },
+		},
+		{
+			name: "SparkLoop",
+			page: {
+				resources: [
+					"https://example.com/js.sparkloop.app/team_d05f5749d84d.js",
+				],
+			},
+		},
+		{
+			name: "SparkLoop",
+			page: { resources: ["https://sparkloop.app/assets/app.js"] },
+		},
+		{
+			name: "Likr",
+			page: {
+				resources: [
+					"https://example.com/avivid.likr.tw/api/subscribe_core.min.js",
+				],
+			},
+		},
+		{
+			name: "Likr",
+			page: { resources: ["https://www.avividai.com/assets/app.js"] },
+		},
+		{
+			name: "Adrenalead",
+			page: {
+				resources: ["https://example.com/notifpush.com/scripts/nadz-sdk.js"],
+			},
+		},
+		{
+			name: "Adrenalead",
+			page: { resources: ["https://adrenalead.com/assets/app.js"] },
+		},
+		{
+			name: "NeverBounce",
+			page: {
+				resources: [
+					"https://example.com/cdn.neverbounce.com/widget/dist/NeverBounce.js",
+				],
+			},
+		},
+		{
+			name: "NeverBounce",
+			page: { resources: ["https://www.neverbounce.com/assets/app.js"] },
+		},
+		{
+			name: "Movable Ink Da Vinci",
+			page: {
+				resources: ["https://example.com/track.coherentpath.com/v1/track.js"],
+			},
+		},
+		{
+			name: "Movable Ink Da Vinci",
+			page: { resources: ["https://movableink.com/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

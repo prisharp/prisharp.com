@@ -334,3 +334,160 @@ test("another company's script that logs to Better Stack is not it", () => {
 	);
 	assert.ok(!found.includes("Better Stack"), found.join(", "));
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{ name: "Slardar", page: { js: { __SLARDAR_REGISTRY__: true } } },
+		{
+			name: "Tencent Cloud RUM",
+			page: { js: { "Aegis.installedPlugins": true } },
+		},
+		{
+			name: "Tencent Cloud RUM",
+			page: {
+				resources: ["https://tam.cdn-go.cn/aegis-sdk/latest/aegis.min.js"],
+			},
+		},
+		{
+			name: "DebugBear",
+			page: { resources: ["https://cdn.debugbear.com/KeiOiCJywCVj.js"] },
+		},
+		{
+			name: "Instana",
+			page: { resources: ["https://eum.instana.io/1.8.1/eum.min.js"] },
+		},
+		{
+			name: "Site24x7",
+			page: {
+				resources: [
+					"https://static.site24x7rum.com/beacon/site24x7rum-min.js?appKey=25afee61a44382a3d1c1150ee72e96fb",
+				],
+			},
+		},
+		{
+			name: "Noibu",
+			page: { resources: ["https://cdn.noibu.com/core-collect.js"] },
+		},
+		{
+			name: "Noibu",
+			page: { resources: ["https://cdn.noibu.com/collect-core.js"] },
+		},
+		{ name: "Amazon CloudWatch RUM", page: { js: { AwsRumClient: true } } },
+		{
+			name: "Amazon CloudWatch RUM",
+			page: {
+				resources: ["https://client.rum.us-east-1.amazonaws.com/1.13.6/cwr.js"],
+			},
+		},
+		{
+			name: "Blackfire",
+			page: {
+				resources: [
+					"https://admin-pipeline.upsun-us-4.observability-pipeline.blackfire.io/js/probe.js",
+				],
+			},
+		},
+		{
+			name: "Blackfire",
+			page: {
+				resources: [
+					"https://admin-pipeline.blackfire-eu.observability-pipeline.blackfire.io/js/probe.js",
+				],
+			},
+		},
+		{
+			name: "Usersnap",
+			page: {
+				resources: [
+					"https://widget.usersnap.com/global/load/c459e901-629d-40c0-8e0f-ac7766bdb46d?onload=onUsersnapLoad",
+				],
+			},
+		},
+		{ name: "Usersnap", page: { js: { onUsersnapLoad: true } } },
+		{
+			name: "BugHerd",
+			page: {
+				resources: [
+					"https://www.bugherd.com/sidebarv2.js?apikey=jlzovsobmzhjjjiyub7slg",
+				],
+			},
+		},
+		{
+			name: "Userback",
+			page: { resources: ["https://static.userback.io/widget/v1.js"] },
+		},
+		{
+			name: "PerfOps",
+			page: { resources: ["https://cdn.perfops.net/rom3/rom3.min.js"] },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{ name: "Slardar", page: { js: { Slardar: true } } },
+		{
+			name: "Tencent Cloud RUM",
+			page: { resources: ["https://example.com/js/aegis.min.js"] },
+		},
+		{ name: "Tencent Cloud RUM", page: { js: { Aegis: true } } },
+		{
+			name: "DebugBear",
+			page: { resources: ["https://www.debugbear.com/js/rum.js"] },
+		},
+		{
+			name: "Instana",
+			page: {
+				resources: [
+					"https://instana.io/assets/49840/dist/js/libs/stack.min.js",
+				],
+			},
+		},
+		{
+			name: "Site24x7",
+			page: { resources: ["https://www.site24x7.com/beacon.js"] },
+		},
+		{
+			name: "Noibu",
+			page: { resources: ["https://www.noibu.com/js/collect.js"] },
+		},
+		{
+			name: "Amazon CloudWatch RUM",
+			page: {
+				resources: [
+					"https://dataplane.rum.us-east-1.amazonaws.com/appmonitors/1",
+				],
+			},
+		},
+		{ name: "Amazon CloudWatch RUM", page: { js: { cwr: true } } },
+		{
+			name: "Blackfire",
+			page: { resources: ["https://www.blackfire.io/js/probe.js"] },
+		},
+		{
+			name: "Usersnap",
+			page: { resources: ["https://usersnap.com/load/main.js"] },
+		},
+		{ name: "Usersnap", page: { js: { usersnap: true } } },
+		{
+			name: "BugHerd",
+			page: { resources: ["https://bugherd.com/js/sidebar.js"] },
+		},
+		{
+			name: "Userback",
+			page: { resources: ["https://userback.io/widget.js"] },
+		},
+		{
+			name: "PerfOps",
+			page: { resources: ["https://perfops.net/js/rom3.min.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

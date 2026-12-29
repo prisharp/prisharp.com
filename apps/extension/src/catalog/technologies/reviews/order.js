@@ -12,4 +12,13 @@ export default [
 	"powerreviews",
 	"foursixty",
 	"reviews-io",
+	"flowbox",
+	"trustindex",
+	"trusted-shops",
+	"trustmary",
+	"skeepers",
+	"curalate",
+	"bbb-seal",
+	"digicert-seal",
+	"globalsign-seal",
 ];

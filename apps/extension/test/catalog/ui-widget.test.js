@@ -605,3 +605,232 @@ test("Skullet, from the attributes it draws with, in the page or in its code", (
 		}).includes("Skullet"),
 	);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Shariff",
+			page: { js: { Shariff: true }, classes: ["shariff-button"] },
+		},
+		{
+			name: "Shariff",
+			page: {
+				resources: [
+					"https://www.e-recht24.de/media/plg_erecht24_safe_sharing/assets/shariff.complete.js",
+				],
+			},
+		},
+		{
+			name: "Shariff",
+			page: {
+				resources: [
+					"https://taz.de/lib/taz-verlag-node/js/shariff/dist/shariff.min.css",
+				],
+			},
+		},
+		{ name: "Add to Calendar Button", page: { js: { atcb_action: true } } },
+		{
+			name: "Finsweet Attributes",
+			page: { js: { "FinsweetAttributes.version": "2.7.1" } },
+		},
+		{
+			name: "Opta",
+			page: {
+				resources: [
+					"https://secure.widget.cloud.opta.net/v3/css/v3.football.opta-widgets.css",
+				],
+			},
+		},
+		{ name: "NiceScroll", page: { js: { "NiceScroll.getjQuery": true } } },
+		{ name: "SimpleBar", page: { js: { "SimpleBar.initHtmlApi": true } } },
+		{ name: "Headroom.js", page: { js: { "Headroom.cutsTheMustard": true } } },
+		{ name: "typeahead.js", page: { js: { "Bloodhound.tokenizers": true } } },
+		{ name: "Sly", page: { js: { "Sly.storeInstance": true } } },
+		{ name: "Tocbot", page: { js: { "tocbot.refresh": true } } },
+		{ name: "Inputmask", page: { js: { "Inputmask.extendAliases": true } } },
+		{ name: "Pace", page: { js: { "Pace.options.ghostTime": true } } },
+		{ name: "Ouibounce", page: { js: { ouibounce: true } } },
+		{
+			name: "Slideout.js",
+			page: {
+				js: { Slideout: true },
+				resources: [
+					"https://primelux.co.uk/wp-content/themes/houzez/js/vendors/slideout.min.js?ver=2.8.3.1",
+				],
+			},
+		},
+		{
+			name: "Slideout.js",
+			page: { js: { Slideout: true, "Slideout.prototype.enableTouch": true } },
+		},
+		{
+			name: "Slideout.js",
+			page: { classes: ["slideout-panel", "slideout-menu"] },
+		},
+		{ name: "iziToast", page: { js: { "iziToast.settings": true } } },
+		{ name: "Toastify JS", page: { js: { "Toastify.lib.toastify": "1.3.2" } } },
+		{ name: "Toastify JS", page: { js: { "Toastify.reposition": true } } },
+		{
+			name: "Tipped",
+			page: {
+				js: { "Tipped.setStartingZIndex": true, "Tipped.version": "4.8.1" },
+			},
+		},
+		{ name: "Tobii", page: { js: { Tobii: true }, classes: ["tobii-zoom"] } },
+		{
+			name: "Jssor Slider",
+			page: { js: { "$JssorEasing$.$EaseSwing": true } },
+		},
+		{ name: "Remodal", page: { js: { "REMODAL_GLOBALS.DEFAULTS": true } } },
+		{ name: "jBox", page: { js: { "jBox._getUniqueID": true } } },
+		{ name: "wz_tooltip", page: { js: { tt_Browser: true, tt_aV: true } } },
+		{
+			name: "malihu custom scrollbar",
+			page: { js: { mCustomScrollbar: true } },
+		},
+		{
+			name: "Glider.js",
+			page: { js: { Glider: true }, classes: ["glider-track"] },
+		},
+		{
+			name: "Glider.js",
+			page: {
+				js: { Glider: true },
+				resources: [
+					"https://lynk.id/static/assets/plugins/gliderjs/glider.js?v=96546abff4e2",
+				],
+			},
+		},
+		{ name: "a11y-dialog", page: { js: { A11yDialog: true } } },
+		{ name: "Pikaday", page: { js: { Pikaday: true } } },
+		{ name: "Litepicker", page: { js: { "Litepicker.add": true } } },
+		{
+			name: "Date Range Picker",
+			page: { js: { daterangepicker: true }, classes: ["daterangepicker"] },
+		},
+		{
+			name: "Date Range Picker",
+			page: {
+				js: { daterangepicker: true },
+				resources: [
+					"https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js",
+				],
+			},
+		},
+		{
+			name: "FullCalendar",
+			page: {
+				js: { "FullCalendar.Calendar": true, "FullCalendar.version": "3.10.5" },
+			},
+		},
+		{
+			name: "fullPage.js",
+			page: { js: { fullpage: true }, classes: ["fullpage-wrapper"] },
+		},
+		{ name: "fullPage.js", page: { js: { fullpage_api: true } } },
+		{
+			name: "fullPage.js",
+			page: {
+				resources: [
+					"https://autotodo.com/wp-content/themes/autotodo/js/plugins/jquery.fullPage.min.js?ver=6.8.13",
+				],
+			},
+		},
+		{ name: "Siema", page: { js: { "Siema.webkitOrNot": true } } },
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{ name: "Shariff", page: { js: { Shariff: true } } },
+		{
+			name: "Shariff",
+			page: { resources: ["https://example.com/shariff/icons.woff2"] },
+		},
+		{ name: "Add to Calendar Button", page: { js: { addtocalendar: true } } },
+		{ name: "Finsweet Attributes", page: { js: { FinsweetAttributes: true } } },
+		{
+			name: "Finsweet Attributes",
+			page: {
+				resources: [
+					"https://accounts.finsweet.com/v1/components/verify?componentId=slider",
+				],
+			},
+		},
+		{
+			name: "Opta",
+			page: {
+				resources: ["https://example.com/css/v3.football.opta-widgets.css"],
+			},
+		},
+		{ name: "NiceScroll", page: { js: { NiceScroll: true } } },
+		{ name: "SimpleBar", page: { js: { SimpleBar: true } } },
+		{ name: "Headroom.js", page: { js: { Headroom: true } } },
+		{ name: "typeahead.js", page: { js: { Bloodhound: true } } },
+		{ name: "Sly", page: { js: { Sly: true } } },
+		{ name: "Tocbot", page: { js: { tocbot: true } } },
+		{ name: "Inputmask", page: { js: { Inputmask: true } } },
+		{ name: "Pace", page: { js: { Pace: true } } },
+		{
+			name: "Ouibounce",
+			page: { resources: ["https://example.com/js/ouibounce.min.js"] },
+		},
+		{ name: "Slideout.js", page: { js: { Slideout: true } } },
+		{ name: "Slideout.js", page: { classes: ["slideout-panel"] } },
+		{
+			name: "Slideout.js",
+			page: {
+				resources: [
+					"https://cdn.searchspring.net/search/v3/js/modules/slideout.js",
+				],
+			},
+		},
+		{ name: "iziToast", page: { js: { iziToast: true } } },
+		{ name: "Toastify JS", page: { js: { Toastify: true } } },
+		{ name: "Tipped", page: { js: { Tipped: true } } },
+		{ name: "Tobii", page: { js: { Tobii: true } } },
+		{ name: "Tobii", page: { classes: ["tobii"] } },
+		{ name: "Jssor Slider", page: { js: { $JssorEasing$: true } } },
+		{ name: "Remodal", page: { js: { REMODAL_GLOBALS: true } } },
+		{ name: "jBox", page: { js: { jBox: true } } },
+		{ name: "wz_tooltip", page: { js: { tt_aV: true } } },
+		{
+			name: "malihu custom scrollbar",
+			page: {
+				resources: ["https://example.com/js/jquery.mCustomScrollbar.js"],
+			},
+		},
+		{ name: "Glider.js", page: { js: { Glider: true } } },
+		{ name: "Glider.js", page: { classes: ["glider-track"] } },
+		{ name: "a11y-dialog", page: { js: { A11y: true } } },
+		{
+			name: "Pikaday",
+			page: { resources: ["https://example.com/js/pikaday.js"] },
+		},
+		{ name: "Litepicker", page: { js: { Litepicker: true } } },
+		{ name: "Date Range Picker", page: { js: { daterangepicker: true } } },
+		{
+			name: "Date Range Picker",
+			page: {
+				resources: [
+					"https://loteriadehoy.com/assets/js/jquery.daterangepicker.min.js",
+				],
+			},
+		},
+		{ name: "FullCalendar", page: { js: { FullCalendar: true } } },
+		{ name: "fullPage.js", page: { js: { fullpage: true } } },
+		{
+			name: "fullPage.js",
+			page: { resources: ["https://example.com/js/fullpage-menu.js"] },
+		},
+		{ name: "Siema", page: { js: { Siema: true } } },
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

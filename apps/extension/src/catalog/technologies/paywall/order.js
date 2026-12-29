@@ -6,4 +6,6 @@ export default [
 	"sophi",
 	"google-reader-revenue-manager",
 	"evolok",
+	"flip-pay",
+	"monetizationos",
 ];

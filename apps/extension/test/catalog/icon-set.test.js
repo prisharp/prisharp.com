@@ -204,3 +204,79 @@ test("look-alikes of these icon sets are not them", () => {
 	// a data-slot on an <svg> that is not hidden from screen readers
 	assert.deepEqual(found({ dom: { "svg[data-slot='icon']|": true } }), []);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Lineicons",
+			page: { resources: ["https://cdn.lineicons.com/3.0/lineicons.css"] },
+		},
+		{
+			name: "Lineicons",
+			page: {
+				resources: [
+					"https://pro-cdn.lineicons.com/5.1/duotone/lineicons-duotone.css",
+				],
+			},
+		},
+		{
+			name: "Lordicon",
+			page: { resources: ["https://cdn.lordicon.com/lordicon.js"] },
+		},
+		{
+			name: "IcoMoon",
+			page: {
+				resources: [
+					"https://cdn.icomoon.io/155267/OregonStateBrandIcons/style.css?iy1fl8",
+				],
+			},
+		},
+		{
+			name: "IcoMoon",
+			page: {
+				resources: [
+					"https://www.24sata.hr/static/fonts/icomoon.woff2?20220510",
+				],
+			},
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Lineicons",
+			page: { resources: ["https://lineicons.com/logo.svg"] },
+		},
+		{
+			name: "Lineicons",
+			page: { resources: ["https://example.com/css/lineicons.css"] },
+		},
+		{
+			name: "Lordicon",
+			page: { resources: ["https://lordicon.com/lordicon.js"] },
+		},
+		{
+			name: "Lordicon",
+			page: { resources: ["https://example.com/js/lordicon.js"] },
+		},
+		{
+			name: "IcoMoon",
+			page: { resources: ["https://icomoon.io/app/logo.png"] },
+		},
+		{
+			name: "IcoMoon",
+			page: {
+				resources: ["https://example.com/fonts/icomoon-demo/other.woff2"],
+			},
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

@@ -144,3 +144,168 @@ test("NitroPack, from its plugin, its CDN and what it signs a page with", () => 
 		{ name: "NitroPack", page: { meta: { generator: "NitroPack" } } },
 	]);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "JSPM",
+			page: {
+				resources: [
+					"https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js",
+				],
+			},
+		},
+		{
+			name: "esm.sh",
+			page: { resources: ["https://esm.sh/react@19.1.1/es2022/react.mjs"] },
+		},
+		{
+			name: "RawGit",
+			page: {
+				resources: [
+					"https://cdn.rawgit.com/noelboss/featherlight/1.4.1/release/featherlight.min.js",
+				],
+			},
+		},
+		{
+			name: "RawGit",
+			page: {
+				resources: [
+					"https://rawgit.com/kimmobrunfeldt/progressbar.js/master/dist/progressbar.min.js?ver=1.0.0",
+				],
+			},
+		},
+		{
+			name: "CDN77",
+			page: {
+				resources: [
+					"https://1014042311.rsc.cdn77.org/css/responsive/main.css?rg_assets_12.11.21.460",
+				],
+			},
+		},
+		{
+			name: "Azion",
+			page: {
+				headers: { "x-azion-request-id": "30c79204a39b908a2a970a33762170c5" },
+			},
+		},
+		{ name: "Azion", page: { headers: { "x-azion-edge-location": "MDW" } } },
+		{ name: "MerlinCDN", page: { headers: { server: "MerlinCDN" } } },
+		{
+			name: "Alibaba Cloud CDN",
+			page: { headers: { "ali-swift-global-savetime": "1797163195" } },
+		},
+		{
+			name: "ShortPixel",
+			page: {
+				resources: [
+					"https://cdn.shortpixel.ai/assets/js/bundles/spai-lib-bg.1.1.min.js?v=3.12.0",
+				],
+			},
+		},
+		{
+			name: "ShortPixel",
+			page: {
+				resources: [
+					"https://matomo.org/wp-content/plugins/shortpixel-adaptive-images/assets/js/ai-2.0.min.js",
+				],
+			},
+		},
+		{
+			name: "Adobe Dynamic Media",
+			page: {
+				resources: [
+					"https://s7d1.scene7.com/s7viewers/html5/js/VideoViewer.js",
+				],
+			},
+		},
+		{
+			name: "Adobe Dynamic Media",
+			page: {
+				resources: [
+					"https://workday.scene7.com/is/image/workday/logo-betterup-ink-1?fmt=webp-alpha",
+				],
+			},
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "JSPM",
+			page: { resources: ["https://jspm.org/import-map/ga.jspm.io"] },
+		},
+		{
+			name: "JSPM",
+			page: { resources: ["https://example.com/npm:swiper@14.1.0/swiper.mjs"] },
+		},
+		{
+			name: "esm.sh",
+			page: { resources: ["https://example.com/esm.sh/react.mjs"] },
+		},
+		{ name: "esm.sh", page: { resources: ["https://esm.run/react"] } },
+		{
+			name: "RawGit",
+			page: {
+				resources: [
+					"https://raw.githubusercontent.com/noelboss/featherlight/1.4.1/release/featherlight.min.js",
+				],
+			},
+		},
+		{
+			name: "CDN77",
+			page: {
+				resources: [
+					"https://1437953666.rsc.cdn77.org/publisher/00e35aa7-298e-11f0-885e-5d67cfa155de/truereachAdRender.js",
+				],
+			},
+		},
+		{
+			name: "CDN77",
+			page: { resources: ["https://www.cdn77.com/css/main.css"] },
+		},
+		{
+			name: "Azion",
+			page: { headers: { "x-request-id": "30c79204a39b908a2a970a33762170c5" } },
+		},
+		{ name: "Azion", page: { resources: ["https://www.azion.com/logo.svg"] } },
+		{
+			name: "MerlinCDN",
+			page: {
+				resources: ["https://arbimg1.mncdn.com/assets/dist/styles/home.css"],
+			},
+		},
+		{ name: "MerlinCDN", page: { headers: { server: "Medianova" } } },
+		{ name: "Alibaba Cloud CDN", page: { headers: { server: "Tengine" } } },
+		{ name: "Alibaba Cloud CDN", page: { headers: { server: "ESA" } } },
+		{
+			name: "ShortPixel",
+			page: { resources: ["https://shortpixel.com/img/logo.png"] },
+		},
+		{
+			name: "ShortPixel",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/other/shortpixel-adaptive-images.js",
+				],
+			},
+		},
+		{
+			name: "Adobe Dynamic Media",
+			page: { resources: ["https://example.com/is/image/workday/logo"] },
+		},
+		{
+			name: "Adobe Dynamic Media",
+			page: { resources: ["https://www.scene7.com/"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

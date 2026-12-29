@@ -20,4 +20,13 @@ export default [
 	"zoho-pagesense",
 	"varioqub",
 	"monetate",
+	"conductrics",
+	"mida",
+	"mutiny",
+	"webtrends-optimize",
+	"configcat",
+	"google-optimize",
+	"optibase",
+	"varify",
+	"granify",
 ];

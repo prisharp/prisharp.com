@@ -46,4 +46,13 @@ export default [
 	"blogger",
 	"vbulletin",
 	"xenforo",
+	"sharepoint",
+	"contensis",
+	"labrador-cms",
+	"kvs",
+	"edlio",
+	"rhymix",
+	"seomatic",
+	"helix-ultimate",
+	"blitz",
 ];

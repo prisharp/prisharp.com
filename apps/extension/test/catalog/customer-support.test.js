@@ -198,3 +198,417 @@ test("a policy that allows Sierra or Decagon, or Decagon's own pages, is neither
 	);
 	assert.deepEqual(found, []);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Front Chat",
+			page: {
+				resources: ["https://chat-assets.frontapp.com/v1/chat.bundle.js"],
+			},
+		},
+		{
+			name: "Salesforce Chat",
+			page: {
+				resources: [
+					"https://anydesk.my.site.com/ESWLiveChatDeployment1746023403312/assets/js/bootstrap.min.js",
+				],
+			},
+		},
+		{
+			name: "Salesforce Chat",
+			page: { js: { embeddedservice_bootstrap: true } },
+		},
+		{
+			name: "Salesforce Chat",
+			page: {
+				resources: [
+					"https://c.la2c1.salesforceliveagent.com/content/g/deployment.js",
+				],
+			},
+		},
+		{
+			name: "Amazon Connect",
+			page: {
+				resources: [
+					"https://j25-cc-connect-instance-prod.my.connect.aws/connectwidget/static/amazon-connect-chat-interface-client.js",
+				],
+			},
+		},
+		{ name: "Amazon Connect", page: { js: { amazon_connect: true } } },
+		{
+			name: "iAdvize",
+			page: { resources: ["https://halc.iadvize.com/iadvize.js"] },
+		},
+		{ name: "iAdvize", page: { js: { iAdvizeInterface: true } } },
+		{
+			name: "Octadesk",
+			page: { resources: ["https://cdn.octadesk.com/embed.js"] },
+		},
+		{
+			name: "Carrot quest",
+			page: { resources: ["https://cdn.carrotquest.app/api.min.js"] },
+		},
+		{
+			name: "Talkdesk",
+			page: {
+				resources: [
+					"https://talkdeskchatsdk.talkdeskapp.com/v2/talkdeskchatsdk.js",
+				],
+			},
+		},
+		{
+			name: "NiCE CXone",
+			page: {
+				resources: [
+					"https://web-modules-de-na1.niceincontact.com/loader/1/loader.js",
+				],
+			},
+		},
+		{
+			name: "NiCE CXone",
+			page: {
+				resources: [
+					"https://home-e31.niceincontact.com/inContact/ChatClient/js/embed.min.js",
+				],
+			},
+		},
+		{
+			name: "Yellow.ai",
+			page: {
+				resources: [
+					"https://cdn.yellowmessenger.com/plugin/widget-v2/latest/dist/main.min.js",
+				],
+			},
+		},
+		{
+			name: "Cobrowse",
+			page: { resources: ["https://js.cobrowse.io/CobrowseIO.js"] },
+		},
+		{
+			name: "Social Intents",
+			page: {
+				resources: ["https://www.socialintents.com/api/chat/siwidget.1.4.js"],
+			},
+		},
+		{
+			name: "UserVoice",
+			page: {
+				resources: ["https://widget.uservoice.com/6gNXXegDB6rtHARrNKRF8w"],
+			},
+		},
+		{
+			name: "Nuance Digital Engagement Platform",
+			page: { js: { InqRegistry: true } },
+		},
+		{
+			name: "Engageware",
+			page: { resources: ["https://cdn.agentbot.net/core/latest/core.js"] },
+		},
+		{
+			name: "ChatPlus",
+			page: { resources: ["https://app.chatplus.jp/cp.js"] },
+		},
+		{
+			name: "1mind",
+			page: { resources: ["https://launcher.1mind.com/deployment-4d58nzjnkv"] },
+		},
+		{
+			name: "Spara",
+			page: { resources: ["https://app.spara.co/embed-qx6XUAM4W.js"] },
+		},
+		{
+			name: "Dialogflow Messenger",
+			page: {
+				resources: [
+					"https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js",
+				],
+			},
+		},
+		{
+			name: "Verint",
+			page: {
+				resources: [
+					"https://ucm-us.verint-cdn.com/files/sites/nih-gov/live/sdk.js",
+				],
+			},
+		},
+		{
+			name: "Flipdesk",
+			page: {
+				resources: ["https://api.flipdesk.jp/chat_clients/flipdesk_chat.js"],
+			},
+		},
+		{
+			name: "Zalo",
+			page: { resources: ["https://sp.zalo.me/plugins/sdk.js"] },
+		},
+		{
+			name: "KARAKURI",
+			page: { resources: ["https://shopch.karakuri.ai/api/chats/popup.js"] },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Front Chat",
+			page: {
+				resources: [
+					"https://example.com/chat-assets.frontapp.com/v1/chat.bundle.js",
+				],
+			},
+		},
+		{
+			name: "Front Chat",
+			page: { resources: ["https://front.com/assets/app.js"] },
+		},
+		{
+			name: "Salesforce Chat",
+			page: {
+				resources: [
+					"https://d.la2c1.salesforceliveagent.com/chat/rest/System/MultiNoun.jsonp",
+				],
+			},
+		},
+		{
+			name: "Salesforce Chat",
+			page: {
+				resources: [
+					"https://example.com/anydesk.my.site.com/ESWLiveChatDeployment1746023403312/assets/js/bootstrap.min.js",
+				],
+			},
+		},
+		{
+			name: "Salesforce Chat",
+			page: { resources: ["https://www.salesforce.com/assets/app.js"] },
+		},
+		{
+			name: "Amazon Connect",
+			page: {
+				resources: [
+					"https://example.com/j25-cc-connect-instance-prod.my.connect.aws/connectwidget/static/amazon-connect-chat-interface-client.js",
+				],
+			},
+		},
+		{
+			name: "Amazon Connect",
+			page: { resources: ["https://aws.amazon.com/assets/app.js"] },
+		},
+		{
+			name: "iAdvize",
+			page: { resources: ["https://example.com/halc.iadvize.com/iadvize.js"] },
+		},
+		{
+			name: "iAdvize",
+			page: { resources: ["https://www.iadvize.com/assets/app.js"] },
+		},
+		{
+			name: "Octadesk",
+			page: { resources: ["https://example.com/cdn.octadesk.com/embed.js"] },
+		},
+		{
+			name: "Octadesk",
+			page: { resources: ["https://www.octadesk.com/assets/app.js"] },
+		},
+		{
+			name: "Carrot quest",
+			page: {
+				resources: ["https://example.com/cdn.carrotquest.app/api.min.js"],
+			},
+		},
+		{
+			name: "Carrot quest",
+			page: { resources: ["https://www.carrotquest.io/assets/app.js"] },
+		},
+		{
+			name: "Talkdesk",
+			page: {
+				resources: [
+					"https://example.com/talkdeskchatsdk.talkdeskapp.com/v2/talkdeskchatsdk.js",
+				],
+			},
+		},
+		{
+			name: "Talkdesk",
+			page: { resources: ["https://www.talkdesk.com/assets/app.js"] },
+		},
+		{
+			name: "NiCE CXone",
+			page: {
+				resources: [
+					"https://example.com/web-modules-de-na1.niceincontact.com/loader/1/loader.js",
+				],
+			},
+		},
+		{
+			name: "NiCE CXone",
+			page: { resources: ["https://www.nice.com/assets/app.js"] },
+		},
+		{
+			name: "Yellow.ai",
+			page: {
+				resources: [
+					"https://example.com/cdn.yellowmessenger.com/plugin/widget-v2/latest/dist/main.min.js",
+				],
+			},
+		},
+		{
+			name: "Yellow.ai",
+			page: { resources: ["https://yellow.ai/assets/app.js"] },
+		},
+		{
+			name: "Cobrowse",
+			page: { resources: ["https://example.com/js.cobrowse.io/CobrowseIO.js"] },
+		},
+		{
+			name: "Cobrowse",
+			page: { resources: ["https://cobrowse.io/assets/app.js"] },
+		},
+		{
+			name: "Social Intents",
+			page: {
+				resources: [
+					"https://example.com/www.socialintents.com/api/chat/siwidget.1.4.js",
+				],
+			},
+		},
+		{
+			name: "Social Intents",
+			page: { resources: ["https://www.socialintents.com/assets/app.js"] },
+		},
+		{
+			name: "UserVoice",
+			page: {
+				resources: [
+					"https://example.com/widget.uservoice.com/6gNXXegDB6rtHARrNKRF8w",
+				],
+			},
+		},
+		{
+			name: "UserVoice",
+			page: { resources: ["https://uservoice.com/assets/app.js"] },
+		},
+		{
+			name: "Nuance Digital Engagement Platform",
+			page: { resources: ["https://learn.microsoft.com/assets/app.js"] },
+		},
+		{
+			name: "Engageware",
+			page: {
+				resources: ["https://example.com/cdn.agentbot.net/core/latest/core.js"],
+			},
+		},
+		{
+			name: "Engageware",
+			page: { resources: ["https://engageware.com/assets/app.js"] },
+		},
+		{
+			name: "ChatPlus",
+			page: { resources: ["https://example.com/app.chatplus.jp/cp.js"] },
+		},
+		{
+			name: "ChatPlus",
+			page: { resources: ["https://chatplus.jp/assets/app.js"] },
+		},
+		{
+			name: "1mind",
+			page: {
+				resources: [
+					"https://example.com/launcher.1mind.com/deployment-4d58nzjnkv",
+				],
+			},
+		},
+		{
+			name: "1mind",
+			page: { resources: ["https://www.1mind.com/assets/app.js"] },
+		},
+		{
+			name: "Spara",
+			page: {
+				resources: ["https://example.com/app.spara.co/embed-qx6XUAM4W.js"],
+			},
+		},
+		{
+			name: "Spara",
+			page: { resources: ["https://www.spara.com/assets/app.js"] },
+		},
+		{
+			name: "Dialogflow Messenger",
+			page: {
+				resources: [
+					"https://www.gstatic.com/recaptcha/releases/abc/recaptcha__en.js",
+				],
+			},
+		},
+		{
+			name: "Dialogflow Messenger",
+			page: {
+				resources: [
+					"https://example.com/www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js",
+				],
+			},
+		},
+		{
+			name: "Dialogflow Messenger",
+			page: { resources: ["https://docs.cloud.google.com/assets/app.js"] },
+		},
+		{
+			name: "Verint",
+			page: {
+				resources: [
+					"https://example.com/ucm-us.verint-cdn.com/files/sites/nih-gov/live/sdk.js",
+				],
+			},
+		},
+		{
+			name: "Verint",
+			page: { resources: ["https://www.verint.com/assets/app.js"] },
+		},
+		{
+			name: "Flipdesk",
+			page: {
+				resources: [
+					"https://example.com/api.flipdesk.jp/chat_clients/flipdesk_chat.js",
+				],
+			},
+		},
+		{
+			name: "Flipdesk",
+			page: { resources: ["https://materialdigital.jp/assets/app.js"] },
+		},
+		{
+			name: "Zalo",
+			page: { resources: ["https://example.com/sp.zalo.me/plugins/sdk.js"] },
+		},
+		{
+			name: "Zalo",
+			page: { resources: ["https://developers.zalo.me/assets/app.js"] },
+		},
+		{
+			name: "KARAKURI",
+			page: { resources: ["https://analytics.karakuri.ai/v1/analytics.js"] },
+		},
+		{
+			name: "KARAKURI",
+			page: {
+				resources: [
+					"https://example.com/shopch.karakuri.ai/api/chats/popup.js",
+				],
+			},
+		},
+		{
+			name: "KARAKURI",
+			page: { resources: ["https://karakuri.ai/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

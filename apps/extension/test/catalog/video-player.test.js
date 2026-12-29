@@ -334,3 +334,177 @@ test("Media Chrome from its element, and its stored settings as half the evidenc
 		}),
 	);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{ name: "Remotion", page: { js: { remotion_imported: "4.0.552" } } },
+		{ name: "Remotion", page: { js: { remotion_isPlayer: true } } },
+		{ name: "Connatix", page: { js: { cnxResources: true } } },
+		{
+			name: "Connatix",
+			page: {
+				resources: ["https://cds.connatix.com/p/1038984047/player.hls.js"],
+			},
+		},
+		{
+			name: "GliaStudios",
+			page: {
+				resources: [
+					"https://player.gliacloud.com/player/craid_dropgame_desktop",
+				],
+			},
+		},
+		{
+			name: "GliaStudios",
+			page: {
+				resources: [
+					"https://shop.gliastudios.com/loaders/media.js?accountId=24h_24h",
+				],
+			},
+		},
+		{
+			name: "Instaread",
+			page: { resources: ["https://instaread.co/js/instaread.player.js"] },
+		},
+		{
+			name: "Instaread",
+			page: {
+				resources: ["https://player.instaread.co/js/floating-bootstrap-v2.js"],
+			},
+		},
+		{
+			name: "Sequel",
+			page: {
+				resources: [
+					"https://prod-assets.sequelvideo.com/uploads/toolkit/sequel.js",
+				],
+			},
+		},
+		{
+			name: "PlayerJS",
+			page: {
+				js: { Playerjs: true },
+				resources: ["https://animevost.org/playerjs2.js?v=1"],
+			},
+		},
+		{
+			name: "PlayerJS",
+			page: { js: { Playerjs: true, PlayerjsEvents: true } },
+		},
+		{
+			name: "Minute.ly",
+			page: {
+				resources: [
+					"https://apv-launcher.minute-ly.com/api/launcher/MIN-903100.js",
+				],
+			},
+		},
+		{
+			name: "Minute.ly",
+			page: {
+				resources: [
+					"https://snippet.minute-ly.com/publishers/903100/mi-1.17.1.4630.js",
+				],
+			},
+		},
+		{
+			name: "Storyteller",
+			page: {
+				resources: [
+					"https://stories.usestoryteller.com/amp/20260626.1/amp-story-player-v0.js",
+				],
+			},
+		},
+		{
+			name: "Flowplayer",
+			page: {
+				js: { "flowplayer.version": "7.2.7", "flowplayer.engines": true },
+			},
+		},
+		{ name: "Flowplayer", page: { js: { "flowplayer.addPlugin": true } } },
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Remotion",
+			page: {
+				resources: ["https://example.com/js/remotion.js"],
+				html: "<p>remotion_imported</p>",
+			},
+		},
+		{
+			name: "Connatix",
+			page: {
+				resources: [
+					"https://cd.connatix.com/sax.sdk.js?aid=YJCUjr7TEeSFPQp%2BlcGdIw",
+				],
+			},
+		},
+		{
+			name: "Connatix",
+			page: { resources: ["https://capi.connatix.com/core/sync"] },
+		},
+		{
+			name: "GliaStudios",
+			page: { resources: ["https://gliacloud.com/en/player.js"] },
+		},
+		{
+			name: "Instaread",
+			page: { resources: ["https://example.com/js/instaread.player.js"] },
+		},
+		{
+			name: "Instaread",
+			page: { resources: ["https://instaread.co/images/logo.png"] },
+		},
+		{
+			name: "Sequel",
+			page: { resources: ["https://example.com/uploads/toolkit/sequel.js"] },
+		},
+		{
+			name: "Sequel",
+			page: {
+				resources: ["https://prod-assets.sequelvideo.com/uploads/image.png"],
+			},
+		},
+		{ name: "PlayerJS", page: { js: { "playerjs.Player": true } } },
+		{
+			name: "PlayerJS",
+			page: { resources: ["https://example.com/js/playerjs.js"] },
+		},
+		{
+			name: "Minute.ly",
+			page: { resources: ["https://minute.ly/assets/logo.png"] },
+		},
+		{
+			name: "Minute.ly",
+			page: {
+				resources: ["https://example.com/publishers/903100/mi-1.17.1.4630.js"],
+			},
+		},
+		{
+			name: "Storyteller",
+			page: {
+				resources: ["https://cdn.ampproject.org/amp-story-player-v0.js"],
+			},
+		},
+		{
+			name: "Storyteller",
+			page: { resources: ["https://www.getstoryteller.com/logo.svg"] },
+		},
+		{ name: "Flowplayer", page: { js: { flowplayer: true } } },
+		{
+			name: "Flowplayer",
+			page: { resources: ["https://mfstatic.com/css/mediaflowplayer.min.css"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

@@ -18,4 +18,13 @@ export default [
 	"speed-kit",
 	"tencent-edgeone",
 	"nitropack",
+	"jspm",
+	"esm-sh",
+	"rawgit",
+	"cdn77",
+	"azion",
+	"merlincdn",
+	"alibaba-cloud-cdn",
+	"shortpixel",
+	"adobe-dynamic-media",
 ];

@@ -145,3 +145,143 @@ test("Ally, from its folder", () => {
 		},
 	]);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "ReachDeck",
+			page: {
+				resources: ["https://www.browsealoud.com/plus/scripts/3.1.0/ba.js"],
+			},
+		},
+		{
+			name: "ReadSpeaker",
+			page: {
+				resources: [
+					"https://cdn-eu.readspeaker.com/script/7205/webReader/webReader.js",
+				],
+			},
+		},
+		{
+			name: "Allyable",
+			page: {
+				resources: [
+					"https://portal.allyable.com/aweb?license=b5816ea6641d4f72885d7d8d3145fd39",
+				],
+			},
+		},
+		{
+			name: "Hand Talk",
+			page: {
+				resources: [
+					"https://plugin.handtalk.me/web/latest/TranslatorPanel.333332ec.js",
+				],
+			},
+		},
+		{
+			name: "Rybená",
+			page: {
+				resources: ["https://cdn.rybena.com.br/dom/master/caixa/rybena.js"],
+			},
+		},
+		{
+			name: "UX4G",
+			page: {
+				resources: ["https://cdn.ux4g.gov.in/tools/accessibility-widget.js"],
+			},
+		},
+		{
+			name: "DocAccess",
+			page: { resources: ["https://docaccess.com/docbox.js"] },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "ReachDeck",
+			page: {
+				resources: [
+					"https://example.com/www.browsealoud.com/plus/scripts/3.1.0/ba.js",
+				],
+			},
+		},
+		{
+			name: "ReachDeck",
+			page: { resources: ["https://www.everway.com/assets/app.js"] },
+		},
+		{
+			name: "ReadSpeaker",
+			page: {
+				resources: [
+					"https://example.com/cdn-eu.readspeaker.com/script/7205/webReader/webReader.js",
+				],
+			},
+		},
+		{
+			name: "ReadSpeaker",
+			page: { resources: ["https://www.readspeaker.com/assets/app.js"] },
+		},
+		{
+			name: "Allyable",
+			page: { resources: ["https://example.com/portal.allyable.com/aweb"] },
+		},
+		{
+			name: "Allyable",
+			page: { resources: ["https://allyable.com/assets/app.js"] },
+		},
+		{
+			name: "Hand Talk",
+			page: {
+				resources: [
+					"https://example.com/plugin.handtalk.me/web/latest/TranslatorPanel.333332ec.js",
+				],
+			},
+		},
+		{
+			name: "Hand Talk",
+			page: { resources: ["https://www.handtalk.me/assets/app.js"] },
+		},
+		{
+			name: "Rybená",
+			page: {
+				resources: [
+					"https://example.com/cdn.rybena.com.br/dom/master/caixa/rybena.js",
+				],
+			},
+		},
+		{
+			name: "Rybená",
+			page: { resources: ["https://rybena.com.br/assets/app.js"] },
+		},
+		{
+			name: "UX4G",
+			page: {
+				resources: [
+					"https://example.com/cdn.ux4g.gov.in/tools/accessibility-widget.js",
+				],
+			},
+		},
+		{
+			name: "UX4G",
+			page: { resources: ["https://www.ux4g.gov.in/assets/app.js"] },
+		},
+		{
+			name: "DocAccess",
+			page: { resources: ["https://example.com/docaccess.com/docbox.js"] },
+		},
+		{
+			name: "DocAccess",
+			page: { resources: ["https://docaccess.com/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

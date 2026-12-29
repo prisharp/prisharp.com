@@ -85,3 +85,64 @@ test("4 technologies from the crawl of the top 10,000 sites, from what one of th
 		{ name: "Kong", page: { headers: { "x-kong-proxy-latency": "26" } } },
 	]);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Phusion Passenger",
+			page: { headers: { "x-powered-by": "Phusion Passenger(R)" } },
+		},
+		{
+			name: "Phusion Passenger",
+			page: { headers: { "x-powered-by": "Phusion Passenger(R) 6.3.0" } },
+		},
+		{ name: "Apache APISIX", page: { headers: { server: "APISIX/3.17.0" } } },
+		{ name: "Apache APISIX", page: { headers: { server: "APISIX" } } },
+		{
+			name: "Azure Application Gateway",
+			page: { headers: { server: "Microsoft-Azure-Application-Gateway/v2" } },
+		},
+		{ name: "Gunicorn", page: { headers: { server: "gunicorn" } } },
+		{ name: "Granian", page: { headers: { server: "granian" } } },
+		{ name: "Akka HTTP", page: { headers: { server: "akka-http/10.2.1" } } },
+		{ name: "Istio", page: { headers: { server: "istio-envoy" } } },
+		{
+			name: "Oracle Fusion Middleware",
+			page: {
+				headers: { "x-oracle-dms-ecid": "006OWvhF3T1Fw0KimTXvWJ0013vy000bPh" },
+			},
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Phusion Passenger",
+			page: { headers: { "x-powered-by": "Express" } },
+		},
+		{ name: "Apache APISIX", page: { headers: { server: "Apache/2.4.62" } } },
+		{
+			name: "Azure Application Gateway",
+			page: { headers: { server: "Microsoft-IIS/10.0" } },
+		},
+		{ name: "Gunicorn", page: { headers: { server: "uvicorn" } } },
+		{ name: "Granian", page: { headers: { server: "gunicorn" } } },
+		{ name: "Akka HTTP", page: { headers: { server: "pekko-http/1.0.1" } } },
+		{ name: "Istio", page: { headers: { server: "envoy" } } },
+		{
+			name: "Oracle Fusion Middleware",
+			page: {
+				headers: { "x-request-id": "006OWvhF3T1Fw0KimTXvWJ0013vy000bPh" },
+			},
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

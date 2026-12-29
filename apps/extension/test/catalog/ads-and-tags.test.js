@@ -1615,3 +1615,1248 @@ test("a function that waits for Refersion is not Refersion", () => {
 	);
 	for (const name of ["Refersion"]) assert.ok(!found.includes(name), name);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Index Exchange",
+			page: {
+				resources: [
+					"https://js-sec.indexww.com/ht/p/189460-208271681629377.js",
+				],
+			},
+		},
+		{
+			name: "Sovrn",
+			page: { resources: ["https://cdn.viglink.com/api/vglnk.js"] },
+		},
+		{ name: "Kargo", page: { js: { "kargoSpotlight.cmd": true } } },
+		{
+			name: "Media.net",
+			page: {
+				resources: [
+					"https://warp.media.net/js/tags/clientag.js?cid=8CUVKC7DH&dn=www.medscape.com",
+				],
+			},
+		},
+		{
+			name: "Media.net",
+			page: {
+				resources: ["https://contextual.media.net/dmedianet.js?cid=8CU1M38OA"],
+			},
+		},
+		{
+			name: "Media.net",
+			page: {
+				resources: [
+					"https://hbx.media.net/bxl.js?cid=8CU5TMPJ1&dn=trilltrill.jp",
+				],
+			},
+		},
+		{
+			name: "Seedtag",
+			page: { resources: ["https://t.seedtag.com/t/5993-5854-01.js"] },
+		},
+		{
+			name: "Seedtag",
+			page: {
+				resources: ["https://t.seedtag.com/c/bootstrap.js?1797183631727"],
+			},
+		},
+		{
+			name: "TransUnion TruAudience",
+			page: {
+				resources: [
+					"https://js.agkn.com/prod/v0/tag.js?_rnd=0.10363914825707587",
+				],
+			},
+		},
+		{
+			name: "TransUnion TruAudience",
+			page: { resources: ["https://aa.agkn.com/adscores/g.js?sid=9212284698"] },
+		},
+		{
+			name: "Basis",
+			page: { resources: ["https://cdn01.basis.net/assets/up.js?um=0"] },
+		},
+		{
+			name: "Zeta Global",
+			page: { resources: ["https://c1.rfihub.net/js/tc.min.js"] },
+		},
+		{
+			name: "Zeta Global",
+			page: {
+				resources: [
+					"https://live.rezync.com/sync?c=16b6410431b6374e780104abb0443ca8&p=43bbb575073efc4c0df12f7754f30adc&k=rolling-stone-universal-pixel&gpp=DBABL",
+				],
+			},
+		},
+		{
+			name: "MediaMath",
+			page: {
+				resources: [
+					"https://pixel.mathtag.com/event/js?mt_id=1537607&mt_adid=244333",
+				],
+			},
+		},
+		{
+			name: "PulsePoint",
+			page: {
+				resources: [
+					"https://bh.contextweb.com/cp?p=8165&token=CDAQFOGSICE8&ch=1",
+				],
+			},
+		},
+		{
+			name: "PulsePoint",
+			page: {
+				resources: [
+					"https://bh.contextweb.com/cp?p=8581&pageurl=https%3A%2F%2Fwww.findlaw.com%2F",
+				],
+			},
+		},
+		{
+			name: "Intent IQ",
+			page: {
+				resources: [
+					"https://agent.intentiq.com/Agent/6.24/es6/Minified/IIQAgent.js",
+				],
+			},
+		},
+		{
+			name: "Eskimi",
+			page: { resources: ["https://sspjs.eskimi.com/esadt.js"] },
+		},
+		{
+			name: "Eskimi",
+			page: {
+				resources: [
+					"https://dsp-media.eskimi.com/assets/js/e/gtr.min.js?_=0.0.0.3",
+				],
+			},
+		},
+		{
+			name: "AudienceOne",
+			page: {
+				resources: ["https://img.ak.impact-ad.jp/ut/a1/tracking.min.js"],
+			},
+		},
+		{
+			name: "AudienceOne",
+			page: {
+				resources: ["https://img.ak.impact-ad.jp/ut/529a7fe93612c59a_6460.js"],
+			},
+		},
+		{
+			name: "Supership",
+			page: {
+				resources: [
+					"https://i.socdm.com/sdk/js/adg-script-loader.js?displayid=1&async=true&id=188254",
+				],
+			},
+		},
+		{
+			name: "Supership",
+			page: { resources: ["https://i.socdm.com/s/so_sg.js?sgid=75199"] },
+		},
+		{
+			name: "Supership",
+			page: { resources: ["https://tg.socdm.com/sa/js?said=sg75199-s&t=1"] },
+		},
+		{
+			name: "Logicad",
+			page: { resources: ["https://cd.ladsp.com/script/pixel2.js"] },
+		},
+		{
+			name: "Logicad",
+			page: { resources: ["https://cd.ladsp.com/script/pb_pixel2_p_delay.js"] },
+		},
+		{
+			name: "adstir",
+			page: { resources: ["https://js.ad-stir.com/js/adstir.js?20130527"] },
+		},
+		{
+			name: "adstir",
+			page: { resources: ["https://bypass.ad-stir.com/mk?group_id=15738"] },
+		},
+		{
+			name: "AnyMind",
+			page: { resources: ["https://anymind360.com/js/3267/ats.js"] },
+		},
+		{ name: "AnyMind", page: { js: { anymindTS: true } } },
+		{
+			name: "NAINS AFFILIATE",
+			page: { resources: ["https://trj.valuecommerce.com/vclp.js"] },
+		},
+		{
+			name: "NAINS AFFILIATE",
+			page: { resources: ["https://aml.valuecommerce.com/vcdal.js"] },
+		},
+		{
+			name: "ACCESSTRADE",
+			page: { resources: ["https://h.accesstrade.net/js/nct/lp.min.js"] },
+		},
+		{
+			name: "Kueez",
+			page: { resources: ["https://static.kueezrtb.com/latest.js"] },
+		},
+		{
+			name: "Opti Digital",
+			page: {
+				resources: ["https://scripts.opti-digital.com/modules/?site=euronews"],
+			},
+		},
+		{
+			name: "Opti Digital",
+			page: {
+				resources: [
+					"https://optiyield.opti-digital.com/pfc/web/sdk?version=4.0.37",
+				],
+			},
+		},
+		{
+			name: "Relevant Digital",
+			page: {
+				resources: [
+					"https://apps-cdn.relevant-digital.com/static/tags/69675757c99ad446d71ff704.js",
+				],
+			},
+		},
+		{
+			name: "Relevant Digital",
+			page: { js: { "relevantDigital.moduleQueue": true } },
+		},
+		{
+			name: "The Moneytizer",
+			page: { resources: ["https://ads.themoneytizer.com/s/gen.js?type=3"] },
+		},
+		{
+			name: "The Moneytizer",
+			page: {
+				resources: [
+					"https://ads.themoneytizer.com/s/requestform.js?siteId=128335&formatId=3",
+				],
+			},
+		},
+		{
+			name: "Hubvisor",
+			page: {
+				resources: [
+					"https://cdn.hubvisor.io/wrapper/01DBFDB3G8049RQWPA1JZ2HSH5/hubvisor.js",
+				],
+			},
+		},
+		{
+			name: "Adapex",
+			page: { resources: ["https://cdn.adapex.io/hb/aaw.macworld.js"] },
+		},
+		{ name: "Setupad", page: { resources: ["https://stpd.cloud/saas/3223"] } },
+		{
+			name: "Orange Click Media",
+			page: {
+				resources: ["https://cdn.orangeclickmedia.com/tech/v3.lifo.gr/ocm.js"],
+			},
+		},
+		{
+			name: "Orange Click Media",
+			page: {
+				resources: [
+					"https://cdn.orangeclickmedia.com/tech/libs/ocm_iab_compliance.js",
+				],
+			},
+		},
+		{
+			name: "Moloco",
+			page: { resources: ["https://cdn.moloco.com/p/moloco-pixel.js"] },
+		},
+		{
+			name: "ADITION",
+			page: { resources: ["https://imagesrv.adition.com/js/srp.js"] },
+		},
+		{ name: "ADITION", page: { js: { Adition_Environment: true } } },
+		{
+			name: "ADKAORA",
+			page: {
+				resources: [
+					"https://cdn.adkaora.space/radiopopular/generic/prod/adk-init.js",
+				],
+			},
+		},
+		{
+			name: "Adtriba",
+			page: { resources: ["https://cdn.adtriba.com/v2/adtriba.js"] },
+		},
+		{
+			name: "Weborama",
+			page: {
+				resources: [
+					"https://cstatic.weborama.com/bigsea/contextual/v1/weboctx.min.js",
+				],
+			},
+		},
+		{
+			name: "Weborama",
+			page: {
+				resources: [
+					"https://cstatic.weborama-tech.ru/js/wam/customers/wamfactory_dpm.wildcard.min.js?rnd=1797164593782",
+				],
+			},
+		},
+		{
+			name: "mediarithmics",
+			page: {
+				resources: ["https://static.mediarithmics.com/tag/2/tag.min.js"],
+			},
+		},
+		{
+			name: "zeotap",
+			page: { resources: ["https://content.zeotap.com/sdk/zeotap.min.js"] },
+		},
+		{
+			name: "Resonate",
+			page: {
+				resources: [
+					"https://cdn.resonate.com/analytics.js/v1/101188123/analytics-xp.min.js",
+				],
+			},
+		},
+		{
+			name: "Sojern",
+			page: {
+				resources: [
+					"https://static.sojern.com/sdk/latest/sojern.min.js?ccu=usd&pc=home",
+				],
+			},
+		},
+		{
+			name: "Rockerbox",
+			page: { resources: ["https://getrockerbox.com/assets/wxyz.js"] },
+		},
+		{
+			name: "Rockerbox",
+			page: { resources: ["https://ryfw5nvu.avast.com/assets/wxyz.rb.js"] },
+		},
+		{
+			name: "Adobe Advertising",
+			page: {
+				resources: [
+					"https://www.everestjs.net/static/le/last-event-tag-latest.min.js",
+				],
+			},
+		},
+		{
+			name: "HUMAN Malvertising Defense",
+			page: {
+				resources: ["https://cadmus.script.ac/d23sa75evsxrsv/script.js"],
+			},
+		},
+		{
+			name: "HUMAN Malvertising Defense",
+			page: { resources: ["https://cadmus2.script.ac/s/fs01/main.js"] },
+		},
+		{
+			name: "FouAnalytics",
+			page: {
+				resources: [
+					"https://api.fouanalytics.com/api/init-45769m3ig7mowt02surf.js",
+				],
+			},
+		},
+		{
+			name: "Lunio",
+			page: {
+				resources: [
+					"https://client.prod.mplat-ppcprotect.com/qOpeZycmzA2fE4wEzONYIUenJV0HKqsY7dzai25U_js.js",
+				],
+			},
+		},
+		{
+			name: "fraud0",
+			page: {
+				resources: [
+					"https://api.fraud0.com/api/v2/fz.js?cid=c5f4f7ca-62b5-4741-907f-4adbb72445da",
+				],
+			},
+		},
+		{
+			name: "Monetag",
+			page: {
+				resources: [
+					"https://luugy.com/5/12419281/?oo=1&js_build=iclick-v1.2041.0&userId=08040ba78fe04414fa0f4b576bf688ee",
+				],
+			},
+		},
+		{ name: "Clickadu", page: { js: { zfgcodeloadedonclick: true } } },
+		{ name: "Clickadu", page: { js: { zfgcodeloadedbanner: true } } },
+		{
+			name: "Clickadu",
+			page: { resources: ["https://adv1.clickadu.net/bn.js"] },
+		},
+		{
+			name: "VK Ads",
+			page: { resources: ["https://ad.mail.ru/static/ads-async.js"] },
+		},
+		{
+			name: "Navegg",
+			page: { resources: ["https://tag.navdmp.com/universal.min.js"] },
+		},
+		{ name: "Navegg", page: { js: { naveggReady: true } } },
+		{
+			name: "popIn",
+			page: { resources: ["https://api.popin.cc/searchbox/mdpr.js"] },
+		},
+		{
+			name: "Zemanta",
+			page: { resources: ["https://js-tag.zemanta.com/zcpt.js"] },
+		},
+		{
+			name: "Partnerize",
+			page: { resources: ["https://container.pepperjam.com/2314855298.js"] },
+		},
+		{
+			name: "ShareASale",
+			page: {
+				resources: [
+					"https://static.shareasale.com/json/shopify/shareasale-tracking.js?sasmid=101990&ssmtid=19038",
+				],
+			},
+		},
+		{
+			name: "CJ Affiliate",
+			page: { resources: ["https://www.mczbf.com/tags/176838293508/tag.js"] },
+		},
+		{
+			name: "Tradedoubler",
+			page: { resources: ["https://swrap.tradedoubler.com/wrap?id=12029"] },
+		},
+		{
+			name: "Tradedoubler",
+			page: { resources: ["https://svht.tradedoubler.com/tr_sdk.js"] },
+		},
+		{
+			name: "Tradedoubler",
+			page: {
+				resources: [
+					"https://hst.tradedoubler.com/file/47446/landingPageGTM_min.js",
+				],
+			},
+		},
+		{
+			name: "Webgains",
+			page: { resources: ["https://analytics.webgains.io/clk.min.js"] },
+		},
+		{
+			name: "Howl",
+			page: { resources: ["https://static.narrativ.com/tags/motorola.js"] },
+		},
+		{
+			name: "Dianomi",
+			page: { resources: ["https://www.dianomi.com/js/contextfeed.js"] },
+		},
+		{
+			name: "Dianomi",
+			page: {
+				resources: [
+					"https://www.dianomi.com/partner/oilprices/js/dianomi-oilprices.js?v=2",
+				],
+			},
+		},
+		{
+			name: "VDO.AI",
+			page: { resources: ["https://a.vdo.ai/core/v-freejobalert/vdo.ai.js"] },
+		},
+		{
+			name: "GMO SSP",
+			page: { resources: ["https://cdn.gmossp-sp.jp/js/async/g947881/gc.js"] },
+		},
+		{
+			name: "GMO SSP",
+			page: {
+				resources: ["https://cdn.gmossp-sp.jp/ads/loader.js?space_id=80268"],
+			},
+		},
+		{ name: "TAXEL", page: { resources: ["https://cdn.taxel.jp/369/mg.js"] } },
+		{
+			name: "Adskeeper",
+			page: { resources: ["https://jsc.adskeeper.com/site/1043269.js"] },
+		},
+		{
+			name: "Adskeeper",
+			page: {
+				resources: ["https://a.adskeeper.com/mgsensor.js?d=1797699391620"],
+			},
+		},
+		{
+			name: "Mobon",
+			page: {
+				resources: [
+					"https://www.mediacategory.com/script/common/media/1054176",
+				],
+			},
+		},
+		{
+			name: "Mobon",
+			page: { resources: ["https://img.mobon.net/js/common/HawkEyesMaker.js"] },
+		},
+		{ name: "Mobon", page: { js: { "Mobon.aDMakerObject": true } } },
+		{
+			name: "PopCash",
+			page: { resources: ["https://cdn.popcash.net/show.js"] },
+		},
+		{
+			name: "Retargetly",
+			page: { resources: ["https://api.retargetly.com/loader?id=3338"] },
+		},
+		{
+			name: "Travel Audience",
+			page: { resources: ["https://ads.travelaudience.com/js/ta.js"] },
+		},
+		{ name: "AMoAd", page: { resources: ["https://j.amoad.com/js/click.js"] } },
+		{ name: "LOGLY", page: { resources: ["https://dsp.logly.co.jp/seg.js"] } },
+		{
+			name: "LOGLY",
+			page: {
+				resources: [
+					"https://l.logly.co.jp/lift.json?adspot_id=4284229&widget_id=173874",
+				],
+			},
+		},
+		{
+			name: "Preciso",
+			page: {
+				resources: ["https://cdn.preciso.net/aud/clientjs/ptag.js?7588"],
+			},
+		},
+		{
+			name: "Affilimate",
+			page: {
+				resources: [
+					"https://snippet.affilimate.io/affilimate-sm.js?v=e556d5646b",
+				],
+			},
+		},
+		{
+			name: "Affiliatly",
+			page: {
+				resources: [
+					"https://static.affiliatly.com/v3/affiliatly_subdomain.js?affiliatly_code=AF-1064217",
+				],
+			},
+		},
+		{
+			name: "Tapfiliate",
+			page: { resources: ["https://script.tapfiliate.com/tapfiliate.js"] },
+		},
+		{
+			name: "PartnerBoost",
+			page: {
+				resources: [
+					"https://app.partnerboost.com/brand/track.2.0.min.js?bid=85021",
+				],
+			},
+		},
+		{
+			name: "AdMetricsPro",
+			page: {
+				resources: [
+					"https://qd.admetricspro.com/js/biblehub/biblehub-revcatch.js",
+				],
+			},
+		},
+		{
+			name: "AdinPlay",
+			page: {
+				resources: [
+					"https://api.adinplay.com/libs/aiptag/pub/NWC/naughtyworms.com/tag.min.js",
+				],
+			},
+		},
+		{
+			name: "Mantis",
+			page: {
+				resources: [
+					"https://loader.mantis-intelligence.com/reachplc/loader.js",
+				],
+			},
+		},
+		{ name: "Optimera", page: { js: { optimeraInsights: true } } },
+		{
+			name: "Optimera",
+			page: {
+				resources: ["https://d15kdpgjg3unno.cloudfront.net/oPS.js?cid=25"],
+			},
+		},
+		{ name: "Yieldbird", page: { js: { "Yieldbird.cmd": true } } },
+		{
+			name: "Yieldbird",
+			page: {
+				resources: [
+					"https://cdn.qwtag.com/59179cdb-c881-49c2-9327-a2957847f55c/qw.js",
+				],
+			},
+		},
+		{
+			name: "ArcSpan",
+			page: { js: { "aspan_extern._arcspanDelivered": true } },
+		},
+		{
+			name: "ArcSpan",
+			page: {
+				resources: [
+					"https://silo58.p7cloud.net/as1.js?uri=https://www.cbr.com",
+				],
+			},
+		},
+		{ name: "Adsterra", page: { js: { "atOptions.key": true } } },
+		{ name: "Stape", page: { resources: ["https://stapecdn.com/dtag/v9.js"] } },
+		{
+			name: "GA Connector",
+			page: { resources: ["https://track.gaconnector.com/gaconnector.js"] },
+		},
+		{
+			name: "AnyTrack",
+			page: { resources: ["https://assets.anytrack.io/2EtaxdCuTwas.js"] },
+		},
+		{
+			name: "InvestingChannel",
+			page: { resources: ["https://u5.investingchannel.com/static/uat.js"] },
+		},
+		{
+			name: "Jixie",
+			page: {
+				resources: ["https://scripts.jixie.media/jxpublisher_3_1.min.js"],
+			},
+		},
+		{
+			name: "Affinity",
+			page: {
+				resources: [
+					"https://hbs.ph.affinity.com/v5/bikedekho.com/index.php?t=131117",
+				],
+			},
+		},
+		{
+			name: "Affinity",
+			page: {
+				resources: [
+					"https://hblib.ph.affinity.com/app/cfg.php?d=www.newindianexpress.com",
+				],
+			},
+		},
+		{
+			name: "Qortex",
+			page: {
+				resources: [
+					"https://tags.qortex.ai/bootstrapper?group-id=a3PmJ0rD2E6wwBHJVRNsuw",
+				],
+			},
+		},
+		{ name: "Hybrid", page: { resources: ["https://st.hybrid.ai/txsp.js"] } },
+		{
+			name: "Media Tradecraft",
+			page: {
+				resources: [
+					"https://01.cdn.mediatradecraft.com/maxpreps/main/main.js?template=national_home",
+				],
+			},
+		},
+		{
+			name: "Lupon Media",
+			page: { resources: ["https://adxbid.info/kurir_rs_ofa.js"] },
+		},
+		{
+			name: "Lupon Media",
+			page: { resources: ["https://adxbid.info/rtd-www.24sata.hr.js"] },
+		},
+		{
+			name: "忍者AdMax",
+			page: {
+				resources: [
+					"https://adm.shinobi.jp/b/817b477da9ae5d3d4590bb5c2059f394?sid=6e9jw3rdv",
+				],
+			},
+		},
+		{
+			name: "Flocktory",
+			page: {
+				resources: ["https://api.flocktory.com/v2/loader.js?site_id=3903"],
+			},
+		},
+		{
+			name: "First-id",
+			page: {
+				resources: ["https://cdn.first-id.fr/sdk/loader/loader-flex.min.js"],
+			},
+		},
+		{
+			name: "First-id",
+			page: { resources: ["https://cdn.first-id.fr/sdk/loader/loader.min.js"] },
+		},
+		{
+			name: "Sportradar Marketing Services",
+			page: {
+				resources: [
+					"https://tm.ads.sportradar.com/dist/tag-manager.js?id=STM-AAAA2C",
+				],
+			},
+		},
+		{
+			name: "Sportradar Marketing Services",
+			page: {
+				resources: ["https://tracker.ads.sportradar.com/dist/tracker.js"],
+			},
+		},
+		{
+			name: "Exit Bee",
+			page: { resources: ["https://cdn.exitbee.com/xtb.min.js"] },
+		},
+		{
+			name: "Ad-Shield",
+			page: { resources: ["https://html-load.com/sdk.js"] },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Index Exchange",
+			page: { resources: ["https://js-sec.indexww.com/um/ixmatch.html"] },
+		},
+		{
+			name: "Index Exchange",
+			page: { resources: ["https://htlb.casalemedia.com/openrtb/pbjs?s=1"] },
+		},
+		{
+			name: "Sovrn",
+			page: {
+				resources: [
+					"https://ap.lijit.com/www/sovrn_beacon_standalone/sovrn_standalone_beacon.js?iid=13385534",
+				],
+			},
+		},
+		{
+			name: "Sovrn",
+			page: { resources: ["https://api.viglink.com/api/sync.js?key=1"] },
+		},
+		{
+			name: "Kargo",
+			page: { resources: ["https://krk2.kargo.com/api/v1/prebid"] },
+		},
+		{ name: "Kargo", page: { js: { kargoSpotlight: true } } },
+		{
+			name: "Media.net",
+			page: { resources: ["https://hbx.media.net/checksync.php?cid=1"] },
+		},
+		{
+			name: "Media.net",
+			page: { resources: ["https://prebid.media.net/rtb/prebid?cid=1"] },
+		},
+		{
+			name: "Seedtag",
+			page: { resources: ["https://s.seedtag.com/c/hb/bid"] },
+		},
+		{
+			name: "Seedtag",
+			page: { resources: ["https://cs.seedtag.com/cs.html"] },
+		},
+		{
+			name: "TransUnion TruAudience",
+			page: {
+				resources: ["https://aa.agkn.com/adscores/g.pixel?sid=9212308278"],
+			},
+		},
+		{
+			name: "TransUnion TruAudience",
+			page: { resources: ["https://fid.agkn.com/f"] },
+		},
+		{
+			name: "Basis",
+			page: {
+				resources: [
+					"https://pixel-sync.sitescout.com/connectors/optable/usersync",
+				],
+			},
+		},
+		{
+			name: "Basis",
+			page: { resources: ["https://example.com/assets/up.js"] },
+		},
+		{
+			name: "Zeta Global",
+			page: { resources: ["https://p.rfihub.com/cm?pub=1"] },
+		},
+		{
+			name: "Zeta Global",
+			page: { resources: ["https://live.rezync.com/sync?c=1"] },
+		},
+		{
+			name: "MediaMath",
+			page: { resources: ["https://pixel.mathtag.com/sync/iframe?mt_uuid=1"] },
+		},
+		{
+			name: "MediaMath",
+			page: { resources: ["https://pixel.mathtag.com/data/img?mt_id=1"] },
+		},
+		{
+			name: "PulsePoint",
+			page: { resources: ["https://bh.contextweb.com/visitormatch/prebid"] },
+		},
+		{
+			name: "PulsePoint",
+			page: { resources: ["https://bh.contextweb.com/bh/rtset?pid=1"] },
+		},
+		{
+			name: "Intent IQ",
+			page: {
+				resources: [
+					"https://sync.intentiq.com/profiles_engine/ProfilesEngineServlet?at=20",
+				],
+			},
+		},
+		{ name: "Intent IQ", page: { js: { "IntentIqObject.version": "6.122" } } },
+		{ name: "Eskimi", page: { resources: ["https://ittpx.eskimi.com/sync"] } },
+		{
+			name: "Eskimi",
+			page: { resources: ["https://ittr.eskimi.com/prebidjs"] },
+		},
+		{
+			name: "AudienceOne",
+			page: { resources: ["https://y.one.impact-ad.jp/push_sync"] },
+		},
+		{
+			name: "AudienceOne",
+			page: { resources: ["https://img.ak.impact-ad.jp/ut/pb.html"] },
+		},
+		{
+			name: "Supership",
+			page: { resources: ["https://tg.socdm.com/aux/idsync?proto=1"] },
+		},
+		{
+			name: "Supership",
+			page: { resources: ["https://d.socdm.com/adgen/prebid"] },
+		},
+		{
+			name: "Logicad",
+			page: { resources: ["https://um.ladsp.com/match/iframe"] },
+		},
+		{
+			name: "Logicad",
+			page: { resources: ["https://pb.ladsp.com/adrequest/prebid"] },
+		},
+		{
+			name: "adstir",
+			page: { resources: ["https://bypass.ad-stir.com/push_sync"] },
+		},
+		{ name: "adstir", page: { resources: ["https://ad.ad-stir.com/prebid"] } },
+		{
+			name: "AnyMind",
+			page: { resources: ["https://anymindgroup.com/js/main.js"] },
+		},
+		{
+			name: "AnyMind",
+			page: { resources: ["https://example.com/js/anymind.js"] },
+		},
+		{
+			name: "NAINS AFFILIATE",
+			page: {
+				resources: [
+					"https://ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=1&pid=1",
+				],
+			},
+		},
+		{
+			name: "ACCESSTRADE",
+			page: { resources: ["https://h.accesstrade.net/sp/rr?rk=1"] },
+		},
+		{
+			name: "Kueez",
+			page: { resources: ["https://sync.kueezrtb.com/api/sync/iframe/"] },
+		},
+		{
+			name: "Kueez",
+			page: { resources: ["https://exchange.kueezrtb.com/prebid/multi/1"] },
+		},
+		{
+			name: "Opti Digital",
+			page: { resources: ["https://pbs.optidigital.com/cookie_sync"] },
+		},
+		{
+			name: "Opti Digital",
+			page: { resources: ["https://pbs.optidigital.com/bidder"] },
+		},
+		{
+			name: "Relevant Digital",
+			page: {
+				resources: ["https://cluster4.relevant-digital.com/cookie_sync"],
+			},
+		},
+		{ name: "Relevant Digital", page: { js: { relevantDigital: true } } },
+		{
+			name: "The Moneytizer",
+			page: { resources: ["https://www.themoneytizer.com/js/gen.js"] },
+		},
+		{
+			name: "Hubvisor",
+			page: { resources: ["https://relay.hubvisor.io/v1/sync/big"] },
+		},
+		{
+			name: "Adapex",
+			page: {
+				resources: ["https://adapex.io/wp-content/themes/adapex/main.js"],
+			},
+		},
+		{
+			name: "Setupad",
+			page: { resources: ["https://prebid-stag.setupad.net/cookie_sync"] },
+		},
+		{
+			name: "Setupad",
+			page: { resources: ["https://setupad.com/wp-content/saas/1"] },
+		},
+		{
+			name: "Orange Click Media",
+			page: { resources: ["https://gargantua.orangeclickmedia.com/usync"] },
+		},
+		{
+			name: "Moloco",
+			page: {
+				resources: [
+					"https://rmp-cdn.moloco.com/platform/ASKUL/images/signed/1.png",
+				],
+			},
+		},
+		{
+			name: "ADITION",
+			page: {
+				resources: ["https://dsp-cookie.adfarm1.adition.com/?network=1"],
+			},
+		},
+		{
+			name: "ADKAORA",
+			page: { resources: ["https://adkaora.com/js/adk-init.js"] },
+		},
+		{
+			name: "Adtriba",
+			page: { resources: ["https://example.com/js/adtriba.js"] },
+		},
+		{
+			name: "Weborama",
+			page: {
+				resources: [
+					"https://redirect.frontend.weborama.fr/redirect/standard?url=1",
+				],
+			},
+		},
+		{
+			name: "Weborama",
+			page: { resources: ["https://cr-frontend.weborama-tech.ru/cr?key=1"] },
+		},
+		{
+			name: "mediarithmics",
+			page: {
+				resources: [
+					"https://cookie-matching.mediarithmics.com/v1/get_user_agent_id",
+				],
+			},
+		},
+		{
+			name: "zeotap",
+			page: {
+				resources: ["https://spl.zeotap.com/mapper.js?zdid=1380&eventType=map"],
+			},
+		},
+		{ name: "Resonate", page: { resources: ["https://ds.reson8.com/v1/p"] } },
+		{
+			name: "Sojern",
+			page: {
+				resources: ["https://static.sojern.com/cip/p/j78NerKP1syLlJXS.html"],
+			},
+		},
+		{
+			name: "Rockerbox",
+			page: { resources: ["https://www.rockerbox.com/assets/main.js"] },
+		},
+		{
+			name: "Rockerbox",
+			page: { resources: ["https://example.com/assets/wxyz.js"] },
+		},
+		{
+			name: "Adobe Advertising",
+			page: { resources: ["https://cm.everesttech.net/cm/dd?d_uuid=1"] },
+		},
+		{
+			name: "Adobe Advertising",
+			page: { resources: ["https://sync-tm.everesttech.net/upi/pid/lons7jax"] },
+		},
+		{
+			name: "HUMAN Malvertising Defense",
+			page: { resources: ["https://i.clean.gg/1a"] },
+		},
+		{
+			name: "HUMAN Malvertising Defense",
+			page: {
+				resources: ["https://sonar.script.ac/prebid/rtd.js?r=www.medscape.com"],
+			},
+		},
+		{
+			name: "FouAnalytics",
+			page: { resources: ["https://fouanalytics.com/js/init.js"] },
+		},
+		{
+			name: "Lunio",
+			page: { resources: ["https://www.lunio.ai/js/client.js"] },
+		},
+		{
+			name: "fraud0",
+			page: { resources: ["https://www.fraud0.com/js/fz.js"] },
+		},
+		{
+			name: "Monetag",
+			page: {
+				resources: ["https://my.rtmark.net/p.js?f=sync&lr=1&partner=a86cac3c"],
+			},
+		},
+		{
+			name: "Monetag",
+			page: { resources: ["https://get.s-onetag.com/b9b0d517/tag.min.js"] },
+		},
+		{
+			name: "Clickadu",
+			page: { resources: ["https://www.clickadu.com/wp-content/bn.js"] },
+		},
+		{ name: "Clickadu", page: { js: { zfgloadedpopup: true } } },
+		{
+			name: "VK Ads",
+			page: { resources: ["https://r.mradx.net/img/A6/1DD.svg"] },
+		},
+		{
+			name: "VK Ads",
+			page: { resources: ["https://privacy-cs.mail.ru/static/sync-loader.js"] },
+		},
+		{
+			name: "Navegg",
+			page: { resources: ["https://www.navegg.com/js/main.js"] },
+		},
+		{ name: "Navegg", page: { js: { navegg: true } } },
+		{
+			name: "popIn",
+			page: { resources: ["https://discovery.popin.cc/js/main.js"] },
+		},
+		{ name: "Zemanta", page: { resources: ["https://p1.zemanta.com/p/1/2/"] } },
+		{
+			name: "Partnerize",
+			page: { resources: ["https://www.pepperjam.com/js/main.js"] },
+		},
+		{
+			name: "ShareASale",
+			page: { resources: ["https://www.shareasale.com/r.cfm?b=1&u=2&m=3"] },
+		},
+		{
+			name: "CJ Affiliate",
+			page: { resources: ["https://www.mczbf.com/1/pageInfo"] },
+		},
+		{
+			name: "CJ Affiliate",
+			page: { resources: ["https://goto.sjv.io/xur/1"] },
+		},
+		{
+			name: "Tradedoubler",
+			page: { resources: ["https://impes.tradedoubler.com/imp?type=img"] },
+		},
+		{
+			name: "Webgains",
+			page: {
+				resources: ["https://track.webgains.com/click.html?wgcampaignid=1"],
+			},
+		},
+		{
+			name: "Howl",
+			page: { resources: ["https://shop-links.co/link/?publisher_slug=1"] },
+		},
+		{
+			name: "Dianomi",
+			page: { resources: ["https://www.dianomi.com/smartads.epl?id=1"] },
+		},
+		{
+			name: "VDO.AI",
+			page: { resources: ["https://www.vdo.ai/assets/js/vdo.min.js"] },
+		},
+		{
+			name: "GMO SSP",
+			page: { resources: ["https://cdn.gmossp-sp.jp/ads/receiver.html"] },
+		},
+		{
+			name: "GMO SSP",
+			page: { resources: ["https://sp.gmossp-sp.jp/hb/prebid/query.ad"] },
+		},
+		{ name: "TAXEL", page: { resources: ["https://example.com/369/mg.js"] } },
+		{
+			name: "Adskeeper",
+			page: { resources: ["https://cm.adskeeper.com/m?cdsp=1"] },
+		},
+		{
+			name: "Mobon",
+			page: { resources: ["https://www.mobon.net/main/js/main.js"] },
+		},
+		{ name: "Mobon", page: { js: { Mobon: true } } },
+		{
+			name: "PopCash",
+			page: { resources: ["https://popcash.net/assets/show.js"] },
+		},
+		{
+			name: "Retargetly",
+			page: { resources: ["https://api.retargetly.com/sync?pid=1"] },
+		},
+		{
+			name: "Retargetly",
+			page: { resources: ["https://app.retargetly.com/login"] },
+		},
+		{
+			name: "Travel Audience",
+			page: {
+				resources: ["https://ads.travelaudience.com/google_pixel?google_gid=1"],
+			},
+		},
+		{
+			name: "AMoAd",
+			page: { resources: ["https://www.amoad.com/js/click.js"] },
+		},
+		{ name: "LOGLY", page: { resources: ["https://sync.logly.co.jp/sg.gif"] } },
+		{
+			name: "Preciso",
+			page: { resources: ["https://ck.2trk.info/rtb/user/usersync.aspx"] },
+		},
+		{
+			name: "Affilimate",
+			page: { resources: ["https://affilimate.com/snippet.js"] },
+		},
+		{
+			name: "Affiliatly",
+			page: { resources: ["https://www.affiliatly.com/js/main.js"] },
+		},
+		{
+			name: "Tapfiliate",
+			page: { resources: ["https://example.com/js/tapfiliate.js"] },
+		},
+		{
+			name: "PartnerBoost",
+			page: { resources: ["https://app.partnerboost.com/track/abc"] },
+		},
+		{
+			name: "AdMetricsPro",
+			page: { resources: ["https://www.admetricspro.com/js/main.js"] },
+		},
+		{
+			name: "AdinPlay",
+			page: { resources: ["https://adinplay.com/libs/aiptag.js"] },
+		},
+		{
+			name: "Mantis",
+			page: { resources: ["https://www.mantissolutions.com/loader.js"] },
+		},
+		{
+			name: "Optimera",
+			page: { resources: ["https://d15kdpgjg3unno.cloudfront.net/other.js"] },
+		},
+		{ name: "Optimera", page: { js: { optimera: true } } },
+		{
+			name: "Yieldbird",
+			page: { resources: ["https://yieldbird.com/js/qw.js"] },
+		},
+		{ name: "Yieldbird", page: { js: { Yieldbird: true } } },
+		{ name: "ArcSpan", page: { resources: ["https://arcspan.com/as1.js"] } },
+		{ name: "ArcSpan", page: { js: { aspan_extern: true } } },
+		{ name: "Adsterra", page: { js: { atOptions: true } } },
+		{ name: "Stape", page: { resources: ["https://stape.io/js/dtag.js"] } },
+		{
+			name: "GA Connector",
+			page: { resources: ["https://gaconnector.com/gaconnector.js"] },
+		},
+		{
+			name: "AnyTrack",
+			page: { resources: ["https://anytrack.io/assets/main.js"] },
+		},
+		{
+			name: "InvestingChannel",
+			page: { resources: ["https://u5.investingchannel.com/sync.html"] },
+		},
+		{ name: "Jixie", page: { resources: ["https://traid.jixie.io/sync"] } },
+		{
+			name: "Affinity",
+			page: { resources: ["https://www.affinity.com/app/main.js"] },
+		},
+		{
+			name: "Qortex",
+			page: { resources: ["https://demand.qortex.ai/prebid"] },
+		},
+		{
+			name: "Hybrid",
+			page: { resources: ["https://dm.hybrid.ai/match?id=1"] },
+		},
+		{
+			name: "Media Tradecraft",
+			page: { resources: ["https://mediatradecraft.com/main.js"] },
+		},
+		{
+			name: "Lupon Media",
+			page: { resources: ["https://luponmedia.com/js/ofa.js"] },
+		},
+		{
+			name: "忍者AdMax",
+			page: { resources: ["https://sync.shinobi.jp/v2/sync/control"] },
+		},
+		{
+			name: "忍者AdMax",
+			page: {
+				resources: [
+					"https://x9.shinobi.jp/js-util/v2/bundle.js?v=20220117.1.20251222",
+				],
+			},
+		},
+		{
+			name: "Flocktory",
+			page: { resources: ["https://www.flocktory.com/loader.js"] },
+		},
+		{
+			name: "First-id",
+			page: {
+				resources: [
+					"https://cdn.first-id.fr/sdk/loader/loader-flex-no-tcf.min.js?id=T656dc5f8NdhGJ",
+				],
+			},
+		},
+		{
+			name: "Sportradar Marketing Services",
+			page: { resources: ["https://sportradar.com/dist/tag-manager.js"] },
+		},
+		{
+			name: "Sportradar Marketing Services",
+			page: { resources: ["https://cm.ads.sportradar.com/sync"] },
+		},
+		{
+			name: "Exit Bee",
+			page: { resources: ["https://example.com/cdn.exitbee.com/xtb.min.js"] },
+		},
+		{
+			name: "Exit Bee",
+			page: { resources: ["https://exitbee.com/assets/app.js"] },
+		},
+		{
+			name: "Ad-Shield",
+			page: { resources: ["https://example.com/html-load.com/sdk.js"] },
+		},
+		{
+			name: "Ad-Shield",
+			page: { resources: ["https://www.ad-shield.io/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

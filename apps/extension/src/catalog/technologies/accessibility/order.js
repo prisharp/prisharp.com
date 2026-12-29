@@ -8,4 +8,11 @@ export default [
 	"vlibras",
 	"usablenet",
 	"ally",
+	"reachdeck",
+	"readspeaker",
+	"allyable",
+	"hand-talk",
+	"rybena",
+	"ux4g",
+	"docaccess",
 ];

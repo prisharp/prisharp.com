@@ -13,4 +13,12 @@ export default [
 	"kestrel",
 	"apache-traffic-server",
 	"kong",
+	"phusion-passenger",
+	"apisix",
+	"azure-application-gateway",
+	"gunicorn",
+	"granian",
+	"akka-http",
+	"istio",
+	"oracle-fusion-middleware",
 ];
