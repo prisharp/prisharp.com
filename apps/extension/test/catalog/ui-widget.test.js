@@ -587,3 +587,21 @@ test("the TikTok feed from the same hosts, and the Instafeed.js library, are not
 	);
 	for (const name of ["Instafeed"]) assert.ok(!found.includes(name), name);
 });
+
+test("Skullet, from the attributes it draws with, in the page or in its code", () => {
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	for (const overrides of [
+		{ attrPrefix: ["skullet-"] },
+		{ script: scripts('(0,b.jsx)("div",{"skullet-block":"",children:k})') },
+		{ css: "[skullet-loading]{pointer-events:none}" },
+	]) {
+		assert.ok(found(overrides).includes("Skullet"));
+	}
+	// other skeletons, and the word alone
+	assert.ok(
+		!found({
+			script: scripts('e("div",{className:"skeleton-block"})', "skullet"),
+			css: ".react-loading-skeleton{--base-color:#ebebeb}",
+		}).includes("Skullet"),
+	);
+});
