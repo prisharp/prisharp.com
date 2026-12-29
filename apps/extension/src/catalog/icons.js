@@ -1578,6 +1578,7 @@ export const icons = {
 	"strapi": false,
 	"directus": false,
 	"framer": true,
+	"rust": true,
 	"figma": false,
 	"grafana": false,
 	"tiktok": true,

@@ -3,6 +3,7 @@ export default {
 	name: "Dioxus",
 	website: "https://dioxuslabs.com",
 	category: "App framework",
+	implies: ["rust"],
 	signals: [
 		// what its WebAssembly loader puts on the page
 		{ js: "__dx_mainWasm" },

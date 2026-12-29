@@ -31,7 +31,8 @@ export function probes(technologies) {
 		]) {
 			if (signal.js) found.js.add(signal.js);
 			if (signal.jsPrefix) found.jsPrefix.add(signal.jsPrefix);
-			if (signal.except) except[signal.jsPrefix] = signal.except;
+			if (signal.jsPrefix && signal.except)
+				except[signal.jsPrefix] = signal.except;
 			if (signal.domKey) {
 				found[signal.exact ? "domKeyExact" : "domKey"].add(signal.domKey);
 			}
@@ -47,6 +48,7 @@ export function probes(technologies) {
 				script.set(scriptKey(signal.script), {
 					source: signal.script.source,
 					flags: signal.script.flags,
+					except: signal.except,
 				});
 			}
 			if (signal.classes)

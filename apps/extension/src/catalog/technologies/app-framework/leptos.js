@@ -3,6 +3,7 @@ export default {
 	name: "Leptos",
 	website: "https://leptos.dev",
 	category: "App framework",
+	implies: ["rust"],
 	signals: [
 		// set by the script Leptos streams in to hand server data to the page
 		{ js: "__RESOURCE_RESOLVERS" },

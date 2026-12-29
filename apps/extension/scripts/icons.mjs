@@ -245,6 +245,7 @@ const icons = {
 	strapi: "Strapi",
 	directus: "Directus",
 	framer: ["FramerLight", "FramerDark"],
+	rust: ["RustLight", "RustDark"],
 	figma: "Figma",
 	grafana: "Grafana",
 	tiktok: ["TikTokLight", "TikTokDark"],
