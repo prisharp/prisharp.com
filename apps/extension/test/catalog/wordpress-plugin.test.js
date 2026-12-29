@@ -1147,7 +1147,7 @@ test("each is found from what the crawled sites show of it", () => {
 			name: "Super Progressive Web Apps",
 			page: {
 				resources: [
-					"https://www.freesexkahani.com/wp-content/plugins/super-progressive-web-apps/public/js/register-sw.js",
+					"https://example.com/wp-content/plugins/super-progressive-web-apps/public/js/register-sw.js",
 				],
 			},
 		},
@@ -1263,7 +1263,7 @@ test("each is found from what the crawled sites show of it", () => {
 			name: "Dynamic Conditions",
 			page: {
 				resources: [
-					"https://www.bplay.bet.ar/wp-content/plugins/dynamicconditions/Public/js/dynamic-conditions-public.js",
+					"https://example.com/wp-content/plugins/dynamicconditions/Public/js/dynamic-conditions-public.js",
 				],
 			},
 		},
@@ -1439,7 +1439,7 @@ test("each is found from what the crawled sites show of it", () => {
 			name: "Contextual Related Posts",
 			page: {
 				resources: [
-					"https://darknaija.com/wp-content/plugins/contextual-related-posts/includes/frontend/css/thumbs-grid.min.css",
+					"https://example.com/wp-content/plugins/contextual-related-posts/includes/frontend/css/thumbs-grid.min.css",
 				],
 			},
 		},
@@ -1623,7 +1623,7 @@ test("each is found from what the crawled sites show of it", () => {
 			name: "WP Dark Mode",
 			page: {
 				resources: [
-					"https://www.antarvasna3.com/wp-content/plugins/wp-dark-mode/assets/css/app.min.css",
+					"https://example.com/wp-content/plugins/wp-dark-mode/assets/css/app.min.css",
 				],
 			},
 		},

@@ -385,7 +385,7 @@ test("each is found from what the crawled sites show of it", () => {
 			name: "PlayerJS",
 			page: {
 				js: { Playerjs: true },
-				resources: ["https://animevost.org/playerjs2.js?v=1"],
+				resources: ["https://example.com/playerjs2.js?v=1"],
 			},
 		},
 		{

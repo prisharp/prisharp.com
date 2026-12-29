@@ -814,7 +814,7 @@ test("a look-alike is not it", () => {
 			name: "Date Range Picker",
 			page: {
 				resources: [
-					"https://loteriadehoy.com/assets/js/jquery.daterangepicker.min.js",
+					"https://example.com/assets/js/jquery.daterangepicker.min.js",
 				],
 			},
 		},
