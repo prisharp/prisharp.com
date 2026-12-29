@@ -142,6 +142,7 @@ test("the README counts every technology, as pnpm readme writes it", () => {
 // Services, hosts and CDNs aren't installed from npm, so they name no package.
 const NO_PACKAGE = [
 	"Website builder",
+	"WordPress theme",
 	"WordPress plugin",
 	"AI builder",
 	"Hosting platform",

@@ -118,6 +118,7 @@ type Signal = {
 	css?: RegExp;
 	html?: RegExp;
 	url?: RegExp;
+	theme?: string;
 	label?: string;
 	weight?: number;
 };
@@ -130,6 +131,9 @@ type Signal = {
 function evidence(signal: Signal): { kind: string; text: string }[] {
 	const pattern = (value: RegExp) => signal.label ?? clip(plain(value.source));
 	if (signal.js) return [{ kind: "Global", text: `window.${signal.js}` }];
+	if (signal.theme) {
+		return [{ kind: "Theme", text: `/wp-content/themes/${signal.theme}/` }];
+	}
 	if (signal.jsPrefix) return [{ kind: "Global", text: `${signal.jsPrefix}…` }];
 	if (signal.domKey) return [{ kind: "Element", text: `${signal.domKey}…` }];
 	if (signal.attrPrefix) {

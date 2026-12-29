@@ -618,6 +618,11 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   its own site does.
 // - Phase 33, forums, blogs and courses: XenForo is its site's PNG, and LearnDash
 //   the mark its site shows, Liquid Web's, with a second file in the panel's ink.
+// - WordPress themes: the icon each one's own site serves, cut to 128px.
+//   Enfold's is published only at 16px. Genesis shows StudioPress's, and it
+//   and Woodmart get a second file in the panel's ink. Zox News has none, so it
+//   is its initial. The others show the mark of the plugin or project they
+//   come from, named in their `icon`.
 // - Phase 42, technologies from the December 2026 crawl: each one's own site
 //   icon, the largest it serves, cut to 128px, or its icon on wordpress.org for
 //   a WordPress plugin. 31 are the site's icon as Google's favicon service
@@ -908,6 +913,16 @@ const local = {
 	didomi: false,
 	dioxus: false,
 	divi: false,
+	genesis: true,
+	bricks: false,
+	salient: false,
+	jannah: false,
+	blocksy: false,
+	woodmart: true,
+	"zox-news": true,
+	enfold: false,
+	neve: false,
+	oceanwp: false,
 	doofinder: false,
 	doubleverify: false,
 	drift: false,

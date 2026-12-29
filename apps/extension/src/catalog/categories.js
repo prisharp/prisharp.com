@@ -25,6 +25,8 @@
 //   header    [name, regex] against a response header of the page
 //   classes   at least `min` of these class names are in the DOM
 //   url       the page URL matches
+//   theme     the WordPress theme in this folder, or a child of it, is the
+//             site's: { theme: "oceanwp" }, read by engine/themes.js
 //   file      on a dev server, a file at the root whose content matches:
 //             { file: "/stylecent.config.mjs", content: /stylecent/ }
 //   found     these technologies were all found too
@@ -68,6 +70,7 @@ export const categories = [
 	"Website builder",
 	"CMS",
 	"E-commerce",
+	"WordPress theme",
 	"WordPress plugin",
 	"AI builder",
 	"UI framework",

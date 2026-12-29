@@ -6,8 +6,10 @@
 //              WordPress writes on <body>
 //   Shopify    `Shopify.theme`, which every store's page sets
 //
-// The theme goes with the WordPress or Shopify finding, as its version does.
-// The proper names are in theme-names.js.
+// A WordPress theme that is a technology of its own, in the catalog's
+// "WordPress theme", is found by the same rule: its `theme` signal holds the
+// folder. Any other goes with the WordPress or Shopify finding, as its version
+// does. The proper names are in theme-names.js.
 
 import { shopifyThemes, wordpressThemes } from "./theme-names.js";
 
@@ -15,6 +17,9 @@ const BODY = { dom: 'body[class*="wp-theme-"]', attr: "class" };
 const SCHEMA = { js: "Shopify.theme.schema_name" };
 const VERSION = { js: "Shopify.theme.schema_version" };
 const STORE = { js: "Shopify.theme.theme_store_id" };
+
+/** What the collector reads for a `theme` signal. */
+export const themeSignal = BODY;
 
 /** What the collector reads for a theme, by the technology it goes with. */
 export const themeSignals = new Map([
@@ -189,6 +194,7 @@ function wordpress(page) {
 				namedAfterSite(active, page.url) && { custom: true }),
 		},
 		evidence,
+		folders: [active, parent].filter(Boolean),
 	};
 }
 
@@ -233,6 +239,21 @@ const readers = new Map([
 
 /** The theme on a page of this technology's, with its evidence, if any. */
 export const themeOf = (id, page) => readers.get(id)?.(page);
+
+// Each page is read once, however many themes ask about it.
+const read = new WeakMap();
+
+/**
+ * The evidence that a WordPress page runs the theme in this folder, itself or
+ * as the parent of its child theme, if it does.
+ */
+export function runs(folder, page) {
+	if (!read.has(page)) read.set(page, wordpress(page));
+	const theme = read.get(page);
+	const same = (one) =>
+		asClass(one).toLowerCase() === asClass(folder).toLowerCase();
+	return theme?.folders.some(same) ? theme.evidence : undefined;
+}
 
 /** The theme in words: "Theme: generatepress-child", "Parent theme: …". */
 export const themeLines = ({ theme }) =>

@@ -8,7 +8,6 @@ export default [
 	"wp-rocket",
 	"jetpack",
 	"wpml",
-	"divi",
 	"revslider",
 	"smash-balloon",
 	"sassy-social-share",

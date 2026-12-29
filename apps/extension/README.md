@@ -38,11 +38,12 @@ Every technology leaves evidence in what it ships to the browser: a global it de
 
 ### The theme
 
-A WordPress site's theme and a Shopify store's are read by one rule each, in [`src/engine/themes.js`](src/engine/themes.js), and go with the WordPress or Shopify finding, as its version does. They are not technologies of their own in the catalog.
+A WordPress site's theme and a Shopify store's are read by one rule each, in [`src/engine/themes.js`](src/engine/themes.js), and go with the WordPress or Shopify finding, as its version does. The WordPress themes in the "WordPress theme" category are technologies of their own.
 
 - **WordPress:** the `wp-theme-<name>` and `wp-child-theme-<name>` classes on `<body>`, which say which theme is the child, and the folder in `/wp-content/themes/<name>/`. Without the classes, the parent comes from the `Template:` line of the theme's `style.css`, or from a folder named as a child of another. When neither says which is whose, no parent is shown.
 - **Shopify:** `Shopify.theme.schema_name`, with its version and its Theme Store id. `Shopify.theme.name` is the store's own label for its copy, so it isn't shown.
 - **Names:** [`src/engine/theme-names.js`](src/engine/theme-names.js) holds the proper names of 50 WordPress themes found on the saved sites, each confirmed from the theme's `style.css` or wordpress.org. Any other shows its folder's name as found.
+- **Listed themes:** a technology in [`wordpress-theme`](src/catalog/technologies/wordpress-theme) has a `theme` signal with its folder, `{ theme: "oceanwp" }`, answered by the same rule. It shows as a technology and WordPress shows no theme beside it. A child theme shows its parent, with the child's folder as evidence. A theme that isn't listed, and every Shopify theme, stays a tag.
 - **Custom theme:** a theme named after the site it is on, such as `tourdesuisse.ch`, that isn't one of the known themes and has no Theme Store id. Any other unknown theme is not called custom, since the page doesn't say so.
 
 Some of the evidence the fingerprints use, all checked against the packages' own builds:

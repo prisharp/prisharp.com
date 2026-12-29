@@ -27,6 +27,7 @@ export const groups = [
 			"Website builder",
 			"CMS",
 			"E-commerce",
+			"WordPress theme",
 			"WordPress plugin",
 			"AI builder",
 		],

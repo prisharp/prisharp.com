@@ -1,7 +1,7 @@
 // Scores a page snapshot from `collect` against the technologies. Pure, so
 // it runs the same in the popup and in tests.
 
-import { themeOf, themeSignals } from "./themes.js";
+import { runs, themeOf, themeSignal, themeSignals } from "./themes.js";
 
 const threshold = 100;
 
@@ -28,6 +28,7 @@ export function probes(technologies) {
 			...signals,
 			...unless,
 			...(themeSignals.get(id) ?? []),
+			...(signals.some((signal) => signal.theme) ? [themeSignal] : []),
 		]) {
 			if (signal.js) found.js.add(signal.js);
 			if (signal.jsPrefix) found.jsPrefix.add(signal.jsPrefix);
@@ -259,6 +260,10 @@ function match(signal, page) {
 			}
 		);
 	}
+	if (signal.theme) {
+		const evidence = runs(signal.theme, page);
+		return evidence !== undefined && { evidence };
+	}
 	if (signal.jsPrefix) return page.jsPrefix.includes(signal.jsPrefix) && {};
 	if (signal.domKey) return page.domKey.includes(signal.domKey) && {};
 	if (signal.file) return page.file.includes(signal.file) && {};
@@ -303,6 +308,14 @@ function match(signal, page) {
 	return false;
 }
 
+/** Whether one of these was found as the theme of a WordPress page. */
+const hasTheme = (all) =>
+	[...all].some(
+		({ tech, evidence }) =>
+			tech.signals.some((signal) => signal.theme) &&
+			evidence.some(({ kind }) => kind === "Theme"),
+	);
+
 export function detect(page, technologies, categories = []) {
 	const byId = new Map(technologies.map((tech) => [tech.id, tech]));
 	const position = new Map(technologies.map((tech, index) => [tech.id, index]));
@@ -323,7 +336,7 @@ export function detect(page, technologies, categories = []) {
 			firstVersion ??=
 				hit.version ??
 				(typeof signal.version === "string" ? signal.version : undefined);
-			evidence.push(describe(signal, hit, page, byId));
+			evidence.push(...(hit.evidence ?? [describe(signal, hit, page, byId)]));
 		}
 		if (total >= threshold) {
 			found.set(tech.id, { tech, version: firstVersion, evidence });
@@ -362,8 +375,11 @@ export function detect(page, technologies, categories = []) {
 		}
 	}
 
-	// The theme goes with what it is a theme for.
+	// The theme goes with what it is a theme for, unless it is a technology of
+	// its own.
+	const listed = hasTheme(found.values());
 	for (const [id, one] of found) {
+		if (id === "wordpress" && listed) continue;
 		const read = themeOf(id, page);
 		if (!read) continue;
 		one.theme = read.theme;
@@ -419,6 +435,23 @@ export function merge(looks, technologies, categories = []) {
 				if (!same) known.evidence.push(item);
 			}
 		}
+	}
+	// a look that saw only the child theme has it on WordPress, and one that
+	// also saw its parent has that as a technology
+	const wordpress = found.get("wordpress");
+	if (
+		wordpress?.theme &&
+		hasTheme(
+			[...found.values()].map(({ id, evidence }) => ({
+				tech: byId.get(id),
+				evidence,
+			})),
+		)
+	) {
+		delete wordpress.theme;
+		wordpress.evidence = wordpress.evidence.filter(
+			({ kind }) => kind !== "Theme",
+		);
 	}
 	const order = (tech) => {
 		const index = categories.indexOf(tech.category);

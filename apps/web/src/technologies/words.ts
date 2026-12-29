@@ -59,6 +59,7 @@ const ONE: Record<string, string> = {
 	"Web server": "web server",
 	"Website builder": "website builder",
 	"WordPress plugin": "WordPress plugin",
+	"WordPress theme": "WordPress theme",
 };
 export const one = (category: string) => ONE[category] ?? category;
 /** Whether a heading can call one of these by name. */

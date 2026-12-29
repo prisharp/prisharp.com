@@ -12,10 +12,13 @@ import { page } from "../helpers.js";
 
 const BODY = 'body[class*="wp-theme-"]|class';
 
+// the rules on their own, which read every theme as a tag: without the themes
+// that are technologies, which take the tag's place
+const others = technologies.filter(
+	({ signals }) => !signals.some((signal) => signal.theme),
+);
 const on = (id, overrides) =>
-	detect(page(overrides), technologies, categories).find(
-		(tech) => tech.id === id,
-	);
+	detect(page(overrides), others, categories).find((tech) => tech.id === id);
 const wordpress = (url, files, classes, css = "") =>
 	on("wordpress", {
 		url,
@@ -248,6 +251,67 @@ test("the theme is kept over several looks, the one with a parent first", () => 
 	assert.deepEqual(themeOf(early, late), both);
 	assert.deepEqual(themeOf(late, early), both);
 	assert.deepEqual(themeOf(early), { name: "Neve" });
+});
+
+// a child of Neve's as one look sees it, and as another does
+const child = page({
+	url: "https://a.dev/",
+	resources: ["https://a.dev/wp-content/themes/cow/a.js"],
+});
+const both = page({
+	url: "https://a.dev/",
+	resources: ["https://a.dev/wp-content/themes/cow/a.js"],
+	dom: { [BODY]: "wp-theme-neve wp-child-theme-cow" },
+});
+const byId = (all, id) => all.find((tech) => tech.id === id);
+const evidenceOf = (tech) =>
+	tech.evidence.filter(({ kind }) => kind === "Theme").map(({ text }) => text);
+
+test("a theme that is a technology takes the place of WordPress's tag", () => {
+	const all = detect(both, technologies, categories);
+	assert.ok(!("theme" in byId(all, "wordpress")));
+	assert.deepEqual(evidenceOf(byId(all, "wordpress")), []);
+	// with its child named in the evidence
+	assert.deepEqual(evidenceOf(byId(all, "neve")), [
+		"wp-theme-neve wp-child-theme-cow",
+		"/wp-content/themes/cow/",
+	]);
+	// one that isn't keeps the tag
+	const alone = detect(child, technologies, categories);
+	assert.deepEqual(byId(alone, "wordpress").theme, { name: "cow" });
+	assert.ok(!byId(alone, "neve"));
+});
+
+test("a plugin that brings a theme in doesn't take the tag away", () => {
+	const all = detect(
+		page({
+			url: "https://a.dev/",
+			resources: [
+				"https://a.dev/wp-content/themes/cow/a.js",
+				"https://a.dev/wp-content/plugins/popups-for-divi/styles/front.min.css",
+			],
+		}),
+		technologies,
+		categories,
+	);
+	assert.ok(byId(all, "divi"));
+	assert.deepEqual(byId(all, "wordpress").theme, { name: "cow" });
+});
+
+test("over several looks, the tag goes once one saw the parent", () => {
+	for (const looks of [
+		[child, both],
+		[both, child],
+	]) {
+		const all = merge(
+			looks.map((look) => detect(look, technologies, categories)),
+			technologies,
+			categories,
+		);
+		assert.ok(byId(all, "neve"));
+		assert.ok(!("theme" in byId(all, "wordpress")));
+		assert.deepEqual(evidenceOf(byId(all, "wordpress")), []);
+	}
 });
 
 test("the theme reads as text in the popup and in Markdown", () => {

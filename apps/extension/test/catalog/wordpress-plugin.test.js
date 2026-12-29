@@ -98,19 +98,6 @@ test("WordPress plugins, from their folders and what they write", () => {
 			page: { meta: { generator: "WPML ver:5.2.0 stt:1,4,3,27,28,2;" } },
 		},
 		{
-			name: "Divi",
-			version: "4.27.9",
-			page: { meta: { generator: "Divi v.4.27.9" } },
-		},
-		{
-			name: "Divi",
-			page: {
-				resources: [
-					"https://www.elegantthemes.com/layouts/wp-content/themes/Divi/includes/builder/frontend-builder/build/bundle.modals.bff6e3e4.css?ver=4.20.2",
-				],
-			},
-		},
-		{
 			name: "Slider Revolution",
 			page: {
 				resources: [
