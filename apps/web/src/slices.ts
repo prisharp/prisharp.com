@@ -1,11 +1,9 @@
-// The parts of the catalog the landing page shows. They are picked at build
-// time, so the page's JavaScript stays the same size however many
-// technologies Prisharp learns; the full list is only in `virtual:catalog/all`.
-import { icons, pictures } from "./marks";
+// The part of the catalog every page can use. It is picked at build time, so a
+// page's JavaScript stays the same size however many technologies Prisharp
+// learns; the full list is only in `virtual:catalog/all`.
 
-// What the heading types and the marquee shows first. Newer technologies come
-// early, as finding them is what a visitor may not expect, with well-known ones
-// between them, so there is always a name to recognise. React opens the page.
+// What comes first: newer technologies early, with well-known ones between
+// them, so there is always a name to recognise. React opens the list.
 const FIRST = [
 	"react",
 	"lovable",
@@ -48,13 +46,10 @@ const rank = (id: string) => {
 	return first === -1 ? FIRST.length + 1 + LAST.indexOf(id) : first;
 };
 
-/** How many names the heading types, and how many logos the marquee shows. */
+/** How many there are. */
 export const TYPED_MAX = 40;
-export const MARQUEE_MAX = 48;
 
-// "Built with" fits what a site is made of, not the icons or analytics it
-// adds; and only names that fit the heading's second line with the question
-// mark at every width: "built with TanStack Router?" is the longest that does.
+// what a site is made of, not the icons or analytics it adds
 const BUILT = new Set([
 	"App framework",
 	"Site generator",
@@ -78,23 +73,8 @@ type Entry = { id: string; name: string; icon?: string; category: string };
 const ranked = <T extends Entry>(list: T[]) =>
 	[...list].sort((a, b) => rank(a.id) - rank(b.id));
 
-/** The technologies the heading types, each with its evidence page. */
+/** The best known technologies a site is built with, by a name that is short. */
 export const typed = <T extends Entry>(list: T[]) =>
 	ranked(
 		list.filter((tech) => BUILT.has(tech.category) && tech.name.length <= 15),
 	).slice(0, TYPED_MAX);
-
-/**
- * The technologies the marquee shows: those with a one-color mark from
- * Simple Icons, or a picture of their own logo, in the same order as the heading.
- */
-export const marquee = <T extends Entry>(
-	list: T[],
-	hasLogo: (icon: string) => boolean,
-) =>
-	ranked(
-		list.filter((tech) => {
-			const icon = tech.icon ?? tech.id;
-			return tech.id in icons || (pictures.includes(icon) && hasLogo(icon));
-		}),
-	).slice(0, MARQUEE_MAX);

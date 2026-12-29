@@ -31,6 +31,8 @@ export default defineConfig({
 		},
 
 		fonts: {
+			// the home page's
+			geist: '"Geist Variable", ui-sans-serif, system-ui, sans-serif',
 			sans: '"Instrument Serif", ui-serif, Georgia, serif',
 			mono: '"Geist Mono Variable", ui-monospace, Menlo, Consolas, monospace',
 		},
@@ -38,6 +40,10 @@ export default defineConfig({
 		colors: {
 			// the page
 			paper: { light: "#f3f4f7", dark: "#0d0f14" },
+
+			// the home page, which is always dark, and its text between label and hint
+			night: "#08090d",
+			soft: "#c3c8d6",
 
 			label: { light: "#101218", dark: "#eef0f5" },
 			hint: { light: "#5b6070", dark: "#9aa1b2" },
