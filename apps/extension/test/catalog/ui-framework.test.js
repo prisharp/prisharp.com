@@ -57,7 +57,7 @@ test("Mithril, from its redraw, its file or its messages", () => {
 	assert.ok(!found.includes("Mithril"));
 });
 
-// lookmovie2.to bundles its browser build, which sets `window.PetiteVue`
+// A site can bundle its browser build, which sets `window.PetiteVue`
 test("Petite-Vue from the global its browser build registers", () => {
 	finds([
 		{ name: "Petite-Vue", page: { js: { "PetiteVue.createApp": true } } },

@@ -63,7 +63,13 @@
 // added after the crawl is checked against every saved site without visiting
 // any of them again.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+	existsSync,
+	mkdirSync,
+	readFileSync,
+	statSync,
+	writeFileSync,
+} from "node:fs";
 import { availableParallelism } from "node:os";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -404,7 +410,6 @@ async function crawl({ retry, limit, list, month }) {
 
 	let next = 0;
 	let opened = 0;
-	const left = [];
 	const worker = async () => {
 		while (next < todo.length) {
 			const index = next++;
@@ -425,7 +430,7 @@ async function crawl({ retry, limit, list, month }) {
 					// what it showed isn't kept, only that it was visited
 					const { date } = record;
 					save(host, month, { host, error: LEFT_OUT, date, again: true });
-					left.push(host);
+					console.log(`Left out: ${host}`);
 				} else {
 					save(host, month, record);
 					opened++;
@@ -449,6 +454,13 @@ async function crawl({ retry, limit, list, month }) {
 	await Promise.all(Array.from({ length: 8 }, worker));
 	await browser.close();
 	console.log(`Done: ${opened} of ${todo.length} opened.`);
+	// also those found before the crawl was stopped and started again: a saved
+	// page is never this small
+	const left = sites.filter(
+		(host) =>
+			statSync(pathOf(host, month), { throwIfNoEntry: false })?.size < 1000 &&
+			load(host, month).error === LEFT_OUT,
+	);
 	if (left.length)
 		console.log(
 			`${left.length} turned out to be adult, betting, piracy or scam sites, and nothing of them was kept. Put null in their place in crawl/${list ?? "sites"}.json, so they aren't opened again: ${left.join(", ")}`,

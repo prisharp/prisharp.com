@@ -21,13 +21,13 @@ test("adult, betting and piracy sites are told by address, words or label", () =
 	for (const url of [
 		"https://freeporn.example/",
 		"https://jav.example/",
-		"https://bet365.com/",
+		"https://bet123.example/",
 		"https://online-casino.example/",
-		"https://winner.bet/",
-		"https://ja.kissjav.li/",
+		"https://example.bet/",
+		"https://ja.javexample.example/",
 		"https://bokep.example/",
-		"https://5movierulz.example/",
-		"https://thepiratebay.example/",
+		"https://steamrip.example/",
+		"https://libgen.example/",
 	])
 		assert.equal(leaveOut(page(url)), true, url);
 	const site = "https://site.example/";
