@@ -366,3 +366,255 @@ test("Borlabs Cookie, from its folder", () => {
 		},
 	]);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Evidon",
+			page: { resources: ["https://c.evidon.com/sitenotice/evidon-banner.js"] },
+		},
+		{
+			name: "TermsFeed",
+			page: {
+				resources: [
+					"https://cdn.termsfeedtag.com/plugins/pc/v1/39413550bf054ed6a395b03cf51ada66/plugin.js",
+				],
+			},
+		},
+		{
+			name: "TermsFeed",
+			page: {
+				resources: [
+					"https://www.termsfeed.com/public/cookie-consent/4.1.0/cookie-consent-code.js",
+				],
+			},
+		},
+		{ name: "TermsFeed", page: { js: { termsfeed_privacy_consent: true } } },
+		{
+			name: "UniConsent",
+			page: { resources: ["https://cmp.uniconsent.com/v2/7d36e67838/cmp.js"] },
+		},
+		{ name: "Fides", page: { js: { "Fides.fides_meta": true } } },
+		{
+			name: "Fides",
+			page: {
+				resources: [
+					"https://toast.fides-cdn.ethyca.com/fides.js?property_id=FDS-A6VAWQ&",
+				],
+			},
+		},
+		{
+			name: "CookieChimp",
+			page: { resources: ["https://cookiechimp.com/widget/5J4t382.js"] },
+		},
+		{
+			name: "CookieChimp",
+			page: {
+				resources: [
+					"https://cdn.cookiechimp.com/gh/danielpaul/cookieconsent@v3.1.0-cookiechimp.2/dist/cookieconsent.css",
+				],
+			},
+		},
+		{
+			name: "Cookie Reports",
+			page: {
+				resources: ["https://policy.cookiereports.com/badfd821_panel-en-gb.js"],
+			},
+		},
+		{
+			name: "Efilli",
+			page: { resources: ["https://bundles.efilli.com/mynet.com.prod.js"] },
+		},
+		{
+			name: "AppConsent",
+			page: {
+				resources: [
+					"https://cdn.appconsent.io/tcf2-clear/current/core.bundle.js",
+				],
+			},
+		},
+		{
+			name: "TrueVault",
+			page: {
+				resources: [
+					"https://polaris.truevaultcdn.com/static/pc/ZUZ2MAA6A/polaris.js",
+				],
+			},
+		},
+		{
+			name: "Relyance AI",
+			page: {
+				resources: ["https://consent.app.relyance.ai/relyance-agent.js"],
+			},
+		},
+		{
+			name: "Privacy Tools",
+			page: {
+				resources: [
+					"https://cdn.privacytools.com.br/public_api/banner/script/e6Ya311101.js?p=bottom&t=1",
+				],
+			},
+		},
+		{
+			name: "Gravito",
+			page: { resources: ["https://cdn.gravito.net/cmp/v6/latest/bundle.js"] },
+		},
+		{
+			name: "FastCMP",
+			page: { resources: ["https://static.fastcmp.com/fast-cmp-stub.js"] },
+		},
+		{
+			name: "tarteaucitron.js",
+			page: { js: { "tarteaucitron.version": "1.39.0" } },
+		},
+		{
+			name: "tarteaucitron.js",
+			page: {
+				resources: [
+					"https://cdntag.tarteaucitron.io/load.js?domain=www.afnic.fr",
+				],
+			},
+		},
+		{
+			name: "Cookie Consent by Osano",
+			page: { js: { "cookieconsent.initialise": true } },
+		},
+		{
+			name: "iframemanager",
+			page: {
+				resources: [
+					"https://img.rtvslo.si/_static/r2612025/novi/cookieconsent-v2/iframemanager.js",
+				],
+			},
+		},
+		{
+			name: "iframemanager",
+			page: {
+				resources: [
+					"https://www.univie.ac.at/typo3temp/assets/compressed/iframemanager-329a52c6362c6b9cca1db0fa8ab54554.js?1796813923",
+				],
+			},
+		},
+		{ name: "Utiq", page: { js: { "Utiq.config": true } } },
+		{ name: "Utiq", page: { js: { "Utiq.API": true } } },
+		{
+			name: "Utiq",
+			page: { resources: ["https://utiq.lexpress.fr/utiqLoader.js"] },
+		},
+		{
+			name: "Consent Pro",
+			page: {
+				resources: [
+					"https://api.consentpro.com/v2/cdn/runtime/5d6db64572061db9c481aaeb.js",
+				],
+			},
+		},
+		{ name: "Yett", page: { js: { YETT_BLACKLIST: true } } },
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Evidon",
+			page: { resources: ["https://c.evidon.com/geo/country.js"] },
+		},
+		{
+			name: "Evidon",
+			page: { resources: ["https://example.com/sitenotice/evidon-banner.js"] },
+		},
+		{
+			name: "TermsFeed",
+			page: { resources: ["https://www.termsfeed.com/live/1"] },
+		},
+		{ name: "TermsFeed", page: { js: { termsfeed: true } } },
+		{
+			name: "UniConsent",
+			page: { resources: ["https://www.uniconsent.com/js/cmp.js"] },
+		},
+		{ name: "Fides", page: { resources: ["https://example.com/js/fides.js"] } },
+		{ name: "Fides", page: { js: { Fides: true } } },
+		{
+			name: "CookieChimp",
+			page: { resources: ["https://cookiechimp.com/js/main.js"] },
+		},
+		{
+			name: "Cookie Reports",
+			page: { resources: ["https://www.cookiereports.com/js/panel.js"] },
+		},
+		{
+			name: "Efilli",
+			page: { resources: ["https://efilli.com/js/bundle.js"] },
+		},
+		{
+			name: "AppConsent",
+			page: { resources: ["https://sfbx.io/js/core.bundle.js"] },
+		},
+		{
+			name: "TrueVault",
+			page: { resources: ["https://www.truevault.com/js/polaris.js"] },
+		},
+		{
+			name: "Relyance AI",
+			page: { resources: ["https://www.relyance.ai/agent.js"] },
+		},
+		{
+			name: "Privacy Tools",
+			page: { resources: ["https://www.privacytools.com.br/banner.js"] },
+		},
+		{
+			name: "Gravito",
+			page: { resources: ["https://www.gravito.net/cmp/bundle.js"] },
+		},
+		{
+			name: "FastCMP",
+			page: { resources: ["https://corporate.fastcmp.com/js/main.js"] },
+		},
+		{
+			name: "tarteaucitron.js",
+			page: { resources: ["https://tarteaucitron.io/js/main.js"] },
+		},
+		{ name: "tarteaucitron.js", page: { js: { tarteaucitron: true } } },
+		{
+			name: "Cookie Consent by Osano",
+			page: { js: { "cookieconsent.run": true } },
+		},
+		{ name: "Cookie Consent by Osano", page: { js: { cookieconsent: true } } },
+		{
+			name: "iframemanager",
+			page: {
+				resources: [
+					"https://cdn.cookiechimp.com/gh/orestbida/iframemanager@1.3.0/dist/iframemanager.js",
+				],
+			},
+		},
+		{
+			name: "iframemanager",
+			page: {
+				resources: [
+					"https://img.rtvslo.si/_static/r2612025/novi/cookieconsent-v2/iframemanager-config.js",
+				],
+			},
+		},
+		{
+			name: "Utiq",
+			page: {
+				resources: ["https://utiqcontent.com/website/logos/utiq-com.svg"],
+			},
+		},
+		{ name: "Utiq", page: { js: { "Utiq.listeners": true } } },
+		{
+			name: "Consent Pro",
+			page: { resources: ["https://consentpro.com/js/runtime.js"] },
+		},
+		{ name: "Yett", page: { js: { yett: true } } },
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

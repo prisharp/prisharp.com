@@ -50,6 +50,8 @@ After the month's crawl, look over the catalog for technologies that have announ
 A technology that fails the check is not added: it's listed in an issue until it passes. Only the owner can allow an exception, for one named technology at a time, and an earlier exception is no reason for another. Each is listed here with what it was found on:
 
 - coss ui, allowed on 26 December 2026: on 1 site in the saved crawl, cal.com, whose design system it is, and opened live on bklit.com and maple.dev.
+- Skullet, allowed on 29 December 2026: in the saved crawl only from words in the code of 1 site, sparkpostmail.com, which now opens bird.com, and opened live on heroicons-animated.com, lapse.hackclub.com and bird.com.
+- Untitled UI design kit, allowed on 29 December 2026: only from the `--untitled-ui` color names in the stylesheets of 6 sites in the saved crawl, all built with Webflow: bill.com, classlink.com, commonlit.org, menlosecurity.com, webpt.com and weticket.com. infoniqa.com has them too, past the part of its stylesheet the check reads.
 
 A new technology passes `pnpm crawl --check` before it's added. In each batch, 1 in 10 of them, picked at random, is also opened live on a site that uses it, and `pnpm bench` runs before each release.
 

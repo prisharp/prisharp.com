@@ -1429,3 +1429,705 @@ test("Profound, from its pixel or its queue, and not from a link to its site", (
 		[],
 	);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Histats",
+			page: { resources: ["https://s10.histats.com/js15_as.js"] },
+		},
+		{
+			name: "ShinyStat",
+			page: {
+				resources: [
+					"https://codicebusiness.shinystat.com/cgi-bin/getcod.cgi?USER=ilrestodelcarlino&NODW=yes",
+				],
+			},
+		},
+		{
+			name: "Snitcher",
+			page: {
+				resources: ["https://cdn.snitcher.com/releases/latest/radar.min.js"],
+			},
+		},
+		{
+			name: "Snitcher",
+			page: { resources: ["https://snid.snitcher.com/8418653.js"] },
+		},
+		{
+			name: "Koala",
+			page: { resources: ["https://cdn.getkoala.com/v1/admixer/sdk.js"] },
+		},
+		{ name: "Leadsy", page: { resources: ["https://r2.leadsy.ai/tag.js"] } },
+		{
+			name: "UserGems",
+			page: {
+				resources: [
+					"https://api.usergems.com/static/api/js/wv-ug-fPhOTDiCGZIM3Hyb.js",
+				],
+			},
+		},
+		{
+			name: "Userled",
+			page: {
+				resources: [
+					"https://sdk.userledclient.io/?appId=743a0b26-d613-443e-9c23-ecde9f031869&snippetVersion=4.0.0",
+				],
+			},
+		},
+		{
+			name: "Reo.Dev",
+			page: { resources: ["https://static.reo.dev/123409b1f7b05ac/reo.js"] },
+		},
+		{
+			name: "MadKudu",
+			page: {
+				resources: [
+					"https://cdn.madkudu.com/madkudu.js/v1/71747504f0f323b9e5e498083f4b6b5b/madkudu.min.js",
+				],
+			},
+		},
+		{
+			name: "Inspectlet",
+			page: {
+				resources: [
+					"https://cdn.inspectlet.com/inspectlet.js?wid=1904372509&r=499361",
+				],
+			},
+		},
+		{
+			name: "Beusable",
+			page: {
+				resources: ["https://rum.beusable.net/load/b260304e103503u230?url=x"],
+			},
+		},
+		{
+			name: "Beusable",
+			page: {
+				resources: ["https://samsungscript.beusable.net/rum.v1.0.0.min.js"],
+			},
+		},
+		{
+			name: "Ptengine",
+			page: { resources: ["https://js.ptengine.jp/313e0e53.js"] },
+		},
+		{
+			name: "Ptengine",
+			page: { resources: ["https://js.ptengine.com/1fotbhvl.js"] },
+		},
+		{
+			name: "Mieruca Heatmap",
+			page: {
+				resources: [
+					"https://hm.mieru-ca.com/service/js/mieruca-hm.js?v=1797699544818",
+				],
+			},
+		},
+		{ name: "Mieruca Heatmap", page: { js: { __mieruca_heatmap: true } } },
+		{
+			name: "Metricool",
+			page: { resources: ["https://tracker.metricool.com/resources/be.js"] },
+		},
+		{
+			name: "Roistat",
+			page: { resources: ["https://cllctr.roistat.com/counter.js"] },
+		},
+		{
+			name: "Roistat",
+			page: {
+				resources: [
+					"https://cloud.roistat.com/api/site/1.0/4c1bf89b7deaae06fd6e26e6e9d5306d/multiwidget?domain=ivideon.com",
+				],
+			},
+		},
+		{
+			name: "CallRail",
+			page: {
+				resources: [
+					"https://cdn.callrail.com/companies/922223585/8d7ef11b4bb59fa74f4d/12/swap.js",
+				],
+			},
+		},
+		{
+			name: "MANGO OFFICE",
+			page: { resources: ["https://widgets.mango-office.ru/widgets/mango.js"] },
+		},
+		{
+			name: "UIS",
+			page: {
+				resources: [
+					"https://app.uiscom.ru/static/cs.min.js?k=teVoDMM6ZVsMrvZLq_x3U6D4_tWTTmtK",
+				],
+			},
+		},
+		{
+			name: "Infinity",
+			page: {
+				resources: [
+					"https://script.infinity-tracking.com/infinitytrack.js?i=18312",
+				],
+			},
+		},
+		{
+			name: "Infinity",
+			page: {
+				resources: [
+					"https://script.infinity-tracking.com/inf_758.js?h=53d45b2864edf9e3191d",
+				],
+			},
+		},
+		{
+			name: "Upscore",
+			page: { resources: ["https://files.upscore.com/async/upScore.js"] },
+		},
+		{ name: "Upscore", page: { js: { "upScore.config": true } } },
+		{
+			name: "Kochava",
+			page: {
+				resources: [
+					"https://assets.kochava.com/kochava.js/v2.2/kochava.min.js?c=0.9",
+				],
+			},
+		},
+		{
+			name: "Kochava",
+			page: { resources: ["https://cdn.sdk.kochava.com/3.6.1/measurement.js"] },
+		},
+		{
+			name: "Singular",
+			page: {
+				resources: [
+					"https://web-sdk-cdn.singular.net/singular-sdk/latest/singular-sdk.js",
+				],
+			},
+		},
+		{
+			name: "Airbridge",
+			page: {
+				resources: ["https://static.airbridge.io/sdk/latest/airbridge.min.js"],
+			},
+		},
+		{
+			name: "Oracle Infinity",
+			page: {
+				resources: [
+					"https://d.oracleinfinity.io/infy/acs/account/uiiyot1djz/js/business/odc.js",
+				],
+			},
+		},
+		{
+			name: "Oracle Infinity",
+			page: {
+				resources: [
+					"https://c.oracleinfinity.io/acs/account/wh3g12c3gg/js/java/odc.js",
+				],
+			},
+		},
+		{
+			name: "Mather",
+			page: {
+				resources: [
+					"https://js.matheranalytics.com/s/ma53098/964106900/ml.js?cb=1733",
+				],
+			},
+		},
+		{
+			name: "Onclusive",
+			page: { resources: ["https://px.airpr.com/airpr.js"] },
+		},
+		{
+			name: "Trendemon",
+			page: { resources: ["https://assets.trendemon.com/tag/trends.min.js"] },
+		},
+		{
+			name: "Propensity",
+			page: {
+				resources: [
+					"https://cdn.propensity.com/propensity/propensity_analytics.js",
+				],
+			},
+		},
+		{
+			name: "RevSure",
+			page: {
+				resources: [
+					"https://assets.revsure.cloud/static/global/js/rs-fpsdk.js",
+				],
+			},
+		},
+		{
+			name: "ListenLoop",
+			page: { resources: ["https://v2.listenloop.com/analytics.bundle.js"] },
+		},
+		{
+			name: "lemlist",
+			page: {
+				resources: [
+					"https://app.lemlist.com/api/visitors/tracking?k=x&t=tea_4MG3mkvMGoBCzsRMN",
+				],
+			},
+		},
+		{
+			name: "Sales Marker",
+			page: { resources: ["https://www.analytics.sales-marker.jp/"] },
+		},
+		{
+			name: "AD EBiS",
+			page: { resources: ["https://taj1.ebis.ne.jp/nyPGtBZv/cmt.js"] },
+		},
+		{
+			name: "uSonar",
+			page: {
+				resources: [
+					"https://cdn.cookie.sync.usonar.jp/live_acsess/e8550a4814c.js",
+				],
+			},
+		},
+		{
+			name: "uSonar",
+			page: {
+				resources: ["https://apisonar.go.usonar.jp/liveaccess/js/call.js"],
+			},
+		},
+		{
+			name: "uSonar",
+			page: { resources: ["https://apis.usonar.jp/alog/js2/alog.js"] },
+		},
+		{
+			name: "b→dash",
+			page: {
+				resources: [
+					"https://cdn.activity.smart-bdash.com/tag-manager/bd-o4n9st/btm.js",
+				],
+			},
+		},
+		{
+			name: "KARTE",
+			page: {
+				resources: [
+					"https://cdn-edge.karte.io/18969af45ee638f8ffefd53715dbb08f/edge.js",
+				],
+			},
+		},
+		{
+			name: "KARTE",
+			page: {
+				resources: [
+					"https://cdn-blocks.karte.io/203838fe36d843677cfaf24494289787/builder.js",
+				],
+			},
+		},
+		{
+			name: "Promptwatch",
+			page: { resources: ["https://ingest.promptwatch.com/js/client.min.js"] },
+		},
+		{
+			name: "Lytics",
+			page: {
+				resources: [
+					"https://c.lytics.io/api/tag/5f8f83d1b3d46b1ee9b9aca9d994a691/latest.min.js",
+				],
+			},
+		},
+		{
+			name: "Bluecore",
+			page: { resources: ["https://api.bluecore.com/triggermail.js/dyson.js"] },
+		},
+		{ name: "Simon AI", page: { js: { SimonData: "sd" } } },
+		{
+			name: "Simon AI",
+			page: { resources: ["https://static.simonsignal.com/ihb"] },
+		},
+		{
+			name: "Billy Grace",
+			page: {
+				resources: [
+					"https://bgmin.cdn.billygrace.com/?t=1797167940000&v=0.2.0",
+				],
+			},
+		},
+		{ name: "Sensors Data", page: { js: { sensorsDataAnalytic201505: true } } },
+		{ name: "Open Web Analytics", page: { js: { "OWA.loadedJsLibs": true } } },
+		{ name: "Open Web Analytics", page: { js: { owa_cmds: true } } },
+		{
+			name: "Acquia Web Governance",
+			page: {
+				resources: ["https://app-script.monsido.com/v2/monsido-script.js"],
+			},
+		},
+		{
+			name: "Acquia Web Governance",
+			page: {
+				resources: ["https://cdn.monsido.com/tool/javascripts/monsido.js"],
+			},
+		},
+		{ name: "Acquia Web Governance", page: { js: { _monsido: true } } },
+		{ name: "IPMeta", page: { resources: ["https://ipmeta.io/plugin.js"] } },
+		{
+			name: "MaxMind GeoIP",
+			page: {
+				resources: ["https://geoip-js.com/js/apis/geoip2/v2.1/geoip2.js"],
+			},
+		},
+		{
+			name: "MaxMind GeoIP",
+			page: {
+				resources: ["https://js.maxmind.com/js/apis/geoip2/v2.1/geoip2.js"],
+			},
+		},
+		{
+			name: "ipify",
+			page: {
+				resources: [
+					"https://api.ipify.org/?format=jsonp&callback=jQuery37109560106435053869_1797166301812",
+				],
+			},
+		},
+		{
+			name: "Feathr",
+			page: { resources: ["https://cdn.feathr.co/js/boomerang.min.js"] },
+		},
+		{
+			name: "Feathr",
+			page: {
+				resources: [
+					"https://polo.feathr.co/v1/accounts/64dbfcb659cf63b0ad8bfddb/pixel.js?pk=feathr",
+				],
+			},
+		},
+		{
+			name: "Audiohook",
+			page: {
+				resources: [
+					"https://js.audiohook.com/analytics.js?audiohookId=127611fa-3313-4731-b974-fb2dfcb7b210",
+				],
+			},
+		},
+		{ name: "INFOnline", page: { js: { "iom.setMultiIdentifier": true } } },
+		{
+			name: "INFOnline",
+			page: {
+				resources: [
+					"https://data-d6e13c60e8.orf.at/iomm/latest/manager/base/es6/bundle.js",
+				],
+			},
+		},
+		{
+			name: "Mindbox",
+			page: { resources: ["https://api.s.mindbox.ru/scripts/v1/tracker.js"] },
+		},
+		{
+			name: "Mindbox",
+			page: {
+				resources: [
+					"https://web-static.mindbox.ru/js/byendpoint/rbc.js?_=5990548",
+				],
+			},
+		},
+		{
+			name: "UserZoom",
+			page: {
+				resources: [
+					"https://cdn5.userzoom.com/voc/files/A581E6A9A123EB11AA64DF5D6AB4A0EB/voc.js",
+				],
+			},
+		},
+		{
+			name: "Sprig",
+			page: { resources: ["https://cdn.sprig.com/shim.js?id=kgEKxiY_4yxQ"] },
+		},
+		{
+			name: "Schema App",
+			page: {
+				resources: ["https://cdn.schemaapp.com/javascript/highlight.js"],
+			},
+		},
+		{
+			name: "WordLift",
+			page: { resources: ["https://cloud.wordlift.io/app/bootstrap.js"] },
+		},
+		{
+			name: "Milestone Schema Manager",
+			page: {
+				resources: [
+					"https://schema.milestoneinternet.com/schema/js/msschemaloader_min.js",
+				],
+			},
+		},
+		{
+			name: "Web Analytics Italia",
+			page: {
+				resources: ["https://ingestion.webanalytics.italia.it/matomo.js"],
+			},
+		},
+		{
+			name: "Glassbox",
+			page: {
+				resources: [
+					"https://cdn.gbqofs.com/citi-na-prod/p/detector-dom.min.js",
+				],
+			},
+		},
+		{
+			name: "Capture Higher Ed",
+			page: { resources: ["https://cbe.capturehighered.net/cbe/cbe.js"] },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Histats",
+			page: { resources: ["https://www.histats.com/js15.js"] },
+		},
+		{
+			name: "ShinyStat",
+			page: { resources: ["https://www.shinystat.com/js/main.js"] },
+		},
+		{
+			name: "Snitcher",
+			page: { resources: ["https://www.snitcher.com/js/radar.min.js"] },
+		},
+		{ name: "Koala", page: { resources: ["https://getkoala.com/v1/sdk.js"] } },
+		{ name: "Leadsy", page: { resources: ["https://leadsy.ai/tag.js"] } },
+		{
+			name: "UserGems",
+			page: { resources: ["https://www.usergems.com/js/main.js"] },
+		},
+		{ name: "Userled", page: { resources: ["https://www.userled.io/sdk.js"] } },
+		{ name: "Reo.Dev", page: { resources: ["https://www.reo.dev/js/reo.js"] } },
+		{
+			name: "MadKudu",
+			page: { resources: ["https://example.com/js/madkudu.min.js"] },
+		},
+		{
+			name: "Inspectlet",
+			page: { resources: ["https://example.com/js/inspectlet.js"] },
+		},
+		{
+			name: "Beusable",
+			page: { resources: ["https://www.beusable.net/js/main.js"] },
+		},
+		{
+			name: "Ptengine",
+			page: { resources: ["https://www.ptengine.jp/js/main.js"] },
+		},
+		{
+			name: "Mieruca Heatmap",
+			page: { resources: ["https://mieru-ca.com/js/mieruca-hm.js"] },
+		},
+		{ name: "Mieruca Heatmap", page: { js: { mieruca: true } } },
+		{
+			name: "Metricool",
+			page: { resources: ["https://metricool.com/resources/be.js"] },
+		},
+		{
+			name: "Roistat",
+			page: { resources: ["https://roistat.com/js/counter.js"] },
+		},
+		{
+			name: "CallRail",
+			page: { resources: ["https://www.callrail.com/js/swap.js"] },
+		},
+		{
+			name: "MANGO OFFICE",
+			page: { resources: ["https://www.mango-office.ru/js/mango.js"] },
+		},
+		{
+			name: "UIS",
+			page: { resources: ["https://www.uiscom.ru/static/cs.min.js"] },
+		},
+		{
+			name: "Infinity",
+			page: { resources: ["https://www.infinity.co/js/infinitytrack.js"] },
+		},
+		{
+			name: "Upscore",
+			page: { resources: ["https://upscore.com/config/main.js"] },
+		},
+		{ name: "Upscore", page: { js: { upScore: true } } },
+		{
+			name: "Kochava",
+			page: { resources: ["https://www.kochava.com/js/kochava.js"] },
+		},
+		{
+			name: "Singular",
+			page: { resources: ["https://www.singular.net/js/singular-sdk.js"] },
+		},
+		{
+			name: "Airbridge",
+			page: { resources: ["https://www.airbridge.io/sdk/airbridge.js"] },
+		},
+		{
+			name: "Oracle Infinity",
+			page: {
+				resources: ["https://dc.oracleinfinity.io/v4/account/x/client/id"],
+			},
+		},
+		{
+			name: "Mather",
+			page: { resources: ["https://www.mathereconomics.com/js/ml.js"] },
+		},
+		{
+			name: "Onclusive",
+			page: { resources: ["https://onclusive.com/airpr.js"] },
+		},
+		{
+			name: "Trendemon",
+			page: { resources: ["https://trendemon.com/tag/trends.js"] },
+		},
+		{
+			name: "Propensity",
+			page: { resources: ["https://www.propensity.com/propensity.js"] },
+		},
+		{
+			name: "RevSure",
+			page: { resources: ["https://www.revsure.ai/js/rs-fpsdk.js"] },
+		},
+		{
+			name: "ListenLoop",
+			page: { resources: ["https://listenloop.com/analytics.js"] },
+		},
+		{ name: "lemlist", page: { resources: ["https://app.lemlist.com/login"] } },
+		{
+			name: "Sales Marker",
+			page: { resources: ["https://sales-marker.jp/js/main.js"] },
+		},
+		{
+			name: "AD EBiS",
+			page: { resources: ["https://www.ebis.ne.jp/js/cmt.js"] },
+		},
+		{
+			name: "uSonar",
+			page: { resources: ["https://usonar.co.jp/js/call.js"] },
+		},
+		{
+			name: "b→dash",
+			page: { resources: ["https://bdash-marketing.com/js/btm.js"] },
+		},
+		{ name: "KARTE", page: { resources: ["https://karte.io/js/edge.js"] } },
+		{
+			name: "Promptwatch",
+			page: { resources: ["https://promptwatch.com/js/client.min.js"] },
+		},
+		{ name: "Lytics", page: { resources: ["https://c.lytics.io/cid/1"] } },
+		{
+			name: "Bluecore",
+			page: { resources: ["https://www.bluecore.com/js/triggermail.js"] },
+		},
+		{
+			name: "Simon AI",
+			page: { resources: ["https://www.simon.ai/js/main.js"] },
+		},
+		{ name: "Simon AI", page: { js: { SimonData: "other" } } },
+		{
+			name: "Billy Grace",
+			page: { resources: ["https://www.billygrace.com/js/bgmin.js"] },
+		},
+		{ name: "Sensors Data", page: { js: { sensorsData: true } } },
+		{ name: "Open Web Analytics", page: { js: { OWA: true } } },
+		{
+			name: "Acquia Web Governance",
+			page: { resources: ["https://monsido.com/js/main.js"] },
+		},
+		{ name: "Acquia Web Governance", page: { js: { monsido: true } } },
+		{ name: "IPMeta", page: { resources: ["https://ipmeta.io/js/app.js"] } },
+		{
+			name: "MaxMind GeoIP",
+			page: { resources: ["https://www.maxmind.com/js/geoip2.js"] },
+		},
+		{
+			name: "ipify",
+			page: { resources: ["https://www.ipify.org/?format=html"] },
+		},
+		{
+			name: "Feathr",
+			page: { resources: ["https://www.feathr.co/js/boomerang.min.js"] },
+		},
+		{
+			name: "Audiohook",
+			page: { resources: ["https://audiohook.com/analytics.js"] },
+		},
+		{
+			name: "INFOnline",
+			page: { resources: ["https://example.com/iomm/main.js"] },
+		},
+		{ name: "INFOnline", page: { js: { iom: true } } },
+		{
+			name: "Mindbox",
+			page: { resources: ["https://mindbox.ru/js/tracker.js"] },
+		},
+		{
+			name: "UserZoom",
+			page: { resources: ["https://www.userzoom.com/files/main.js"] },
+		},
+		{ name: "Sprig", page: { resources: ["https://sprig.com/shim.js"] } },
+		{
+			name: "Schema App",
+			page: {
+				resources: ["https://www.schemaapp.com/wp-content/uploads/logo.png"],
+			},
+		},
+		{
+			name: "Schema App",
+			page: { resources: ["https://example.com/javascript/highlight.js"] },
+		},
+		{
+			name: "WordLift",
+			page: { resources: ["https://wordlift.io/app/bootstrap.js"] },
+		},
+		{
+			name: "WordLift",
+			page: { resources: ["https://example.com/app/bootstrap.js"] },
+		},
+		{
+			name: "Milestone Schema Manager",
+			page: { resources: ["https://www.milestoneinternet.com/js/main.js"] },
+		},
+		{
+			name: "Milestone Schema Manager",
+			page: {
+				resources: ["https://example.com/schema/js/msschemaloader_min.js"],
+			},
+		},
+		{
+			name: "Web Analytics Italia",
+			page: { resources: ["https://example.com/matomo.js"] },
+		},
+		{
+			name: "Web Analytics Italia",
+			page: { resources: ["https://webanalytics.italia.it/js/app.js"] },
+		},
+		{
+			name: "Glassbox",
+			page: {
+				resources: [
+					"https://example.com/cdn.gbqofs.com/citi-na-prod/p/detector-dom.min.js",
+				],
+			},
+		},
+		{
+			name: "Glassbox",
+			page: { resources: ["https://www.glassbox.com/assets/app.js"] },
+		},
+		{
+			name: "Capture Higher Ed",
+			page: {
+				resources: ["https://example.com/cbe.capturehighered.net/cbe/cbe.js"],
+			},
+		},
+		{
+			name: "Capture Higher Ed",
+			page: { resources: ["https://www.capturehighered.com/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

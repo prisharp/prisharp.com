@@ -22,4 +22,7 @@ export default [
 	"miso",
 	"searchgov",
 	"bloomreach-discovery",
+	"site-search-360",
+	"yext",
+	"deeperdive",
 ];

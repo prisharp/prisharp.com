@@ -6,4 +6,6 @@ export default [
 	"openlayers",
 	"maplibre",
 	"here-maps",
+	"arcgis",
+	"mapy",
 ];

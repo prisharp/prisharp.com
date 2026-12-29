@@ -869,3 +869,97 @@ test("look-alikes of Blogger, vBulletin and XenForo claim none of them", () => {
 		.filter((name) => none.includes(name));
 	assert.deepEqual(found, []);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "SharePoint",
+			page: { headers: { microsoftsharepointteamservices: "16.0.0.19725" } },
+		},
+		{
+			name: "SharePoint",
+			page: {
+				headers: { sprequestguid: "002658a2-f32a-c03f-1f1b-863907aa3801" },
+			},
+		},
+		{
+			name: "SharePoint",
+			page: { meta: { generator: "Microsoft SharePoint" } },
+		},
+		{
+			name: "Contensis",
+			page: { meta: { generator: "Contensis CMS Version 15.5" } },
+		},
+		{ name: "Contensis", page: { meta: { generator: "Contensis" } } },
+		{
+			name: "Contensis",
+			page: { headers: { "x-contensis-viewer-groups": "0" } },
+		},
+		{
+			name: "Labrador CMS",
+			page: { headers: { "x-labrador-cache-channel": "11815687" } },
+		},
+		{ name: "Kernel Video Sharing", page: { meta: { generator: "KVS CMS" } } },
+		{ name: "Edlio", page: { meta: { generator: "Edlio CMS" } } },
+		{
+			name: "Edlio",
+			page: {
+				resources: ["https://deepim.edlioschool.com/common_files/main.css"],
+			},
+		},
+		{ name: "Rhymix", page: { meta: { generator: "Rhymix" } } },
+		{ name: "SEOmatic", page: { meta: { generator: "SEOmatic" } } },
+		{
+			name: "Helix Ultimate",
+			page: {
+				meta: {
+					generator:
+						"Helix Ultimate - The Most Popular Joomla! Template Framework.",
+				},
+			},
+		},
+		{ name: "Blitz", page: { headers: { "x-powered-by": "Blitz" } } },
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "SharePoint",
+			page: { meta: { generator: "Microsoft FrontPage 4.0" } },
+		},
+		{
+			name: "SharePoint",
+			page: { resources: ["https://example.sharepoint.com/file.pdf"] },
+		},
+		{ name: "Contensis", page: { meta: { generator: "Contentful" } } },
+		{
+			name: "Labrador CMS",
+			page: { headers: { "x-cache-channel": "11815687" } },
+		},
+		{ name: "Kernel Video Sharing", page: { meta: { generator: "KVS" } } },
+		{
+			name: "Edlio",
+			page: { resources: ["https://edlio.com/common_files/main.css"] },
+		},
+		{
+			name: "Edlio",
+			page: { resources: ["https://example.com/common_files/main.css"] },
+		},
+		{ name: "Rhymix", page: { meta: { generator: "XpressEngine" } } },
+		{ name: "SEOmatic", page: { meta: { generator: "SEOPress" } } },
+		{
+			name: "Helix Ultimate",
+			page: { meta: { generator: "Joomla! - Open Source Content Management" } },
+		},
+		{ name: "Blitz", page: { headers: { "x-powered-by": "Blitz.js" } } },
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

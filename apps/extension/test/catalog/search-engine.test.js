@@ -408,3 +408,71 @@ test("8 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Site Search 360",
+			page: {
+				resources: [
+					"https://cdn.sitesearch360.com/v13/sitesearch360-v13.min.js",
+				],
+			},
+		},
+		{
+			name: "Yext",
+			page: {
+				resources: [
+					"https://assets.sitescdn.net/answers-search-bar/v1.0/answers.css",
+				],
+			},
+		},
+		{
+			name: "Yext",
+			page: { resources: ["https://assets.sitescdn.net/ytag/ytag.min.js"] },
+		},
+		{
+			name: "DeeperDive",
+			page: { resources: ["https://deeperdive.ai/dd.243168.js"] },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Site Search 360",
+			page: { resources: ["https://www.sitesearch360.com/images/logo.svg"] },
+		},
+		{
+			name: "Site Search 360",
+			page: { resources: ["https://example.com/js/sitesearch360-v13.min.js"] },
+		},
+		{
+			name: "Yext",
+			page: { resources: ["https://www.yext.com/ytag/ytag.min.js"] },
+		},
+		{
+			name: "Yext",
+			page: {
+				resources: ["https://example.com/answers-search-bar/v1.0/answers.css"],
+			},
+		},
+		{
+			name: "DeeperDive",
+			page: { resources: ["https://example.com/deeperdive.ai/dd.243168.js"] },
+		},
+		{
+			name: "DeeperDive",
+			page: { resources: ["https://www.taboola.com/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

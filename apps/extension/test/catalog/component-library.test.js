@@ -412,3 +412,42 @@ test("Efferd, from the full-width line between its blocks", () => {
 		}).includes("Efferd"),
 	);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Untitled UI design kit",
+			page: { css: ":root{--untitled-ui--gray900:#101828}" },
+		},
+		{
+			name: "Untitled UI design kit",
+			page: { css: ":root{--untitled-ui-primary600:#7f56d9}" },
+		},
+		{ name: "U.S. Web Design System", page: { js: { uswdsPresent: true } } },
+		{ name: "Layui", page: { js: { "layui.v": "2.6.8" } } },
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Untitled UI design kit",
+			page: { css: ":root{--gray900:#101828}.untitled-ui-gray{color:red}" },
+		},
+		{
+			name: "U.S. Web Design System",
+			page: {
+				resources: ["https://designsystem.digital.gov/assets/js/uswds.min.js"],
+			},
+		},
+		{ name: "Layui", page: { js: { layui: true } } },
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

@@ -161,6 +161,27 @@
 			}
 		]
 	},
+	"remotion": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://www.animstats.com/",
+				"evidence": "Global: window.remotion_imported"
+			},
+			{
+				"url": "https://www.reactvideoeditor.com/",
+				"evidence": "Global: window.remotion_imported"
+			},
+			{
+				"url": "https://www.clippkit.com/",
+				"evidence": "Global: window.remotion_imported"
+			},
+			{
+				"url": "https://shortvid.io/",
+				"evidence": "Global: window.remotion_imported"
+			}
+		]
+	},
 	"skullet": {
 		"date": "2026-12-29",
 		"sites": [
@@ -192,6 +213,32 @@
 			{
 				"url": "https://auctanium.vercel.app",
 				"evidence": "Element: [class~='shadow-xs-skeumorphic']"
+			}
+		]
+	},
+	"sovrn": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://electrek.co",
+				"evidence": "Resource: //cdn.viglink.com/api/vglnk.js"
+			},
+			{
+				"url": "https://www.head-fi.org",
+				"evidence": "Resource: //cdn.viglink.com/api/vglnk.js"
+			}
+		]
+	},
+	"arcgis": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://msc.fema.gov/portal/home",
+				"evidence": "Resource: //js.arcgis.com/3"
+			},
+			{
+				"url": "https://apps.nationalmap.gov/viewer/",
+				"evidence": "Resource: //js.arcgis.com/5"
 			}
 		]
 	}

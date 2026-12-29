@@ -24,4 +24,13 @@ export default [
 	"supernext",
 	"caast",
 	"media-chrome",
+	"remotion",
+	"connatix",
+	"gliastudios",
+	"instaread",
+	"sequel",
+	"playerjs",
+	"minutely",
+	"storyteller",
+	"flowplayer",
 ];

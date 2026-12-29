@@ -64,3 +64,56 @@ test("HERE Maps, from its Maps API for JavaScript, with the version", () => {
 	);
 	assert.ok(!found.some((name) => name.startsWith("HERE Maps")));
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "ArcGIS Maps SDK for JavaScript",
+			page: {
+				resources: ["https://js.arcgis.com/4.31/esri/themes/light/main.css"],
+			},
+		},
+		{
+			name: "ArcGIS Maps SDK for JavaScript",
+			page: {
+				resources: [
+					"https://js.arcgis.com/calcite-components/1.8.0/calcite.esm.js",
+				],
+			},
+		},
+		{
+			name: "Mapy.com",
+			page: { resources: ["https://api.mapy.cz/js/panorama/v1/panorama.js"] },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "ArcGIS Maps SDK for JavaScript",
+			page: {
+				resources: ["https://www.arcgis.com/sharing/rest/content/items/1"],
+			},
+		},
+		{
+			name: "ArcGIS Maps SDK for JavaScript",
+			page: {
+				resources: ["https://example.com/4.31/esri/themes/light/main.css"],
+			},
+		},
+		{ name: "Mapy.com", page: { resources: ["https://mapy.com/en/logo.svg"] } },
+		{
+			name: "Mapy.com",
+			page: { resources: ["https://example.com/js/panorama/v1/panorama.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

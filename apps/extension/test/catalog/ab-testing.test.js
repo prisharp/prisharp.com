@@ -238,3 +238,117 @@ test("Statsig from its client, but not the one inside Affirm's widget", () => {
 		}),
 	);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Conductrics",
+			page: {
+				resources: [
+					"https://acs.cdn-v3.conductrics.com/ac-wwCNWYiyTq/v3/agent-api/js/f-fgEHefvxuQ/dt-sMIQILzQvxMl05SVGCS1PIqjDdlOtd",
+				],
+			},
+		},
+		{
+			name: "Mida",
+			page: {
+				resources: [
+					"https://cdn-eu.mida.so/js/optimize.js?key=1rZ95mgaRyQ5qReyvJKlzx",
+				],
+			},
+		},
+		{
+			name: "Mida",
+			page: {
+				resources: [
+					"https://cdn.mida.so/js/optimize.js?key=1rZ95mgaRyQzOReyvJKlzx",
+				],
+			},
+		},
+		{
+			name: "Mutiny",
+			page: {
+				resources: [
+					"https://client-registry.mutinycdn.com/personalize/client/641b680728e6e0f6.js",
+				],
+			},
+		},
+		{
+			name: "Webtrends Optimize",
+			page: {
+				resources: [
+					"https://c.webtrends-optimize.com/acs/accounts/6ee59d52-08f8-4ecb-932b-2b5c81eede3b/js/wt.js",
+				],
+			},
+		},
+		{
+			name: "ConfigCat",
+			page: { js: { "configCatClient.getValueAsync": true } },
+		},
+		{
+			name: "Google Optimize",
+			page: {
+				resources: [
+					"https://www.googleoptimize.com/optimize.js?id=GTM-TR9XP5W",
+				],
+			},
+		},
+		{
+			name: "Optibase",
+			page: { resources: ["https://app.optibase.io/script.js"] },
+		},
+		{
+			name: "Varify",
+			page: { resources: ["https://app.varify.io/varify.js"] },
+		},
+		{
+			name: "Granify",
+			page: {
+				resources: ["https://cdn.granify.com/assets/javascript.js?id=TgCeU"],
+			},
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Conductrics",
+			page: { resources: ["https://www.conductrics.com/js/agent-api.js"] },
+		},
+		{
+			name: "Mida",
+			page: { resources: ["https://www.mida.so/js/optimize.js"] },
+		},
+		{
+			name: "Mutiny",
+			page: { resources: ["https://www.mutinyhq.com/personalize/client.js"] },
+		},
+		{
+			name: "Webtrends Optimize",
+			page: { resources: ["https://www.webtrends-optimize.com/js/wt.js"] },
+		},
+		{ name: "ConfigCat", page: { js: { configCatClient: true } } },
+		{
+			name: "Google Optimize",
+			page: { resources: ["https://example.com/js/optimize.js"] },
+		},
+		{
+			name: "Optibase",
+			page: { resources: ["https://www.optibase.io/script.js"] },
+		},
+		{ name: "Varify", page: { resources: ["https://varify.io/js/varify.js"] } },
+		{
+			name: "Granify",
+			page: { resources: ["https://www.granify.com/assets/javascript.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

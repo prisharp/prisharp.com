@@ -122,3 +122,175 @@ test("Ali Reviews, whose host ends the same, is not REVIEWS.io", () => {
 	);
 	for (const name of ["REVIEWS.io"]) assert.ok(!found.includes(name), name);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Flowbox",
+			page: { resources: ["https://connect.getflowbox.com/flowbox.js"] },
+		},
+		{
+			name: "Trustindex",
+			page: { resources: ["https://cdn.trustindex.io/loader.js"] },
+		},
+		{
+			name: "Trusted Shops",
+			page: {
+				resources: [
+					"https://widgets.trustedshops.com/js/X00ABD3959729C422C7594B45C824D4BD.js",
+				],
+			},
+		},
+		{
+			name: "Trustmary",
+			page: { resources: ["https://embed.trustmary.com/embed.js"] },
+		},
+		{
+			name: "Skeepers",
+			page: {
+				resources: [
+					"https://widgets.rr.skeepers.io/carousel/b6985e9a-82c9-0ce4-550b-f4540fb00abf/7c3965c1-53ba-4bbf-8c8c-97a93b36439e.js",
+				],
+			},
+		},
+		{
+			name: "Curalate",
+			page: {
+				resources: [
+					"https://edge.curalate.com/sites/hillspet-qr61qm/site/latest/site.min.js",
+				],
+			},
+		},
+		{
+			name: "BBB Seal",
+			page: {
+				resources: ["https://seal-northeastflorida.bbb.org/inc/legacy.js"],
+			},
+		},
+		{
+			name: "DigiCert Seal",
+			page: {
+				resources: ["https://seal.digicert.com/seals/cascade/seal.min.js"],
+			},
+		},
+		{
+			name: "GlobalSign Seal",
+			page: {
+				resources: [
+					"https://seal.atlas.globalsign.com/gss/one/seal?image=seal_100-50_ja_t.png",
+				],
+			},
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Flowbox",
+			page: {
+				resources: ["https://example.com/connect.getflowbox.com/flowbox.js"],
+			},
+		},
+		{
+			name: "Flowbox",
+			page: { resources: ["https://getflowbox.com/assets/app.js"] },
+		},
+		{
+			name: "Trustindex",
+			page: { resources: ["https://example.com/cdn.trustindex.io/loader.js"] },
+		},
+		{
+			name: "Trustindex",
+			page: { resources: ["https://www.trustindex.io/assets/app.js"] },
+		},
+		{
+			name: "Trusted Shops",
+			page: {
+				resources: [
+					"https://example.com/widgets.trustedshops.com/js/X00ABD3959729C422C7594B45C824D4BD.js",
+				],
+			},
+		},
+		{
+			name: "Trusted Shops",
+			page: { resources: ["https://www.trustedshops.com/assets/app.js"] },
+		},
+		{
+			name: "Trustmary",
+			page: { resources: ["https://example.com/embed.trustmary.com/embed.js"] },
+		},
+		{
+			name: "Trustmary",
+			page: { resources: ["https://trustmary.com/assets/app.js"] },
+		},
+		{
+			name: "Skeepers",
+			page: {
+				resources: [
+					"https://example.com/widgets.rr.skeepers.io/carousel/b6985e9a-82c9-0ce4-550b-f4540fb00abf/7c3965c1-53ba-4bbf-8c8c-97a93b36439e.js",
+				],
+			},
+		},
+		{
+			name: "Skeepers",
+			page: { resources: ["https://skeepers.io/assets/app.js"] },
+		},
+		{
+			name: "Curalate",
+			page: {
+				resources: [
+					"https://example.com/edge.curalate.com/sites/hillspet-qr61qm/site/latest/site.min.js",
+				],
+			},
+		},
+		{
+			name: "Curalate",
+			page: { resources: ["https://www.bazaarvoice.com/assets/app.js"] },
+		},
+		{
+			name: "BBB Seal",
+			page: {
+				resources: [
+					"https://example.com/seal-northeastflorida.bbb.org/inc/legacy.js",
+				],
+			},
+		},
+		{
+			name: "BBB Seal",
+			page: { resources: ["https://www.bbb.org/assets/app.js"] },
+		},
+		{
+			name: "DigiCert Seal",
+			page: {
+				resources: [
+					"https://example.com/seal.digicert.com/seals/cascade/seal.min.js",
+				],
+			},
+		},
+		{
+			name: "DigiCert Seal",
+			page: { resources: ["https://www.digicert.com/assets/app.js"] },
+		},
+		{
+			name: "GlobalSign Seal",
+			page: {
+				resources: [
+					"https://example.com/seal.atlas.globalsign.com/gss/one/seal",
+				],
+			},
+		},
+		{
+			name: "GlobalSign Seal",
+			page: { resources: ["https://www.globalsign.com/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

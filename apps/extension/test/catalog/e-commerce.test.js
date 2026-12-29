@@ -349,3 +349,307 @@ test("store apps are not found from another app's files, or a page that shows th
 	])
 		assert.ok(!found.includes(name), name);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Wayvia",
+			page: { resources: ["https://cdn.pricespider.com/1/1540/ps-utid.js"] },
+		},
+		{
+			name: "Extend",
+			page: {
+				resources: [
+					"https://sdk.helloextend.com/extend-sdk-client/v1/extend-sdk-client.min.js",
+				],
+			},
+		},
+		{
+			name: "Seel",
+			page: {
+				resources: [
+					"https://cdn.seel.com/prod/scripts/anker/1.0.0/anker.marketplace-embedded.min.js",
+				],
+			},
+		},
+		{
+			name: "Minty",
+			page: {
+				resources: [
+					"https://cdn.addshoppers.com/minty/shopify-onsite/executeminty.js",
+				],
+			},
+		},
+		{
+			name: "Shoplazza",
+			page: {
+				resources: ["https://static.staticdj.com/cuttlefish/v1/spz.min.js"],
+			},
+		},
+		{
+			name: "Shoplazza",
+			page: {
+				resources: [
+					"https://assets.stg.shoplazza.com/oss/operation/f5fde635728ce17f84a07077df11eead.js",
+				],
+			},
+		},
+		{
+			name: "Tapcart",
+			page: {
+				resources: ["https://cdn.tapcart.com/webbridge-sdk/webbridge.umd.js"],
+			},
+		},
+		{
+			name: "Bambuser",
+			page: { resources: ["https://lcx-widgets.bambuser.com/embed.js"] },
+		},
+		{
+			name: "Creatable",
+			page: { resources: ["https://a.tvpage.com/tvpa.min.js"] },
+		},
+		{
+			name: "Queue-it",
+			page: {
+				resources: ["https://static.queue-it.net/script/queueclient.min.js"],
+			},
+		},
+		{
+			name: "Queue-it",
+			page: { headers: { "x-queueit-connector": "akamai" } },
+		},
+		{
+			name: "MinMaxify",
+			page: {
+				resources: ["https://limits.minmaxify.com/ecoflow-tech.myshopify.com"],
+			},
+		},
+		{
+			name: "Shiprocket Promise",
+			page: {
+				resources: ["https://sr-cdn.shiprocket.in/sr-promise/static/uc.js"],
+			},
+		},
+		{
+			name: "Rithum",
+			page: { resources: ["https://t.channeladvisor.com/v2/12009525.js"] },
+		},
+		{
+			name: "Loqate",
+			page: { resources: ["https://proxi11118.pcapredict.com/js/sensor.js"] },
+		},
+		{
+			name: "The Hotels Network",
+			page: { resources: ["https://www.thehotelsnetwork.com/js/loader.js"] },
+		},
+		{
+			name: "GovX ID",
+			page: {
+				resources: [
+					"https://id-shop.govx.com/app/nostalgic-hardware.myshopify.com/govx.js",
+				],
+			},
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Wayvia",
+			page: {
+				resources: [
+					"https://example.com/cdn.pricespider.com/1/1540/ps-utid.js",
+				],
+			},
+		},
+		{
+			name: "Wayvia",
+			page: { resources: ["https://wayvia.com/assets/app.js"] },
+		},
+		{
+			name: "Extend",
+			page: {
+				resources: [
+					"https://example.com/sdk.helloextend.com/extend-sdk-client/v1/extend-sdk-client.min.js",
+				],
+			},
+		},
+		{
+			name: "Extend",
+			page: { resources: ["https://www.extend.com/assets/app.js"] },
+		},
+		{
+			name: "Seel",
+			page: {
+				resources: [
+					"https://example.com/cdn.seel.com/prod/scripts/anker/1.0.0/anker.marketplace-embedded.min.js",
+				],
+			},
+		},
+		{
+			name: "Seel",
+			page: { resources: ["https://www.seel.com/assets/app.js"] },
+		},
+		{
+			name: "Minty",
+			page: {
+				resources: [
+					"https://example.com/cdn.addshoppers.com/minty/shopify-onsite/executeminty.js",
+				],
+			},
+		},
+		{
+			name: "Minty",
+			page: { resources: ["https://www.minty.com/assets/app.js"] },
+		},
+		{
+			name: "Shoplazza",
+			page: {
+				resources: [
+					"https://img.staticdj.com/free/152002cdf15b0e16e49d50c568385de2.jpeg",
+				],
+			},
+		},
+		{
+			name: "Shoplazza",
+			page: {
+				resources: [
+					"https://example.com/static.staticdj.com/cuttlefish/v1/spz.min.js",
+				],
+			},
+		},
+		{
+			name: "Shoplazza",
+			page: { resources: ["https://www.shoplazza.com/assets/app.js"] },
+		},
+		{
+			name: "Tapcart",
+			page: {
+				resources: [
+					"https://example.com/cdn.tapcart.com/webbridge-sdk/webbridge.umd.js",
+				],
+			},
+		},
+		{
+			name: "Tapcart",
+			page: { resources: ["https://www.tapcart.com/assets/app.js"] },
+		},
+		{
+			name: "Bambuser",
+			page: {
+				resources: ["https://example.com/lcx-widgets.bambuser.com/embed.js"],
+			},
+		},
+		{
+			name: "Bambuser",
+			page: { resources: ["https://bambuser.com/assets/app.js"] },
+		},
+		{
+			name: "Creatable",
+			page: { resources: ["https://example.com/a.tvpage.com/tvpa.min.js"] },
+		},
+		{
+			name: "Creatable",
+			page: { resources: ["https://www.creatable.com/assets/app.js"] },
+		},
+		{
+			name: "Queue-it",
+			page: {
+				resources: [
+					"https://example.com/static.queue-it.net/script/queueclient.min.js",
+				],
+			},
+		},
+		{
+			name: "Queue-it",
+			page: { resources: ["https://queue-it.com/assets/app.js"] },
+		},
+		{
+			name: "MinMaxify",
+			page: {
+				resources: [
+					"https://example.com/limits.minmaxify.com/ecoflow-tech.myshopify.com",
+				],
+			},
+		},
+		{
+			name: "MinMaxify",
+			page: { resources: ["https://www.minmaxify.com/assets/app.js"] },
+		},
+		{
+			name: "Shiprocket Promise",
+			page: {
+				resources: [
+					"https://example.com/sr-cdn.shiprocket.in/sr-promise/static/uc.js",
+				],
+			},
+		},
+		{
+			name: "Shiprocket Promise",
+			page: { resources: ["https://www.shiprocket.in/assets/app.js"] },
+		},
+		{
+			name: "Rithum",
+			page: {
+				resources: [
+					"https://tracking2.channeladvisor.com/welcome_fp.asp?SMCID=1",
+				],
+			},
+		},
+		{
+			name: "Rithum",
+			page: {
+				resources: ["https://example.com/t.channeladvisor.com/v2/12009525.js"],
+			},
+		},
+		{
+			name: "Rithum",
+			page: { resources: ["https://www.rithum.com/assets/app.js"] },
+		},
+		{
+			name: "Loqate",
+			page: {
+				resources: [
+					"https://example.com/proxi11118.pcapredict.com/js/sensor.js",
+				],
+			},
+		},
+		{
+			name: "Loqate",
+			page: { resources: ["https://www.loqate.com/assets/app.js"] },
+		},
+		{
+			name: "The Hotels Network",
+			page: {
+				resources: [
+					"https://example.com/www.thehotelsnetwork.com/js/loader.js",
+				],
+			},
+		},
+		{
+			name: "The Hotels Network",
+			page: { resources: ["https://www.thehotelsnetwork.com/assets/app.js"] },
+		},
+		{
+			name: "GovX ID",
+			page: {
+				resources: [
+					"https://example.com/id-shop.govx.com/app/nostalgic-hardware.myshopify.com/govx.js",
+				],
+			},
+		},
+		{
+			name: "GovX ID",
+			page: { resources: ["https://www.govx.com/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

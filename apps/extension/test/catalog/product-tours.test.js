@@ -134,3 +134,37 @@ test("Guideflow, from the demo a page frames, not from its own pages", () => {
 	);
 	assert.ok(!found.includes("Guideflow"), found.join(", "));
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Gainsight PX",
+			page: { resources: ["https://web-sdk.aptrinsic.com/api/aptrinsic.js"] },
+		},
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Gainsight PX",
+			page: {
+				resources: [
+					"https://example.com/web-sdk.aptrinsic.com/api/aptrinsic.js",
+				],
+			},
+		},
+		{
+			name: "Gainsight PX",
+			page: { resources: ["https://www.gainsight.com/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

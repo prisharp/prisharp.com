@@ -187,3 +187,77 @@ test("Afterpay, from the logo a shop shows among the ways to pay", () => {
 		{ name: "Afterpay", page: { dom: { "[aria-label='Afterpay']|": true } } },
 	]);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "Blackbaud",
+			page: {
+				resources: [
+					"https://sky.blackbaudcdn.net/static/donor-form-loader/2/main.js",
+				],
+			},
+		},
+		{
+			name: "Recurly",
+			page: { resources: ["https://js.recurly.com/v4/recurly.js"] },
+		},
+		{
+			name: "Recurly",
+			page: { js: { "recurly.AlternativePaymentMethods": true } },
+		},
+		{
+			name: "Amazon Pay",
+			page: {
+				resources: ["https://static-eu.payments-amazon.com/checkout.js"],
+			},
+		},
+		{ name: "Amazon Pay", page: { js: { amazonPayInterface: true } } },
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{
+			name: "Blackbaud",
+			page: {
+				resources: [
+					"https://www.blackbaud.com/static/donor-form-loader/2/main.js",
+				],
+			},
+		},
+		{
+			name: "Blackbaud",
+			page: { resources: ["https://sky.blackbaudcdn.net/static/image.png"] },
+		},
+		{
+			name: "Recurly",
+			page: { resources: ["https://example.com/js.recurly.com/v4/recurly.js"] },
+		},
+		{ name: "Recurly", page: { js: { recurly: true } } },
+		{
+			name: "Recurly",
+			page: { resources: ["https://recurly.com/assets/app.js"] },
+		},
+		{
+			name: "Amazon Pay",
+			page: {
+				resources: [
+					"https://example.com/static-eu.payments-amazon.com/checkout.js",
+				],
+			},
+		},
+		{
+			name: "Amazon Pay",
+			page: { resources: ["https://pay.amazon.com/assets/app.js"] },
+		},
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

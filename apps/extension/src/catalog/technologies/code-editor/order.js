@@ -8,4 +8,8 @@ export default [
 	"tiptap",
 	"prosemirror",
 	"lexical",
+	"quill",
+	"tinymce",
+	"ckeditor",
+	"medium-editor",
 ];

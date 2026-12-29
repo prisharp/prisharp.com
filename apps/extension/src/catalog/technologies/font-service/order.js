@@ -7,4 +7,6 @@ export default [
 	"fontshare",
 	"monotype-fonts",
 	"cdnfonts",
+	"typography-com",
+	"myfonts",
 ];

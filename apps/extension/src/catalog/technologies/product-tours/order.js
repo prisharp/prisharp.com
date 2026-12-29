@@ -9,4 +9,5 @@ export default [
 	"arcade",
 	"userflow",
 	"guideflow",
+	"gainsight-px",
 ];

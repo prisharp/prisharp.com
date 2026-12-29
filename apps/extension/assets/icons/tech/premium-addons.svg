@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" shape-rendering="geometricPrecision">
+<defs>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#0B1630"/>
+  <stop offset="1" stop-color="#1E3976"/>
+ </linearGradient>
+ <linearGradient id="gYellow" gradientUnits="userSpaceOnUse" x1="24.69" y1="-33.98" x2="51.73" y2="-71.19">
+  <stop offset="0" stop-color="#E0902E"/><stop offset="1" stop-color="#F7DD70"/>
+ </linearGradient>
+ <linearGradient id="gGreen" gradientUnits="userSpaceOnUse" x1="39.94" y1="12.98" x2="83.69" y2="27.19">
+  <stop offset="0" stop-color="#5E7E22"/><stop offset="1" stop-color="#9CC93E"/>
+ </linearGradient>
+ <linearGradient id="gBlue" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="88">
+  <stop offset="0" stop-color="#1E4FCB"/><stop offset="1" stop-color="#3F86EC"/>
+ </linearGradient>
+ <linearGradient id="gCyan" gradientUnits="userSpaceOnUse" x1="-39.94" y1="12.98" x2="-83.69" y2="27.19">
+  <stop offset="0" stop-color="#2E6FC0"/><stop offset="1" stop-color="#4AA5E0"/>
+ </linearGradient>
+ <linearGradient id="gRed" gradientUnits="userSpaceOnUse" x1="-24.69" y1="-33.98" x2="-51.73" y2="-71.19">
+  <stop offset="0" stop-color="#E2481F"/><stop offset="1" stop-color="#F0973C"/>
+ </linearGradient>
+ <path id="blobShape" d="M 34.566 0.000 C 34.566 19.091 19.090 34.566 0.000 34.566 C -19.090 34.566 -34.566 19.091 -34.566 0.000 C -34.566 -19.090 -19.090 -34.566 0.000 -34.566 C 19.090 -34.566 34.566 -19.090 34.566 0.000 Z"/>
+ <clipPath id="bgClip"><rect width="256" height="256" rx="56"/></clipPath>
+ <style>
+  @media (prefers-reduced-motion: no-preference) {
+   .comet-glow{ animation: orbit-comet-glow 1.4s linear infinite; stroke-dasharray:0.070 0.930; }
+   .comet-tail{ animation: orbit-comet-tail 1.4s linear infinite; stroke-dasharray:0.130 0.870; }
+   .comet-body{ animation: orbit-comet-body 1.4s linear infinite; stroke-dasharray:0.050 0.950; }
+   .comet-core{ animation: orbit-comet-core 1.4s linear infinite; stroke-dasharray:0.030 0.970; }
+   .ink-yellow{ animation: ink-yellow 4.2s ease-in-out infinite; stroke-dasharray:1; }
+   .ink-green{ animation: ink-green 4.2s ease-in-out infinite; stroke-dasharray:1; }
+   .ink-blue{ animation: ink-blue 4.2s ease-in-out infinite; stroke-dasharray:1; }
+   .ink-cyan{ animation: ink-cyan 4.2s ease-in-out infinite; stroke-dasharray:1; }
+   .ink-red{ animation: ink-red 4.2s ease-in-out infinite; stroke-dasharray:1; }
+   .spark1{ animation: spark1 4.2s ease-in-out infinite; transform-origin:106.36px 18.75px; }
+   .spark2{ animation: spark2 4.2s ease-in-out infinite; transform-origin:30.02px 112.05px; }
+   .spark3{ animation: spark3 4.2s ease-in-out infinite; transform-origin:-90.11px 63.09px; }
+   .spark4{ animation: spark4 4.2s ease-in-out infinite; transform-origin:-111.82px -40.7px; }
+   .ai-badge{ animation: badge 4.2s ease-in-out infinite; transform-origin:57.87px -76.07px; }
+   .drift-a{ animation: drift-a 4.2s ease-in-out infinite; }
+   .drift-b{ animation: drift-b 4.2s ease-in-out infinite; }
+  }
+  @keyframes orbit-comet-glow{ 0%{stroke-dashoffset:0.070} 100%{stroke-dashoffset:-0.930} }
+  @keyframes orbit-comet-tail{ 0%{stroke-dashoffset:0.130} 100%{stroke-dashoffset:-0.870} }
+  @keyframes orbit-comet-body{ 0%{stroke-dashoffset:0.050} 100%{stroke-dashoffset:-0.950} }
+  @keyframes orbit-comet-core{ 0%{stroke-dashoffset:0.030} 100%{stroke-dashoffset:-0.970} }
+  @keyframes ink-yellow{ 0.000%{stroke-dashoffset:1; stroke-dashoffset:1; fill-opacity:0; opacity:1} 2.857%{fill-opacity:0} 13.095%{stroke-dashoffset:0; fill-opacity:1} 67.619%{opacity:1} 74.762%{opacity:0} 98.810%{stroke-dashoffset:0; fill-opacity:1} 99.048%{stroke-dashoffset:1; fill-opacity:0} 99.286%{opacity:0} 99.524%{opacity:1} 100.000%{stroke-dashoffset:1; fill-opacity:0; opacity:1} }
+  @keyframes ink-green{ 0.000%{stroke-dashoffset:1; fill-opacity:0; opacity:1} 6.667%{stroke-dashoffset:1} 9.524%{fill-opacity:0} 19.762%{stroke-dashoffset:0; fill-opacity:1} 74.286%{opacity:1} 81.429%{opacity:0} 98.810%{stroke-dashoffset:0; fill-opacity:1} 99.048%{stroke-dashoffset:1; fill-opacity:0} 99.286%{opacity:0} 99.524%{opacity:1} 100.000%{stroke-dashoffset:1; fill-opacity:0; opacity:1} }
+  @keyframes ink-blue{ 0.000%{stroke-dashoffset:1; fill-opacity:0; opacity:1} 13.333%{stroke-dashoffset:1} 16.190%{fill-opacity:0} 26.429%{stroke-dashoffset:0; fill-opacity:1} 80.952%{opacity:1} 88.095%{opacity:0} 98.810%{stroke-dashoffset:0; fill-opacity:1} 99.048%{stroke-dashoffset:1; fill-opacity:0} 99.286%{opacity:0} 99.524%{opacity:1} 100.000%{stroke-dashoffset:1; fill-opacity:0; opacity:1} }
+  @keyframes ink-cyan{ 0.000%{stroke-dashoffset:1; fill-opacity:0; opacity:1} 20.000%{stroke-dashoffset:1} 22.857%{fill-opacity:0} 33.095%{stroke-dashoffset:0; fill-opacity:1} 87.619%{opacity:1} 94.762%{opacity:0} 98.810%{stroke-dashoffset:0; fill-opacity:1} 99.048%{stroke-dashoffset:1; fill-opacity:0} 99.286%{opacity:0} 99.524%{opacity:1} 100.000%{stroke-dashoffset:1; fill-opacity:0; opacity:1} }
+  @keyframes ink-red{ 0.000%{stroke-dashoffset:1; fill-opacity:0; opacity:1} 26.667%{stroke-dashoffset:1} 29.524%{fill-opacity:0} 39.762%{stroke-dashoffset:0; fill-opacity:1} 94.286%{opacity:1} 98.810%{stroke-dashoffset:0; fill-opacity:1} 99.048%{stroke-dashoffset:1; fill-opacity:0} 99.286%{opacity:0} 99.524%{opacity:1} 100.000%{stroke-dashoffset:1; fill-opacity:0; opacity:1} 101.429%{opacity:0} }
+  @keyframes spark1{ 0.000%{opacity:0; transform:scale(.3)} 11.171%{opacity:0; transform:scale(.3)} 14.029%{opacity:1} 14.505%{transform:scale(1.3)} 17.362%{transform:scale(1)} 44.505%{transform:scale(1)} 47.362%{transform:scale(1.25)} 51.648%{transform:scale(1)} 77.838%{opacity:1; transform:scale(1)} 79.505%{transform:scale(1.2)} 82.124%{opacity:0; transform:scale(.2)} 100.000%{opacity:0; transform:scale(.2)} }
+  @keyframes spark2{ 0.000%{opacity:0; transform:scale(.3)} 17.171%{opacity:0; transform:scale(.3)} 20.029%{opacity:1} 20.505%{transform:scale(1.3)} 23.362%{transform:scale(1)} 50.505%{transform:scale(1)} 53.362%{transform:scale(1.25)} 57.648%{transform:scale(1)} 83.838%{opacity:1; transform:scale(1)} 85.505%{transform:scale(1.2)} 88.124%{opacity:0; transform:scale(.2)} 100.000%{opacity:0; transform:scale(.2)} }
+  @keyframes spark3{ 0.000%{opacity:0; transform:scale(.3)} 23.671%{opacity:0; transform:scale(.3)} 26.529%{opacity:1} 27.005%{transform:scale(1.3)} 29.862%{transform:scale(1)} 57.005%{transform:scale(1)} 59.862%{transform:scale(1.25)} 64.148%{transform:scale(1)} 90.338%{opacity:1; transform:scale(1)} 92.005%{transform:scale(1.2)} 94.624%{opacity:0; transform:scale(.2)} 100.000%{opacity:0; transform:scale(.2)} }
+  @keyframes spark4{ 0.000%{opacity:0; transform:scale(.3)} 28.771%{opacity:0; transform:scale(.3)} 31.629%{opacity:1} 32.105%{transform:scale(1.3)} 34.962%{transform:scale(1)} 62.105%{transform:scale(1)} 64.962%{transform:scale(1.25)} 69.248%{transform:scale(1)} 95.438%{opacity:1; transform:scale(1)} 97.105%{transform:scale(1.2)} 99.724%{opacity:0; transform:scale(.2)} 100.000%{opacity:0; transform:scale(.2)} }
+  @keyframes badge{ 0.000%{opacity:0; transform:scale(.5) rotate(-12deg)} 38.195%{opacity:0; transform:scale(.5) rotate(-12deg)} 41.529%{opacity:1} 43.433%{transform:scale(1.15) rotate(4deg)} 48.195%{transform:scale(1) rotate(0deg)} 71.529%{opacity:1; transform:scale(1) rotate(0deg)} 73.433%{transform:scale(1.08) rotate(3deg)} 76.767%{opacity:0} 77.719%{transform:scale(.4) rotate(-10deg)} 100.000%{opacity:0; transform:scale(.4) rotate(-10deg)} }
+  @keyframes drift-a{ 0.000%{transform:translateX(0px)} 25.000%{transform:translateX(4px)} 50.000%{transform:translateX(0px)} 75.000%{transform:translateX(-4px)} 100.000%{transform:translateX(0px)} }
+  @keyframes drift-b{ 0.000%{transform:translateX(0px)} 25.000%{transform:translateX(-3px)} 50.000%{transform:translateX(0px)} 75.000%{transform:translateX(3px)} 100.000%{transform:translateX(0px)} }
+ </style>
+</defs>
+
+<rect width="256" height="256" rx="56" fill="url(#navy)"/>
+<g clip-path="url(#bgClip)">
+ <g class="drift-a">
+ <path d="M214.060 99.280 C205.310 100.300 196.850 103.030 188.920 106.800 L188.920 106.800 C171.990 114.830 157.560 127.110 143.490 139.280 L143.490 139.280 C136.410 145.410 129.130 151.320 122.090 157.490 L122.090 157.490 C113.660 164.890 105.440 172.520 97.300 180.220 L97.300 180.220 C85.890 191.010 74.620 201.970 63.040 212.580 L63.040 212.580 C57.940 217.260 52.780 221.860 47.530 226.360 L47.530 226.360 C34.340 237.650 25.240 245.580 11.730 256.000 L11.730 256.000 L31.420 256.000 C51.610 243.130 71.360 229.410 91.900 217.150 L91.900 217.150 C103.290 210.360 114.910 204.010 126.990 198.510 L126.990 198.510 C161.550 182.770 201.030 174.300 237.720 184.090 L237.720 184.090 C243.889 185.737 249.980 187.644 256.000 189.749 L256.000 189.749 L256.000 100.988 C250.151 100.095 244.275 99.430 238.400 99.010 L238.400 99.010 C234.582 98.736 230.745 98.569 226.907 98.569 L226.907 98.569 C222.614 98.569 218.321 98.778 214.060 99.280 Z" fill="#3A56C4" opacity="0.28"/>
+ <path d="M109.370 219.150 C103.530 218.620 97.710 217.940 91.900 217.150 L91.900 217.150 C82.260 215.850 72.640 214.250 63.040 212.580 L63.040 212.580 C42.045 208.930 21.099 204.922 0.000 202.860 L0.000 202.860 L0.000 256.000 L256.000 256.000 L256.000 189.778 C213.044 215.564 159.808 223.699 109.370 219.150 Z" fill="#4864D8" opacity="0.24"/>
+ </g>
+ <g class="drift-b">
+ <path d="M0.000 0.000 L0.000 60.449 C9.761 52.323 22.539 47.783 35.184 45.392 L35.184 45.392 C49.152 42.750 63.532 42.305 77.635 44.077 L77.635 44.077 C111.325 48.315 143.874 65.078 177.560 60.806 L177.560 60.806 C211.303 56.528 239.192 31.303 256.000 1.533 L256.000 1.533 L256.000 0.000 Z Z" fill="#5A76E0" opacity="0.22"/>
+ <path d="M14.507 59.644 C9.328 62.416 4.493 66.001 0.947 70.682 L0.947 70.682 C0.619 71.115 0.303 71.555 0.000 72.001 L0.000 72.001 L0.000 90.943 C11.033 80.055 27.254 76.231 43.237 75.841 L43.237 75.841 C54.227 75.573 65.772 76.105 76.558 78.243 L76.558 78.243 C90.181 80.945 103.279 86.248 117.226 87.257 L117.226 87.257 C133.924 88.464 150.886 88.062 166.622 80.559 L166.622 80.559 C145.289 86.543 123.303 82.146 103.153 74.085 L103.153 74.085 C83.770 66.329 67.624 53.315 45.705 52.459 L45.705 52.459 C44.927 52.428 44.149 52.413 43.370 52.413 L43.370 52.413 C33.351 52.413 23.339 54.913 14.507 59.644 Z" fill="#0A0F22" opacity="0.30"/>
+ </g>
+</g>
+
+<g transform="translate(128,128)">
+  <circle cx="0" cy="0" r="97" fill="#ffffff"/>
+  <!-- ghost: the finished logo at 34%, always present -->
+  <g opacity="0.34">
+   <path d="M0.0 -88.0 A88.0 88.0 0 0 1 83.69 -27.19 L24.69 -33.98 Z" fill="url(#gYellow)" stroke="url(#gYellow)" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M83.69 -27.19 A88.0 88.0 0 0 1 51.73 71.19 L39.94 12.98 Z" fill="url(#gGreen)" stroke="url(#gGreen)" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M51.73 71.19 A88.0 88.0 0 0 1 -51.73 71.19 L0.0 42.0 Z" fill="url(#gBlue)" stroke="url(#gBlue)" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M-51.73 71.19 A88.0 88.0 0 0 1 -83.69 -27.19 L-39.94 12.98 Z" fill="url(#gCyan)" stroke="url(#gCyan)" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M-83.69 -27.19 A88.0 88.0 0 0 1 -0.0 -88.0 L-24.69 -33.98 Z" fill="url(#gRed)" stroke="url(#gRed)" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <!-- ink: lit by the comet on lap 1, released on lap 3 -->
+  <path class="ink-yellow" pathLength="1" d="M0.0 -88.0 A88.0 88.0 0 0 1 83.69 -27.19 L24.69 -33.98 Z" fill="url(#gYellow)" fill-opacity="1" stroke="url(#gYellow)" stroke-width="3" stroke-linejoin="round" stroke-dashoffset="0"/>
+  <path class="ink-green" pathLength="1" d="M83.69 -27.19 A88.0 88.0 0 0 1 51.73 71.19 L39.94 12.98 Z" fill="url(#gGreen)" fill-opacity="1" stroke="url(#gGreen)" stroke-width="3" stroke-linejoin="round" stroke-dashoffset="0"/>
+  <path class="ink-blue" pathLength="1" d="M51.73 71.19 A88.0 88.0 0 0 1 -51.73 71.19 L0.0 42.0 Z" fill="url(#gBlue)" fill-opacity="1" stroke="url(#gBlue)" stroke-width="3" stroke-linejoin="round" stroke-dashoffset="0"/>
+  <path class="ink-cyan" pathLength="1" d="M-51.73 71.19 A88.0 88.0 0 0 1 -83.69 -27.19 L-39.94 12.98 Z" fill="url(#gCyan)" fill-opacity="1" stroke="url(#gCyan)" stroke-width="3" stroke-linejoin="round" stroke-dashoffset="0"/>
+  <path class="ink-red" pathLength="1" d="M-83.69 -27.19 A88.0 88.0 0 0 1 -0.0 -88.0 L-24.69 -33.98 Z" fill="url(#gRed)" fill-opacity="1" stroke="url(#gRed)" stroke-width="3" stroke-linejoin="round" stroke-dashoffset="0"/>
+
+  <path class="spark1" fill="#FFD24D" d="M106.36 10.75 L108.17 16.94 L114.36 18.75 L108.17 20.56 L106.36 26.75 L104.55 20.56 L98.36 18.75 L104.55 16.94 Z"/>
+  <path class="spark2" fill="#FFD24D" d="M30.02 106.05 L31.38 110.69 L36.02 112.05 L31.38 113.41 L30.02 118.05 L28.66 113.41 L24.02 112.05 L28.66 110.69 Z"/>
+  <path class="spark3" fill="#FFD24D" d="M-90.11 54.09 L-88.07 61.05 L-81.11 63.09 L-88.07 65.13 L-90.11 72.09 L-92.15 65.13 L-99.11 63.09 L-92.15 61.05 Z"/>
+  <path class="spark4" fill="#FFD24D" d="M-111.82 -47.2 L-110.35 -42.17 L-105.32 -40.7 L-110.35 -39.23 L-111.82 -34.2 L-113.29 -39.23 L-118.32 -40.7 L-113.29 -42.17 Z"/>
+
+  <!-- the comet: orbits the ring at constant speed, forever (sits beneath the AI badge) -->
+  <g fill="none" stroke-linecap="round">
+   <path class="comet-glow" pathLength="1" d="M0 -88 A88 88 0 1 1 0 88 A88 88 0 1 1 0 -88" stroke="#FFC83D" stroke-width="11" opacity="0.28"/>
+   <path class="comet-tail" pathLength="1" d="M0 -88 A88 88 0 1 1 0 88 A88 88 0 1 1 0 -88" stroke="#FFC83D" stroke-width="3.2" opacity="0.45"/>
+   <path class="comet-body" pathLength="1" d="M0 -88 A88 88 0 1 1 0 88 A88 88 0 1 1 0 -88" stroke="#FFC83D" stroke-width="4.6"/>
+   <path class="comet-core" pathLength="1" d="M0 -88 A88 88 0 1 1 0 88 A88 88 0 1 1 0 -88" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+
+<g class="ai-badge">
+   <use href="#blobShape" transform="translate(62.37,-71.57) scale(1.20)" fill="#0B1630" opacity="0.05"/>
+   <use href="#blobShape" transform="translate(61.37,-72.57) scale(1.13)" fill="#0B1630" opacity="0.09"/>
+   <use href="#blobShape" transform="translate(60.37,-73.57) scale(1.06)" fill="#0B1630" opacity="0.14"/>
+   <use href="#blobShape" transform="translate(59.37,-74.57) scale(1.0)" fill="#0B1630" opacity="0.22"/>
+   <use href="#blobShape" transform="translate(57.87,-76.07)" fill="#FFFFFF"/>
+   <path transform="translate(57.87,-76.07)" fill-rule="evenodd" d="M -9.408 0.931 L -2.483 0.931 L -4.814 -6.012 C -4.965 -6.453 -5.142 -6.972 -5.345 -7.569 C -5.548 -8.167 -5.748 -8.813 -5.945 -9.509 C -6.131 -8.802 -6.322 -8.146 -6.519 -7.543 C -6.717 -6.940 -6.902 -6.418 -7.076 -5.977 L -9.408 0.931 M 6.879 10.622 L 2.320 10.622 C 1.809 10.622 1.389 10.503 1.059 10.265 C 0.728 10.028 0.499 9.723 0.371 9.352 L -1.125 4.933 L -10.765 4.933 L -12.261 9.352 C -12.377 9.677 -12.604 9.970 -12.940 10.231 C -13.276 10.492 -13.688 10.622 -14.175 10.622 L -18.769 10.622 L -8.955 -14.729 L -2.935 -14.729 L 6.879 10.622 Z" fill="#25245D"/>
+   <path transform="translate(57.87,-76.07)" d="M 9.454 -14.729 L 15.370 -14.729 L 15.370 10.622 L 9.454 10.622 Z" fill="#25245D"/>
+  </g>
+</g>
+</svg>

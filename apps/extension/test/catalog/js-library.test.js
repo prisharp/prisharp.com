@@ -748,3 +748,399 @@ test("a site that only names them in its code has none of them", () => {
 	for (const name of ["FormatJS", "i18next", "nuqs", "dnd kit"])
 		assert.ok(!found.includes(name), name);
 });
+
+// Phase 42: added from the December 2026 crawl.
+test("each is found from what the crawled sites show of it", () => {
+	finds([
+		{
+			name: "FlexSearch",
+			page: { js: { "FlexSearch.registerLanguage": true } },
+		},
+		{ name: "FlexSearch", page: { js: { "FlexSearch.Index": true } } },
+		{
+			name: "Fuse.js",
+			page: { js: { "Fuse.parseIndex": true, "Fuse.version": "6.6.2" } },
+		},
+		{
+			name: "SoundManager 2",
+			page: { js: { "soundManager.versionNumber": "V2.97a.20170601" } },
+		},
+		{
+			name: "FOSJsRoutingBundle",
+			page: { js: { "Routing.setRoutingData": true } },
+		},
+		{ name: "Xajax", page: { js: { "xajax.responseErrorsForAlert": true } } },
+		{ name: "Rive", page: { js: { "rive.RuntimeLoader": true } } },
+		{
+			name: "Rive",
+			page: {
+				resources: ["https://unpkg.com/@rive-app/webgl2@2.38.4/rive.wasm"],
+			},
+		},
+		{
+			name: "Rive",
+			page: { resources: ["https://unpkg.com/@rive-app/canvas@latest"] },
+		},
+		{ name: "QR Creator", page: { js: { "QrCreator.render": true } } },
+		{ name: "WeChat JS-SDK", page: { js: { "jWeixin.checkJsApi": true } } },
+		{ name: "MooTools", page: { js: { "MooTools.version": "1.2.4" } } },
+		{ name: "Prototype", page: { js: { "Prototype.Version": "1.7.3" } } },
+		{
+			name: "script.aculo.us",
+			page: { js: { "Scriptaculous.Version": "1.9.0" } },
+		},
+		{ name: "script.aculo.us", page: { js: { "Effect.ScopedQueue": true } } },
+		{ name: "Zepto", page: { js: { "Zepto.zepto": true } } },
+		{ name: "clipboard.js", page: { js: { "ClipboardJS.isSupported": true } } },
+		{ name: "FastClick", page: { js: { "FastClick.notNeeded": true } } },
+		{
+			name: "Typed.js",
+			page: {
+				js: { Typed: true },
+				resources: ["https://cdn.jsdelivr.net/npm/typed.js@2.0.11"],
+			},
+		},
+		{
+			name: "Typed.js",
+			page: { js: { Typed: true }, classes: ["typed-cursor"] },
+		},
+		{
+			name: "Typed.js",
+			page: { js: { Typed: true, "Typed.prototype.backspace": true } },
+		},
+		{ name: "Typed.js", page: { js: { "Typed.new": true } } },
+		{ name: "Highcharts", page: { js: { "Highcharts.version": "13.1.0" } } },
+		{ name: "Highcharts", page: { js: { "_Highcharts.version": "13.1.0" } } },
+		{ name: "Highcharts", page: { js: { "Highcharts.seriesTypes": true } } },
+		{ name: "Redux", page: { js: { "Redux.combineReducers": true } } },
+		{ name: "Redux", page: { js: { ReduxThunk: true } } },
+		{ name: "Packery", page: { js: { "Packery.defaults": true } } },
+		{ name: "Rellax", page: { js: { Rellax: true } } },
+		{
+			name: "Luxon",
+			page: { js: { "luxon.DateTime": true, "luxon.VERSION": "3.7.2" } },
+		},
+		{
+			name: "CountUp.js",
+			page: {
+				js: { CountUp: true },
+				resources: [
+					"https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.3.2/countUp.umd.js",
+				],
+			},
+		},
+		{
+			name: "CountUp.js",
+			page: { js: { CountUp: true, "CountUp.prototype.printValue": true } },
+		},
+		{ name: "jsTimezoneDetect", page: { js: { "jstz.olson": true } } },
+		{ name: "SVG for Everybody", page: { js: { svg4everybody: true } } },
+		{ name: "html2canvas", page: { js: { html2canvas: true } } },
+		{ name: "Bowser", page: { js: { "bowser._detect": true } } },
+		{ name: "Bowser", page: { js: { "bowser.BROWSER_MAP": true } } },
+		{
+			name: "highlight.js",
+			page: {
+				js: { "hljs.registerLanguage": true, "hljs.versionString": "11.9.0" },
+			},
+		},
+		{ name: "mark.js", page: { js: { "Mark.fn.jquery": "3.7.1" } } },
+		{
+			name: "mark.js",
+			page: {
+				js: { Mark: true },
+				resources: [
+					"https://tdgall.com/modules/bodex/m.skins/yoorim_m_td/js/mark.min.js",
+				],
+			},
+		},
+		{ name: "SJCL", page: { js: { "sjcl.codec": true } } },
+		{
+			name: "ScrollReveal",
+			page: { js: { "ScrollReveal.isSupported": true } },
+		},
+		{
+			name: "Fabric.js",
+			page: { js: { "fabric.StaticCanvas": true, "fabric.version": "5.2.4" } },
+		},
+		{ name: "PixiJS", page: { js: { "PIXI.VERSION": "v2.2.9" } } },
+		{ name: "PixiJS", page: { js: { "PIXI.ALPHA_MODES": true } } },
+		{ name: "Konva", page: { js: { "Konva.version": "9.3.22" } } },
+		{ name: "IDB-Keyval", page: { js: { "idbKeyval.get": true } } },
+		{ name: "Font Face Observer", page: { js: { FontFaceObserver: true } } },
+		{ name: "single-spa", page: { js: { singleSpaNavigate: true } } },
+		{ name: "screenfull", page: { js: { "screenfull.raw": true } } },
+		{ name: "Cash", page: { js: { "cash.fn.init": true } } },
+		{ name: "simpleParallax.js", page: { js: { simpleParallax: true } } },
+		{ name: "Tocca.js", page: { js: { tocca: true } } },
+		{ name: "Hogan.js", page: { js: { "Hogan.Template": true } } },
+		{ name: "Nunjucks", page: { js: { "nunjucks.PrecompiledLoader": true } } },
+		{ name: "Nunjucks", page: { js: { nunjucksPrecompiled: true } } },
+		{ name: "Handlebars", page: { js: { "Handlebars.VERSION": "4.7.8" } } },
+		{ name: "Sea.js", page: { js: { "seajs.version": "2.2.0" } } },
+		{ name: "VanillaMasker", page: { js: { "VMasker.toMoney": true } } },
+		{ name: "InstantClick", page: { js: { "InstantClick.init": true } } },
+		{ name: "Pym.js", page: { js: { "pym.autoInit": true } } },
+		{ name: "TopoJSON", page: { js: { "topojson.feature": true } } },
+		{
+			name: "StackTrace.js",
+			page: { js: { "StackTrace.generateArtificially": true } },
+		},
+		{
+			name: "accounting.js",
+			page: {
+				js: { "accounting.formatMoney": true, "accounting.version": "0.4.1" },
+			},
+		},
+		{ name: "favico.js", page: { js: { Favico: true } } },
+		{
+			name: "PDF.js",
+			page: {
+				js: {
+					"pdfjsLib.GlobalWorkerOptions": true,
+					"pdfjsLib.version": "4.10.38",
+				},
+			},
+		},
+		{ name: "protobuf.js", page: { js: { "protobuf.BufferReader": true } } },
+		{
+			name: "protobuf.js",
+			page: {
+				js: { protobuf: true },
+				resources: ["https://www.fantacalcio.it/js/libs/protobuf.min.js"],
+			},
+		},
+		{ name: "focus-trap", page: { js: { "focusTrap.createFocusTrap": true } } },
+		{ name: "EXIF.js", page: { js: { "EXIF.readFromBinaryFile": true } } },
+		{ name: "jwt-decode", page: { js: { jwt_decode: true } } },
+		{ name: "mobile-detect.js", page: { js: { "MobileDetect._impl": true } } },
+		{
+			name: "BlockAdBlock",
+			page: { js: { BlockAdBlock: true, "blockAdBlock.onNotDetected": true } },
+		},
+		{
+			name: "Just Detect Adblock",
+			page: { js: { "justDetectAdblock.detectAnyAdblocker": true } },
+		},
+		{
+			name: "imagesLoaded",
+			page: { js: { "imagesLoaded.makeJQueryPlugin": true } },
+		},
+		{ name: "bLazy", page: { js: { Blazy: true } } },
+		{ name: "what-input", page: { js: { "whatInput.ask": true } } },
+		{ name: "Panzoom", page: { js: { "Panzoom.defaultOptions": true } } },
+		{ name: "Splitting", page: { js: { "Splitting.add": true } } },
+		{
+			name: "Barba.js",
+			page: { js: { "barba.schemaPage": true, "barba.version": "2.9.7" } },
+		},
+		{ name: "particles.js", page: { js: { "particlesJS.load": true } } },
+		{ name: "Socket.IO", page: { js: { "io.Manager": true } } },
+		{ name: "Socket.IO", page: { js: { "io.managers": true } } },
+		{ name: "Socket.IO", page: { js: { "io.SocketNamespace": true } } },
+		{ name: "SockJS", page: { js: { "SockJS.version": "1.6.1" } } },
+		{
+			name: "Parsley",
+			page: {
+				js: { "Parsley.addValidator": true, "Parsley.version": "2.9.2" },
+			},
+		},
+		{ name: "Cleave.js", page: { js: { "Cleave.NumeralFormatter": true } } },
+		{
+			name: "Numeral.js",
+			page: { js: { "numeral.isNumeral": true, "numeral.version": "2.0.6" } },
+		},
+		{ name: "amCharts", page: { js: { "AmCharts.addChart": true } } },
+		{ name: "amCharts", page: { js: { "am4core.create": true } } },
+		{ name: "amCharts", page: { js: { "am5.Root": true } } },
+		{
+			name: "Plotly.js",
+			page: { js: { "Plotly.newPlot": true, "Plotly.version": "2.24.3" } },
+		},
+		{
+			name: "Snap.svg",
+			page: { js: { "Snap.parsePathString": true, "Snap.version": "0.2.0" } },
+		},
+		{ name: "Velocity.js", page: { js: { "Velocity.Redirects": true } } },
+		{
+			name: "WOW.js",
+			page: {
+				js: { WOW: true },
+				resources: ["https://admanmedia.com/js/wow.min.js"],
+			},
+		},
+		{ name: "WOW.js", page: { js: { WOW: true }, classes: ["wow"] } },
+		{ name: "skrollr", page: { js: { "skrollr.VERSION": "0.6.30" } } },
+	]);
+});
+
+test("a look-alike is not it", () => {
+	const cases = [
+		{ name: "FlexSearch", page: { js: { FlexSearch: true } } },
+		{ name: "Fuse.js", page: { js: { Fuse: true } } },
+		{ name: "Fuse.js", page: { js: { "Fuse.version": "1.0.0" } } },
+		{ name: "SoundManager 2", page: { js: { soundManager: true } } },
+		{ name: "FOSJsRoutingBundle", page: { js: { "Routing.generate": true } } },
+		{ name: "Xajax", page: { js: { xajax: true } } },
+		{ name: "Rive", page: { js: { rive: true } } },
+		{ name: "Rive", page: { resources: ["https://rive.app/rive.js"] } },
+		{ name: "QR Creator", page: { js: { QrCreator: true } } },
+		{ name: "WeChat JS-SDK", page: { js: { jWeixin: true } } },
+		{ name: "MooTools", page: { js: { MooTools: true } } },
+		{ name: "Prototype", page: { js: { Prototype: true } } },
+		{ name: "script.aculo.us", page: { js: { Effect: true } } },
+		{ name: "Zepto", page: { js: { Zepto: true } } },
+		{ name: "clipboard.js", page: { js: { ClipboardJS: true } } },
+		{ name: "FastClick", page: { js: { FastClick: true } } },
+		{ name: "Typed.js", page: { js: { Typed: true } } },
+		{
+			name: "Typed.js",
+			page: { resources: ["https://example.com/js/typed.js"] },
+		},
+		{ name: "Highcharts", page: { js: { Highcharts: true } } },
+		{ name: "Redux", page: { js: { Redux: true } } },
+		{ name: "Packery", page: { js: { Packery: true } } },
+		{
+			name: "Packery",
+			page: {
+				js: { "Packery.defaults": true },
+				resources: ["https://assets.juicer.io/embed-no-jquery.js"],
+			},
+		},
+		{ name: "Rellax", page: { js: { rellax: true } } },
+		{ name: "Luxon", page: { js: { luxon: true } } },
+		{ name: "CountUp.js", page: { js: { CountUp: true } } },
+		{
+			name: "CountUp.js",
+			page: { resources: ["https://example.com/js/countup.js"] },
+		},
+		{
+			name: "CountUp.js",
+			page: {
+				resources: [
+					"https://wpastra.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/js/countUp.min.js?ver=2.20.8",
+				],
+			},
+		},
+		{ name: "jsTimezoneDetect", page: { js: { jstz: true } } },
+		{
+			name: "SVG for Everybody",
+			page: { resources: ["https://example.com/js/svg4everybody.min.js"] },
+		},
+		{
+			name: "html2canvas",
+			page: { resources: ["https://example.com/js/html2canvas.min.js"] },
+		},
+		{ name: "Bowser", page: { js: { bowser: true } } },
+		{ name: "highlight.js", page: { js: { hljs: true } } },
+		{ name: "mark.js", page: { js: { Mark: true } } },
+		{
+			name: "mark.js",
+			page: { resources: ["https://example.com/js/mark.min.js"] },
+		},
+		{ name: "SJCL", page: { js: { sjcl: true } } },
+		{ name: "ScrollReveal", page: { js: { ScrollReveal: true } } },
+		{ name: "Fabric.js", page: { js: { fabric: true } } },
+		{ name: "PixiJS", page: { js: { PIXI: true } } },
+		{ name: "Konva", page: { js: { Konva: true } } },
+		{ name: "IDB-Keyval", page: { js: { idbKeyval: true } } },
+		{ name: "Font Face Observer", page: { js: { FontFace: true } } },
+		{ name: "single-spa", page: { js: { singleSpa: true } } },
+		{ name: "screenfull", page: { js: { screenfull: true } } },
+		{ name: "Cash", page: { js: { cash: true } } },
+		{
+			name: "Cash",
+			page: { js: { "cash.fn.init": true, "cash.fn.jquery": "2.2.4" } },
+		},
+		{
+			name: "simpleParallax.js",
+			page: { resources: ["https://example.com/js/simpleParallax.min.js"] },
+		},
+		{
+			name: "Tocca.js",
+			page: { resources: ["https://example.com/js/Tocca.min.js"] },
+		},
+		{ name: "Hogan.js", page: { js: { Hogan: true } } },
+		{ name: "Nunjucks", page: { js: { nunjucks: true } } },
+		{ name: "Handlebars", page: { js: { Handlebars: true } } },
+		{ name: "Sea.js", page: { js: { seajs: true } } },
+		{ name: "VanillaMasker", page: { js: { VMasker: true } } },
+		{ name: "InstantClick", page: { js: { InstantClick: true } } },
+		{ name: "Pym.js", page: { js: { pym: true } } },
+		{ name: "TopoJSON", page: { js: { topojson: true } } },
+		{ name: "StackTrace.js", page: { js: { StackTrace: true } } },
+		{ name: "accounting.js", page: { js: { accounting: true } } },
+		{ name: "favico.js", page: { js: { favicon: true } } },
+		{ name: "PDF.js", page: { js: { pdfjsLib: true } } },
+		{ name: "protobuf.js", page: { js: { protobuf: true } } },
+		{
+			name: "protobuf.js",
+			page: {
+				js: { "protobuf.BufferReader": true },
+				resources: [
+					"https://mishelik.ru/bitrix/js/pull/protobuf/protobuf.js?1794230351274055",
+				],
+			},
+		},
+		{ name: "focus-trap", page: { js: { focusTrap: true } } },
+		{ name: "focus-trap", page: { js: { createFocusTrap: true } } },
+		{ name: "EXIF.js", page: { js: { EXIF: true } } },
+		{ name: "jwt-decode", page: { js: { jwtDecode: true } } },
+		{ name: "mobile-detect.js", page: { js: { MobileDetect: true } } },
+		{ name: "BlockAdBlock", page: { js: { BlockAdBlock: true } } },
+		{
+			name: "BlockAdBlock",
+			page: {
+				js: {
+					BlockAdBlock: true,
+					"BlockAdBlock.onDetected": true,
+					"blockAdBlock.onNotDetected": true,
+				},
+			},
+		},
+		{ name: "Just Detect Adblock", page: { js: { justDetectAdblock: true } } },
+		{
+			name: "Just Detect Adblock",
+			page: {
+				js: {
+					"justDetectAdblock.detectAnyAdblocker": true,
+					blueConicClient: true,
+				},
+			},
+		},
+		{ name: "imagesLoaded", page: { js: { imagesLoaded: true } } },
+		{ name: "bLazy", page: { js: { bLazy: true } } },
+		{ name: "what-input", page: { js: { whatInput: true } } },
+		{ name: "Panzoom", page: { js: { Panzoom: true } } },
+		{ name: "Panzoom", page: { js: { "Panzoom.defaults": true } } },
+		{ name: "Splitting", page: { js: { Splitting: true } } },
+		{ name: "Barba.js", page: { js: { barba: true } } },
+		{ name: "particles.js", page: { js: { particlesJS: true } } },
+		{ name: "Socket.IO", page: { js: { io: true } } },
+		{
+			name: "Socket.IO",
+			page: {
+				js: { "io.SocketNamespace": true },
+				resources: ["https://cdn.engagement.coremedia.cloud/cmec_we2.js"],
+			},
+		},
+		{ name: "SockJS", page: { js: { SockJS: true } } },
+		{ name: "Parsley", page: { js: { Parsley: true } } },
+		{ name: "Cleave.js", page: { js: { Cleave: true } } },
+		{ name: "Numeral.js", page: { js: { numeral: true } } },
+		{ name: "amCharts", page: { js: { AmCharts: true } } },
+		{ name: "Plotly.js", page: { js: { Plotly: true } } },
+		{ name: "Snap.svg", page: { js: { Snap: true } } },
+		{ name: "Velocity.js", page: { js: { Velocity: true } } },
+		{ name: "WOW.js", page: { js: { WOW: true } } },
+		{ name: "WOW.js", page: { classes: ["wow"] } },
+		{ name: "skrollr", page: { js: { skrollr: true } } },
+	];
+	for (const { name, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+	}
+});

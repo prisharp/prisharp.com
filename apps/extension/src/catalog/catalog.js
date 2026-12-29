@@ -673,6 +673,52 @@ export const technologies = [
 			{ js: "liveSocket", weight: 50 },
 		],
 	},
+	{
+		id: "webmarkupmin",
+		name: "WebMarkupMin",
+		website: "https://github.com/Taritsyn/WebMarkupMin",
+		category: "Server framework",
+		implies: ["aspnet"],
+		signals: [{ header: ["x-html-minification-powered-by", /^WebMarkupMin/] }],
+	},
+	{
+		id: "zope",
+		name: "Zope",
+		website: "https://zope.dev",
+		category: "Server framework",
+		signals: [
+			{ header: ["server", /^Zope\/\(([\d.]+)/] },
+			{ header: ["x-powered-by", /^Zope \(www\.zope\.(?:dev|org)\)/] },
+		],
+	},
+	{
+		id: "nette",
+		name: "Nette",
+		website: "https://nette.org",
+		category: "Server framework",
+		implies: ["php"],
+		signals: [
+			// Set by nette-forms, the script of Nette's forms
+			{ js: "Nette.validateControl" },
+		],
+	},
+	{
+		id: "django",
+		name: "Django",
+		website: "https://www.djangoproject.com",
+		category: "Server framework",
+		signals: [
+			// Set by JavaScriptCatalog, the view that hands translations to scripts
+			{ js: "django.pluralidx" },
+		],
+	},
+	{
+		id: "apache-wicket",
+		name: "Apache Wicket",
+		website: "https://wicket.apache.org",
+		category: "Server framework",
+		signals: [{ js: "Wicket.DOM" }],
+	},
 	// Language
 	{
 		// What the server reports in `x-powered-by`, which can be out of date or
@@ -1358,6 +1404,87 @@ export const technologies = [
 			{ dom: "html#XenForo" },
 		],
 	},
+	{
+		id: "sharepoint",
+		name: "SharePoint",
+		website:
+			"https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration",
+		category: "CMS",
+		brand: "microsoft",
+		signals: [
+			{ header: ["microsoftsharepointteamservices", /^([\d.]+)/] },
+			{ header: ["sprequestguid", /./] },
+			{ meta: ["generator", /^Microsoft SharePoint$/] },
+		],
+	},
+	{
+		id: "contensis",
+		name: "Contensis",
+		website: "https://www.contensis.com",
+		category: "CMS",
+		signals: [
+			{ meta: ["generator", /^Contensis(?: CMS Version ([\d.]+))?$/] },
+			{ header: ["x-contensis-viewer-groups", /^/] },
+		],
+	},
+	{
+		id: "labrador-cms",
+		name: "Labrador CMS",
+		website: "https://www.labradorcms.com",
+		category: "CMS",
+		signals: [{ header: ["x-labrador-cache-channel", /./] }],
+	},
+	{
+		id: "kvs",
+		name: "Kernel Video Sharing",
+		website: "https://www.kernel-video-sharing.com/en/",
+		category: "CMS",
+		signals: [{ meta: ["generator", /^KVS CMS$/] }],
+	},
+	{
+		id: "edlio",
+		name: "Edlio",
+		website: "https://edlio.com",
+		category: "CMS",
+		signals: [
+			{ meta: ["generator", /^Edlio CMS$/] },
+			{ resource: /\.edlioschool\.com\/common_files\// },
+		],
+	},
+	{
+		id: "rhymix",
+		name: "Rhymix",
+		website: "https://rhymix.org",
+		category: "CMS",
+		signals: [{ meta: ["generator", /^Rhymix/] }],
+	},
+	{
+		id: "seomatic",
+		name: "SEOmatic",
+		website: "https://nystudio107.com/plugins/seomatic",
+		category: "CMS",
+		implies: ["craft-cms"],
+		signals: [{ meta: ["generator", /^SEOmatic$/] }],
+	},
+	{
+		id: "helix-ultimate",
+		name: "Helix Ultimate",
+		website: "https://www.joomshaper.com/joomla-templates/helixultimate",
+		category: "CMS",
+		implies: ["joomla"],
+		signals: [{ meta: ["generator", /^Helix Ultimate/] }],
+	},
+	{
+		id: "blitz",
+		name: "Blitz",
+		website: "https://putyourlightson.com/plugins/blitz",
+		category: "CMS",
+		implies: ["craft-cms"],
+		signals: [
+			// It adds its name after Craft's: "Craft CMS,Blitz"
+			{ header: ["x-powered-by", /(?:^|[\s,])Blitz(?:$|,)/] },
+		],
+	},
 	// E-commerce
 	{
 		id: "shopify",
@@ -1586,6 +1713,151 @@ export const technologies = [
 			{ resource: /\/\/(?:data|consumer)\.whatmore\.ai\// },
 			{ js: "whatmorePdpCarouselEvents" },
 		],
+	},
+	{
+		id: "pricespider",
+		name: "Wayvia",
+		website: "https://wayvia.com",
+		category: "E-commerce",
+		signals: [
+			// served from PriceSpider, its name before
+			{
+				resource:
+					/\/\/cdn\.pricespider\.com\/\d+\/(?:lib\/(?:[\d.]+\/)?ps-widget|\d+\/ps-utid)\.js/,
+			},
+		],
+	},
+	{
+		id: "extend",
+		name: "Extend",
+		website: "https://www.extend.com",
+		category: "E-commerce",
+		signals: [
+			{
+				resource:
+					/\/\/sdk\.helloextend\.com\/extend-sdk-client(?:-shopify-addon)?\//,
+			},
+		],
+	},
+	{
+		id: "seel",
+		name: "Seel",
+		website: "https://www.seel.com",
+		category: "E-commerce",
+		signals: [
+			{ resource: /\/\/(?:cdn|static)\.seel\.com\/(?:prod\/scripts|shopify)\// },
+		],
+	},
+	{
+		id: "addshoppers",
+		name: "Minty",
+		website: "https://www.minty.com",
+		category: "E-commerce",
+		signals: [
+			// served from AddShoppers, its name before
+			{ resource: /\/\/cdn\.addshoppers\.com\/minty\// },
+		],
+	},
+	{
+		id: "shoplazza",
+		name: "Shoplazza",
+		website: "https://www.shoplazza.com",
+		category: "E-commerce",
+		signals: [
+			// a store's theme, and the page it shows when the store is closed
+			{ resource: /\/\/static\.staticdj\.com\/(?:cuttlefish|themes)\// },
+			{ resource: /\/\/assets(?:\.stg)?\.shoplazza\.com\/oss\/operation\// },
+		],
+	},
+	{
+		id: "tapcart",
+		name: "Tapcart",
+		website: "https://www.tapcart.com",
+		category: "E-commerce",
+		signals: [{ resource: /\/\/cdn\.tapcart\.com\/webbridge-sdk\// }],
+	},
+	{
+		id: "bambuser",
+		name: "Bambuser",
+		website: "https://bambuser.com",
+		category: "E-commerce",
+		signals: [
+			{
+				resource:
+					/\/\/lcx-(?:widgets|embed)\.bambuser\.com\/(?:default\/)?embed\.js/,
+			},
+		],
+	},
+	{
+		id: "tvpage",
+		name: "Creatable",
+		website: "https://www.creatable.com",
+		category: "E-commerce",
+		signals: [
+			// served from TVPage, its name before
+			{ resource: /\/\/a\.tvpage\.com\/tvpa\.min\.js/ },
+		],
+	},
+	{
+		id: "queue-it",
+		name: "Queue-it",
+		website: "https://queue-it.com",
+		category: "E-commerce",
+		signals: [
+			{
+				resource:
+					/\/\/static\.queue-it\.net\/script\/queue(?:client|configloader)\.min\.js/,
+			},
+			{ header: ["x-queueit-connector", /./] },
+		],
+	},
+	{
+		id: "minmaxify",
+		name: "MinMaxify",
+		website: "https://www.minmaxify.com",
+		category: "E-commerce",
+		signals: [{ resource: /\/\/limits\.minmaxify\.com\/[\w-]+\.myshopify\.com/ }],
+	},
+	{
+		id: "shiprocket",
+		name: "Shiprocket Promise",
+		website: "https://www.shiprocket.in/promise/",
+		category: "E-commerce",
+		signals: [{ resource: /\/\/sr-cdn\.shiprocket\.in\/sr-promise\// }],
+	},
+	{
+		id: "rithum",
+		name: "Rithum",
+		website: "https://www.rithum.com",
+		category: "E-commerce",
+		signals: [
+			// served from ChannelAdvisor, its name before
+			{ resource: /\/\/t\.channeladvisor\.com\/v\d+\/\d+\.js/ },
+		],
+	},
+	{
+		id: "loqate",
+		name: "Loqate",
+		website: "https://www.loqate.com",
+		category: "E-commerce",
+		signals: [
+			// served from PCA Predict, its name before
+			{ resource: /\/\/\w+\.pcapredict\.com\/js\/sensor\.js/ },
+		],
+	},
+	{
+		id: "the-hotels-network",
+		name: "The Hotels Network",
+		website: "https://www.thehotelsnetwork.com",
+		category: "E-commerce",
+		signals: [{ resource: /\/\/www\.thehotelsnetwork\.com\/js\/loader\.js/ }],
+	},
+	{
+		id: "govx-id",
+		name: "GovX ID",
+		website: "https://www.govx.com/t/govx-id",
+		category: "E-commerce",
+		signals: [{ resource: /\/\/id-shop\.govx\.com\/app\/[\w.-]+\/govx\.js/ }],
 	},
 	// WordPress plugin
 	{
@@ -2411,6 +2683,866 @@ export const technologies = [
 		category: "WordPress plugin",
 		implies: ["wordpress"],
 		signals: [{ resource: /\/wp-content\/plugins\/sfwd-lms\// }],
+	},
+	{
+		id: "ajax-search-lite",
+		name: "Ajax Search Lite",
+		website: "https://ajaxsearchlite.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/ajax-search-lite\// }],
+	},
+	{
+		id: "easy-digital-downloads",
+		name: "Easy Digital Downloads",
+		website: "https://easydigitaldownloads.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ meta: ["generator", /^Easy Digital Downloads v([\d.]+)/] },
+			{ resource: /\/wp-content\/plugins\/easy-digital-downloads(?:-pro)?\// },
+		],
+	},
+	{
+		id: "layerslider",
+		name: "LayerSlider",
+		website: "https://layerslider.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ meta: ["generator", /^Powered by LayerSlider ([\d.]+)/] },
+			{ resource: /\/wp-content\/plugins\/LayerSlider\// },
+		],
+	},
+	{
+		id: "visual-composer",
+		name: "Visual Composer Website Builder",
+		website: "https://visualcomposer.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// WPBakery once named itself Visual Composer too, without "Website Builder"
+			{ meta: ["generator", /^Powered by Visual Composer Website Builder/] },
+			{ resource: /\/wp-content\/plugins\/visualcomposer\// },
+		],
+	},
+	{
+		id: "redux-framework",
+		name: "Redux Framework",
+		website: "https://redux.io",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ meta: ["generator", /^Redux ([\d.]+)$/] }],
+	},
+	{
+		id: "addtoany-share-buttons",
+		name: "AddToAny Share Buttons",
+		website: "https://wordpress.org/plugins/add-to-any/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/add-to-any\// }],
+	},
+	{
+		id: "ewww-image-optimizer",
+		name: "EWWW Image Optimizer",
+		website: "https://ewww.io",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/ewww-image-optimizer\// }],
+	},
+	{
+		id: "smush",
+		name: "Smush",
+		website: "https://wpmudev.com/project/wp-smush-pro/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/(?:wp-smushit|wp-smush-pro)\// },
+		],
+	},
+	{
+		id: "svg-support",
+		name: "SVG Support",
+		website: "https://wordpress.org/plugins/svg-support/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/svg-support\// }],
+	},
+	{
+		id: "a3-lazy-load",
+		name: "a3 Lazy Load",
+		website: "https://wordpress.org/plugins/a3-lazy-load/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/a3-lazy-load\// }],
+	},
+	{
+		id: "beaver-builder",
+		name: "Beaver Builder",
+		website: "https://www.wpbeaverbuilder.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its own files, not the Font Awesome it ships beside them
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:bb-plugin|beaver-builder-lite-version)\/(?![^?#]*font-?awesome)/,
+			},
+			{ js: "FLBuilderLayoutConfig" },
+		],
+	},
+	{
+		id: "carousel-slider-block",
+		name: "Carousel Slider Block for Gutenberg",
+		website: "https://wordpress.org/plugins/carousel-block/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/carousel-block\// }],
+	},
+	{
+		id: "wp-consent-api",
+		name: "WP Consent API",
+		website: "https://wordpress.org/plugins/wp-consent-api/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-consent-api\// }],
+	},
+	{
+		id: "conditional-fields-cf7",
+		name: "Conditional Fields for Contact Form 7",
+		website: "https://conditional-fields-cf7.bdwm.be",
+		category: "WordPress plugin",
+		implies: ["contact-form-7", "wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/cf7-conditional-fields\// }],
+	},
+	{
+		id: "cf7-apps",
+		name: "CF7 Apps",
+		website: "https://cf7apps.com",
+		category: "WordPress plugin",
+		implies: ["contact-form-7", "wordpress"],
+		signals: [
+			// Honeypot for Contact Form 7 before
+			{ resource: /\/wp-content\/plugins\/contact-form-7-honeypot\// },
+		],
+	},
+	{
+		id: "jetengine",
+		name: "JetEngine",
+		website: "https://crocoblock.com/plugins/jetengine/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/jet-engine\// }],
+	},
+	{
+		id: "jetmenu",
+		name: "JetMenu",
+		website: "https://crocoblock.com/plugins/jetmenu/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its own files, not the Font Awesome it ships beside them
+			{ resource: /\/wp-content\/plugins\/jet-menu\/(?![^?#]*font-?awesome)/ },
+		],
+	},
+	{
+		id: "jetsearch",
+		name: "JetSearch",
+		website: "https://crocoblock.com/plugins/jetsearch/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/jet-search\// }],
+	},
+	{
+		id: "jetsmartfilters",
+		name: "JetSmartFilters",
+		website: "https://crocoblock.com/plugins/jetsmartfilters/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/jet-smart-filters\// }],
+	},
+	{
+		id: "jettabs",
+		name: "JetTabs",
+		website: "https://crocoblock.com/plugins/jettabs/",
+		category: "WordPress plugin",
+		implies: ["elementor", "wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/jet-tabs\// }],
+	},
+	{
+		id: "menu-icons",
+		name: "Menu Icons",
+		website: "https://wordpress.org/plugins/menu-icons/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its own files, not the Font Awesome it ships beside them
+			{ resource: /\/wp-content\/plugins\/menu-icons\/(?![^?#]*font-?awesome)/ },
+		],
+	},
+	{
+		id: "premium-addons",
+		name: "Premium Addons for Elementor",
+		website: "https://premiumaddons.com",
+		category: "WordPress plugin",
+		implies: ["elementor", "wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/premium-addons-for-elementor\// },
+		],
+	},
+	{
+		id: "publishpress-taxonomies",
+		name: "PublishPress Taxonomies",
+		website: "https://publishpress.com/taxonomies/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// Simple Tags, then TaxoPress, before
+			{ resource: /\/wp-content\/plugins\/simple-tags\// },
+		],
+	},
+	{
+		id: "superpwa",
+		name: "Super Progressive Web Apps",
+		website: "https://superpwa.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/super-progressive-web-apps\// },
+		],
+	},
+	{
+		id: "unlimited-elements",
+		name: "Unlimited Elements for Elementor",
+		website: "https://unlimited-elements.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its own files, not the Font Awesome it ships beside them,
+			// and the folder it writes its widgets' files to
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:unlimited-elements-for-elementor|unlimited-elements-for-elementor-premium)\/(?![^?#]*font-?awesome)/,
+			},
+			{ resource: /\/uploads\/ac_assets\// },
+			{ js: "UERemoteConnection" },
+		],
+	},
+	{
+		id: "wp-polls",
+		name: "WP-Polls",
+		website: "https://wordpress.org/plugins/wp-polls/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-polls\// }],
+	},
+	{
+		id: "affiliatewp",
+		name: "AffiliateWP",
+		website: "https://affiliatewp.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/affiliate-wp\// }],
+	},
+	{
+		id: "astra-pro",
+		name: "Astra Pro",
+		website: "https://wpastra.com/pro/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/astra-addon\// }],
+	},
+	{
+		id: "happyaddons",
+		name: "HappyAddons",
+		website: "https://happyaddons.com",
+		category: "WordPress plugin",
+		implies: ["elementor", "wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/happy-elementor-addons\// }],
+	},
+	{
+		id: "highlighting-code-block",
+		name: "Highlighting Code Block",
+		website: "https://wordpress.org/plugins/highlighting-code-block/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/highlighting-code-block\// }],
+	},
+	{
+		id: "spectra",
+		name: "Spectra",
+		website: "https://wpspectra.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// Ultimate Addons for Gutenberg before
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:ultimate-addons-for-gutenberg|spectra-pro|spectra-blocks)\//,
+			},
+		],
+	},
+	{
+		id: "widget-options",
+		name: "Widget Options",
+		website: "https://widget-options.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/widget-options\// }],
+	},
+	{
+		id: "wpdatatables",
+		name: "wpDataTables",
+		website: "https://wpdatatables.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wpdatatables\// }],
+	},
+	{
+		id: "am-lottieplayer",
+		name: "AM LottiePlayer",
+		website: "https://www.aarstein.media/en/am-lottieplayer",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/am-lottieplayer\// }],
+	},
+	{
+		id: "animate-it",
+		name: "Animate It!",
+		website: "https://wordpress.org/plugins/animate-it/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/animate-it\// }],
+	},
+	{
+		id: "dynamic-visibility",
+		name: "Dynamic Visibility for Elementor",
+		website: "https://www.dynamic.ooo/dynamic-visibility-for-elementor",
+		category: "WordPress plugin",
+		implies: ["elementor", "wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/dynamic-visibility-for-elementor\// },
+		],
+	},
+	{
+		id: "dynamic-conditions",
+		name: "Dynamic Conditions",
+		website: "https://wordpress.org/plugins/dynamicconditions/",
+		category: "WordPress plugin",
+		implies: ["elementor", "wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/dynamicconditions\// }],
+	},
+	{
+		id: "embedpress",
+		name: "EmbedPress",
+		website: "https://embedpress.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/embedpress\// }],
+	},
+	{
+		id: "enlighter",
+		name: "Enlighter",
+		website: "https://wordpress.org/plugins/enlighter/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/enlighter\// }],
+	},
+	{
+		id: "link-whisper",
+		name: "Link Whisper",
+		website: "https://linkwhisper.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:link-whisper|link-whisper-premium)\//,
+			},
+		],
+	},
+	{
+		id: "mc4wp",
+		name: "MC4WP",
+		website: "https://www.mc4wp.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/mailchimp-for-wp\// }],
+	},
+	{
+		id: "nelio-ab-testing",
+		name: "Nelio A/B Testing",
+		website: "https://neliosoftware.com/testing/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/nelio-ab-testing\// }],
+	},
+	{
+		id: "meta-pixel-for-wordpress",
+		name: "Meta pixel for WordPress",
+		website: "https://wordpress.org/plugins/official-facebook-pixel/",
+		category: "WordPress plugin",
+		icon: "meta",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/official-facebook-pixel\// }],
+	},
+	{
+		id: "powerpack-elementor",
+		name: "PowerPack for Elementor",
+		website: "https://powerpackelements.com",
+		category: "WordPress plugin",
+		implies: ["elementor", "wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:powerpack-elements|powerpack-lite-for-elementor)\//,
+			},
+		],
+	},
+	{
+		id: "profile-builder",
+		name: "Profile Builder",
+		website: "https://www.cozmoslabs.com/wordpress-profile-builder/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/profile-builder\// }],
+	},
+	{
+		id: "salient-core",
+		name: "Salient Core",
+		website: "https://themenectar.com/salient/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// the plugin the Salient theme installs
+			{ resource: /\/wp-content\/plugins\/salient-core\// },
+		],
+	},
+	{
+		id: "simple-banner",
+		name: "Simple Banner",
+		website: "https://wordpress.org/plugins/simple-banner/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/simple-banner\// }],
+	},
+	{
+		id: "siteorigin-widgets",
+		name: "SiteOrigin Widgets Bundle",
+		website: "https://siteorigin.com/widgets-bundle/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its own files, not the Font Awesome it ships beside them
+			{
+				resource:
+					/\/wp-content\/plugins\/so-widgets-bundle\/(?![^?#]*font-?awesome)/,
+			},
+		],
+	},
+	{
+		id: "ubermenu",
+		name: "UberMenu",
+		website: "https://wpmegamenu.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its own files, not the Font Awesome it ships beside them
+			{ resource: /\/wp-content\/plugins\/ubermenu\/(?![^?#]*font-?awesome)/ },
+		],
+	},
+	{
+		id: "ultimate-blocks",
+		name: "Ultimate Blocks",
+		website: "https://ultimateblocks.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/ultimate-blocks\// }],
+	},
+	{
+		id: "webtoffee-gdpr-cookie-consent",
+		name: "WebToffee GDPR Cookie Consent",
+		website: "https://www.webtoffee.com/product/gdpr-cookie-consent/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/webtoffee-gdpr-cookie-consent\// },
+		],
+	},
+	{
+		id: "wp-popups",
+		name: "WP Popups",
+		website: "https://wppopups.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-popups-lite\// }],
+	},
+	{
+		id: "wp-search-with-algolia",
+		name: "WP Search with Algolia",
+		website: "https://wordpress.org/plugins/wp-search-with-algolia/",
+		category: "WordPress plugin",
+		brand: "algolia",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-search-with-algolia\// }],
+	},
+	{
+		id: "profilepress",
+		name: "ProfilePress",
+		website: "https://profilepress.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// WP User Avatar before
+			{ resource: /\/wp-content\/plugins\/wp-user-avatar\// },
+		],
+	},
+	{
+		id: "categories-images",
+		name: "Categories Images",
+		website: "https://zahlan.net/categories-images/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/categories-images\// }],
+	},
+	{
+		id: "click-to-chat",
+		name: "Click to Chat",
+		website: "https://holithemes.com/plugins/click-to-chat/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/click-to-chat-for-whatsapp\// },
+		],
+	},
+	{
+		id: "joinchat",
+		name: "Joinchat",
+		website: "https://join.chat",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/creame-whatsapp-me\// }],
+	},
+	{
+		id: "content-views",
+		name: "Content Views",
+		website: "https://www.contentviewspro.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/content-views-query-and-display-post-page\//,
+			},
+		],
+	},
+	{
+		id: "contextual-related-posts",
+		name: "Contextual Related Posts",
+		website: "https://webberzone.com/plugins/contextual-related-posts/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/contextual-related-posts\// }],
+	},
+	{
+		id: "dearflip",
+		name: "DearFlip",
+		website: "https://dearflip.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// dFlip before
+			{ resource: /\/wp-content\/plugins\/(?:dflip|3d-flipbook-dflip-lite)\// },
+		],
+	},
+	{
+		id: "drag-and-drop-upload-cf7",
+		name: "Drag and Drop Multiple File Upload for Contact Form 7",
+		website:
+			"https://wordpress.org/plugins/drag-and-drop-multiple-file-upload-contact-form-7/",
+		category: "WordPress plugin",
+		implies: ["contact-form-7", "wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/drag-and-drop-multiple-file-upload-contact-form-7\//,
+			},
+		],
+	},
+	{
+		id: "firelight-lightbox",
+		name: "Firelight Lightbox",
+		website: "https://firelightwp.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// Easy FancyBox before
+			{ resource: /\/wp-content\/plugins\/easy-fancybox\// },
+		],
+	},
+	{
+		id: "flowpaper",
+		name: "FlowPaper",
+		website: "https://flowpaper.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/flowpaper-lite-pdf-flipbook\// },
+		],
+	},
+	{
+		id: "geotargetingwp",
+		name: "GeotargetingWP",
+		website: "https://geotargetingwp.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/geotargetingwp\// }],
+	},
+	{
+		id: "handl-utm-grabber",
+		name: "HandL UTM Grabber",
+		website: "https://utmgrabber.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:handl-utm-grabber|handl-utm-grabber-v3)\//,
+			},
+		],
+	},
+	{
+		id: "smart-slider-3",
+		name: "Smart Slider 3",
+		website: "https://smartslider3.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:smart-slider-3|nextend-smart-slider3-pro)\//,
+			},
+		],
+	},
+	{
+		id: "pdf-poster",
+		name: "PDF Poster",
+		website: "https://bplugins.com/products/pdf-poster/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/pdf-poster\// }],
+	},
+	{
+		id: "plethora-tabs-accordions",
+		name: "Plethora Tabs + Accordions",
+		website: "https://wordpress.org/plugins/plethora-tabs-accordions/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/plethora-tabs-accordions\// }],
+	},
+	{
+		id: "polylang",
+		name: "Polylang",
+		website: "https://polylang.pro",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/(?:polylang|polylang-pro)\// }],
+	},
+	{
+		id: "popups-for-divi",
+		name: "Popups for Divi",
+		website: "https://divimode.com/divi-popup/",
+		category: "WordPress plugin",
+		implies: ["divi", "wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/popups-for-divi\// }],
+	},
+	{
+		id: "rate-my-post",
+		name: "Rate My Post",
+		website: "https://feedbackwp.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/rate-my-post\// }],
+	},
+	{
+		id: "simple-cloudflare-turnstile",
+		name: "Simple CAPTCHA with Cloudflare Turnstile",
+		website: "https://wordpress.org/plugins/simple-cloudflare-turnstile/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/simple-cloudflare-turnstile\// },
+		],
+	},
+	{
+		id: "simple-lightbox",
+		name: "Simple Lightbox",
+		website: "https://wordpress.org/plugins/simple-lightbox/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/simple-lightbox\// }],
+	},
+	{
+		id: "hubbub",
+		name: "Hubbub",
+		website: "https://morehubbub.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// Social Pug, then Grow, before
+			{ resource: /\/wp-content\/plugins\/social-pug\// },
+		],
+	},
+	{
+		id: "totalsurvey",
+		name: "TotalSurvey",
+		website: "https://totalsuite.net/product/totalsurvey/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/(?:totalsurvey|total-survey-pro)\// },
+		],
+	},
+	{
+		id: "woocommerce-paypal-payments",
+		name: "WooCommerce PayPal Payments",
+		website: "https://woocommerce.com/products/woocommerce-paypal-payments/",
+		category: "WordPress plugin",
+		brand: "paypal",
+		implies: ["woocommerce", "wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/woocommerce-paypal-payments\// },
+		],
+	},
+	{
+		id: "woocommerce-subscriptions",
+		name: "WooCommerce Subscriptions",
+		website: "https://woocommerce.com/products/woocommerce-subscriptions/",
+		category: "WordPress plugin",
+		implies: ["woocommerce", "wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/woocommerce-subscriptions\// }],
+	},
+	{
+		id: "google-analytics-for-woocommerce",
+		name: "Google Analytics for WooCommerce",
+		website: "https://woocommerce.com/products/woocommerce-google-analytics/",
+		category: "WordPress plugin",
+		implies: ["woocommerce", "wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/woocommerce-google-analytics-integration\//,
+			},
+		],
+	},
+	{
+		id: "divi-carousel-lite",
+		name: "Divi Carousel Lite",
+		website: "https://wordpress.org/plugins/wow-carousel-for-divi-lite/",
+		category: "WordPress plugin",
+		implies: ["divi", "wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/wow-carousel-for-divi-lite\// },
+		],
+	},
+	{
+		id: "wp-accessibility",
+		name: "WP Accessibility",
+		website: "https://www.joedolson.com/wp-accessibility/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-accessibility\// }],
+	},
+	{
+		id: "bootstrap-blocks",
+		name: "Bootstrap Blocks",
+		website: "https://wordpress.org/plugins/wp-bootstrap-blocks/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-bootstrap-blocks\// }],
+	},
+	{
+		id: "wp-dark-mode",
+		name: "WP Dark Mode",
+		website: "https://wppool.dev/wp-dark-mode/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-dark-mode\// }],
+	},
+	{
+		id: "wp-media-folder",
+		name: "WP Media Folder",
+		website: "https://www.joomunited.com/wordpress-products/wp-media-folder",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-media-folder\// }],
+	},
+	{
+		id: "wp-rss-aggregator",
+		name: "WP RSS Aggregator",
+		website: "https://www.wprssaggregator.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-rss-aggregator\// }],
+	},
+	{
+		id: "toolset",
+		name: "Toolset",
+		website: "https://toolset.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its Views plugin
+			{ resource: /\/wp-content\/plugins\/wp-views\// },
+		],
+	},
+	{
+		id: "wpconsent",
+		name: "WPConsent",
+		website: "https://wpconsent.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:wpconsent-premium|wpconsent-cookies-banner-privacy-suite)\//,
+			},
+		],
+	},
+	{
+		id: "wp-sentry",
+		name: "Sentry for WordPress",
+		website: "https://wordpress.org/plugins/wp-sentry-integration/",
+		category: "WordPress plugin",
+		icon: "sentry",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/wp-sentry-integration\// }],
+	},
+	{
+		id: "wp-video-popup",
+		name: "WP Video Popup",
+		website: "https://wp-video-popup.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/responsive-youtube-vimeo-popup\// },
+		],
+	},
+	{
+		id: "performance-lab",
+		name: "Performance Lab",
+		website: "https://wordpress.org/plugins/performance-lab/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ meta: ["generator", /^performance-lab ([\d.]+)/] }],
+	},
+	{
+		id: "safe-report-comments",
+		name: "Safe Report Comments",
+		website: "https://wordpress.org/plugins/safe-report-comments/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/safe-report-comments\// }],
 	},
 	// AI builder
 	{
@@ -3857,6 +4989,760 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "flexsearch",
+		name: "FlexSearch",
+		website: "https://github.com/nextapps-de/flexsearch",
+		npm: "flexsearch",
+		category: "JS library",
+		signals: [{ js: "FlexSearch.registerLanguage" }, { js: "FlexSearch.Index" }],
+	},
+	{
+		id: "fuse",
+		name: "Fuse.js",
+		website: "https://www.fusejs.io",
+		npm: "fuse.js",
+		category: "JS library",
+		signals: [
+			{ js: "Fuse.parseIndex" },
+			{ js: "Fuse.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "soundmanager2",
+		name: "SoundManager 2",
+		website: "https://www.schillmania.com/projects/soundmanager2/",
+		npm: "soundmanager2",
+		category: "JS library",
+		signals: [
+			// versionNumber reads "V2.97a.20170601"
+			{ js: "soundManager.versionNumber", value: /^V([\d.]+)/, version: true },
+		],
+	},
+	{
+		id: "fos-js-routing",
+		name: "FOSJsRoutingBundle",
+		website: "https://github.com/FriendsOfSymfony/FOSJsRoutingBundle",
+		category: "JS library",
+		implies: ["php"],
+		signals: [{ js: "Routing.setRoutingData" }],
+	},
+	{
+		id: "xajax",
+		name: "Xajax",
+		website: "https://github.com/Xajax/Xajax",
+		category: "JS library",
+		implies: ["php"],
+		signals: [{ js: "xajax.responseErrorsForAlert" }],
+	},
+	{
+		id: "rive",
+		name: "Rive",
+		website: "https://rive.app",
+		npm: "@rive-app/canvas",
+		category: "JS library",
+		signals: [
+			{ js: "rive.RuntimeLoader" },
+			{ resource: /\/@rive-app\/(?:canvas|webgl)[\w-]*@(\d+\.\d+\.\d+)?/ },
+		],
+	},
+	{
+		id: "qr-creator",
+		name: "QR Creator",
+		website: "https://github.com/nimiq/qr-creator",
+		npm: "qr-creator",
+		category: "JS library",
+		signals: [{ js: "QrCreator.render" }],
+	},
+	{
+		id: "wechat-js-sdk",
+		name: "WeChat JS-SDK",
+		website: "https://developers.weixin.qq.com/doc/service/en/",
+		category: "JS library",
+		signals: [{ js: "jWeixin.checkJsApi" }],
+	},
+	{
+		id: "mootools",
+		name: "MooTools",
+		website: "https://mootools.net",
+		category: "JS library",
+		signals: [{ js: "MooTools.version", version: true }],
+	},
+	{
+		id: "prototypejs",
+		name: "Prototype",
+		website: "http://prototypejs.org",
+		category: "JS library",
+		signals: [{ js: "Prototype.Version", version: true }],
+	},
+	{
+		id: "scriptaculous",
+		name: "script.aculo.us",
+		website: "http://script.aculo.us",
+		category: "JS library",
+		implies: ["prototypejs"],
+		signals: [
+			{ js: "Scriptaculous.Version", version: true },
+			{ js: "Effect.ScopedQueue" },
+		],
+	},
+	{
+		id: "zepto",
+		name: "Zepto",
+		website: "https://zeptojs.com",
+		npm: "zepto",
+		category: "JS library",
+		signals: [{ js: "Zepto.zepto" }],
+	},
+	{
+		id: "clipboardjs",
+		name: "clipboard.js",
+		website: "https://clipboardjs.com",
+		npm: "clipboard",
+		category: "JS library",
+		signals: [{ js: "ClipboardJS.isSupported" }],
+	},
+	{
+		id: "fastclick",
+		name: "FastClick",
+		website: "https://github.com/ftlabs/fastclick",
+		npm: "fastclick",
+		category: "JS library",
+		signals: [{ js: "FastClick.notNeeded" }],
+	},
+	{
+		id: "typedjs",
+		name: "Typed.js",
+		website: "https://mattboldt.com/demos/typed-js/",
+		npm: "typed.js",
+		category: "JS library",
+		signals: [
+			{ js: "Typed", weight: 50 },
+			{ classes: ["typed-cursor"], weight: 50 },
+			{ resource: /\/typed(?:\.umd)?(?:\.min)?\.js|\/typed\.js@/, weight: 50 },
+			{ js: "Typed.prototype.backspace", weight: 50 },
+			{ js: "Typed.new" },
+		],
+	},
+	{
+		id: "highcharts",
+		name: "Highcharts",
+		website: "https://www.highcharts.com",
+		npm: "highcharts",
+		category: "JS library",
+		signals: [
+			{ js: "Highcharts.version", version: true },
+			{ js: "_Highcharts.version", version: true },
+			{ js: "Highcharts.seriesTypes" },
+		],
+	},
+	{
+		id: "redux",
+		name: "Redux",
+		website: "https://redux.js.org",
+		npm: "redux",
+		category: "JS library",
+		signals: [{ js: "Redux.combineReducers" }, { js: "ReduxThunk" }],
+	},
+	{
+		id: "packery",
+		name: "Packery",
+		website: "https://packery.metafizzy.co",
+		npm: "packery",
+		category: "JS library",
+		unless: [{ resource: /\/\/(?:[\w-]+\.)*juicer\.io\// }],
+		signals: [
+			// Juicer's feed widget carries a copy
+			{ js: "Packery.defaults" },
+		],
+	},
+	{
+		id: "rellax",
+		name: "Rellax",
+		website: "https://dixonandmoe.com/rellax/",
+		npm: "rellax",
+		category: "JS library",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "Rellax" },
+		],
+	},
+	{
+		id: "luxon",
+		name: "Luxon",
+		website: "https://moment.github.io/luxon/",
+		npm: "luxon",
+		category: "JS library",
+		signals: [
+			{ js: "luxon.DateTime" },
+			{ js: "luxon.VERSION", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "countup",
+		name: "CountUp.js",
+		website: "https://inorganik.github.io/countUp.js/",
+		npm: "countup.js",
+		category: "JS library",
+		signals: [
+			{ js: "CountUp", weight: 50 },
+			// not the copy Spectra, a WordPress plugin, carries
+			{
+				resource:
+					/^(?!.*\/ultimate-addons-for-gutenberg\/).*(?:\/countup(?:\.umd|\.withpolyfill)?(?:\.min)?\.js|\/countup(?:\.js)?@|\/countup-[\d.]+\/)/i,
+				weight: 50,
+			},
+			{ js: "CountUp.prototype.printValue", weight: 50 },
+		],
+	},
+	{
+		id: "jstimezonedetect",
+		name: "jsTimezoneDetect",
+		website: "https://github.com/pellepim/jstimezonedetect",
+		npm: "jstimezonedetect",
+		category: "JS library",
+		signals: [{ js: "jstz.olson" }],
+	},
+	{
+		id: "svg4everybody",
+		name: "SVG for Everybody",
+		website: "https://github.com/jonathantneal/svg4everybody",
+		npm: "svg4everybody",
+		category: "JS library",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "svg4everybody" },
+		],
+	},
+	{
+		id: "html2canvas",
+		name: "html2canvas",
+		website: "https://html2canvas.hertzen.com",
+		npm: "html2canvas",
+		category: "JS library",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "html2canvas" },
+		],
+	},
+	{
+		id: "bowser",
+		name: "Bowser",
+		website: "https://github.com/bowser-js/bowser",
+		npm: "bowser",
+		category: "JS library",
+		signals: [
+			// Its version is the browser's, so it isn't read
+			{ js: "bowser._detect" },
+			{ js: "bowser.BROWSER_MAP" },
+		],
+	},
+	{
+		id: "highlightjs",
+		name: "highlight.js",
+		website: "https://highlightjs.org",
+		npm: "highlight.js",
+		category: "JS library",
+		signals: [
+			{ js: "hljs.registerLanguage" },
+			{ js: "hljs.versionString", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "markjs",
+		name: "mark.js",
+		website: "https://markjs.io",
+		npm: "mark.js",
+		category: "JS library",
+		signals: [
+			// Its jQuery build hands jQuery back as Mark. Eye-Able sets a bare Mark too.
+			{ js: "Mark.fn.jquery" },
+			{ js: "Mark", weight: 50 },
+			{ resource: /\/(?:jquery\.)?mark(?:\.es6)?(?:\.min)?\.js/, weight: 50 },
+		],
+	},
+	{
+		id: "sjcl",
+		name: "SJCL",
+		website: "https://bitwiseshiftleft.github.io/sjcl/",
+		npm: "sjcl",
+		category: "JS library",
+		signals: [{ js: "sjcl.codec" }],
+	},
+	{
+		id: "scrollreveal",
+		name: "ScrollReveal",
+		website: "https://scrollrevealjs.org",
+		npm: "scrollreveal",
+		category: "JS library",
+		signals: [{ js: "ScrollReveal.isSupported" }],
+	},
+	{
+		id: "fabricjs",
+		name: "Fabric.js",
+		website: "https://fabricjs.com",
+		npm: "fabric",
+		category: "JS library",
+		signals: [
+			{ js: "fabric.StaticCanvas" },
+			{ js: "fabric.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "pixijs",
+		name: "PixiJS",
+		website: "https://pixijs.com",
+		npm: "pixi.js",
+		category: "JS library",
+		signals: [{ js: "PIXI.VERSION", version: true }, { js: "PIXI.ALPHA_MODES" }],
+	},
+	{
+		id: "konva",
+		name: "Konva",
+		website: "https://konvajs.org",
+		npm: "konva",
+		category: "JS library",
+		signals: [{ js: "Konva.version", version: true }],
+	},
+	{
+		id: "idb-keyval",
+		name: "IDB-Keyval",
+		website: "https://github.com/jakearchibald/idb-keyval",
+		npm: "idb-keyval",
+		category: "JS library",
+		signals: [{ js: "idbKeyval.get" }],
+	},
+	{
+		id: "font-face-observer",
+		name: "Font Face Observer",
+		website: "https://fontfaceobserver.com",
+		npm: "fontfaceobserver",
+		category: "JS library",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "FontFaceObserver" },
+		],
+	},
+	{
+		id: "single-spa",
+		name: "single-spa",
+		website: "https://single-spa.js.org",
+		npm: "single-spa",
+		category: "JS library",
+		signals: [
+			// Set by single-spa itself once the page loads it
+			{ js: "singleSpaNavigate" },
+		],
+	},
+	{
+		id: "screenfull",
+		name: "screenfull",
+		website: "https://github.com/sindresorhus/screenfull",
+		npm: "screenfull",
+		category: "JS library",
+		signals: [{ js: "screenfull.raw" }],
+	},
+	{
+		id: "cash",
+		name: "Cash",
+		website: "https://github.com/fabiospampinato/cash",
+		npm: "cash-dom",
+		category: "JS library",
+		unless: [{ js: "cash.fn.jquery" }],
+		signals: [{ js: "cash.fn.init" }],
+	},
+	{
+		id: "simple-parallax",
+		name: "simpleParallax.js",
+		website: "https://simpleparallax.com",
+		npm: "simple-parallax-js",
+		category: "JS library",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "simpleParallax" },
+		],
+	},
+	{
+		id: "tocca",
+		name: "Tocca.js",
+		website: "https://gianlucaguarini.com/Tocca.js/",
+		npm: "tocca",
+		category: "JS library",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "tocca" },
+		],
+	},
+	{
+		id: "hogan",
+		name: "Hogan.js",
+		website: "https://twitter.github.io/hogan.js/",
+		npm: "hogan.js",
+		category: "JS library",
+		signals: [{ js: "Hogan.Template" }],
+	},
+	{
+		id: "nunjucks",
+		name: "Nunjucks",
+		website: "https://mozilla.github.io/nunjucks/",
+		npm: "nunjucks",
+		category: "JS library",
+		signals: [
+			{ js: "nunjucks.PrecompiledLoader" },
+			{ js: "nunjucksPrecompiled" },
+		],
+	},
+	{
+		id: "handlebars",
+		name: "Handlebars",
+		website: "https://handlebarsjs.com",
+		npm: "handlebars",
+		category: "JS library",
+		signals: [{ js: "Handlebars.VERSION", version: true }],
+	},
+	{
+		id: "seajs",
+		name: "Sea.js",
+		website: "https://seajs.github.io/seajs/docs/",
+		npm: "seajs",
+		category: "JS library",
+		signals: [{ js: "seajs.version", version: true }],
+	},
+	{
+		id: "vanilla-masker",
+		name: "VanillaMasker",
+		website: "https://github.com/vanilla-masker/vanilla-masker",
+		npm: "vanilla-masker",
+		category: "JS library",
+		signals: [{ js: "VMasker.toMoney" }],
+	},
+	{
+		id: "instantclick",
+		name: "InstantClick",
+		website: "http://instantclick.io",
+		npm: "instantclick",
+		category: "JS library",
+		signals: [{ js: "InstantClick.init" }],
+	},
+	{
+		id: "pymjs",
+		name: "Pym.js",
+		website: "https://blog.apps.npr.org/pym.js/",
+		npm: "pym.js",
+		category: "JS library",
+		signals: [{ js: "pym.autoInit" }],
+	},
+	{
+		id: "topojson",
+		name: "TopoJSON",
+		website: "https://github.com/topojson/topojson-client",
+		npm: "topojson-client",
+		category: "JS library",
+		signals: [{ js: "topojson.feature" }],
+	},
+	{
+		id: "stacktracejs",
+		name: "StackTrace.js",
+		website: "https://www.stacktracejs.com",
+		npm: "stacktrace-js",
+		category: "JS library",
+		signals: [{ js: "StackTrace.generateArtificially" }],
+	},
+	{
+		id: "accountingjs",
+		name: "accounting.js",
+		website: "https://openexchangerates.github.io/accounting.js/",
+		npm: "accounting",
+		category: "JS library",
+		signals: [
+			{ js: "accounting.formatMoney" },
+			{ js: "accounting.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "favicojs",
+		name: "favico.js",
+		website: "http://lab.ejci.net/favico.js/",
+		npm: "favico.js",
+		category: "JS library",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "Favico" },
+		],
+	},
+	{
+		id: "pdfjs",
+		name: "PDF.js",
+		website: "https://mozilla.github.io/pdf.js/",
+		npm: "pdfjs-dist",
+		category: "JS library",
+		signals: [
+			{ js: "pdfjsLib.GlobalWorkerOptions" },
+			{ js: "pdfjsLib.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "protobufjs",
+		name: "protobuf.js",
+		website: "https://protobufjs.github.io/protobuf.js/",
+		npm: "protobufjs",
+		category: "JS library",
+		unless: [{ resource: /\/bitrix\/js\// }],
+		signals: [
+			// Bitrix loads its own copy on the sites it runs
+			{ js: "protobuf.BufferReader" },
+			{ js: "protobuf", weight: 50 },
+			{ resource: /\/protobuf(?:\.min)?(?:\.\w+)?\.js/, weight: 50 },
+		],
+	},
+	{
+		id: "focus-trap",
+		name: "focus-trap",
+		website: "https://github.com/focus-trap/focus-trap",
+		npm: "focus-trap",
+		category: "JS library",
+		signals: [{ js: "focusTrap.createFocusTrap" }],
+	},
+	{
+		id: "exifjs",
+		name: "EXIF.js",
+		website: "https://github.com/exif-js/exif-js",
+		npm: "exif-js",
+		category: "JS library",
+		signals: [{ js: "EXIF.readFromBinaryFile" }],
+	},
+	{
+		id: "jwt-decode",
+		name: "jwt-decode",
+		website: "https://github.com/auth0/jwt-decode",
+		npm: "jwt-decode",
+		category: "JS library",
+		signals: [
+			// The global its browser build sets. A site's own jwtDecode is not it.
+			{ js: "jwt_decode" },
+		],
+	},
+	{
+		id: "mobile-detect",
+		name: "mobile-detect.js",
+		website: "https://hgoebl.github.io/mobile-detect.js/",
+		npm: "mobile-detect",
+		category: "JS library",
+		signals: [{ js: "MobileDetect._impl" }],
+	},
+	{
+		id: "blockadblock",
+		name: "BlockAdBlock",
+		website: "https://github.com/sitexw/BlockAdBlock",
+		npm: "blockadblock",
+		category: "JS library",
+		unless: [
+			{ js: "BlockAdBlock.onDetected" },
+			{ resource: /\/\/www\.npttech\.com\/advertising\.js/ },
+		],
+		signals: [
+			// Piano's advertising.js sets both names to an object, with onDetected on
+			// BlockAdBlock itself
+			{ js: "BlockAdBlock", weight: 50 },
+			{ js: "blockAdBlock.onNotDetected", weight: 50 },
+		],
+	},
+	{
+		id: "just-detect-adblock",
+		name: "Just Detect Adblock",
+		website: "https://github.com/wmcmurray/just-detect-adblock",
+		npm: "just-detect-adblock",
+		category: "JS library",
+		unless: [
+			{ js: "blueConicClient" },
+			{ resource: /\/plugin\/library\/[0-9a-f]{32}/ },
+			{ resource: /\/\/(?:[\w-]+\.)*viously\.com\// },
+		],
+		signals: [
+			// BlueConic's and Viously's scripts carry a copy
+			{ js: "justDetectAdblock.detectAnyAdblocker" },
+		],
+	},
+	{
+		id: "imagesloaded",
+		name: "imagesLoaded",
+		website: "https://imagesloaded.desandro.com",
+		npm: "imagesloaded",
+		category: "JS library",
+		signals: [{ js: "imagesLoaded.makeJQueryPlugin" }],
+	},
+	{
+		id: "blazy",
+		name: "bLazy",
+		website: "https://dinbror.dk/blazy/",
+		npm: "blazy",
+		category: "JS library",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "Blazy" },
+		],
+	},
+	{
+		id: "what-input",
+		name: "what-input",
+		website: "https://github.com/ten1seven/what-input",
+		npm: "what-input",
+		category: "JS library",
+		signals: [{ js: "whatInput.ask" }],
+	},
+	{
+		id: "panzoom",
+		name: "Panzoom",
+		website: "https://github.com/timmywil/panzoom",
+		npm: "@panzoom/panzoom",
+		category: "JS library",
+		signals: [
+			// Fancyapps sets a Panzoom of its own, with defaults
+			{ js: "Panzoom.defaultOptions" },
+		],
+	},
+	{
+		id: "splitting",
+		name: "Splitting",
+		website: "https://splitting.js.org",
+		npm: "splitting",
+		category: "JS library",
+		signals: [{ js: "Splitting.add" }],
+	},
+	{
+		id: "barba",
+		name: "Barba.js",
+		website: "https://barba.js.org",
+		npm: "@barba/core",
+		category: "JS library",
+		signals: [
+			{ js: "barba.schemaPage" },
+			{ js: "barba.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "particlesjs",
+		name: "particles.js",
+		website: "https://vincentgarreau.com/particles.js/",
+		npm: "particles.js",
+		category: "JS library",
+		signals: [{ js: "particlesJS.load" }],
+	},
+	{
+		id: "socketio",
+		name: "Socket.IO",
+		website: "https://socket.io",
+		npm: "socket.io-client",
+		category: "JS library",
+		unless: [{ resource: /\/\/cdn\.engagement\.coremedia\.cloud\// }],
+		signals: [
+			// CoreMedia's engagement script carries a copy
+			{ js: "io.Manager" },
+			{ js: "io.managers" },
+			{ js: "io.SocketNamespace" },
+		],
+	},
+	{
+		id: "sockjs",
+		name: "SockJS",
+		website: "https://github.com/sockjs/sockjs-client",
+		npm: "sockjs-client",
+		category: "JS library",
+		signals: [{ js: "SockJS.version", version: true }],
+	},
+	{
+		id: "parsley",
+		name: "Parsley",
+		website: "https://parsleyjs.org",
+		npm: "parsleyjs",
+		category: "JS library",
+		implies: ["jquery"],
+		signals: [
+			{ js: "Parsley.addValidator" },
+			{ js: "Parsley.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "cleavejs",
+		name: "Cleave.js",
+		website: "https://nosir.github.io/cleave.js/",
+		npm: "cleave.js",
+		category: "JS library",
+		signals: [{ js: "Cleave.NumeralFormatter" }],
+	},
+	{
+		id: "numeral",
+		name: "Numeral.js",
+		website: "http://numeraljs.com",
+		npm: "numeral",
+		category: "JS library",
+		signals: [
+			{ js: "numeral.isNumeral" },
+			{ js: "numeral.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "amcharts",
+		name: "amCharts",
+		website: "https://www.amcharts.com",
+		category: "JS library",
+		signals: [
+			{ js: "AmCharts.addChart" },
+			{ js: "am4core.create" },
+			{ js: "am5.Root" },
+		],
+	},
+	{
+		id: "plotly",
+		name: "Plotly.js",
+		website: "https://plotly.com/javascript/",
+		npm: "plotly.js",
+		category: "JS library",
+		signals: [
+			{ js: "Plotly.newPlot" },
+			{ js: "Plotly.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "snapsvg",
+		name: "Snap.svg",
+		website: "http://snapsvg.io",
+		npm: "snapsvg",
+		category: "JS library",
+		signals: [
+			{ js: "Snap.parsePathString" },
+			{ js: "Snap.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "velocityjs",
+		name: "Velocity.js",
+		website: "http://velocityjs.org",
+		npm: "velocity-animate",
+		category: "JS library",
+		signals: [{ js: "Velocity.Redirects" }],
+	},
+	{
+		id: "wowjs",
+		name: "WOW.js",
+		website: "https://wowjs.uk",
+		npm: "wowjs",
+		category: "JS library",
+		signals: [
+			{ js: "WOW", weight: 50 },
+			{ classes: ["wow"], weight: 50 },
+			{ resource: /\/wow(?:\.min)?\.js/i, weight: 50 },
+			{ js: "WOW.prototype.applyStyle", weight: 50 },
+		],
+	},
+	{
+		id: "skrollr",
+		name: "skrollr",
+		website: "https://prinzhorn.github.io/skrollr/",
+		npm: "skrollr",
+		category: "JS library",
+		signals: [{ js: "skrollr.VERSION", version: true }],
+	},
 	// UI widget
 	{
 		id: "jquery-ui",
@@ -4536,6 +6422,312 @@ export const technologies = [
 			{ css: /\[skullet-(?:loading|ghost)\]/ },
 		],
 	},
+	{
+		id: "shariff",
+		name: "Shariff",
+		website: "https://github.com/heiseonline/shariff",
+		npm: "shariff",
+		category: "UI widget",
+		signals: [
+			{ js: "Shariff", weight: 50 },
+			{ classes: ["shariff-button"], weight: 50 },
+			{ js: "Shariff.prototype.getReferrerTrack", weight: 50 },
+			{ resource: /\/shariff(?:\.complete)?(?:\.min)?\.(?:css|js)/ },
+		],
+	},
+	{
+		id: "add-to-calendar-button",
+		name: "Add to Calendar Button",
+		website: "https://add-to-calendar-button.com",
+		npm: "add-to-calendar-button",
+		category: "UI widget",
+		signals: [{ js: "atcb_action" }],
+	},
+	{
+		id: "finsweet-attributes",
+		name: "Finsweet Attributes",
+		website: "https://finsweet.com/attributes",
+		npm: "@finsweet/attributes",
+		category: "UI widget",
+		signals: [{ js: "FinsweetAttributes.version", version: true }],
+	},
+	{
+		id: "opta",
+		name: "Opta",
+		website: "https://www.statsperform.com/opta/",
+		category: "UI widget",
+		signals: [{ resource: /\/\/secure\.widget\.cloud\.opta\.net\/v3\// }],
+	},
+	{
+		id: "nicescroll",
+		name: "NiceScroll",
+		website: "https://github.com/inuyaksa/jquery.nicescroll",
+		npm: "jquery.nicescroll",
+		category: "UI widget",
+		implies: ["jquery"],
+		signals: [{ js: "NiceScroll.getjQuery" }],
+	},
+	{
+		id: "simplebar",
+		name: "SimpleBar",
+		website: "https://grsmto.github.io/simplebar/",
+		npm: "simplebar",
+		category: "UI widget",
+		signals: [{ js: "SimpleBar.initHtmlApi" }],
+	},
+	{
+		id: "headroom",
+		name: "Headroom.js",
+		website: "https://wicky.nillia.ms/headroom.js/",
+		npm: "headroom.js",
+		category: "UI widget",
+		signals: [{ js: "Headroom.cutsTheMustard" }],
+	},
+	{
+		id: "typeahead",
+		name: "typeahead.js",
+		website: "https://twitter.github.io/typeahead.js/",
+		npm: "typeahead.js",
+		category: "UI widget",
+		signals: [
+			// Bloodhound is the suggestion engine it ships with
+			{ js: "Bloodhound.tokenizers" },
+		],
+	},
+	{
+		id: "sly",
+		name: "Sly",
+		website: "https://github.com/darsain/sly",
+		category: "UI widget",
+		signals: [{ js: "Sly.storeInstance" }],
+	},
+	{
+		id: "tocbot",
+		name: "Tocbot",
+		website: "https://tscanlin.github.io/tocbot/",
+		npm: "tocbot",
+		category: "UI widget",
+		signals: [{ js: "tocbot.refresh" }],
+	},
+	{
+		id: "inputmask",
+		name: "Inputmask",
+		website: "https://robinherbots.github.io/Inputmask/",
+		npm: "inputmask",
+		category: "UI widget",
+		signals: [{ js: "Inputmask.extendAliases" }],
+	},
+	{
+		id: "pace",
+		name: "Pace",
+		website: "https://codebyzach.github.io/pace/",
+		npm: "pace-js",
+		category: "UI widget",
+		signals: [{ js: "Pace.options.ghostTime" }],
+	},
+	{
+		id: "ouibounce",
+		name: "Ouibounce",
+		website: "https://github.com/carlsednaoui/ouibounce",
+		npm: "ouibounce",
+		category: "UI widget",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "ouibounce" },
+		],
+	},
+	{
+		id: "slideout",
+		name: "Slideout.js",
+		website: "https://slideout.js.org",
+		npm: "slideout",
+		category: "UI widget",
+		signals: [
+			// It adds both classes itself, to the page and to the menu
+			{ js: "Slideout", weight: 50 },
+			{ classes: ["slideout-panel"], weight: 50 },
+			{ classes: ["slideout-panel", "slideout-menu"], min: 2 },
+			{ resource: /\/slideout(?:\.min)?\.js/, weight: 50 },
+			{ js: "Slideout.prototype.enableTouch", weight: 50 },
+		],
+	},
+	{
+		id: "izitoast",
+		name: "iziToast",
+		website: "https://marcelodolza.github.io/iziToast/",
+		npm: "izitoast",
+		category: "UI widget",
+		signals: [{ js: "iziToast.settings" }],
+	},
+	{
+		id: "toastify-js",
+		name: "Toastify JS",
+		website: "https://apvarun.github.io/toastify-js/",
+		npm: "toastify-js",
+		category: "UI widget",
+		signals: [
+			{ js: "Toastify.lib.toastify", version: true },
+			{ js: "Toastify.reposition" },
+		],
+	},
+	{
+		id: "tipped",
+		name: "Tipped",
+		website: "https://www.tippedjs.com",
+		npm: "@staaky/tipped",
+		category: "UI widget",
+		implies: ["jquery"],
+		signals: [
+			{ js: "Tipped.setStartingZIndex" },
+			{ js: "Tipped.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "tobii",
+		name: "Tobii",
+		website: "https://midzer.github.io/tobii/demo/",
+		npm: "@midzer/tobii",
+		category: "UI widget",
+		signals: [
+			{ js: "Tobii", weight: 50 },
+			{ classes: ["tobii", "tobii-zoom"], min: 1, weight: 50 },
+		],
+	},
+	{
+		id: "jssor",
+		name: "Jssor Slider",
+		website: "https://www.npmjs.com/package/jssor-slider",
+		npm: "jssor-slider",
+		category: "UI widget",
+		signals: [{ js: "$JssorEasing$.$EaseSwing" }],
+	},
+	{
+		id: "remodal",
+		name: "Remodal",
+		website: "https://vodkabears.github.io/remodal/",
+		npm: "remodal",
+		category: "UI widget",
+		implies: ["jquery"],
+		signals: [{ js: "REMODAL_GLOBALS.DEFAULTS" }],
+	},
+	{
+		id: "jbox",
+		name: "jBox",
+		website: "https://stephanwagner.me/jBox",
+		npm: "jbox",
+		category: "UI widget",
+		signals: [{ js: "jBox._getUniqueID" }],
+	},
+	{
+		id: "wz-tooltip",
+		name: "wz_tooltip",
+		website: "http://www.walterzorn.de",
+		category: "UI widget",
+		signals: [
+			{ js: "tt_Browser", weight: 50 },
+			{ js: "tt_aV", weight: 50 },
+		],
+	},
+	{
+		id: "malihu-scrollbar",
+		name: "malihu custom scrollbar",
+		website: "https://manos.malihu.gr/jquery-custom-content-scroller/",
+		npm: "malihu-custom-scrollbar-plugin",
+		category: "UI widget",
+		implies: ["jquery"],
+		signals: [
+			// It sets this to true once it has loaded
+			{ js: "mCustomScrollbar" },
+		],
+	},
+	{
+		id: "gliderjs",
+		name: "Glider.js",
+		website: "https://nickpiscitelli.github.io/Glider.js/",
+		npm: "glider-js",
+		category: "UI widget",
+		signals: [
+			{ js: "Glider", weight: 50 },
+			{ classes: ["glider-track"], weight: 50 },
+			{ resource: /\/glider(?:\.min)?\.js|\/glider-js@/, weight: 50 },
+		],
+	},
+	{
+		id: "a11y-dialog",
+		name: "a11y-dialog",
+		website: "https://a11y-dialog.netlify.app",
+		npm: "a11y-dialog",
+		category: "UI widget",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "A11yDialog" },
+		],
+	},
+	{
+		id: "pikaday",
+		name: "Pikaday",
+		website: "https://pikaday.dbushell.com",
+		npm: "pikaday",
+		category: "UI widget",
+		signals: [
+			// A function with nothing on it, under a name of its own
+			{ js: "Pikaday" },
+		],
+	},
+	{
+		id: "litepicker",
+		name: "Litepicker",
+		website: "https://github.com/wakirin/Litepicker",
+		npm: "litepicker",
+		category: "UI widget",
+		signals: [{ js: "Litepicker.add" }],
+	},
+	{
+		id: "daterangepicker",
+		name: "Date Range Picker",
+		website: "https://www.daterangepicker.com",
+		npm: "daterangepicker",
+		category: "UI widget",
+		implies: ["jquery"],
+		signals: [
+			{ js: "daterangepicker", weight: 50 },
+			{ classes: ["daterangepicker"], weight: 50 },
+			{ resource: /\/daterangepicker(?:\.min)?\.js/, weight: 50 },
+			{ js: "daterangepicker.prototype.updateCalendars", weight: 50 },
+		],
+	},
+	{
+		id: "fullcalendar",
+		name: "FullCalendar",
+		website: "https://fullcalendar.io",
+		npm: "fullcalendar",
+		category: "UI widget",
+		signals: [
+			{ js: "FullCalendar.Calendar" },
+			{ js: "FullCalendar.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "fullpagejs",
+		name: "fullPage.js",
+		website: "https://alvarotrigo.com/fullPage/",
+		npm: "fullpage.js",
+		category: "UI widget",
+		signals: [
+			{ js: "fullpage", weight: 50 },
+			{ classes: ["fp-enabled", "fullpage-wrapper"], min: 1, weight: 50 },
+			{ js: "fullpage_api" },
+			{ resource: /\/(?:jquery\.)?fullpage(?:\.extensions)?(?:\.min)?\.js/i },
+		],
+	},
+	{
+		id: "siema",
+		name: "Siema",
+		website: "https://pawelgrzybek.github.io/siema/",
+		npm: "siema",
+		category: "UI widget",
+		signals: [{ js: "Siema.webkitOrNot" }],
+	},
 	// Code editor
 	{
 		id: "monaco",
@@ -4644,6 +6836,43 @@ export const technologies = [
 			{ dom: "[data-lexical-editor]" },
 			{ domKey: "__lexicalEditor", exact: true },
 		],
+	},
+	{
+		id: "quill",
+		name: "Quill",
+		website: "https://quilljs.com",
+		npm: "quill",
+		category: "Code editor",
+		signals: [
+			{ js: "Quill.sources" },
+			{ js: "Quill.version", version: true, weight: 50 },
+		],
+	},
+	{
+		id: "tinymce",
+		name: "TinyMCE",
+		website: "https://www.tiny.cloud",
+		npm: "tinymce",
+		category: "Code editor",
+		signals: [{ js: "tinymce.majorVersion" }],
+	},
+	{
+		id: "ckeditor",
+		name: "CKEditor",
+		website: "https://ckeditor.com",
+		category: "Code editor",
+		signals: [
+			{ js: "CKEDITOR.version", version: true },
+			{ js: "CKEDITOR_VERSION", version: true },
+		],
+	},
+	{
+		id: "medium-editor",
+		name: "MediumEditor",
+		website: "https://yabwe.github.io/medium-editor/",
+		npm: "medium-editor",
+		category: "Code editor",
+		signals: [{ js: "MediumEditor.getEditorFromElement" }],
 	},
 	// Component library
 	{
@@ -5215,6 +7444,36 @@ export const technologies = [
 		// each of its web components registers here, with its version
 		signals: [{ js: "Vaadin.registrations.0.version", version: true }],
 	},
+	{
+		id: "untitled-ui-kit",
+		name: "Untitled UI design kit",
+		website: "https://www.untitledui.com",
+		category: "Component library",
+		icon: "untitled-ui",
+		signals: [
+			// the color names of its kit, on sites built without its React components
+			{ css: /--untitled-ui--?(?:gray|primary|white)/ },
+		],
+	},
+	{
+		id: "uswds",
+		name: "U.S. Web Design System",
+		website: "https://designsystem.digital.gov",
+		npm: "@uswds/uswds",
+		category: "Component library",
+		signals: [
+			// Its script sets this when it starts
+			{ js: "uswdsPresent" },
+		],
+	},
+	{
+		id: "layui",
+		name: "Layui",
+		website: "https://layui.dev",
+		npm: "layui",
+		category: "Component library",
+		signals: [{ js: "layui.v", version: true }],
+	},
 	// CSS framework
 	{
 		id: "stylecent",
@@ -5638,6 +7897,32 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "lineicons",
+		name: "Lineicons",
+		website: "https://lineicons.com",
+		category: "Icon set",
+		signals: [{ resource: /\/\/(?:pro-)?cdn\.lineicons\.com\// }],
+	},
+	{
+		id: "lordicon",
+		name: "Lordicon",
+		website: "https://lordicon.com",
+		npm: "@lordicon/element",
+		category: "Icon set",
+		signals: [{ resource: /\/\/cdn\.lordicon\.com\// }],
+	},
+	{
+		id: "icomoon",
+		name: "IcoMoon",
+		website: "https://icomoon.io",
+		category: "Icon set",
+		signals: [
+			// The app names the font it makes "icomoon"
+			{ resource: /\/\/cdn\.icomoon\.io\// },
+			{ resource: /\/icomoon\.(?:eot|svg|ttf|woff2?)(?:[?#]|$)/i },
+		],
+	},
 	// Font service
 	{
 		id: "google-fonts",
@@ -5719,6 +8004,25 @@ export const technologies = [
 		// its fonts and their stylesheets, less the copy of Font Awesome it serves
 		signals: [
 			{ resource: /\/\/fonts\.cdnfonts\.com\/(?:css\/(?!font-?awesome)|s\/)/ },
+		],
+	},
+	{
+		id: "typography-com",
+		name: "Typography.com",
+		website: "https://www.typography.com",
+		category: "Font service",
+		signals: [
+			{ resource: /\/\/cloud\.typography\.com\/\d+\/\d+\/css\/fonts\.css/ },
+		],
+	},
+	{
+		id: "myfonts",
+		name: "MyFonts",
+		website: "https://www.myfonts.com",
+		category: "Font service",
+		signals: [
+			// The page view count its web font licence asks for
+			{ resource: /\/\/hello\.myfonts\.net\/count\// },
 		],
 	},
 	// Build tool
@@ -5839,6 +8143,26 @@ export const technologies = [
 		npm: "parcel",
 		category: "Build tool",
 		signals: [{ jsPrefix: "parcelRequire" }],
+	},
+	{
+		id: "opennext",
+		name: "OpenNext",
+		website: "https://opennext.js.org",
+		category: "Build tool",
+		implies: ["nextjs"],
+		signals: [{ header: ["x-opennext", /./] }],
+	},
+	{
+		id: "module-federation",
+		name: "Module Federation",
+		website: "https://module-federation.io",
+		npm: "@module-federation/enhanced",
+		category: "Build tool",
+		unless: [{ resource: /\/\/cdn\.prod\.website-files\.com\/[\w-]+\/js\// }],
+		signals: [
+			// Webflow's own script carries it on every site it builds
+			{ js: "__FEDERATION__.__INSTANCES__" },
+		],
 	},
 	// Hosting platform
 	{
@@ -6056,6 +8380,98 @@ export const technologies = [
 			{ header: ["x-powered-by-plesk", /Plesk/] },
 		],
 	},
+	{
+		id: "digitalocean-spaces",
+		name: "DigitalOcean Spaces",
+		website: "https://www.digitalocean.com/products/spaces",
+		category: "Hosting platform",
+		signals: [
+			// A site's own pictures, styles, fonts and videos: the scripts there are
+			// mostly other companies' tags
+			{
+				resource:
+					/\.digitaloceanspaces\.com\/[^?#]+\.(?:avif|css|gif|jpe?g|mp4|png|svg|webm|webp|woff2?)(?:[?#]|$)/i,
+			},
+		],
+	},
+	{
+		id: "alibaba-cloud-oss",
+		name: "Alibaba Cloud OSS",
+		website: "https://www.alibabacloud.com/product/object-storage-service",
+		category: "Hosting platform",
+		signals: [{ header: ["x-oss-request-id", /./] }],
+	},
+	{
+		id: "huawei-cloud-obs",
+		name: "Huawei Cloud OBS",
+		website: "https://www.huaweicloud.com/intl/en-us/product/obs.html",
+		category: "Hosting platform",
+		signals: [{ header: ["x-obs-request-id", /./] }],
+	},
+	{
+		id: "ceph",
+		name: "Ceph",
+		website: "https://ceph.io/en/",
+		category: "Hosting platform",
+		signals: [
+			// Sent by the RADOS Gateway, Ceph's object storage
+			{ header: ["x-rgw-object-type", /./] },
+		],
+	},
+	{
+		id: "pagely",
+		name: "Pagely",
+		website: "https://pagely.com",
+		category: "Hosting platform",
+		implies: ["wordpress"],
+		signals: [{ header: ["server", /^Pagely-ARES\//] }],
+	},
+	{
+		id: "runcloud",
+		name: "RunCloud",
+		website: "https://runcloud.io",
+		category: "Hosting platform",
+		signals: [
+			// nginx-rc is the name of RunCloud's own build of nginx
+			{ header: ["x-runcloud-cache", /./] },
+			{ header: ["x-runcache-type", /./] },
+			{ header: ["server", /^nginx-rc$/] },
+		],
+	},
+	{
+		id: "cyberpanel",
+		name: "CyberPanel",
+		website: "https://cyberpanel.net",
+		category: "Hosting platform",
+		signals: [{ header: ["x-powered-by", /^CyberPanel(?:-OLS)?\/([\d.]+)/] }],
+	},
+	{
+		id: "lagoon",
+		name: "Lagoon",
+		website: "https://lagoon.sh",
+		category: "Hosting platform",
+		signals: [{ header: ["x-lagoon", /./] }],
+	},
+	{
+		id: "acquia",
+		name: "Acquia",
+		website: "https://www.acquia.com",
+		category: "Hosting platform",
+		signals: [{ header: ["x-ah-environment", /./] }],
+	},
+	{
+		id: "wordpress-com",
+		name: "WordPress.com",
+		website: "https://wordpress.com",
+		category: "Hosting platform",
+		brand: "wordpress",
+		icon: "wordpress",
+		implies: ["wordpress"],
+		signals: [
+			// x-hacker is not enough: WordPress VIP sends it too
+			{ header: ["host-header", /^WordPress\.com$/] },
+		],
+	},
 	// CDN
 	{
 		id: "cloudfront",
@@ -6246,6 +8662,86 @@ export const technologies = [
 			{ meta: ["generator", /^NitroPack/] },
 		],
 	},
+	{
+		id: "jspm",
+		name: "JSPM",
+		website: "https://jspm.org",
+		category: "CDN",
+		signals: [{ resource: /^https:\/\/ga\.jspm\.io\/npm:/ }],
+	},
+	{
+		id: "esm-sh",
+		name: "esm.sh",
+		website: "https://esm.sh",
+		category: "CDN",
+		signals: [{ resource: /^https:\/\/esm\.sh\// }],
+	},
+	{
+		id: "rawgit",
+		name: "RawGit",
+		website: "https://rawgit.com",
+		category: "CDN",
+		signals: [{ resource: /^https:\/\/(?:cdn\.)?rawgit\.com\// }],
+	},
+	{
+		id: "cdn77",
+		name: "CDN77",
+		website: "https://www.cdn77.com",
+		category: "CDN",
+		signals: [
+			// /publisher/ is an ad script other companies load from their own zone
+			{ resource: /\/\/\d+\.rsc\.cdn77\.org\/(?!publisher\/|_app\/)/ },
+		],
+	},
+	{
+		id: "azion",
+		name: "Azion",
+		website: "https://www.azion.com",
+		category: "CDN",
+		signals: [
+			{ header: ["x-azion-request-id", /./] },
+			{ header: ["x-azion-edge-location", /./] },
+		],
+	},
+	{
+		id: "merlincdn",
+		name: "MerlinCDN",
+		website: "https://www.erstream.com",
+		category: "CDN",
+		signals: [
+			// mncdn.com is Medianova's network, another company's
+			{ header: ["server", /^MerlinCDN$/] },
+		],
+	},
+	{
+		id: "alibaba-cloud-cdn",
+		name: "Alibaba Cloud CDN",
+		website: "https://www.alibabacloud.com/product/content-delivery-network",
+		category: "CDN",
+		signals: [{ header: ["ali-swift-global-savetime", /^\d+$/] }],
+	},
+	{
+		id: "shortpixel",
+		name: "ShortPixel",
+		website: "https://shortpixel.com",
+		category: "CDN",
+		signals: [
+			{ resource: /\/\/cdn\.shortpixel\.ai\/(?!\S*\/asset-cleanup\/)/ },
+			{ resource: /\/wp-content\/plugins\/shortpixel-adaptive-images\// },
+		],
+	},
+	{
+		id: "adobe-dynamic-media",
+		name: "Adobe Dynamic Media",
+		website:
+			"https://experienceleague.adobe.com/en/docs/dynamic-media-classic/using/home",
+		category: "CDN",
+		brand: "adobe",
+		signals: [
+			// It was Scene7, and still serves from that host
+			{ resource: /\.scene7\.com\/(?:is\/(?:image|content)|s7viewers|s7sdk)\// },
+		],
+	},
 	// Web server
 	{
 		id: "nginx",
@@ -6373,6 +8869,75 @@ export const technologies = [
 			// the gateway's own timing, on each answer it passes on
 			{ header: ["x-kong-proxy-latency", /^\d+$/] },
 			{ header: ["x-kong-upstream-latency", /^\d+$/] },
+		],
+	},
+	{
+		id: "phusion-passenger",
+		name: "Phusion Passenger",
+		website: "https://www.phusionpassenger.com",
+		category: "Web server",
+		signals: [
+			{
+				header: [
+					"x-powered-by",
+					/Phusion Passenger(?:\(R\))?(?: Enterprise)?(?: ([\d.]+))?/,
+				],
+			},
+		],
+	},
+	{
+		id: "apisix",
+		name: "Apache APISIX",
+		website: "https://apisix.apache.org",
+		category: "Web server",
+		signals: [{ header: ["server", /^APISIX(?:\/([\d.]+))?/] }],
+	},
+	{
+		id: "azure-application-gateway",
+		name: "Azure Application Gateway",
+		website: "https://azure.microsoft.com/en-us/products/application-gateway",
+		category: "Web server",
+		brand: "microsoft",
+		icon: "azure",
+		signals: [{ header: ["server", /^Microsoft-Azure-Application-Gateway\//] }],
+	},
+	{
+		id: "gunicorn",
+		name: "Gunicorn",
+		website: "https://gunicorn.org",
+		category: "Web server",
+		signals: [{ header: ["server", /^gunicorn(?:\/([\d.]+))?/] }],
+	},
+	{
+		id: "granian",
+		name: "Granian",
+		website: "https://github.com/emmett-framework/granian",
+		category: "Web server",
+		signals: [{ header: ["server", /^granian/] }],
+	},
+	{
+		id: "akka-http",
+		name: "Akka HTTP",
+		website: "https://akka.io",
+		category: "Web server",
+		signals: [{ header: ["server", /^akka-http\/([\d.]+)/] }],
+	},
+	{
+		id: "istio",
+		name: "Istio",
+		website: "https://istio.io",
+		category: "Web server",
+		implies: ["envoy"],
+		signals: [{ header: ["server", /^istio-envoy$/] }],
+	},
+	{
+		id: "oracle-fusion-middleware",
+		name: "Oracle Fusion Middleware",
+		website: "https://www.oracle.com/middleware/",
+		category: "Web server",
+		signals: [
+			// The id its Dynamic Monitoring Service gives each request
+			{ header: ["x-oracle-dms-ecid", /./] },
 		],
 	},
 	// Backend
@@ -6866,6 +9431,36 @@ export const technologies = [
 				resource:
 					/\/\/(?:static|cdn)\.fundraiseup\.com\/(?:elementsApi|checkout|w)\.|\/\/cdn\.fundraiseup\.com\/widget\//,
 			},
+		],
+	},
+	{
+		id: "blackbaud",
+		name: "Blackbaud",
+		website: "https://www.blackbaud.com",
+		category: "Payments",
+		signals: [
+			{ resource: /\/\/sky\.blackbaudcdn\.net\/static\/[\w-]+-loader\// },
+		],
+	},
+	{
+		id: "recurly",
+		name: "Recurly",
+		website: "https://recurly.com",
+		category: "Payments",
+		signals: [
+			{ resource: /\/\/js\.recurly\.com\/v\d+\/recurly\.js/ },
+			{ js: "recurly.AlternativePaymentMethods" },
+		],
+	},
+	{
+		id: "amazon-pay",
+		name: "Amazon Pay",
+		website: "https://pay.amazon.com",
+		category: "Payments",
+		brand: "amazon",
+		signals: [
+			{ resource: /\/\/static-\w+\.payments-amazon\.com\/checkout\.js/ },
+			{ js: "amazonPayInterface" },
 		],
 	},
 	// Analytics
@@ -8197,6 +10792,517 @@ export const technologies = [
 			{ js: "pfq.__core" },
 		],
 	},
+	{
+		id: "histats",
+		name: "Histats",
+		website: "https://www.histats.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/s\d+\.histats\.com\/js15_as\.js/ }],
+	},
+	{
+		id: "shinystat",
+		name: "ShinyStat",
+		website: "https://www.shinystat.com",
+		category: "Analytics",
+		signals: [
+			{
+				resource: /\/\/codice(?:business)?\.shinystat\.com\/cgi-bin\/getcod\.cgi/,
+			},
+		],
+	},
+	{
+		id: "snitcher",
+		name: "Snitcher",
+		website: "https://www.snitcher.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cdn\.snitcher\.com\/releases\// },
+			{ resource: /\/\/snid\.snitcher\.com\/\d+\.js/ },
+		],
+	},
+	{
+		id: "koala",
+		name: "Koala",
+		website: "https://getkoala.com",
+		category: "Analytics",
+		ending: {
+			label: "Shutting down",
+			date: "2025-09-30",
+			source: "https://getkoala.com/",
+		},
+		signals: [{ resource: /\/\/cdn\.getkoala\.com\/v1\/[\w-]+\/sdk\.js/ }],
+	},
+	{
+		id: "leadsy",
+		name: "Leadsy",
+		website: "https://leadsy.ai",
+		category: "Analytics",
+		signals: [{ resource: /\/\/r\d*\.leadsy\.ai\/tag\.js/ }],
+	},
+	{
+		id: "usergems",
+		name: "UserGems",
+		website: "https://www.usergems.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/api\.usergems\.com\/static\/api\/js\/wv-ug-/ }],
+	},
+	{
+		id: "userled",
+		name: "Userled",
+		website: "https://www.userled.io",
+		category: "Analytics",
+		signals: [{ resource: /\/\/sdk\.userledclient\.io\// }],
+	},
+	{
+		id: "reo-dev",
+		name: "Reo.Dev",
+		website: "https://www.reo.dev",
+		category: "Analytics",
+		signals: [{ resource: /\/\/static\.reo\.dev\/\w+\/reo\.js/ }],
+	},
+	{
+		id: "madkudu",
+		name: "MadKudu",
+		website: "https://hginsights.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/cdn\.madkudu\.com\/madkudu\.js\// }],
+	},
+	{
+		id: "inspectlet",
+		name: "Inspectlet",
+		website: "https://www.inspectlet.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/cdn\.inspectlet\.com\/inspectlet\.js/ }],
+	},
+	{
+		id: "beusable",
+		name: "Beusable",
+		website: "https://www.beusable.net",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/\/\/\w*(?:rum|script)\.beusable\.net\/(?:load\/|ba(?:rum)?\.|rum\.)/,
+			},
+		],
+	},
+	{
+		id: "ptengine",
+		name: "Ptengine",
+		website: "https://www.ptengine.jp",
+		category: "Analytics",
+		signals: [{ resource: /\/\/js\.ptengine\.(?:jp|com)\/\w+\.js/ }],
+	},
+	{
+		id: "mieruca",
+		name: "Mieruca Heatmap",
+		website: "https://mieru-ca.com/heatmap/",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/hm\.mieru-ca\.com\/service\/js\// },
+			{ js: "__mieruca_heatmap" },
+		],
+	},
+	{
+		id: "metricool",
+		name: "Metricool",
+		website: "https://metricool.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/tracker\.metricool\.com\/resources\/be\.js/ }],
+	},
+	{
+		id: "roistat",
+		name: "Roistat",
+		website: "https://roistat.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cllctr\.roistat\.com\/counter\.js/ },
+			{ resource: /\/\/cloud\.roistat\.com\/api\/site\/1\.0\/\w+\// },
+		],
+	},
+	{
+		id: "callrail",
+		name: "CallRail",
+		website: "https://www.callrail.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cdn\.callrail\.com\/companies\/\d+\/[\w./-]+\/swap\.js/ },
+		],
+	},
+	{
+		id: "mango-office",
+		name: "MANGO OFFICE",
+		website: "https://www.mango-office.ru",
+		category: "Analytics",
+		signals: [{ resource: /\/\/widgets\.mango-office\.ru\/widgets\/mango\.js/ }],
+	},
+	{
+		id: "uis",
+		name: "UIS",
+		website: "https://www.uiscom.ru",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/app\.(?:uiscom|comagic)\.ru\/static\/cs\.min\.js/ },
+		],
+	},
+	{
+		id: "infinity",
+		name: "Infinity",
+		website: "https://www.infinity.co",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/\/\/script\.infinity-tracking\.com\/inf(?:initytrack|_\d+)\.js/,
+			},
+		],
+	},
+	{
+		id: "upscore",
+		name: "Upscore",
+		website: "https://upscore.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/(?:files|hl)\.upscore\.com\/(?:async|config)\// },
+			{ js: "upScore.config" },
+		],
+	},
+	{
+		id: "kochava",
+		name: "Kochava",
+		website: "https://www.kochava.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/assets\.kochava\.com\/kochava\.js\// },
+			{ resource: /\/\/cdn\.sdk\.kochava\.com\/[\d.]+\/\w+\.js/ },
+		],
+	},
+	{
+		id: "singular",
+		name: "Singular",
+		website: "https://www.singular.net",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/\/\/web-sdk-cdn\.singular\.net\/singular-(?:sdk|gtm-interface)\//,
+			},
+		],
+	},
+	{
+		id: "airbridge",
+		name: "Airbridge",
+		website: "https://www.airbridge.io",
+		category: "Analytics",
+		signals: [{ resource: /\/\/static\.airbridge\.io\/sdk\// }],
+	},
+	{
+		id: "oracle-infinity",
+		name: "Oracle Infinity",
+		website: "https://docs.oracle.com/en/cloud/saas/marketing/infinity.html",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/[cd]\.oracleinfinity\.io\/(?:infy\/)?acs\/account\// },
+		],
+	},
+	{
+		id: "mather",
+		name: "Mather",
+		website: "https://www.mathereconomics.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/js\.matheranalytics\.com\/s\// }],
+	},
+	{
+		id: "onclusive",
+		name: "Onclusive",
+		website: "https://onclusive.com",
+		category: "Analytics",
+		signals: [
+			// the tag of AirPR, its earlier name
+			{ resource: /\/\/px\.airpr\.com\/airpr\.js/ },
+		],
+	},
+	{
+		id: "trendemon",
+		name: "Trendemon",
+		website: "https://trendemon.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/assets\.trendemon\.com\/(?:tag|global|trends-tag)\// },
+		],
+	},
+	{
+		id: "propensity",
+		name: "Propensity",
+		website: "https://www.propensity.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/cdn\.propensity\.com\/propensity\// }],
+	},
+	{
+		id: "revsure",
+		name: "RevSure",
+		website: "https://www.revsure.ai",
+		category: "Analytics",
+		signals: [
+			{
+				resource: /\/\/assets\.revsure\.cloud\/static\/global\/js\/rs-fpsdk\.js/,
+			},
+		],
+	},
+	{
+		id: "listenloop",
+		name: "ListenLoop",
+		website: "https://www.integrate.com",
+		category: "Analytics",
+		signals: [
+			// now part of Integrate, with a script of its own
+			{ resource: /\/\/v\d+\.listenloop\.com\/analytics\.bundle\.js/ },
+		],
+	},
+	{
+		id: "lemlist",
+		name: "lemlist",
+		website: "https://www.lemlist.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/app\.lemlist\.com\/api\/visitors\/tracking/ }],
+	},
+	{
+		id: "sales-marker",
+		name: "Sales Marker",
+		website: "https://sales-marker.jp",
+		category: "Analytics",
+		signals: [{ resource: /\/\/www\.analytics\.sales-marker\.jp\// }],
+	},
+	{
+		id: "ad-ebis",
+		name: "AD EBiS",
+		website: "https://www.ebis.ne.jp",
+		category: "Analytics",
+		signals: [{ resource: /\/\/taj\d+\.ebis\.ne\.jp\/\w+\/cmt\.js/ }],
+	},
+	{
+		id: "usonar",
+		name: "uSonar",
+		website: "https://usonar.co.jp",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cdn\.cookie\.sync\.usonar\.jp\/live_acsess\// },
+			{ resource: /\/\/apisonar\.go\.usonar\.jp\/liveaccess\/js\// },
+			{ resource: /\/\/apis\.usonar\.jp\/alog\/js\d*\/alog\.js/ },
+		],
+	},
+	{
+		id: "b-dash",
+		name: "b→dash",
+		website: "https://bdash-marketing.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/cdn\.activity\.smart-bdash\.com\// }],
+	},
+	{
+		id: "karte",
+		name: "KARTE",
+		website: "https://karte.io",
+		category: "Analytics",
+		signals: [{ resource: /\/\/cdn-(?:edge|blocks)\.karte\.io\// }],
+	},
+	{
+		id: "promptwatch",
+		name: "Promptwatch",
+		website: "https://promptwatch.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/ingest\.promptwatch\.com\/js\/client\.min\.js/ }],
+	},
+	{
+		id: "lytics",
+		name: "Lytics",
+		website: "https://www.contentstack.com/platforms/real-time-cdp",
+		category: "Analytics",
+		signals: [{ resource: /\/\/c\.lytics\.io\/api\/tag\// }],
+	},
+	{
+		id: "bluecore",
+		name: "Bluecore",
+		website: "https://www.bluecore.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/api\.bluecore\.com\/triggermail\.js\// }],
+	},
+	{
+		id: "simon",
+		name: "Simon AI",
+		website: "https://www.simon.ai",
+		category: "Analytics",
+		signals: [
+			{ js: "SimonData", value: /^sd$/ },
+			{ resource: /\/\/static\.simonsignal\.com\// },
+		],
+	},
+	{
+		id: "billy-grace",
+		name: "Billy Grace",
+		website: "https://www.billygrace.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/bgmin\.cdn\.billygrace\.com\// }],
+	},
+	{
+		id: "sensors-data",
+		name: "Sensors Data",
+		website: "https://www.sensorsdata.cn",
+		category: "Analytics",
+		signals: [{ js: "sensorsDataAnalytic201505" }],
+	},
+	{
+		id: "open-web-analytics",
+		name: "Open Web Analytics",
+		website: "https://www.openwebanalytics.com",
+		category: "Analytics",
+		signals: [{ js: "OWA.loadedJsLibs" }, { js: "owa_cmds" }],
+	},
+	{
+		id: "acquia-web-governance",
+		name: "Acquia Web Governance",
+		website: "https://www.acquia.com/products/acquia-web-governance",
+		category: "Analytics",
+		signals: [
+			// the scripts of Monsido, its earlier name
+			{ resource: /\/\/(?:app-script|heatmaps)\.monsido\.com\/v\d+\// },
+			{ resource: /\/\/cdn\.monsido\.com\/tool\/javascripts\// },
+			{ js: "_monsido" },
+		],
+	},
+	{
+		id: "ipmeta",
+		name: "IPMeta",
+		website: "https://ipmeta.io",
+		category: "Analytics",
+		signals: [{ resource: /\/\/ipmeta\.io\/plugin\.js/ }],
+	},
+	{
+		id: "maxmind-geoip",
+		name: "MaxMind GeoIP",
+		website: "https://www.maxmind.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/(?:geoip-js\.com|js\.maxmind\.com)\/js\/apis\/geoip2\// },
+		],
+	},
+	{
+		id: "ipify",
+		name: "ipify",
+		website: "https://www.ipify.org",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/api(?:64|6)?\.ipify\.org\/?\?(?:[^#]*&)?format=jsonp/ },
+		],
+	},
+	{
+		id: "feathr",
+		name: "Feathr",
+		website: "https://www.feathr.co",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cdn\.feathr\.co\/js\/boomerang\.min\.js/ },
+			{ resource: /\/\/polo\.feathr\.co\/v1\/accounts\/\w+\/pixel\.js/ },
+		],
+	},
+	{
+		id: "audiohook",
+		name: "Audiohook",
+		website: "https://audiohook.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/js\.audiohook\.com\/analytics\.js/ }],
+	},
+	{
+		id: "infonline",
+		name: "INFOnline",
+		website: "https://www.infonline.de",
+		category: "Analytics",
+		signals: [
+			// served from a subdomain of the site
+			{ js: "iom.setMultiIdentifier" },
+			{ resource: /\/iomm\/latest\/(?:manager|bootstrap)\// },
+		],
+	},
+	{
+		id: "mindbox",
+		name: "Mindbox",
+		website: "https://mindbox.ru",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/[\w-]+(?:\.s)?\.mindbox\.ru\/scripts\/v1\/tracker\.js/ },
+			{ resource: /\/\/web-static(?:\.s)?\.mindbox\.ru\/js\/byendpoint\// },
+		],
+	},
+	{
+		id: "userzoom",
+		name: "UserZoom",
+		website: "https://www.usertesting.com/platform/userzoom",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cdn\d+\.userzoom\.com\/(?:trueintent|voc|files)\// },
+		],
+	},
+	{
+		id: "sprig",
+		name: "Sprig",
+		website: "https://sprig.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/cdn\.sprig\.com\/shim\.js/ }],
+	},
+	{
+		id: "schema-app",
+		name: "Schema App",
+		website: "https://www.schemaapp.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/cdn\.schemaapp\.com\/javascript\/highlight\.js/ }],
+	},
+	{
+		id: "wordlift",
+		name: "WordLift",
+		website: "https://wordlift.io",
+		category: "Analytics",
+		signals: [{ resource: /\/\/cloud\.wordlift\.io\/app\/bootstrap\.js/ }],
+	},
+	{
+		id: "milestone-schema-manager",
+		name: "Milestone Schema Manager",
+		website: "https://www.milestoneinternet.com",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/\/\/schema\.milestoneinternet\.com\/schema\/js\/msschemaloader/,
+			},
+		],
+	},
+	{
+		id: "web-analytics-italia",
+		name: "Web Analytics Italia",
+		website: "https://webanalytics.italia.it",
+		category: "Analytics",
+		implies: ["matomo"],
+		signals: [
+			{ resource: /\/\/ingestion\.webanalytics\.italia\.it\/matomo\.js/ },
+		],
+	},
+	{
+		id: "glassbox",
+		name: "Glassbox",
+		website: "https://www.glassbox.com",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.gbqofs\.com\/[\w/-]+\/detector-(?:dom|bootstrap)\.min\.js/,
+			},
+		],
+	},
+	{
+		id: "capture-higher-ed",
+		name: "Capture Higher Ed",
+		website: "https://www.capturehighered.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/cbe\.capturehighered\.net\/cbe\/cbe\.js/ }],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -8416,6 +11522,87 @@ export const technologies = [
 			{ resource: /\/\/[\w-]+\.monetate\.net\/js\// },
 			{ js: "monetateT" },
 		],
+	},
+	{
+		id: "conductrics",
+		name: "Conductrics",
+		website: "https://www.conductrics.com",
+		category: "A/B testing",
+		signals: [
+			{
+				resource:
+					/\/\/[\w-]+\.cdn-v\d+\.conductrics\.com\/[\w/-]+\/agent-api\/js\//,
+			},
+		],
+	},
+	{
+		id: "mida",
+		name: "Mida",
+		website: "https://www.mida.so",
+		category: "A/B testing",
+		signals: [{ resource: /\/\/cdn(?:-\w+)?\.mida\.so\/js\/optimize\.js/ }],
+	},
+	{
+		id: "mutiny",
+		name: "Mutiny",
+		website: "https://www.mutinyhq.com",
+		category: "A/B testing",
+		signals: [
+			{ resource: /\/\/client-registry\.mutinycdn\.com\/personalize\/client\// },
+		],
+	},
+	{
+		id: "webtrends-optimize",
+		name: "Webtrends Optimize",
+		website: "https://www.webtrends-optimize.com",
+		category: "A/B testing",
+		signals: [
+			{
+				resource:
+					/\/\/c\.webtrends-optimize\.com\/acs\/accounts\/[\w-]+\/js\/wt\.js/,
+			},
+		],
+	},
+	{
+		id: "configcat",
+		name: "ConfigCat",
+		website: "https://configcat.com",
+		category: "A/B testing",
+		signals: [{ js: "configCatClient.getValueAsync" }],
+	},
+	{
+		id: "google-optimize",
+		name: "Google Optimize",
+		website: "https://support.google.com/analytics/answer/12979939",
+		category: "A/B testing",
+		brand: "google",
+		ending: {
+			label: "Shutting down",
+			date: "2023-09-30",
+			source: "https://support.google.com/analytics/answer/12979939",
+		},
+		signals: [{ resource: /\/\/www\.googleoptimize\.com\/optimize\.js/ }],
+	},
+	{
+		id: "optibase",
+		name: "Optibase",
+		website: "https://www.optibase.io",
+		category: "A/B testing",
+		signals: [{ resource: /\/\/app\.optibase\.io\/script\.js/ }],
+	},
+	{
+		id: "varify",
+		name: "Varify",
+		website: "https://varify.io",
+		category: "A/B testing",
+		signals: [{ resource: /\/\/app\.varify\.io\/varify\.js/ }],
+	},
+	{
+		id: "granify",
+		name: "Granify",
+		website: "https://www.bazaarvoice.com/products",
+		category: "A/B testing",
+		signals: [{ resource: /\/\/cdn\.granify\.com\/assets\/javascript\.js/ }],
 	},
 	// Monitoring
 	{
@@ -8752,6 +11939,105 @@ export const technologies = [
 			// its settings, on a site that serves its script from its own address
 			{ js: "betterstack._config" },
 		],
+	},
+	{
+		id: "slardar",
+		name: "Slardar",
+		website: "https://www.volcengine.com/product/apmplus",
+		category: "Monitoring",
+		signals: [{ js: "__SLARDAR_REGISTRY__" }],
+	},
+	{
+		id: "aegis-rum",
+		name: "Tencent Cloud RUM",
+		website: "https://cloud.tencent.com/product/rum",
+		category: "Monitoring",
+		signals: [
+			{ js: "Aegis.installedPlugins" },
+			{ resource: /\/\/(?:tam\.)?cdn-go\.cn\/aegis(?:-sdk)?\// },
+		],
+	},
+	{
+		id: "debugbear",
+		name: "DebugBear",
+		website: "https://www.debugbear.com",
+		category: "Monitoring",
+		signals: [{ resource: /\/\/cdn\.debugbear\.com\/[\w.-]+\.js/ }],
+	},
+	{
+		id: "instana",
+		name: "Instana",
+		website: "https://www.ibm.com/products/instana",
+		category: "Monitoring",
+		signals: [{ resource: /\/\/eum\.instana\.io\/(?:[\d.]+\/)?eum\.min\.js/ }],
+	},
+	{
+		id: "site24x7",
+		name: "Site24x7",
+		website: "https://www.site24x7.com",
+		category: "Monitoring",
+		signals: [{ resource: /\/\/static\.site24x7rum\.\w+\/beacon\// }],
+	},
+	{
+		id: "noibu",
+		name: "Noibu",
+		website: "https://www.noibu.com",
+		category: "Monitoring",
+		signals: [{ resource: /\/\/cdn\.noibu\.com\/(?:core-collect|collect-)/ }],
+	},
+	{
+		id: "cloudwatch-rum",
+		name: "Amazon CloudWatch RUM",
+		website: "https://aws.amazon.com/cloudwatch/",
+		category: "Monitoring",
+		brand: "amazon",
+		signals: [
+			{ js: "AwsRumClient" },
+			{ resource: /\/\/client\.rum\.[\w-]+\.amazonaws\.com\// },
+		],
+	},
+	{
+		id: "blackfire",
+		name: "Blackfire",
+		website: "https://www.blackfire.io",
+		category: "Monitoring",
+		signals: [
+			{
+				resource:
+					/\/\/(?:[\w-]+\.)+observability-pipeline\.blackfire\.io\/js\/probe\.js/,
+			},
+		],
+	},
+	{
+		id: "usersnap",
+		name: "Usersnap",
+		website: "https://usersnap.com",
+		category: "Monitoring",
+		signals: [
+			{ resource: /\/\/widget\.usersnap\.com\/(?:global\/)?load\// },
+			{ js: "onUsersnapLoad" },
+		],
+	},
+	{
+		id: "bugherd",
+		name: "BugHerd",
+		website: "https://bugherd.com",
+		category: "Monitoring",
+		signals: [{ resource: /\/\/www\.bugherd\.com\/sidebarv\d+\.js/ }],
+	},
+	{
+		id: "userback",
+		name: "Userback",
+		website: "https://userback.io",
+		category: "Monitoring",
+		signals: [{ resource: /\/\/static\.userback\.io\/widget\// }],
+	},
+	{
+		id: "perfops",
+		name: "PerfOps",
+		website: "https://perfops.net",
+		category: "Monitoring",
+		signals: [{ resource: /\/\/cdn\.perfops\.net\/rom\d*\// }],
 	},
 	// Ads & tags
 	{
@@ -10395,6 +13681,863 @@ export const technologies = [
 		// its affiliate tracker
 		signals: [{ resource: /\/\/(?:cdn|tracking)\.refersion\.com\// }],
 	},
+	{
+		id: "index-exchange",
+		name: "Index Exchange",
+		website: "https://www.indexexchange.com",
+		category: "Ads & tags",
+		signals: [
+			// the library it writes for a publisher; its bids and syncs come with any ad auction
+			{ resource: /\/\/js-sec\.indexww\.com\/ht\/p\/\d+-\d+\.js/ },
+		],
+	},
+	{
+		id: "sovrn",
+		name: "Sovrn",
+		website: "https://www.sovrn.com",
+		category: "Ads & tags",
+		signals: [
+			// its affiliate links tag, once VigLink; its beacons and syncs come with any ad auction
+			{ resource: /\/\/cdn\.viglink\.com\/api\/vglnk\.js/ },
+		],
+	},
+	{
+		id: "kargo",
+		name: "Kargo",
+		website: "https://www.kargo.com",
+		category: "Ads & tags",
+		signals: [
+			// the queue a site keeps for its Spotlight ads; its bids come with any ad auction
+			{ js: "kargoSpotlight.cmd" },
+		],
+	},
+	{
+		id: "media-net",
+		name: "Media.net",
+		website: "https://www.media.net",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/warp\.media\.net\/js\/tags\/clientag\.js/ },
+			{ resource: /\/\/contextual\.media\.net\/dmedianet\.js/ },
+			{ resource: /\/\/hbx\.media\.net\/bxl\.js/ },
+		],
+	},
+	{
+		id: "seedtag",
+		name: "Seedtag",
+		website: "https://www.seedtag.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/t\.seedtag\.com\/(?:t\/[\d-]+|c\/(?:bootstrap|tag))\.js/ },
+		],
+	},
+	{
+		id: "truaudience",
+		name: "TransUnion TruAudience",
+		website: "https://www.transunion.com/solution/truaudience",
+		category: "Ads & tags",
+		signals: [
+			// the tag of Neustar, which it bought; the pixels on its hosts are syncs
+			{ resource: /\/\/js\.agkn\.com\/prod\/v\d+\/tag\.js/ },
+			{ resource: /\/\/aa\.agkn\.com\/adscores\/g\.js/ },
+		],
+	},
+	{
+		id: "basis",
+		name: "Basis",
+		website: "https://basis.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\d+\.basis\.net\/assets\/up\.js/ }],
+	},
+	{
+		id: "zeta-global",
+		name: "Zeta Global",
+		website: "https://zetaglobal.com",
+		category: "Ads & tags",
+		signals: [
+			// the tag for an advertiser's site, and the pixel named after the site
+			{ resource: /\/\/c1\.rfihub\.net\/js\/tc\.min\.js/ },
+			{ resource: /\/\/live\.rezync\.com\/sync\?(?:[^#]*&)?k=[\w-]+-pixel/ },
+		],
+	},
+	{
+		id: "mediamath",
+		name: "MediaMath",
+		website: "https://infillion.com/products/dsp/",
+		category: "Ads & tags",
+		signals: [
+			// the event tag an advertiser puts on its site, not its syncs
+			{ resource: /\/\/pixel\.mathtag\.com\/event\/js\?/ },
+		],
+	},
+	{
+		id: "pulsepoint",
+		name: "PulsePoint",
+		website: "https://www.pulsepoint.com",
+		category: "Ads & tags",
+		signals: [
+			// the page tag a site adds by hand, not its syncs
+			{ resource: /\/\/bh\.contextweb\.com\/cp\?p=\d+&(?:token|pageurl)=/ },
+		],
+	},
+	{
+		id: "intent-iq",
+		name: "Intent IQ",
+		website: "https://www.intentiq.com",
+		category: "Ads & tags",
+		signals: [
+			// its agent script; its global also comes inside other ad companies' scripts
+			{ resource: /\/\/agent\.intentiq\.com\/Agent\/[\w./-]+\.js/ },
+		],
+	},
+	{
+		id: "eskimi",
+		name: "Eskimi",
+		website: "https://www.eskimi.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/sspjs\.eskimi\.com\/\w+\.js/ },
+			{ resource: /\/\/dsp-media\.eskimi\.com\/assets\/js\/e\/gtr\.min\.js/ },
+		],
+	},
+	{
+		id: "audienceone",
+		name: "AudienceOne",
+		website: "https://oneder.hakuhodody-one.co.jp",
+		category: "Ads & tags",
+		signals: [
+			{
+				resource:
+					/\/\/img\.ak\.impact-ad\.jp\/ut\/(?:a1\/tracking\.min|[\w.]+_\d+)\.js/,
+			},
+		],
+	},
+	{
+		id: "supership",
+		name: "Supership",
+		website: "https://supership.jp",
+		category: "Ads & tags",
+		signals: [
+			// its Ad Generation tag for publishers, and the ScaleOut tags for advertisers
+			{ resource: /\/\/i\.socdm\.com\/sdk\/js\/adg-script-loader\.js/ },
+			{ resource: /\/\/i\.socdm\.com\/s\/so_sg\.js/ },
+			{ resource: /\/\/tg\.socdm\.com\/sa\/js\?said=/ },
+		],
+	},
+	{
+		id: "logicad",
+		name: "Logicad",
+		website: "https://www.so-netmedia.jp",
+		category: "Ads & tags",
+		signals: [
+			{
+				resource:
+					/\/\/cd\.ladsp\.com\/script\/(?:pb_)?(?:pixel|conv)2?(?:_p_delay)?\.js/,
+			},
+		],
+	},
+	{
+		id: "ad-stir",
+		name: "adstir",
+		website: "https://en.ad-stir.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/js\.ad-stir\.com\/js\/adstir\.js/ },
+			{ resource: /\/\/bypass\.ad-stir\.com\/mk\?group_id=/ },
+		],
+	},
+	{
+		id: "anymind",
+		name: "AnyMind",
+		website: "https://anymindgroup.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/anymind360\.com\/js\/\d+\/ats\.js/ },
+			{ js: "anymindTS" },
+		],
+	},
+	{
+		id: "nains-affiliate",
+		name: "NAINS AFFILIATE",
+		website: "https://www.valuecommerce.ne.jp",
+		category: "Ads & tags",
+		signals: [
+			// the affiliate tags of ValueCommerce, its earlier name
+			{ resource: /\/\/trj\.valuecommerce\.com\/vclp\.js/ },
+			{ resource: /\/\/aml\.valuecommerce\.com\/vcdal\.js/ },
+		],
+	},
+	{
+		id: "accesstrade",
+		name: "ACCESSTRADE",
+		website: "https://www.accesstrade.ne.jp",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/h\.accesstrade\.net\/js\/nct\/\w+\.min\.js/ }],
+	},
+	{
+		id: "kueez",
+		name: "Kueez",
+		website: "https://kueez.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/static\.kueezrtb\.com\/(?:js\/)?latest\.js/ }],
+	},
+	{
+		id: "opti-digital",
+		name: "Opti Digital",
+		website: "https://optidigital.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/scripts\.opti-digital\.com\/(?:modules|lib)\/\?site=/ },
+			{ resource: /\/\/optiyield\.opti-digital\.com\/pfc\/web\/sdk/ },
+		],
+	},
+	{
+		id: "relevant-digital",
+		name: "Relevant Digital",
+		website: "https://www.relevant-digital.com",
+		category: "Ads & tags",
+		signals: [
+			// other wrappers keep a relevantDigital log of their own, without its modules
+			{
+				resource: /\/\/[\w-]+-cdn\.relevant-digital\.com\/static\/tags\/\w+\.js/,
+			},
+			{ js: "relevantDigital.moduleQueue" },
+		],
+	},
+	{
+		id: "the-moneytizer",
+		name: "The Moneytizer",
+		website: "https://www.themoneytizer.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/ads\.themoneytizer\.com\/s\/(?:gen|requestform)\.js/ },
+		],
+	},
+	{
+		id: "hubvisor",
+		name: "Hubvisor",
+		website: "https://www.hubvisor.io",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.hubvisor\.io\/wrapper\/\w+\/[\w-]+\.js/ }],
+	},
+	{
+		id: "adapex",
+		name: "Adapex",
+		website: "https://adapex.io",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.adapex\.io\/hb\/aaw\.[\w-]+\.js/ }],
+	},
+	{
+		id: "setupad",
+		name: "Setupad",
+		website: "https://setupad.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/stpd\.cloud\/saas\/\d+/ }],
+	},
+	{
+		id: "orange-click-media",
+		name: "Orange Click Media",
+		website: "https://orangeclickmedia.com",
+		category: "Ads & tags",
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.orangeclickmedia\.com\/tech\/(?:[\w.-]+\/ocm|libs\/\w+)\.js/,
+			},
+		],
+	},
+	{
+		id: "moloco",
+		name: "Moloco",
+		website: "https://www.moloco.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.moloco\.com\/p\/moloco-pixel\.js/ }],
+	},
+	{
+		id: "adition",
+		name: "ADITION",
+		website: "https://virtualminds.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/imagesrv\.adition\.com\/js\/(?:srp|aut)\.js/ },
+			{ js: "Adition_Environment" },
+		],
+	},
+	{
+		id: "adkaora",
+		name: "ADKAORA",
+		website: "https://adkaora.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/cdn\.adkaora\.space\/[\w-]+\/[\w-]+\/prod\/adk-init\.js/ },
+		],
+	},
+	{
+		id: "adtriba",
+		name: "Adtriba",
+		website: "https://funnel.io/measure",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.adtriba\.com\/v\d+\/adtriba\.js/ }],
+	},
+	{
+		id: "weborama",
+		name: "Weborama",
+		website: "https://www.weborama.com",
+		category: "Ads & tags",
+		signals: [
+			{
+				resource:
+					/\/\/cstatic\.weborama\.com\/bigsea\/contextual\/v\d+\/weboctx\.min\.js/,
+			},
+			{
+				resource:
+					/\/\/cstatic\.weborama-tech\.ru\/js\/wam\/customers\/wamfactory_\w+/,
+			},
+		],
+	},
+	{
+		id: "mediarithmics",
+		name: "mediarithmics",
+		website: "https://www.mediarithmics.io",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/static\.mediarithmics\.com\/tag\/\d+\/tag\.min\.js/ },
+		],
+	},
+	{
+		id: "zeotap",
+		name: "zeotap",
+		website: "https://zeotap.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/content\.zeotap\.com\/sdk\/(?:zeotap|idp)\.min\.js/ },
+		],
+	},
+	{
+		id: "resonate",
+		name: "Resonate",
+		website: "https://www.resonate.com",
+		category: "Ads & tags",
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.resonate\.com\/analytics\.js\/v\d+\/\d+\/analytics(?:-xp)?\.min\.js/,
+			},
+		],
+	},
+	{
+		id: "sojern",
+		name: "Sojern",
+		website: "https://www.sojern.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/static\.sojern\.com\/sdk\/[\w.]+\/sojern\.min\.js/ },
+		],
+	},
+	{
+		id: "rockerbox",
+		name: "Rockerbox",
+		website: "https://www.rockerbox.com",
+		category: "Ads & tags",
+		signals: [
+			// its tag, often served from the site's own subdomain
+			{
+				resource:
+					/\/\/getrockerbox\.com\/(?:assets\/wxyz\.js|customdomain\/|jpuid\?jsonp=RB\.)/,
+			},
+			{ resource: /\/assets\/wxyz\.rb\.js/ },
+		],
+	},
+	{
+		id: "adobe-advertising",
+		name: "Adobe Advertising",
+		website: "https://business.adobe.com/products/advertising.html",
+		category: "Ads & tags",
+		brand: "adobe",
+		signals: [
+			// the advertiser's tag; its syncs are called by many other companies
+			{
+				resource:
+					/\/\/www\.everestjs\.net\/static\/(?:le\/last-event-tag-[\w.-]+|id5-api)\.js/,
+			},
+		],
+	},
+	{
+		id: "human-malvertising-defense",
+		name: "HUMAN Malvertising Defense",
+		website:
+			"https://www.humansecurity.com/platform/solutions/malvertising-publishers",
+		category: "Ads & tags",
+		signals: [
+			// the cleanAD script a publisher installs, now part of HUMAN
+			{ resource: /\/\/cadmus\d*\.script\.ac\/[\w/]+\.js/ },
+		],
+	},
+	{
+		id: "fouanalytics",
+		name: "FouAnalytics",
+		website: "https://fouanalytics.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/api\.fouanalytics\.com\/api\/init-\w+\.js/ }],
+	},
+	{
+		id: "lunio",
+		name: "Lunio",
+		website: "https://www.lunio.ai",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/client\.prod\.mplat-ppcprotect\.com\/\w+\.js/ }],
+	},
+	{
+		id: "fraud0",
+		name: "fraud0",
+		website: "https://www.fraud0.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/api\.fraud0\.com\/api\/v\d+\/fz\.js/ }],
+	},
+	{
+		id: "monetag",
+		name: "Monetag",
+		website: "https://monetag.com",
+		category: "Ads & tags",
+		signals: [
+			// its hosts change all the time, the address its tag asks for ads does not
+			{ resource: /\/5\/\d+\/\?[^#]*\bjs_build=iclick/ },
+		],
+	},
+	{
+		id: "clickadu",
+		name: "Clickadu",
+		website: "https://www.clickadu.com",
+		category: "Ads & tags",
+		signals: [
+			// what its ad code sets, whichever of its many hosts it came from; zfgloadedpopup alone is also Monetag's
+			{ js: "zfgcodeloadedonclick" },
+			{ js: "zfgcodeloadedbanner" },
+			{ resource: /\/\/\w+\.clickadu\.net\/bn\.js/ },
+		],
+	},
+	{
+		id: "vk-ads",
+		name: "VK Ads",
+		website: "https://ads.vk.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/ad\.mail\.ru\/static\/ads-async\.js/ }],
+	},
+	{
+		id: "navegg",
+		name: "Navegg",
+		website: "https://www.navegg.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/tag\.navdmp\.com\/(?:universal\.min|tm\d+)\.js/ },
+			{ js: "naveggReady" },
+		],
+	},
+	{
+		id: "popin",
+		name: "popIn",
+		website: "https://www.popin.cc",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/api\.popin\.cc\/searchbox\/[\w.-]+\.js/ }],
+	},
+	{
+		id: "zemanta",
+		name: "Zemanta",
+		website: "https://www.zemanta.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/js-tag\.zemanta\.com\/zcpt\.js/ }],
+	},
+	{
+		id: "partnerize",
+		name: "Partnerize",
+		website: "https://partnerize.com",
+		category: "Ads & tags",
+		signals: [
+			// its tag for advertisers, still on the host of Pepperjam, which it bought
+			{ resource: /\/\/container\.pepperjam\.com\/\d+\.js/ },
+		],
+	},
+	{
+		id: "shareasale",
+		name: "ShareASale",
+		website: "https://www.shareasale.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/static\.shareasale\.com\/json\/shopify\/[\w-]+\.js/ },
+		],
+	},
+	{
+		id: "cj-affiliate",
+		name: "CJ Affiliate",
+		website: "https://www.cj.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/www\.mczbf\.com\/tags\/\d+\/tag\.js/ }],
+	},
+	{
+		id: "tradedoubler",
+		name: "Tradedoubler",
+		website: "https://www.tradedoubler.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/swrap\.tradedoubler\.com\/wrap\?id=/ },
+			{ resource: /\/\/svht\.tradedoubler\.com\/tr_sdk\.js/ },
+			{ resource: /\/\/hst\.tradedoubler\.com\/file\/\d+\/[\w-]+\.js/ },
+		],
+	},
+	{
+		id: "webgains",
+		name: "Webgains",
+		website: "https://webgains.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/analytics\.webgains\.io\/clk\.min\.js/ }],
+	},
+	{
+		id: "howl",
+		name: "Howl",
+		website: "https://www.howl.link",
+		category: "Ads & tags",
+		signals: [
+			// its tag for brands, still on the host of Narrativ, its earlier name
+			{ resource: /\/\/static\.narrativ\.com\/tags\/[\w.-]+\.js/ },
+		],
+	},
+	{
+		id: "dianomi",
+		name: "Dianomi",
+		website: "https://www.dianomi.com",
+		category: "Ads & tags",
+		signals: [
+			{
+				resource:
+					/\/\/www\.dianomi\.com\/(?:js\/contextfeed|partner\/\w+\/js\/[\w-]+)\.js/,
+			},
+		],
+	},
+	{
+		id: "vdo-ai",
+		name: "VDO.AI",
+		website: "https://www.vdo.ai",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/a\.vdo\.ai\/core\/[\w-]+\/vdo\.(?:ai|min)\.js/ }],
+	},
+	{
+		id: "gmo-ssp",
+		name: "GMO SSP",
+		website: "https://gmossp.jp",
+		category: "Ads & tags",
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.gmossp-sp\.jp\/(?:js\/async\/g\d+\/gc|ads\/loader)\.js/,
+			},
+		],
+	},
+	{
+		id: "taxel",
+		name: "TAXEL",
+		website: "https://www.koukoku.jp/service/",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.taxel\.jp\/\d+\/\w+\.js/ }],
+	},
+	{
+		id: "adskeeper",
+		name: "Adskeeper",
+		website: "https://www.adskeeper.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/jsc\.adskeeper\.com\/site\/\d+\.js/ },
+			{ resource: /\/\/a\.adskeeper\.com\/mgsensor\.js/ },
+		],
+	},
+	{
+		id: "mobon",
+		name: "Mobon",
+		website: "https://www.mobon.net",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/www\.mediacategory\.com\/script\/common\/media\/\d+/ },
+			{
+				resource:
+					/\/\/(?:img\.mobon\.net|www\.mediacategory\.com)\/js\/common\/HawkEyesMaker\.js/,
+			},
+			{ js: "Mobon.aDMakerObject" },
+		],
+	},
+	{
+		id: "popcash",
+		name: "PopCash",
+		website: "https://popcash.net",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.popcash\.net\/show\.js/ }],
+	},
+	{
+		id: "retargetly",
+		name: "Retargetly",
+		website: "https://www.epsilon.com/latam",
+		category: "Ads & tags",
+		signals: [
+			// now part of Epsilon, with a tag of its own
+			{ resource: /\/\/api\.retargetly\.com\/loader\?id=/ },
+		],
+	},
+	{
+		id: "travel-audience",
+		name: "Travel Audience",
+		website: "https://amadeus.com/en/advertising/overview",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/ads\.travelaudience\.com\/js\/ta\.js/ }],
+	},
+	{
+		id: "amoad",
+		name: "AMoAd",
+		website: "https://www.amoad.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/j\.amoad\.com\/js\/\w+\.js/ }],
+	},
+	{
+		id: "logly",
+		name: "LOGLY",
+		website: "https://corp.logly.co.jp",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/dsp\.logly\.co\.jp\/seg\.js/ },
+			{ resource: /\/\/l\.logly\.co\.jp\/lift(?:_widget\.js|\.json\?)/ },
+		],
+	},
+	{
+		id: "preciso",
+		name: "Preciso",
+		website: "https://preciso.net",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.preciso\.net\/aud\/clientjs\/\w+\.js/ }],
+	},
+	{
+		id: "affilimate",
+		name: "Affilimate",
+		website: "https://affilimate.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/snippet\.affilimate\.io\// }],
+	},
+	{
+		id: "affiliatly",
+		name: "Affiliatly",
+		website: "https://www.affiliatly.com",
+		category: "Ads & tags",
+		signals: [
+			{
+				resource:
+					/\/\/(?:static|www)\.affiliatly\.com\/[\w./-]+\.js\?affiliatly_code=/,
+			},
+		],
+	},
+	{
+		id: "tapfiliate",
+		name: "Tapfiliate",
+		website: "https://tapfiliate.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/script\.tapfiliate\.com\/tapfiliate\.js/ }],
+	},
+	{
+		id: "partnerboost",
+		name: "PartnerBoost",
+		website: "https://www.partnerboost.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/app\.partnerboost\.com\/brand\/track[\w.]*\.js/ }],
+	},
+	{
+		id: "admetricspro",
+		name: "AdMetricsPro",
+		website: "https://www.admetricspro.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/qd\.admetricspro\.com\/js\// }],
+	},
+	{
+		id: "adinplay",
+		name: "AdinPlay",
+		website: "https://adinplay.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/api\.adinplay\.com\/(?:libs\/aiptag|v\d+\/live\/aip)\// },
+		],
+	},
+	{
+		id: "mantis",
+		name: "Mantis",
+		website: "https://www.mantissolutions.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/(?:loader|scripts)\.mantis-intelligence\.com\// }],
+	},
+	{
+		id: "optimera",
+		name: "Optimera",
+		website: "https://optimera.nyc",
+		category: "Ads & tags",
+		signals: [
+			// its script is on a CloudFront address of its own
+			{ js: "optimeraInsights" },
+			{ resource: /\/\/d15kdpgjg3unno\.cloudfront\.net\/oPS\.js/ },
+		],
+	},
+	{
+		id: "yieldbird",
+		name: "Yieldbird",
+		website: "https://yieldbird.com",
+		category: "Ads & tags",
+		signals: [
+			{ js: "Yieldbird.cmd" },
+			{ resource: /\/\/cdn\.qwtag\.com\/[\w-]+\/qw\.js/ },
+		],
+	},
+	{
+		id: "arcspan",
+		name: "ArcSpan",
+		website: "https://arcspan.com",
+		category: "Ads & tags",
+		signals: [
+			{ js: "aspan_extern._arcspanDelivered" },
+			{ resource: /\/\/silo\d+\.p7cloud\.net\/as\d*\.js/ },
+		],
+	},
+	{
+		id: "adsterra",
+		name: "Adsterra",
+		website: "https://adsterra.com",
+		category: "Ads & tags",
+		signals: [
+			// the settings of a banner, its scripts are on hosts that change all the time
+			{ js: "atOptions.key" },
+		],
+	},
+	{
+		id: "stape",
+		name: "Stape",
+		website: "https://stape.io",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/stapecdn\.com\/dtag\/v\d+\.js/ }],
+	},
+	{
+		id: "ga-connector",
+		name: "GA Connector",
+		website: "https://gaconnector.com",
+		category: "Ads & tags",
+		signals: [
+			{
+				resource:
+					/\/\/track(?:er)?\.gaconnector\.com\/gaconnector(?:-server)?\.js/,
+			},
+		],
+	},
+	{
+		id: "anytrack",
+		name: "AnyTrack",
+		website: "https://anytrack.io",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/assets\.anytrack\.io\/\w+\.js/ }],
+	},
+	{
+		id: "investingchannel",
+		name: "InvestingChannel",
+		website: "https://www.investingchannel.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/u5\.investingchannel\.com\/static\/uat\.js/ }],
+	},
+	{
+		id: "jixie",
+		name: "Jixie",
+		website: "https://www.jixie.io",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/scripts\.jixie\.media\/jxpublisher[\w.]*\.js/ }],
+	},
+	{
+		id: "affinity",
+		name: "Affinity",
+		website: "https://www.affinity.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/hb(?:s|lib)\.ph\.affinity\.com\/(?:v\d+|app)\// }],
+	},
+	{
+		id: "qortex",
+		name: "Qortex",
+		website: "https://qortex.ai",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/tags\.qortex\.ai\/bootstrapper/ }],
+	},
+	{
+		id: "hybrid-ai",
+		name: "Hybrid",
+		website: "https://hybrid.ai",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/st\.hybrid\.ai\/txsp\.js/ }],
+	},
+	{
+		id: "media-tradecraft",
+		name: "Media Tradecraft",
+		website: "https://mediatradecraft.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/\d+\.cdn\.mediatradecraft\.com\/[\w./-]+\.js/ }],
+	},
+	{
+		id: "lupon-media",
+		name: "Lupon Media",
+		website: "https://luponmedia.com",
+		category: "Ads & tags",
+		signals: [
+			// adxbid.info is its host for publishers' ad scripts
+			{ resource: /\/\/adxbid\.info\/[\w.-]+\.js/ },
+		],
+	},
+	{
+		id: "ninja-admax",
+		name: "忍者AdMax",
+		website: "https://www.ninja.co.jp/admax/",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/adm\.shinobi\.jp\/(?:st\/\w+\.js|[bos]\/\w{30,})/ },
+		],
+	},
+	{
+		id: "flocktory",
+		name: "Flocktory",
+		website: "https://www.flocktory.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/api\.flocktory\.com\/v\d+\/loader\.js/ }],
+	},
+	{
+		id: "first-id",
+		name: "First-id",
+		website: "https://www.first-id.fr",
+		category: "Ads & tags",
+		signals: [
+			// not the loader The Moneytizer brings along
+			{
+				resource: /\/\/cdn\.first-id\.fr\/sdk\/loader\/loader(?:-flex)?\.min\.js/,
+			},
+		],
+	},
+	{
+		id: "sportradar-ads",
+		name: "Sportradar Marketing Services",
+		website: "https://sportradar.com/betting-gaming/marketing-services/",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/tm\.ads\.sportradar\.com\/dist\/tag-manager\.js/ },
+			{ resource: /\/\/tracker\.ads\.sportradar\.com\/dist\/tracker\.js/ },
+		],
+	},
+	{
+		id: "exit-bee",
+		name: "Exit Bee",
+		website: "https://exitbee.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.exitbee\.com\/xtb\.min\.js/ }],
+	},
+	{
+		id: "ad-shield",
+		name: "Ad-Shield",
+		website: "https://www.ad-shield.io",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/html-load\.(?:com|cc)\/[\w./~-]+\.js(?:\?|$)/ }],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -10460,6 +14603,24 @@ export const technologies = [
 				resource:
 					/\/\/[\w.-]+\.evolok\.net\/|\/evolok-notice\.js|\/evolok\/ev-em/,
 			},
+		],
+	},
+	{
+		id: "flip-pay",
+		name: "Flip-Pay",
+		website: "https://www.flip-pay.com",
+		category: "Paywall",
+		signals: [
+			{ resource: /\/\/cdn\.flip-pay\.com\/(?:clients\/\w+\/)?flip-pay\.js/ },
+		],
+	},
+	{
+		id: "monetizationos",
+		name: "MonetizationOS",
+		website: "https://monetizationos.com",
+		category: "Paywall",
+		signals: [
+			{ resource: /\/\/assets\.monetizationos\.com\/(?:browser|web-components)/ },
 		],
 	},
 	// Search engine
@@ -10727,6 +14888,27 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/cdns?\.(?:brcdn|brsrvr)\.com\/v1\/br-trk-\d+\.js/ },
 		],
+	},
+	{
+		id: "site-search-360",
+		name: "Site Search 360",
+		website: "https://www.sitesearch360.com",
+		category: "Search engine",
+		signals: [{ resource: /\/\/cdn\.sitesearch360\.com\/v\d+\/sitesearch360-v/ }],
+	},
+	{
+		id: "yext",
+		name: "Yext",
+		website: "https://www.yext.com",
+		category: "Search engine",
+		signals: [{ resource: /\/\/assets\.sitescdn\.net\/(?:answers|ytag)/ }],
+	},
+	{
+		id: "deeperdive",
+		name: "DeeperDive",
+		website: "https://www.taboola.com/deeperdive/",
+		category: "Search engine",
+		signals: [{ resource: /\/\/deeperdive\.ai\/(?:dd\.\d+|askMeWidget)\.js/ }],
 	},
 	// Video player
 	{
@@ -11028,6 +15210,100 @@ export const technologies = [
 			{ resource: /\/media-chrome@\d/ },
 		],
 	},
+	{
+		id: "remotion",
+		name: "Remotion",
+		website: "https://www.remotion.dev",
+		npm: "remotion",
+		category: "Video player",
+		implies: ["react"],
+		signals: [
+			// the version it sets as it loads, and what its player sets
+			{ js: "remotion_imported", version: true },
+			{ js: "remotion_isPlayer" },
+		],
+	},
+	{
+		id: "connatix",
+		name: "Connatix",
+		website: "https://jwx.com",
+		category: "Video player",
+		signals: [
+			// its player; JW Player loads the ads SDK on the same host
+			{ js: "cnxResources" },
+			{ resource: /\/\/cds\.connatix\.com\/p\/\d+\/player\./ },
+		],
+	},
+	{
+		id: "gliastudios",
+		name: "GliaStudios",
+		website: "https://gliacloud.com/en/",
+		category: "Video player",
+		signals: [
+			{ resource: /\/\/player\.gliacloud\.com\/(?:p|player|playlayer)\// },
+			{ resource: /\/\/shop\.gliastudios\.com\/loaders\// },
+		],
+	},
+	{
+		id: "instaread",
+		name: "Instaread",
+		website: "https://instaread.co",
+		category: "Video player",
+		signals: [{ resource: /\/\/(?:player\.)?instaread\.co\/js\// }],
+	},
+	{
+		id: "sequel",
+		name: "Sequel",
+		website: "https://sequel.io",
+		category: "Video player",
+		signals: [
+			{
+				resource:
+					/\/\/prod-assets\.sequelvideo\.com\/uploads\/toolkit\/sequel\.js/,
+			},
+		],
+	},
+	{
+		id: "playerjs",
+		name: "PlayerJS",
+		website: "https://playerjs.com",
+		category: "Video player",
+		signals: [
+			// The builder at playerjs.com gives each site its own file, which sets
+			// Playerjs. PlayerjsEvents is a function the site writes for it to call.
+			{ js: "Playerjs", weight: 50 },
+			{ js: "PlayerjsEvents", weight: 50 },
+			{ resource: /\/playerjs\d*\.js/, weight: 50 },
+		],
+	},
+	{
+		id: "minutely",
+		name: "Minute.ly",
+		website: "https://minute.ly",
+		category: "Video player",
+		signals: [
+			{ resource: /\/\/apv-launcher\.minute-ly\.com\/api\/launcher\// },
+			{ resource: /\/\/snippet\.minute-ly\.com\/publishers\// },
+		],
+	},
+	{
+		id: "storyteller",
+		name: "Storyteller",
+		website: "https://www.getstoryteller.com",
+		category: "Video player",
+		signals: [{ resource: /\/\/stories\.usestoryteller\.com\// }],
+	},
+	{
+		id: "flowplayer",
+		name: "Flowplayer",
+		website: "https://flowplayer.com",
+		category: "Video player",
+		signals: [
+			{ js: "flowplayer.version", version: true, weight: 50 },
+			{ js: "flowplayer.engines", weight: 50 },
+			{ js: "flowplayer.addPlugin" },
+		],
+	},
 	// Maps
 	{
 		id: "google-maps",
@@ -11117,6 +15393,21 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/js\.api\.here\.com\/v3\/(\d+\.\d+(?:\.\d+)*)\/mapsjs/ },
 		],
+	},
+	{
+		id: "arcgis",
+		name: "ArcGIS Maps SDK for JavaScript",
+		website: "https://developers.arcgis.com/javascript/latest/",
+		npm: "@arcgis/core",
+		category: "Maps",
+		signals: [{ resource: /\/\/js\.arcgis\.com\/(?:\d|calcite-components\/)/ }],
+	},
+	{
+		id: "mapy",
+		name: "Mapy.com",
+		website: "https://mapy.com",
+		category: "Maps",
+		signals: [{ resource: /\/\/api\.mapy\.(?:com|cz)\// }],
 	},
 	// Bot protection
 	{
@@ -11236,6 +15527,227 @@ export const technologies = [
 				resource:
 					/\/\/media\.synctrack\.io\/megamind-fraud\/blockify|\/\/(?:fraud|fingerprint)\.blockifyapp\.com\//,
 			},
+		],
+	},
+	{
+		id: "signifyd",
+		name: "Signifyd",
+		website: "https://www.signifyd.com",
+		category: "Bot protection",
+		signals: [
+			{
+				resource:
+					/\/\/cdn-scripts\.signifyd\.com\/(?:api|bigcommerce)\/script-tag\.js/,
+			},
+		],
+	},
+	{
+		id: "nofraud",
+		name: "Wyllo",
+		website: "https://wyllo.ai",
+		category: "Bot protection",
+		signals: [
+			// served from NoFraud, its name before
+			{ resource: /\/\/services\.nofraud\.com\/js\/device\.js/ },
+		],
+	},
+	{
+		id: "riskified",
+		name: "Riskified",
+		website: "https://www.riskified.com",
+		category: "Bot protection",
+		signals: [{ resource: /\/\/beacon\.riskified\.com\/\?/ }, { js: "RISKX" }],
+	},
+	{
+		id: "kount",
+		name: "Kount",
+		website: "https://www.equifax.com/business/identity-fraud/",
+		category: "Bot protection",
+		signals: [{ js: "kountSDK" }],
+	},
+	{
+		id: "iovation",
+		name: "TruValidate",
+		website:
+			"https://www.transunion.com/solution/truvalidate/digital-insights/device-risk",
+		category: "Bot protection",
+		signals: [
+			// iovation before TransUnion renamed it
+			{ resource: /\/\/mpsnare\.iesnare\.com\/(?:snare|general5\/wdp)\.js/ },
+		],
+	},
+	{
+		id: "threatmetrix",
+		name: "ThreatMetrix",
+		website: "https://risk.lexisnexis.com/products/threatmetrix",
+		category: "Bot protection",
+		unless: [{ resource: /\/\/(?:imgs|cdn-scripts)\.signifyd\.com\// }],
+		signals: [
+			// Signifyd loads its profiling too, for its own checks
+			{ resource: /\/\/h\.online-metrix\.net\/fp\/tags\.js/ },
+			{ js: "tmx_profiling_started" },
+		],
+	},
+	{
+		id: "geetest",
+		name: "GeeTest",
+		website: "https://www.geetest.com",
+		category: "Bot protection",
+		signals: [
+			{ resource: /\/\/static\.geetest\.com\/static\/(?:tools\/gt|js\/)/ },
+			{ js: "initGeetest" },
+		],
+	},
+	{
+		id: "alibaba-cloud-captcha",
+		name: "Alibaba Cloud CAPTCHA",
+		website: "https://www.alibabacloud.com/en/product/captcha",
+		category: "Bot protection",
+		signals: [
+			{ resource: /\/\/o\.alicdn\.com\/captcha-frontend\// },
+			{ resource: /\/\/cf\.aliyun\.com\/nocaptcha\/initialize\.jsonp/ },
+		],
+	},
+	{
+		id: "cap",
+		name: "Cap",
+		website: "https://capjs.js.org",
+		category: "Bot protection",
+		signals: [
+			// where a site that hosts it tells its widget to find its solver
+			{ js: "CAP_CUSTOM_WASM_URL" },
+		],
+	},
+	{
+		id: "anubis",
+		name: "Anubis",
+		website: "https://anubis.techaro.lol",
+		category: "Bot protection",
+		signals: [
+			{ header: ["x-anubis-status", /^/] },
+			{ header: ["x-anubis-action", /^/] },
+		],
+	},
+	{
+		id: "aws-waf",
+		name: "AWS WAF",
+		website: "https://aws.amazon.com/waf/",
+		category: "Bot protection",
+		brand: "amazon",
+		icon: "aws",
+		signals: [
+			{
+				resource:
+					/\/\/[\w.-]+\.awswaf\.com\/(?:\w+\/)+(?:challenge(?:\.compact)?|jsapi|captcha)\.js/,
+			},
+			{ header: ["x-amzn-waf-action", /./] },
+		],
+	},
+	{
+		id: "qrator",
+		name: "Qrator",
+		website: "https://qrator.net",
+		category: "Bot protection",
+		signals: [{ header: ["server", /^QRATOR/] }],
+	},
+	{
+		id: "radware-bot-manager",
+		name: "Radware Bot Manager",
+		website: "https://www.radware.com/products/bot-manager/",
+		category: "Bot protection",
+		signals: [{ js: "__uzdbm_1" }],
+	},
+	{
+		id: "cheq",
+		name: "CHEQ",
+		website: "https://cheq.ai",
+		category: "Bot protection",
+		signals: [{ resource: /\/\/ob\.cheqzone\.com\/clicktrue_invocation\.js/ }],
+	},
+	{
+		id: "servicepipe",
+		name: "Servicepipe",
+		website: "https://servicepipe.ru",
+		category: "Bot protection",
+		signals: [{ resource: /\/\/(?:\w+\.)?servicepipe\.tech\/loaders\/\w+\.js/ }],
+	},
+	{
+		id: "botfaqtor",
+		name: "Botfaqtor",
+		website: "https://botfaqtor.ru",
+		category: "Bot protection",
+		signals: [{ resource: /\/\/cdn\.botfaqtor\.ru\/one\.js/ }],
+	},
+	{
+		id: "spur",
+		name: "Spur",
+		website: "https://spur.us",
+		category: "Bot protection",
+		signals: [{ resource: /\/\/mcl\.spur\.us\/d\/mcl\.js/ }],
+	},
+	{
+		id: "botd",
+		name: "BotD",
+		website: "https://github.com/fingerprintjs/BotD",
+		category: "Bot protection",
+		icon: "fingerprintjs",
+		signals: [{ resource: /\/\/openfpcdn\.io\/botd\/v\d/ }],
+	},
+	{
+		id: "thumbmarkjs",
+		name: "ThumbmarkJS",
+		website: "https://www.thumbmarkjs.com",
+		category: "Bot protection",
+		signals: [{ js: "ThumbmarkJS.getFingerprint" }],
+	},
+	{
+		id: "f5-distributed-cloud",
+		name: "F5 Distributed Cloud",
+		website: "https://www.f5.com/products/distributed-cloud-services",
+		category: "Bot protection",
+		signals: [
+			// from Volterra, which it was before
+			{ header: ["server", /^volt-adc/] },
+		],
+	},
+	{
+		id: "myra",
+		name: "Myra",
+		website: "https://www.myrasecurity.com",
+		category: "Bot protection",
+		signals: [{ header: ["server", /^myracloud/] }],
+	},
+	{
+		id: "bitninja",
+		name: "BitNinja",
+		website: "https://bitninja.com",
+		category: "Bot protection",
+		signals: [{ header: ["server", /^BitNinja/] }],
+	},
+	{
+		id: "dmca",
+		name: "DMCA.com",
+		website: "https://www.dmca.com",
+		category: "Bot protection",
+		signals: [
+			{ resource: /\/\/images\.dmca\.com\/Badges\/DMCABadgeHelper\.min\.js/ },
+		],
+	},
+	{
+		id: "feroot",
+		name: "Feroot",
+		website: "https://www.feroot.com",
+		category: "Bot protection",
+		signals: [{ resource: /\/\/pg\.feroot\.com\/v\d+\/bundle\// }],
+	},
+	{
+		id: "f5-big-ip-waf",
+		name: "F5 WAF for BIG-IP",
+		website: "https://www.f5.com/products/big-ip-services/waf-for-big-ip",
+		category: "Bot protection",
+		signals: [
+			// the settings of the check it runs before a page, with its /TSPD/ paths
+			{ js: "bobcmn" },
 		],
 	},
 	// Cookie consent
@@ -11574,6 +16086,170 @@ export const technologies = [
 		implies: ["wordpress"],
 		signals: [{ resource: /\/wp-content\/plugins\/borlabs-cookie\// }],
 	},
+	{
+		id: "evidon",
+		name: "Evidon",
+		website:
+			"https://support.rezolve.com/hc/en-us/categories/24654165763613-Digital-Governance-Privacy-DG-Evidon",
+		category: "Cookie consent",
+		signals: [{ resource: /\/\/c\.evidon\.com\/sitenotice\// }],
+	},
+	{
+		id: "termsfeed",
+		name: "TermsFeed",
+		website: "https://www.termsfeed.com",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/cdn\.termsfeedtag\.com\/plugins\// },
+			{ resource: /\/\/www\.termsfeed\.com\/public\/cookie-consent\// },
+			{ js: "termsfeed_privacy_consent" },
+		],
+	},
+	{
+		id: "uniconsent",
+		name: "UniConsent",
+		website: "https://www.uniconsent.com",
+		category: "Cookie consent",
+		signals: [{ resource: /\/\/cmp\.uniconsent\.com\/v\d+\/(?:\w+\/)?cmp\.js/ }],
+	},
+	{
+		id: "fides",
+		name: "Fides",
+		website: "https://www.ethyca.com",
+		category: "Cookie consent",
+		signals: [
+			{ js: "Fides.fides_meta" },
+			{ resource: /\/\/[\w.-]+\.fides-cdn\.ethyca\.com\/fides\.js/ },
+		],
+	},
+	{
+		id: "cookiechimp",
+		name: "CookieChimp",
+		website: "https://cookiechimp.com",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/cookiechimp\.com\/widget\// },
+			{ resource: /\/\/cdn\.cookiechimp\.com\// },
+		],
+	},
+	{
+		id: "cookie-reports",
+		name: "Cookie Reports",
+		website: "https://www.digitalcontrolroom.com",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/policy\.cookiereports\.com\/\w+_panel-[\w-]+\.js/ },
+		],
+	},
+	{
+		id: "efilli",
+		name: "Efilli",
+		website: "https://efilli.com",
+		category: "Cookie consent",
+		signals: [{ resource: /\/\/bundles\.efilli\.com\// }],
+	},
+	{
+		id: "appconsent",
+		name: "AppConsent",
+		website: "https://sfbx.io",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/cdn\.appconsent\.io\/[\w.-]+\/[\w.-]+\/[\w.]+\.js/ },
+		],
+	},
+	{
+		id: "truevault",
+		name: "TrueVault",
+		website: "https://www.truevault.com",
+		category: "Cookie consent",
+		signals: [{ resource: /\/\/polaris\.truevaultcdn\.com\/static\/pc\// }],
+	},
+	{
+		id: "relyance",
+		name: "Relyance AI",
+		website: "https://www.relyance.ai",
+		category: "Cookie consent",
+		signals: [{ resource: /\/\/consent\.app\.relyance\.ai\/relyance-agent\.js/ }],
+	},
+	{
+		id: "privacy-tools",
+		name: "Privacy Tools",
+		website: "https://www.privacytools.com.br",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/cdn\.privacytools\.com\.br\/public_api\/banner\// },
+		],
+	},
+	{
+		id: "gravito",
+		name: "Gravito",
+		website: "https://www.gravito.net",
+		category: "Cookie consent",
+		signals: [{ resource: /\/\/cdn\.gravito\.net\/(?:cmp|sdk|cmpconfigs)\// }],
+	},
+	{
+		id: "fastcmp",
+		name: "FastCMP",
+		website: "https://corporate.fastcmp.com",
+		category: "Cookie consent",
+		signals: [{ resource: /\/\/static\.fastcmp\.com\/fast-cmp-stub/ }],
+	},
+	{
+		id: "tarteaucitron",
+		name: "tarteaucitron.js",
+		website: "https://tarteaucitron.io",
+		category: "Cookie consent",
+		signals: [
+			{ js: "tarteaucitron.version", version: true },
+			{ resource: /\/\/cdn(?:tag)?\.tarteaucitron\.io\// },
+		],
+	},
+	{
+		id: "cookie-consent",
+		name: "Cookie Consent by Osano",
+		website: "https://www.osano.com/cookieconsent",
+		category: "Cookie consent",
+		signals: [{ js: "cookieconsent.initialise" }],
+	},
+	{
+		id: "iframemanager",
+		name: "iframemanager",
+		website: "https://github.com/orestbida/iframemanager",
+		category: "Cookie consent",
+		signals: [
+			// not the copy CookieChimp loads
+			{
+				resource:
+					/^(?!https?:\/\/cdn\.cookiechimp\.com\/).*\/iframemanager(?:\.min|-[\da-f]{16,})?\.js/,
+			},
+		],
+	},
+	{
+		id: "utiq",
+		name: "Utiq",
+		website: "https://utiq.com",
+		category: "Cookie consent",
+		signals: [
+			// other ad scripts leave a Utiq listener of their own
+			{ js: "Utiq.config" },
+			{ js: "Utiq.API" },
+			{ resource: /\/\/utiq\.[\w.-]+\/utiqLoader\.js/ },
+		],
+	},
+	{
+		id: "consent-pro",
+		name: "Consent Pro",
+		website: "https://consentpro.com",
+		category: "Cookie consent",
+		signals: [{ resource: /\/\/api\.consentpro\.com\/v\d+\/cdn\/runtime/ }],
+	},
+	{
+		id: "yett",
+		name: "Yett",
+		website: "https://github.com/elbywan/yett",
+		category: "Cookie consent",
+		signals: [{ js: "YETT_BLACKLIST" }],
+	},
 	// Customer support
 	{
 		id: "help-scout",
@@ -11833,6 +16509,234 @@ export const technologies = [
 			{ js: "Inkeep.ChatButton" },
 		],
 	},
+	{
+		id: "front-chat",
+		name: "Front Chat",
+		website: "https://front.com",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/\/chat-assets\.frontapp\.com\/v\d+\/chat\.bundle\.js/ },
+		],
+	},
+	{
+		id: "salesforce-chat",
+		name: "Salesforce Chat",
+		website:
+			"https://www.salesforce.com/service/digital-customer-engagement-platform/",
+		category: "Customer support",
+		brand: "salesforce",
+		icon: "salesforce",
+		signals: [
+			// Enhanced Chat's deployment, then the script the older Chat was installed with
+			{
+				resource:
+					/\/\/[\w.-]+\/(?:[\w-]+\/)?ESW\w+\/assets\/js\/bootstrap\.min\.js/,
+			},
+			{ js: "embeddedservice_bootstrap" },
+			{
+				resource:
+					/\/\/c\.[\w-]+(?:\.[\w-]+)?\.salesforceliveagent\.com\/content\/g\/(?:js\/[\d.]+\/)?deployment\.js/,
+			},
+		],
+	},
+	{
+		id: "amazon-connect",
+		name: "Amazon Connect",
+		website: "https://aws.amazon.com/connect/",
+		category: "Customer support",
+		brand: "amazon",
+		icon: "aws",
+		signals: [
+			// its chat widget, from the account's own address
+			{
+				resource:
+					/\/\/[\w-]+\.my\.connect\.aws\/connectwidget\/static\/amazon-connect-chat-interface-client\.js/,
+			},
+			{ js: "amazon_connect" },
+		],
+	},
+	{
+		id: "iadvize",
+		name: "iAdvize",
+		website: "https://www.iadvize.com",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/\/[\w-]+\.iadvize\.com\/iadvize\.js/ },
+			{ js: "iAdvizeInterface" },
+		],
+	},
+	{
+		id: "octadesk",
+		name: "Octadesk",
+		website: "https://www.octadesk.com",
+		category: "Customer support",
+		signals: [{ resource: /\/\/cdn\.octadesk\.com\/embed\.js/ }],
+	},
+	{
+		id: "carrot-quest",
+		name: "Carrot quest",
+		website: "https://www.carrotquest.io",
+		category: "Customer support",
+		signals: [{ resource: /\/\/cdn\.carrotquest\.app\/api\.min\.js/ }],
+	},
+	{
+		id: "talkdesk",
+		name: "Talkdesk",
+		website: "https://www.talkdesk.com",
+		category: "Customer support",
+		signals: [
+			{
+				resource:
+					/\/\/talkdeskchatsdk\.talkdeskapp\.(?:com|eu)\/v\d+\/talkdeskchatsdk\.js/,
+			},
+		],
+	},
+	{
+		id: "nice-cxone",
+		name: "NiCE CXone",
+		website: "https://www.nice.com/products/cxone",
+		category: "Customer support",
+		signals: [
+			// its digital channels' loader, and the chat client before them
+			{
+				resource:
+					/\/\/web-modules-de-\w+\.niceincontact\.com\/loader\/\d+\/loader\.js/,
+			},
+			{
+				resource:
+					/\/\/home-\w+\.niceincontact\.com\/inContact\/ChatClient\/js\/embed\.min\.js/,
+			},
+		],
+	},
+	{
+		id: "yellow-ai",
+		name: "Yellow.ai",
+		website: "https://yellow.ai",
+		category: "Customer support",
+		signals: [{ resource: /\/\/cdn\.yellowmessenger\.com\/plugin\/widget-v2\// }],
+	},
+	{
+		id: "cobrowse-io",
+		name: "Cobrowse",
+		website: "https://cobrowse.io",
+		category: "Customer support",
+		signals: [{ resource: /\/\/js\.cobrowse\.io\/CobrowseIO\.js/ }],
+	},
+	{
+		id: "social-intents",
+		name: "Social Intents",
+		website: "https://www.socialintents.com",
+		category: "Customer support",
+		signals: [
+			{
+				resource:
+					/\/\/www\.socialintents\.com\/api\/chat\/(?:siwidget|socialintents)\.[\d.]+\.js/,
+			},
+		],
+	},
+	{
+		id: "uservoice",
+		name: "UserVoice",
+		website: "https://uservoice.com",
+		category: "Customer support",
+		signals: [{ resource: /\/\/widget\.uservoice\.com\/\w+(?:\.js)?(?:[?#]|$)/ }],
+	},
+	{
+		id: "nuance",
+		name: "Nuance Digital Engagement Platform",
+		website:
+			"https://learn.microsoft.com/en-us/digital-contact-center-platform/guidance/",
+		category: "Customer support",
+		brand: "microsoft",
+		icon: "microsoft",
+		signals: [
+			// the registry of its chat client, from its years as TouchCommerce's Inq
+			{ js: "InqRegistry" },
+		],
+	},
+	{
+		id: "engageware",
+		name: "Engageware",
+		website: "https://engageware.com",
+		category: "Customer support",
+		signals: [
+			// AgentBot, the chatbot it got with Aivo
+			{ resource: /\/\/cdn\.agentbot\.net\/core\/\w+\/core\.js/ },
+		],
+	},
+	{
+		id: "chatplus",
+		name: "ChatPlus",
+		website: "https://chatplus.jp",
+		category: "Customer support",
+		signals: [{ resource: /\/\/app\.chatplus\.jp\/cp\.js/ }],
+	},
+	{
+		id: "1mind",
+		name: "1mind",
+		website: "https://www.1mind.com",
+		category: "Customer support",
+		signals: [{ resource: /\/\/launcher\.1mind\.com\/deployment-\w+/ }],
+	},
+	{
+		id: "spara",
+		name: "Spara",
+		website: "https://www.spara.com",
+		category: "Customer support",
+		signals: [{ resource: /\/\/app\.spara\.co\/(?:full-)?embed/ }],
+	},
+	{
+		id: "dialogflow-messenger",
+		name: "Dialogflow Messenger",
+		website:
+			"https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/dialogflow-messenger",
+		category: "Customer support",
+		brand: "google",
+		signals: [
+			{
+				resource:
+					/\/\/www\.gstatic\.com\/dialogflow-console\/fast\/(?:messenger\/bootstrap|df-messenger\/[\w/]+\/df-messenger)\.js/,
+			},
+		],
+	},
+	{
+		id: "verint",
+		name: "Verint",
+		website: "https://www.verint.com",
+		category: "Customer support",
+		signals: [
+			{
+				resource:
+					/\/\/ucm-\w+\.verint-cdn\.com\/files\/sites\/[\w-]+\/\w+\/sdk\.js/,
+			},
+		],
+	},
+	{
+		id: "flipdesk",
+		name: "Flipdesk",
+		website: "https://materialdigital.jp/service/flipdesk/",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/\/api\.flipdesk\.jp\/chat_clients\/flipdesk_chat\.js/ },
+		],
+	},
+	{
+		id: "zalo",
+		name: "Zalo",
+		website: "https://developers.zalo.me/docs/social/zalo-chat-widget",
+		category: "Customer support",
+		signals: [
+			// its chat widget and its share and follow buttons load the same script
+			{ resource: /\/\/sp\.zalo\.me\/plugins\/sdk\.js/ },
+		],
+	},
+	{
+		id: "karakuri",
+		name: "KARAKURI",
+		website: "https://karakuri.ai",
+		category: "Customer support",
+		signals: [{ resource: /\/\/[\w-]+\.karakuri\.ai\/api\/chats\/popup\.js/ }],
+	},
 	// Comments
 	{
 		id: "disqus",
@@ -11996,6 +16900,16 @@ export const technologies = [
 		category: "Product tours",
 		// the interactive demos a page frames
 		signals: [{ resource: /\/\/app\.guideflow\.com\/(?:embed|player)\/\w+/ }],
+	},
+	{
+		id: "gainsight-px",
+		name: "Gainsight PX",
+		website: "https://www.gainsight.com/product-experience/",
+		category: "Product tours",
+		signals: [
+			// served from Aptrinsic, its name before
+			{ resource: /\/\/web-sdk\.aptrinsic\.com\/api\/aptrinsic\.js/ },
+		],
 	},
 	// Forms & scheduling
 	{
@@ -12266,6 +17180,142 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "leandata",
+		name: "LeanData",
+		website: "https://www.leandata.com",
+		category: "Forms & scheduling",
+		signals: [
+			{ resource: /\/\/cdn\d*\.leandata\.com\/js-snippet\/ld-book[\w-]*\.js/ },
+		],
+	},
+	{
+		id: "uxfeedback",
+		name: "UX Feedback",
+		website: "https://uxfeedback.ru",
+		category: "Forms & scheduling",
+		signals: [{ resource: /\/\/cdn\.uxfeedback\.ru\/(?:[\d.]+\/)?widget\.js/ }],
+	},
+	{
+		id: "mopinion",
+		name: "Netigate Digital",
+		website: "https://mopinion.com",
+		category: "Forms & scheduling",
+		signals: [
+			// Mopinion until 2026
+			{ resource: /\/\/deploy\.mopinion\.com\/js\/pastease\.js/ },
+		],
+	},
+	{
+		id: "qualaroo",
+		name: "Qualaroo",
+		website: "https://qualaroo.com",
+		category: "Forms & scheduling",
+		signals: [{ resource: /\/\/cl\.qualaroo\.com\/ki\.js\/\d+\/\w+\.js/ }],
+	},
+	{
+		id: "iperceptions",
+		name: "iPerceptions",
+		website: "https://emplifi.io",
+		category: "Forms & scheduling",
+		signals: [{ resource: /\/\/universal\.iperceptions\.com\/wrapper\.js/ }],
+	},
+	{
+		id: "iterate",
+		name: "Iterate",
+		website: "https://iteratehq.com",
+		category: "Forms & scheduling",
+		signals: [{ resource: /\/\/platform\.iteratehq\.com\/loader\.js/ }],
+	},
+	{
+		id: "forsta",
+		name: "Forsta Digital Feedback",
+		website:
+			"https://www.forsta.com/platform/customer-experience/digital-feedback/",
+		category: "Forms & scheduling",
+		signals: [
+			// served from Confirmit, its name before
+			{
+				resource:
+					/\/\/digitalfeedback\.\w+\.confirmit\.com\/api\/digitalfeedback\//,
+			},
+		],
+	},
+	{
+		id: "popupsmart",
+		name: "Popupsmart",
+		website: "https://popupsmart.com",
+		category: "Forms & scheduling",
+		signals: [{ resource: /\/\/cdn\.popupsmart\.com\/bundle\.js/ }],
+	},
+	{
+		id: "poptin",
+		name: "Poptin",
+		website: "https://www.poptin.com",
+		category: "Forms & scheduling",
+		signals: [{ resource: /\/\/cdn\.popt\.in\/pixel\.js/ }],
+	},
+	{
+		id: "hello-bar",
+		name: "Hello Bar",
+		website: "https://www.hellobar.com",
+		category: "Forms & scheduling",
+		signals: [{ resource: /\/\/my\.hellobar\.com\/[\w-]+\.js/ }],
+	},
+	{
+		id: "sleeknote",
+		name: "Sleeknote",
+		website: "https://sleeknote.com",
+		category: "Forms & scheduling",
+		signals: [
+			{
+				resource:
+					/\/\/sleeknote(?:customerscripts|staticcontent)\.sleeknote\.com\//,
+			},
+		],
+	},
+	{
+		id: "formstack",
+		name: "Formstack",
+		website: "https://www.formstack.com",
+		category: "Forms & scheduling",
+		signals: [
+			// an embedded form, and the script that counts its views
+			{ resource: /\/\/www\.formstack\.com\/js\/fsa\.js/ },
+			{ resource: /\/\/[\w-]+\.formstack\.com\/forms\/js\.php\// },
+		],
+	},
+	{
+		id: "powr",
+		name: "POWR",
+		website: "https://www.powr.io",
+		category: "Forms & scheduling",
+		signals: [{ resource: /\/\/www\.powr\.io\/powr\.js/ }],
+	},
+	{
+		id: "upsellit",
+		name: "Upsellit",
+		website: "https://us.upsellit.com",
+		category: "Forms & scheduling",
+		signals: [{ resource: /\/\/www\.upsellit\.com\/active\/\w+\.jsp/ }],
+	},
+	{
+		id: "salecycle",
+		name: "SaleCycle",
+		website: "https://www.salecycle.com",
+		category: "Forms & scheduling",
+		signals: [{ resource: /\/\/s\.salecycle\.com\/\w+\/bundle\.js/ }],
+	},
+	{
+		id: "recurly-engage",
+		name: "Recurly Engage",
+		website: "https://recurly.com/product/engage/",
+		category: "Forms & scheduling",
+		signals: [
+			// served from Redfast, its name before
+			{ resource: /\/\/[\w-]+\.redfastlabs\.com\/assets\/redfast\.js/ },
+		],
+	},
 	// Hiring
 	{
 		id: "greenhouse",
@@ -12452,6 +17502,85 @@ export const technologies = [
 			{ resource: /\/\/(?:widget|assets|api)\.reviews\.(?:io|co\.uk)\// },
 			{ js: "reviewsIoStore" },
 		],
+	},
+	{
+		id: "flowbox",
+		name: "Flowbox",
+		website: "https://getflowbox.com",
+		category: "Reviews",
+		signals: [{ resource: /\/\/connect\.getflowbox\.com\/flowbox\.js/ }],
+	},
+	{
+		id: "trustindex",
+		name: "Trustindex",
+		website: "https://www.trustindex.io",
+		category: "Reviews",
+		signals: [{ resource: /\/\/cdn\.trustindex\.io\/loader\.js/ }],
+	},
+	{
+		id: "trusted-shops",
+		name: "Trusted Shops",
+		website: "https://www.trustedshops.com",
+		category: "Reviews",
+		signals: [{ resource: /\/\/widgets\.trustedshops\.com\/js\/X\w{32}\.js/ }],
+	},
+	{
+		id: "trustmary",
+		name: "Trustmary",
+		website: "https://trustmary.com",
+		category: "Reviews",
+		signals: [
+			{
+				resource:
+					/\/\/(?:embed\.trustmary\.com\/embed\.js|widget\.trustmary\.com\/[\w-]+)/,
+			},
+		],
+	},
+	{
+		id: "skeepers",
+		name: "Skeepers",
+		website: "https://skeepers.io",
+		category: "Reviews",
+		signals: [
+			{
+				resource:
+					/\/\/widgets\.rr\.skeepers\.io\/(?:carousel|generated)\/[\w/-]+\.js/,
+			},
+		],
+	},
+	{
+		id: "curalate",
+		name: "Curalate",
+		website: "https://www.bazaarvoice.com",
+		category: "Reviews",
+		signals: [
+			// part of Bazaarvoice, and still served from its own address
+			{
+				resource:
+					/\/\/edge\.curalate\.com\/sites\/[\w-]+\/site\/latest\/site\.min\.js/,
+			},
+		],
+	},
+	{
+		id: "bbb-seal",
+		name: "BBB Seal",
+		website: "https://www.bbb.org",
+		category: "Reviews",
+		signals: [{ resource: /\/\/seal-\w+\.bbb\.org\/inc\/legacy\.js/ }],
+	},
+	{
+		id: "digicert-seal",
+		name: "DigiCert Seal",
+		website: "https://www.digicert.com",
+		category: "Reviews",
+		signals: [{ resource: /\/\/seal\.digicert\.com\/seals\// }],
+	},
+	{
+		id: "globalsign-seal",
+		name: "GlobalSign Seal",
+		website: "https://www.globalsign.com/en/ssl/secure-site-seal",
+		category: "Reviews",
+		signals: [{ resource: /\/\/seal\.atlas\.globalsign\.com\/gss\/one\/seal\?/ }],
 	},
 	// Email & push
 	{
@@ -12659,6 +17788,231 @@ export const technologies = [
 			{ js: "Scarab.setMerchantId" },
 		],
 	},
+	{
+		id: "cleverpush",
+		name: "CleverPush",
+		website: "https://cleverpush.com",
+		category: "Email & push",
+		signals: [
+			{
+				resource:
+					/\/\/static(?:-eu)?\.cleverpush\.com\/(?:channel\/loader|sdk)\//,
+			},
+		],
+	},
+	{
+		id: "pushpushgo",
+		name: "PushPushGo",
+		website: "https://pushpushgo.com",
+		category: "Email & push",
+		signals: [{ resource: /\/\/s-eu-1\.pushpushgo\.com\/js\/\w+\.js/ }],
+	},
+	{
+		id: "wonderpush",
+		name: "WonderPush",
+		website: "https://www.wonderpush.com",
+		category: "Email & push",
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.by\.wonderpush\.com\/sdk\/[\d.]+\/wonderpush(?:-loader)?\.min\.js/,
+			},
+		],
+	},
+	{
+		id: "batch",
+		name: "Batch",
+		website: "https://batch.com",
+		category: "Email & push",
+		signals: [
+			{ resource: /\/\/via\.batch\.com\/v\d+\/bootstrap\.min\.js/ },
+			{ js: "batchSDK" },
+		],
+	},
+	{
+		id: "pushalert",
+		name: "PushAlert",
+		website: "https://pushalert.co",
+		category: "Email & push",
+		signals: [{ resource: /\/\/cdn\.pushalert\.co\/integrate_\w+\.js/ }],
+	},
+	{
+		id: "pushengage",
+		name: "PushEngage",
+		website: "https://www.pushengage.com",
+		category: "Email & push",
+		signals: [
+			{
+				resource: /\/\/clientcdn\.pushengage\.com\/sdks\/pushengage-web-sdk\.js/,
+			},
+		],
+	},
+	{
+		id: "subscribers",
+		name: "Subscribers",
+		website: "https://subscribers.com",
+		category: "Email & push",
+		signals: [{ resource: /\/\/cdn\.subscribers\.com\/assets\/subscribers\.js/ }],
+	},
+	{
+		id: "feedify",
+		name: "Feedify",
+		website: "https://feedify.net",
+		category: "Email & push",
+		signals: [
+			{ resource: /\/\/cdn\.feedify\.net\/getjs\/feedbackembad-min-[\d.]+\.js/ },
+		],
+	},
+	{
+		id: "aimtell",
+		name: "Aimtell",
+		website: "https://aimtell.com",
+		category: "Email & push",
+		signals: [
+			{ resource: /\/\/cdn\.aimtell\.(?:com|io)\/trackpush\/trackpush\.min\.js/ },
+		],
+	},
+	{
+		id: "izooto",
+		name: "iZooto",
+		website: "https://izooto.com",
+		category: "Email & push",
+		signals: [
+			{ resource: /\/\/cdn\.izooto\.com\/scripts\/(?:\w{40}|sdk\/\w+)\.js/ },
+		],
+	},
+	{
+		id: "gravitec",
+		name: "Gravitec",
+		website: "https://gravitec.net",
+		category: "Email & push",
+		signals: [
+			{ resource: /\/\/cdn\.gravitec\.(?:net|media)\/storage\/\w+\/client\.js/ },
+		],
+	},
+	{
+		id: "netmera",
+		name: "Netmera",
+		website: "https://netmera.com",
+		category: "Email & push",
+		signals: [{ resource: /\/\/ntm\.netmera-web\.com\/container\/[\w-]+\.js/ }],
+	},
+	{
+		id: "dengage",
+		name: "D·engage",
+		website: "https://dengage.com",
+		category: "Email & push",
+		signals: [
+			{
+				resource:
+					/\/\/pcdn\.dengage\.com\/p\/push\/\d+\/[\w-]+\/dengage_sdk(?:_loader)?\.js/,
+			},
+		],
+	},
+	{
+		id: "appier",
+		name: "Appier",
+		website: "https://www.appier.com",
+		category: "Email & push",
+		signals: [
+			// its tag for advertisers, and its web push
+			{ resource: /\/\/jscdn\.appier\.net\/aa\.js/ },
+			{ resource: /\/\/\w+\.c\.appier\.net\/pb\/\w+\/pb\.js/ },
+		],
+	},
+	{
+		id: "optimove",
+		name: "Optimove",
+		website: "https://www.optimove.com",
+		category: "Email & push",
+		signals: [{ resource: /\/\/sdk\.optimove\.net\/(?:v\d+\/)?websdk\// }],
+	},
+	{
+		id: "acoustic",
+		name: "Acoustic",
+		website: "https://www.acoustic.com",
+		category: "Email & push",
+		signals: [
+			// the web tracking of its Campaign product, Silverpop before
+			{
+				resource: /\/\/www\.sc\.pages\d+\.net\/lp\/static\/js\/iMAWebCookie\.js/,
+			},
+		],
+	},
+	{
+		id: "higher-logic",
+		name: "Higher Logic Thrive Marketing",
+		website: "https://www.higherlogic.com",
+		category: "Email & push",
+		signals: [
+			// served from Informz, its name before
+			{ resource: /\/\/[\w-]+\.informz\.net\/web_trk\/sp\.js/ },
+		],
+	},
+	{
+		id: "govdelivery",
+		name: "govDelivery",
+		website: "https://granicus.com/product/digital-communications-govdelivery/",
+		category: "Email & push",
+		signals: [
+			{ resource: /\/\/content\.govdelivery\.com\/overlay\/js\/\d+\.js/ },
+		],
+	},
+	{
+		id: "movable-ink",
+		name: "Movable Ink",
+		website: "https://movableink.com",
+		category: "Email & push",
+		signals: [{ resource: /\/\/\w+\.micpn\.com\/p\/js\/\d+\.js/ }],
+	},
+	{
+		id: "sparkloop",
+		name: "SparkLoop",
+		website: "https://sparkloop.app",
+		category: "Email & push",
+		signals: [{ resource: /\/\/(?:c-)?js\.sparkloop\.app\/(?:team_\w+|c)\.js/ }],
+	},
+	{
+		id: "likr",
+		name: "Likr",
+		website: "https://www.avividai.com",
+		category: "Email & push",
+		signals: [
+			{
+				resource:
+					/\/\/avivid\.likr\.tw\/api\/(?:subscribe_core\.min|gtm_ring)\.js/,
+			},
+		],
+	},
+	{
+		id: "adrenalead",
+		name: "Adrenalead",
+		website: "https://adrenalead.com",
+		category: "Email & push",
+		signals: [
+			// the script of its web push product, Notifadz
+			{ resource: /\/\/notifpush\.com\/scripts\/nadz-sdk\.js/ },
+		],
+	},
+	{
+		id: "neverbounce",
+		name: "NeverBounce",
+		website: "https://www.neverbounce.com",
+		category: "Email & push",
+		signals: [
+			{ resource: /\/\/cdn\.neverbounce\.com\/widget\/dist\/NeverBounce\.js/ },
+		],
+	},
+	{
+		id: "movable-ink-da-vinci",
+		name: "Movable Ink Da Vinci",
+		website: "https://movableink.com/da-vinci",
+		category: "Email & push",
+		signals: [
+			// served from Coherent Path, which Movable Ink bought in 2022
+			{ resource: /\/\/track\.coherentpath\.com\/v\d+\/track\.js/ },
+		],
+	},
 	// Translation
 	{
 		id: "weglot",
@@ -12715,6 +18069,32 @@ export const technologies = [
 			// the list that script keeps of a page's strings, also when a site
 			// serves the script from its own address
 			{ js: "CROWDIN_CRAWLED_STRINGS" },
+		],
+	},
+	{
+		id: "bhashini",
+		name: "Bhashini",
+		website: "https://bhashini.gov.in",
+		category: "Translation",
+		signals: [
+			{
+				resource:
+					/\/\/translation-plugin\.bhashini\.co\.in\/v\d+\/website_translation_utility\.js/,
+			},
+		],
+	},
+	{
+		id: "google-translate",
+		name: "Google Translate",
+		website: "https://translate.google.com",
+		category: "Translation",
+		brand: "google",
+		signals: [
+			// GTranslate loads the same script, with a callback of its own
+			{
+				resource:
+					/\/\/translate\.google\.com\/translate_a\/element\.js(?!.*TranslateElementInit2)/,
+			},
 		],
 	},
 	// Accessibility
@@ -12794,5 +18174,57 @@ export const technologies = [
 			// its folder keeps the name it had, Pojo Accessibility
 			{ resource: /\/wp-content\/plugins\/pojo-accessibility\// },
 		],
+	},
+	{
+		id: "reachdeck",
+		name: "ReachDeck",
+		website: "https://www.everway.com/products/reachdeck/",
+		category: "Accessibility",
+		signals: [
+			// served from Browsealoud, its name before
+			{
+				resource:
+					/\/\/(?:www|plus)\.browsealoud\.com\/(?:plus\/scripts|modules|js)\//,
+			},
+		],
+	},
+	{
+		id: "readspeaker",
+		name: "ReadSpeaker",
+		website: "https://www.readspeaker.com",
+		category: "Accessibility",
+		signals: [
+			{ resource: /\/\/[\w-]+\.readspeaker\.com\/script\/\d+\/webReader\// },
+		],
+	},
+	{
+		id: "allyable",
+		name: "Allyable",
+		website: "https://allyable.com",
+		category: "Accessibility",
+		signals: [{ resource: /\/\/portal\.allyable\.com\/aweb\?/ }],
+	},
+	{
+		id: "hand-talk",
+		name: "Hand Talk",
+		website: "https://www.handtalk.me",
+		category: "Accessibility",
+		signals: [{ resource: /\/\/plugin\.handtalk\.me\/web\/latest\// }],
+	},
+	{
+		id: "rybena",
+		name: "Rybená",
+		website: "https://rybena.com.br",
+		category: "Accessibility",
+		signals: [
+			{ resource: /\/\/cdn\.rybena\.com\.br\/dom\/master\/\w+\/rybena\.js/ },
+		],
+	},
+	{
+		id: "docaccess",
+		name: "DocAccess",
+		website: "https://docaccess.com",
+		category: "Accessibility",
+		signals: [{ resource: /\/\/docaccess\.com\/docbox\.js/ }],
 	},
 ];

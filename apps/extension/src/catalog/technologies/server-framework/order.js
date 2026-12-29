@@ -7,4 +7,9 @@ export default [
 	"livewire",
 	"phoenix",
 	"phoenix-liveview",
+	"webmarkupmin",
+	"zope",
+	"nette",
+	"django",
+	"apache-wicket",
 ];

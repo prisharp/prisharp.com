@@ -1,2 +1,10 @@
 // The order the popup lists Translation in, when a site uses more than one.
-export default ["weglot", "localize", "gtranslate", "transifex", "crowdin"];
+export default [
+	"weglot",
+	"localize",
+	"gtranslate",
+	"transifex",
+	"crowdin",
+	"bhashini",
+	"google-translate",
+];
