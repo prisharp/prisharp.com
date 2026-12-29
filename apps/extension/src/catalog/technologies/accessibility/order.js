@@ -13,6 +13,5 @@ export default [
 	"allyable",
 	"hand-talk",
 	"rybena",
-	"ux4g",
 	"docaccess",
 ];

@@ -186,12 +186,6 @@ test("each is found from what the crawled sites show of it", () => {
 			},
 		},
 		{
-			name: "UX4G",
-			page: {
-				resources: ["https://cdn.ux4g.gov.in/tools/accessibility-widget.js"],
-			},
-		},
-		{
 			name: "DocAccess",
 			page: { resources: ["https://docaccess.com/docbox.js"] },
 		},
@@ -255,18 +249,6 @@ test("a look-alike is not it", () => {
 		{
 			name: "Rybená",
 			page: { resources: ["https://rybena.com.br/assets/app.js"] },
-		},
-		{
-			name: "UX4G",
-			page: {
-				resources: [
-					"https://example.com/cdn.ux4g.gov.in/tools/accessibility-widget.js",
-				],
-			},
-		},
-		{
-			name: "UX4G",
-			page: { resources: ["https://www.ux4g.gov.in/assets/app.js"] },
 		},
 		{
 			name: "DocAccess",

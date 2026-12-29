@@ -1107,7 +1107,7 @@ test("each is found from what the crawled sites show of it", () => {
 			name: "JetSmartFilters",
 			page: {
 				resources: [
-					"https://leaktube.net/wp-content/plugins/jet-smart-filters/assets/css/early.css",
+					"https://example.com/wp-content/plugins/jet-smart-filters/assets/css/early.css",
 				],
 			},
 		},

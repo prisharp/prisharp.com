@@ -1888,7 +1888,6 @@ const local = {
 	allyable: false,
 	"hand-talk": false,
 	rybena: false,
-	ux4g: false,
 	docaccess: false,
 	bhashini: false,
 	"google-translate": false,
