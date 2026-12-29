@@ -1436,6 +1436,8 @@
 	"rudderstack-dark": ["#e3e3e3"],
 	"rudderstack": ["#020e20"],
 	"runcloud": ["#3a4753"],
+	"rust-dark": ["#ffffff"],
+	"rust": ["#000000"],
 	"rxjs": ["#d32085", "#602f88"],
 	"rybena": ["#18759b"],
 	"safe-report-comments-dark": ["#e3e3e3"],

@@ -29,8 +29,9 @@ export const names = (found) =>
 // what the collector finds when the page loaded these scripts
 export const scripts = (...texts) => {
 	const hits = {};
-	for (const { source, flags } of probes(technologies).script) {
+	for (const { source, flags, except } of probes(technologies).script) {
 		const match = texts
+			.filter((text) => !except?.some((one) => text.includes(one)))
 			.map((text) => new RegExp(source, flags).exec(text))
 			.find(Boolean);
 		if (match) hits[`${source}/${flags}`] = match[1] ?? true;

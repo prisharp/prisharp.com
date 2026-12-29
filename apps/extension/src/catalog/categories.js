@@ -18,6 +18,8 @@
 //   resource  a script, stylesheet or loaded URL matches
 //   html      the rendered document matches
 //   script    the source of any script the page loaded matches
+//             (`except` lists strings that rule a script out, for another
+//             company's script that has the same thing in it)
 //   css       the page's stylesheets match
 //   meta      [name, regex] against a <meta name> or <meta property>
 //   header    [name, regex] against a response header of the page
@@ -34,9 +36,10 @@
 // in the catalog names it in `brand`, one of the brands below, so the popup
 // can group Google Analytics with Google Tag Manager.
 //
-// A technology read from what the server says about itself, such as PHP
-// in `x-powered-by`, carries a `note` the popup shows beside it, since a
-// header can be out of date.
+// A technology whose finding says less than its name does carries a `note`
+// the popup shows beside it: PHP is what the server reports in
+// `x-powered-by`, which can be out of date, and Rust is only seen where it
+// runs in the browser.
 //
 // A technology that is shutting down, or that its makers no longer support,
 // says so in `ending`: a `label`, "Shutting down" or "No longer supported",

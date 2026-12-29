@@ -53,6 +53,7 @@ A technology that fails the check is not added: it's listed in an issue until it
 
 - coss ui, allowed on 26 December 2026: on 1 site in the saved crawl, cal.com, whose design system it is, and opened live on bklit.com and maple.dev.
 - Skullet, allowed on 29 December 2026: in the saved crawl only from words in the code of 1 site, sparkpostmail.com, which now opens bird.com, and opened live on heroicons-animated.com, lapse.hackclub.com and bird.com.
+- Rust, allowed on 29 December 2026: in the saved crawl only from a word in the scripts of 9 sites, `__wbindgen_`, which the Rust tool wasm-bindgen writes, and opened live on discord.com/login, suno.com and benw.is. Scripts of nine embedded tools that have the word are left out.
 - Untitled UI design kit, allowed on 29 December 2026: only from the `--untitled-ui` color names in the stylesheets of 6 sites in the saved crawl, all built with Webflow: bill.com, classlink.com, commonlit.org, menlosecurity.com, webpt.com and weticket.com. infoniqa.com has them too, past the part of its stylesheet the check reads.
 
 A new technology passes `pnpm crawl --check` before it's added. In each batch, 1 in 10 of them, picked at random, is also opened live on a site that uses it, and `pnpm bench` runs before each release.

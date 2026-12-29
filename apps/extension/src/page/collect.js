@@ -366,11 +366,11 @@ export async function collect(probes) {
 
 	// Scripts are matched here, so megabytes of code never leave the page.
 	const script = {};
-	for (const { source, flags } of probes.script) {
+	for (const { source, flags, except } of probes.script) {
 		const regex = new RegExp(source, flags);
 		for (const [index, text] of sources.entries()) {
 			const match = regex.exec(text);
-			if (!match) continue;
+			if (!match || except?.some((one) => text.includes(one))) continue;
 			const key = `${source}/${flags}`;
 			script[key] = match[1] ?? true;
 			where.script[key] = {

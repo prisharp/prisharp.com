@@ -21,6 +21,8 @@
 //   resource  a script, stylesheet or loaded URL matches
 //   html      the rendered document matches
 //   script    the source of any script the page loaded matches
+//             (`except` lists strings that rule a script out, for another
+//             company's script that has the same thing in it)
 //   css       the page's stylesheets match
 //   meta      [name, regex] against a <meta name> or <meta property>
 //   header    [name, regex] against a response header of the page
@@ -37,9 +39,10 @@
 // in the catalog names it in `brand`, one of the brands below, so the popup
 // can group Google Analytics with Google Tag Manager.
 //
-// A technology read from what the server says about itself, such as PHP
-// in `x-powered-by`, carries a `note` the popup shows beside it, since a
-// header can be out of date.
+// A technology whose finding says less than its name does carries a `note`
+// the popup shows beside it: PHP is what the server reports in
+// `x-powered-by`, which can be out of date, and Rust is only seen where it
+// runs in the browser.
 //
 // A technology that is shutting down, or that its makers no longer support,
 // says so in `ending`: a `label`, "Shutting down" or "No longer supported",
@@ -371,6 +374,7 @@ export const technologies = [
 		name: "Leptos",
 		website: "https://leptos.dev",
 		category: "App framework",
+		implies: ["rust"],
 		signals: [
 			// set by the script Leptos streams in to hand server data to the page
 			{ js: "__RESOURCE_RESOLVERS" },
@@ -383,6 +387,7 @@ export const technologies = [
 		name: "Dioxus",
 		website: "https://dioxuslabs.com",
 		category: "App framework",
+		implies: ["rust"],
 		signals: [
 			// what its WebAssembly loader puts on the page
 			{ js: "__dx_mainWasm" },
@@ -730,6 +735,36 @@ export const technologies = [
 		category: "Language",
 		note: "What the server reports",
 		signals: [{ header: ["x-powered-by", /(?:^|[\s,])PHP\/(\d+(?:\.\d+)*)/] }],
+	},
+	{
+		// Rust that runs in the visitor's browser, compiled to WebAssembly. A page
+		// says nothing of the language its server is written in, and Rust built
+		// without wasm-bindgen is not found.
+		id: "rust",
+		name: "Rust",
+		website: "https://rust-lang.org",
+		category: "Language",
+		note: "In the browser",
+		signals: [
+			{
+				// what wasm-bindgen writes into the JavaScript beside a .wasm file
+				script: /__wbindgen_/,
+				// Scripts of other companies and libraries, which say nothing of what
+				// the site is written in. On the December 2026 crawl they are most of
+				// the scripts that have it.
+				except: [
+					"PerimeterX", // HUMAN's captcha
+					"dotlottie", // LottieFiles' player
+					"__uzm", // Radware Bot Manager
+					"c2pa", // Content Credentials, which Vidyard's player has too
+					"hashwx", // Cap's captcha
+					"pagefind",
+					"asciinema",
+					"receptivity",
+					"headless_profile", // HAProxy's bot check
+				],
+			},
+		],
 	},
 	// Website builder
 	{

@@ -98,6 +98,15 @@ test("Leptos and Dioxus, from what each puts on the page", () => {
 	]);
 });
 
+test("Leptos and Dioxus bring in Rust", () => {
+	for (const js of ["__RESOURCE_RESOLVERS", "__dx_mainWasm"])
+		assert.ok(
+			names(detect(page({ js: { [js]: true } }), technologies)).includes(
+				"Rust",
+			),
+		);
+});
+
 test("a hashed file that only has dxh in its name is not Dioxus", () => {
 	// as doc.govt.nz, a Vite build whose hash happens to start with DxH
 	const found = names(

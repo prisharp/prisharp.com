@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { names, page } from "../helpers.js";
+import { names, page, scripts } from "../helpers.js";
 
 const found = (headers) => names(detect(page({ headers }), technologies));
 
@@ -36,4 +36,31 @@ test("PHP is not shown without the server saying so", () => {
 			detect(page({ meta: { generator: "WordPress 6.9" } }), technologies),
 		).some((name) => name.startsWith("PHP")),
 	);
+});
+
+const rust = (...texts) =>
+	names(detect(page({ script: scripts(...texts) }), technologies)).includes(
+		"Rust",
+	);
+
+test("Rust in the browser, from the JavaScript wasm-bindgen writes", () => {
+	// as discord.com/login and suno.com load it
+	const own =
+		"t=i.__externref_table_alloc();return i.__wbindgen_export_4.set(t,e),t";
+	assert.ok(rust(own));
+	assert.ok(!rust("WebAssembly.instantiateStreaming(fetch('rive.wasm'))"));
+
+	const [found] = detect(page({ script: scripts(own) }), technologies);
+	assert.equal(found.note, "In the browser");
+	assert.equal(found.evidence[0].kind, "Script");
+});
+
+test("another company's script with Rust in it is not the site's", () => {
+	// thehill.com's captcha, n8n.io's animations and medallia.com's videos
+	const captcha = "PerimeterX;D(u.__wbindgen_malloc,u.__wbindgen_realloc)";
+	const lottie = "v.__wbindgen_export_0(S(e));dotlottie-player.wasm";
+	const video = "o.__wbindgen_malloc;c2pa.assertions";
+	assert.ok(!rust(captcha, lottie, video));
+	// the site's own script counts beside one of them
+	assert.ok(rust(captcha, "m.__wbindgen_export_2.set(t,e)"));
 });
