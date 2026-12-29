@@ -13,12 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New technologies:
   - Accessibility: Ally
   - Ads & tags: Refersion
-  - Analytics: WP Statistics, Burst Statistics, Salesforce Marketing Cloud, RD Station, Mautic, Dynamics 365 Marketing, Lead Forensics, Albacross
+  - Analytics: WP Statistics, Burst Statistics, Salesforce Marketing Cloud, RD Station, Mautic, Dynamics 365 Marketing, Lead Forensics, Albacross, Profound
   - Backend: Appwrite
   - Bot protection: Blockify
   - CDN: NitroPack
   - CMS: Sitecore, Liferay, Bitrix, Plone, Magnolia, Optimizely CMS, Sitefinity, Kentico, Terminalfour, Ibexa, CivicPlus, OpenCms, Blogger, vBulletin, XenForo
-  - Component library: coss ui
+  - Component library: coss ui, Untitled UI, affectUI, Efferd
   - Cookie consent: Borlabs Cookie
   - CSS framework: FlatifyCSS
   - Customer support: Sierra, Decagon, Inkeep

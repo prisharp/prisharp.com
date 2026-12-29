@@ -347,3 +347,68 @@ test("Ariakit shows from its code beside one of its dialogs, not from WordPress'
 		assert.ok(!all.includes("Ariakit"), all.join(", "));
 	}
 });
+
+const tailwind = "--tw-shadow:0 0 #0000";
+
+test("Untitled UI, from the shadow or the loading color of its buttons", () => {
+	for (const selector of [
+		"[class~='shadow-xs-skeumorphic']",
+		"[class*='data-loading:bg-brand-solid_hover']",
+	]) {
+		const found = names(
+			detect(
+				page({ css: tailwind, dom: { [`${selector}|`]: true } }),
+				technologies,
+			),
+		);
+		for (const name of ["Untitled UI", "React Aria", "React"]) {
+			assert.ok(found.includes(name), `${name} in ${found.join(", ")}`);
+		}
+	}
+});
+
+test("color names other designs share are not Untitled UI", () => {
+	const found = names(
+		detect(
+			page({
+				css: `${tailwind};.bg-primary_hover{color:red}.shadow-color-skeumorphic{color:red}:root{--untitled-ui--gray900:#101828}`,
+				classes: ["bg-primary_hover", "shadow-color-skeumorphic"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Untitled UI"), found.join(", "));
+});
+
+test("affectUI, from its style elements and its colors together", () => {
+	const element = { "style[data-href^='ui-']|": true };
+	const css = ":root{--aui-ink:#17181c}";
+	const script = scripts("color: var(--aui-ink, #17181c);");
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	assert.ok(found({ dom: element, css }).includes("affectUI"));
+	assert.ok(found({ dom: element, script }).includes("affectUI"));
+	// one of the two alone, and assistant-ui's names, which start alike
+	assert.ok(!found({ dom: element }).includes("affectUI"));
+	assert.ok(!found({ css, script }).includes("affectUI"));
+	assert.ok(
+		!found({
+			dom: element,
+			css: ".aui-root{--aui-thread-max-width:42rem}",
+			classes: ["aui-root", "aui-md"],
+		}).includes("affectUI"),
+	);
+});
+
+test("Efferd, from the full-width line between its blocks", () => {
+	const dom = {
+		"[data-contained][class*='data-[contained=false]:w-screen']|": true,
+	};
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	assert.ok(found({ css: tailwind, dom }).includes("Efferd"));
+	assert.ok(
+		!found({
+			css: tailwind,
+			html: '<div data-contained="true" class="w-screen"></div>',
+		}).includes("Efferd"),
+	);
+});

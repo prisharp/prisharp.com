@@ -4772,6 +4772,52 @@ export const technologies = [
 		],
 	},
 	{
+		id: "untitled-ui",
+		name: "Untitled UI",
+		website: "https://www.untitledui.com/react",
+		category: "Component library",
+		implies: ["react", "react-aria"],
+		requires: ["tailwind"],
+		signals: [
+			// The shadow and the loading color its React buttons carry. Its Figma kit's
+			// color names, such as `bg-primary_hover`, are in other designs too.
+			{ dom: "[class~='shadow-xs-skeumorphic']" },
+			{ dom: "[class*='data-loading:bg-brand-solid_hover']" },
+		],
+	},
+	{
+		id: "affectui",
+		name: "affectUI",
+		website: "https://www.affectui.com",
+		category: "Component library",
+		implies: ["react"],
+		// Each component adds a style element of its own, named such as `ui-button`,
+		// and draws with colors such as `--aui-ink`. Another kit could name a style
+		// element that way too, so it takes the element and the color together.
+		signals: [
+			{ dom: "style[data-href^='ui-']", weight: 60 },
+			{ css: /--aui-ink\b/, weight: 40 },
+			{
+				script: /--aui-ink\b/,
+				label: "its color names in its code",
+				weight: 40,
+			},
+		],
+	},
+	{
+		id: "efferd",
+		name: "Efferd",
+		website: "https://efferd.com",
+		category: "Component library",
+		requires: ["tailwind"],
+		signals: [
+			// the full-width line between its blocks: it leaves no name of its own
+			{
+				dom: "[data-contained][class*='data-[contained=false]:w-screen']",
+			},
+		],
+	},
+	{
 		id: "mui",
 		name: "MUI",
 		website: "https://mui.com",
@@ -8121,6 +8167,17 @@ export const technologies = [
 			{ resource: /\/\/serve\.albacross\.com\/track\.js/ },
 			// the account it reports to
 			{ js: "_nQc", value: /^\d{8}$/ },
+		],
+	},
+	{
+		id: "profound",
+		name: "Profound",
+		website: "https://www.tryprofound.com",
+		category: "Analytics",
+		// its pixel, for the visits that come from AI answers and ads
+		signals: [
+			{ resource: /\/\/(?:pixel|events)\.profound\.click\// },
+			{ js: "pfq.__core" },
 		],
 	},
 	// A/B testing

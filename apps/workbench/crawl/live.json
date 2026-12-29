@@ -1,4 +1,17 @@
 {
+	"affectui": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://factory.agentrail.co",
+				"evidence": "Element: style[data-href^='ui-']"
+			},
+			{
+				"url": "https://daisuke-awaji.github.io/always-on-agent-mvp/",
+				"evidence": "Element: style[data-href^='ui-']"
+			}
+		]
+	},
 	"appwrite": {
 		"date": "2026-12-27",
 		"sites": [
@@ -55,6 +68,23 @@
 			{
 				"url": "https://www.curology.com",
 				"evidence": "Resource: //decagon.ai/loaders/c"
+			}
+		]
+	},
+	"efferd": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://pokispokey.com",
+				"evidence": "Element: [data-contained][class*='data-[contained=false]:w-screen']"
+			},
+			{
+				"url": "https://toprompt.app",
+				"evidence": "Element: [data-contained][class*='data-[contained=false]:w-screen']"
+			},
+			{
+				"url": "https://www.flowmaticai.in",
+				"evidence": "Element: [data-contained][class*='data-[contained=false]:w-screen']"
 			}
 		]
 	},
@@ -115,6 +145,36 @@
 			{
 				"url": "https://www.ingresso.com",
 				"evidence": "Global: window.history.nuqs.version"
+			}
+		]
+	},
+	"profound": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://prezi.com",
+				"evidence": "Resource: //pixel.profound.click/"
+			},
+			{
+				"url": "https://arcteryx.com",
+				"evidence": "Resource: //pixel.profound.click/"
+			}
+		]
+	},
+	"untitled-ui": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://topairepos.com",
+				"evidence": "Element: [class*='data-loading:bg-brand-solid_hover']"
+			},
+			{
+				"url": "https://finance-demo.calixthemattei.com",
+				"evidence": "Element: [class~='shadow-xs-skeumorphic']"
+			},
+			{
+				"url": "https://auctanium.vercel.app",
+				"evidence": "Element: [class~='shadow-xs-skeumorphic']"
 			}
 		]
 	}
