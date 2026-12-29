@@ -47,7 +47,7 @@ test("Stylecent shows on a site built with Yumma CSS 3, its earlier name", () =>
 });
 
 test("short classes of a site's own, as Yumma CSS 3 writes them, are not Stylecent", () => {
-	// as on ibtimes.com, masterovit.ru, estama.jp and gembah.com
+	// as on ibtimes.com, masterovit.ru and gembah.com
 	for (const css of [
 		".ai-c{align-items:center}.jc-sb{justify-content:space-between}.order-3{order:3}",
 		".ai-c{align-items:center}.d-f{display:flex}.jc-b{justify-content:space-between}.pb-100{padding-bottom:100px}",

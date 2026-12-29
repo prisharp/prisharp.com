@@ -34,8 +34,8 @@ const QUIET =
 function Source() {
 	return (
 		<Text>
-			Prisharp opened the home pages of the top {number(crawl.sites.sites)}{" "}
-			sites of the{" "}
+			Prisharp opened the home pages of {number(crawl.sites.sites)} of the top
+			10,000 sites of the{" "}
 			<a href={crawl.url} className={LINK}>
 				Tranco list
 			</a>

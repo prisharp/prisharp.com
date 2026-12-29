@@ -83,8 +83,8 @@ function Counted() {
 		<section className="d:f fd:c g:4 max-w:160">
 			<Title>How the combinations were counted</Title>
 			<Text>
-				Prisharp visited the home pages of the top {number(crawl.sites.sites)}{" "}
-				sites of the{" "}
+				Prisharp visited the home pages of {number(crawl.sites.sites)} of the
+				top 10,000 sites of the{" "}
 				<a href={crawl.url} className={LINK}>
 					Tranco list
 				</a>

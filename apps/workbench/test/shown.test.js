@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import {
+	leaveOut,
 	once,
 	shown,
 	siteOf,
-	unnamed,
 	written,
 	writtenResults,
 } from "../scripts/shown.mjs";
+import { everySite } from "../scripts/months.mjs";
 
 const page = (url, html = "") => ({ host: "list.example", url, html });
 
@@ -16,39 +17,41 @@ test("a saved page belongs to the site it ended at", () => {
 	assert.equal(siteOf({ host: "shop.example" }), "shop.example");
 });
 
-test("adult and gambling sites are told by address, words or label", () => {
+test("adult, betting and piracy sites are told by address, words or label", () => {
 	for (const url of [
 		"https://freeporn.example/",
 		"https://jav.example/",
-		"https://bet365.com/",
+		"https://bet123.example/",
 		"https://online-casino.example/",
-		"https://winner.bet/",
-		"https://ja.kissjav.li/",
+		"https://example.bet/",
+		"https://ja.javexample.example/",
 		"https://bokep.example/",
+		"https://steamrip.example/",
+		"https://libgen.example/",
 	])
-		assert.equal(unnamed(page(url)), true, url);
+		assert.equal(leaveOut(page(url)), true, url);
 	const site = "https://site.example/";
 	for (const title of ["Free sex videos", "افلام سكس", "免費高清AV在線看"])
-		assert.equal(unnamed(page(site, `<title>${title}</title>`)), true, title);
+		assert.equal(leaveOut(page(site, `<title>${title}</title>`)), true, title);
 	assert.equal(
-		unnamed(page(site, '<meta name="rating" content="adult">')),
+		leaveOut(page(site, '<meta name="rating" content="adult">')),
 		true,
 	);
 	assert.equal(
-		unnamed(
+		leaveOut(
 			page(site, "<meta content='RTA-5042-1996-1400-1577-RTA' name='rating'>"),
 		),
 		true,
 	);
 	assert.equal(
-		unnamed(
+		leaveOut(
 			page(site, '<meta name="description" content="Sports betting odds">'),
 		),
 		true,
 	);
 });
 
-test("a site whose name only looks like one keeps its name", () => {
+test("a site whose name only looks like one is kept", () => {
 	for (const url of [
 		"https://jeuxvideo.com/",
 		"https://diabetes.org/",
@@ -60,15 +63,17 @@ test("a site whose name only looks like one keeps its name", () => {
 		"https://dnsexit.com/",
 		"https://judicial.example/",
 		"https://zynga.com/",
+		"https://jwplayer.com/",
+		"https://tutor.com/",
 	])
-		assert.equal(unnamed(page(url, "<title>Welcome</title>")), false, url);
+		assert.equal(leaveOut(page(url, "<title>Welcome</title>")), false, url);
 });
 
 test("several addresses of one site count once, in the best place", () => {
 	const sites = new Map([
-		["b.example", { site: "b.example", ids: ["react"], unnamed: false }],
-		["old.example", { site: "b.example", ids: [], unnamed: false }],
-		["c.example", { site: "c.example", ids: ["lit", "react"], unnamed: true }],
+		["b.example", { site: "b.example", ids: ["react"] }],
+		["old.example", { site: "b.example", ids: [] }],
+		["c.example", { site: "c.example", ids: ["lit", "react"] }],
 	]);
 	const list = once(
 		["gone.example", "b.example", "old.example", "c.example"],
@@ -85,7 +90,7 @@ test("several addresses of one site count once, in the best place", () => {
 		technologies: ["lit", "react"],
 		sites: [
 			["b.example", "example", 2, [1]],
-			[null, "example", 4, [0, 1]],
+			["c.example", "example", 4, [0, 1]],
 		],
 	});
 });
@@ -110,8 +115,7 @@ test("a month's results hold each site's day and versions, a site to a line", ()
 				versions: { next: "15.1.0" },
 			},
 			{
-				site: "hidden.example",
-				unnamed: true,
+				site: "b.example",
 				rank: 4,
 				date: "2026-12-13",
 				ids: ["react"],
@@ -124,10 +128,25 @@ test("a month's results hold each site's day and versions, a site to a line", ()
 		technologies: ["next", "react"],
 		sites: [
 			["a.example", 3, "2026-12-13", [[0, "15.1.0"], [1]]],
-			[null, 4, "2026-12-13", [[1]]],
+			["b.example", 4, "2026-12-13", [[1]]],
 		],
 		sample: [],
 	});
-	assert.ok(!text.includes("hidden.example"));
 	assert.equal(text.split("\n").length, 7);
+});
+
+test("no site of the lists is one its address says to leave out", () => {
+	assert.deepEqual(
+		everySite().filter((host) => leaveOut({ host })),
+		[],
+	);
+});
+
+test("the sites after one left out keep their place", () => {
+	const shows = (site) => [site, { site, ids: [] }];
+	const sites = new Map([shows("a.example"), shows("b.example")]);
+	assert.deepEqual(
+		once(["a.example", null, "b.example"], sites).map((site) => site.rank),
+		[1, 3],
+	);
 });

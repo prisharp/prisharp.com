@@ -228,8 +228,8 @@ export function Technology({ tech, page }: { tech: TechPage; page: Drawn }) {
 							<p className="m:0 max-w:180">
 								<strong className="fw:500 c:label">Updated {VISITED}.</strong>{" "}
 								From the home pages of {number(page.total)} sites that showed
-								theirs, from the {number(crawl.sites.sites)} most visited
-								addresses of the{" "}
+								theirs, from {number(crawl.sites.sites)} of the 10,000 most
+								visited addresses of the{" "}
 								<a href={crawl.url} className={LINK}>
 									Tranco list
 								</a>

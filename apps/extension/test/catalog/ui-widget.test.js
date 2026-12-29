@@ -433,7 +433,7 @@ test("27 technologies from the crawl of the top 10,000 sites, from what one of t
 		},
 		{
 			name: "mmenu.js",
-			page: { resources: ["https://www.babepedia.com/mmenu/mmenu-light.css"] },
+			page: { resources: ["https://example.com/mmenu/mmenu-light.css"] },
 		},
 		{
 			name: "DataTables",

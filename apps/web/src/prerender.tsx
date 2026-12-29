@@ -87,7 +87,7 @@ export const llms = () =>
 		"",
 		"## How many sites use a technology",
 		"",
-		`Counted on the ${number(crawl.sites.opened)} of the top ${number(crawl.sites.sites)} sites that showed their page, visited ${crawl.sites.from === crawl.sites.to ? `on ${crawl.sites.to}` : `from ${crawl.sites.from} to ${crawl.sites.to}`}. Only the home page was read.`,
+		`Counted on ${number(crawl.sites.opened)} sites. They are the ones that showed their page, of ${number(crawl.sites.sites)} visited from the top 10,000 of the Tranco list. Adult, betting, piracy and scam sites are left out. The visits were ${crawl.sites.from === crawl.sites.to ? `on ${crawl.sites.to}` : `from ${crawl.sites.from} to ${crawl.sites.to}`}. Only the home page was read.`,
 		"",
 		...pages.map(
 			(tech) =>

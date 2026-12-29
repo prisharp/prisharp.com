@@ -25,7 +25,7 @@ Each group's candidates were then read in that order, and a candidate was kept w
 - it isn't that kind of site: a setlist wiki or a repair manual among the stores (setlist.fm, ifixit.com), a file host or a government agency among the B2B sites (gofile.io, tsa.gov), a review site among the news (runnerclick.com);
 - it's the same site as one already kept under another domain, such as redislabs.com after redis.io, or eufy.com after eufylife.com;
 - it's adult content, gambling, pirated content or an app-download page;
-- it's a sign-in page or an age gate with nothing else, such as fanza.jp;
+- it's a sign-in page or an age gate with nothing else;
 - it's a portal or an association rather than a newsroom, such as aol.com or ama-assn.org, among the news.
 
 Groups that needed more:

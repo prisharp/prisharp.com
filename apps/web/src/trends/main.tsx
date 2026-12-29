@@ -170,8 +170,8 @@ function Counted() {
 		<section className="d:f fd:c g:4 max-w:160">
 			<Title>How the sites were counted</Title>
 			<Text>
-				Prisharp visited the home pages of the top {number(crawl.sites.sites)}{" "}
-				sites of the{" "}
+				Prisharp visited the home pages of {number(crawl.sites.sites)} of the
+				top 10,000 sites of the{" "}
 				<a href={crawl.url} className={LINK}>
 					Tranco list
 				</a>
@@ -180,7 +180,7 @@ function Counted() {
 				the popular ones. The smaller ones are {number(crawl.sample.sites)}{" "}
 				drawn at random from places 100,001 to 1,000,000, visited on{" "}
 				{day(crawl.sample.to)}, and {number(crawl.sample.opened)} showed their
-				page.
+				page. Adult, betting, piracy and scam sites are left out.
 			</Text>
 			<Text>
 				The real numbers are higher. Only home pages were read, sites that

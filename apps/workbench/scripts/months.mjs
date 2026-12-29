@@ -50,13 +50,15 @@ export const saved = (month, pages = PAGES) =>
  */
 export const settled = (record) => !record.error || record.again === true;
 
-/** Every site a full month has visited: both lists in crawl/. */
-const everySite = () =>
-	["sites", "sample"].flatMap(
-		(list) =>
-			JSON.parse(
-				readFileSync(new URL(`../crawl/${list}.json`, import.meta.url), "utf8"),
-			).sites,
+/**
+ * Every site a full month has visited: both lists in crawl/, less the places
+ * whose site is left out, which hold `null`.
+ */
+export const everySite = () =>
+	["sites", "sample"].flatMap((list) =>
+		JSON.parse(
+			readFileSync(new URL(`../crawl/${list}.json`, import.meta.url), "utf8"),
+		).sites.filter(Boolean),
 	);
 
 /**

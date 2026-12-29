@@ -1,7 +1,7 @@
 // Which site showed which technology, for the technology pages on prisharp.com:
-// each site once, though several addresses of the list can lead to it, and
-// without the names of adult and gambling sites. The list is private: it's kept
-// in prisharp/crawl, and `pages.mjs` takes what the pages need from it.
+// each site once, though several addresses of the list can lead to it. The list
+// is private: it's kept in prisharp/crawl, and `pages.mjs` takes what the pages
+// need from it. Also which sites are left out of the crawl.
 
 import { fileURLToPath } from "node:url";
 
@@ -14,7 +14,10 @@ export const SHOWN = `${STORE}shown.json`;
 /** What each site of both lists showed in a month, kept there too. */
 export const resultsPath = (month) => `${STORE}results/${month}.json`;
 
-/** Parts of an address that name an adult or a gambling site. */
+/** Written in place of the page of a site left out. */
+export const LEFT_OUT = "left out: adult, betting, piracy or scam";
+
+/** Parts of an address that name an adult, a betting or a piracy site. */
 const ADDRESS = new RegExp(
 	[
 		"porn|xxx|xnxx|xhamster|xhfuck|hentai|nudes?(?:[.-]|$)|camsoda|onlyfans",
@@ -32,7 +35,10 @@ const ADDRESS = new RegExp(
 		"casino|poker|slot|sportsbook|betting|judi(?!ci)|togel|apuesta|apostas",
 		"(?:^|[.-])1win|(?:^|[.-])1xb|(?:^|[.-])bet(?=\\d|[.-]|pawa)|cryptobet",
 		// "bet" as the end of a name or as the ending itself, not alphabet or tibet
-		"(?<!alpha|ti)bet\\d*\\.[a-z]+$|\\.bet$|krikya|wplay|nesine|iddaa",
+		"(?<!alpha|ti)bet\\d*\\.[a-z]+$|\\.bet$|krikya|(?<!j)wplay|nesine|iddaa",
+		"movierulz|moviezwap|movie(?:s|z)da|filmy(?:fly|zilla)|hdhub4u|123movies",
+		"lookmovie|bollyflix|piratebay|1337x|rutracker|rutor\\.|annas-archive",
+		"steamunlocked|steamrip|fitgirl-repacks|libgen|sci-hub|(?:^|\\.)yts\\.",
 	].join("|"),
 	"i",
 );
@@ -69,8 +75,13 @@ export function siteOf(record) {
 	}
 }
 
-/** Whether a saved page is an adult or a gambling site's, counted but not named. */
-export function unnamed(record) {
+/**
+ * Whether a site is left out of the crawl: an adult, a betting or a piracy one,
+ * by its address or by what its page says. This finds only some of them. Each
+ * found, here, on a blocklist or by hand, is taken out of the lists in crawl/,
+ * where `null` holds its place.
+ */
+export function leaveOut(record) {
 	if (ADDRESS.test(siteOf(record)) || ADDRESS.test(record.host)) return true;
 	const html = record.html ?? "";
 	const says = [html.match(/<title[^>]*>([^<]*)/i)?.[1] ?? ""];
@@ -99,8 +110,7 @@ export function once(hosts, sites) {
 }
 
 /**
- * What shown.json holds: the technologies, and for each site its name, or null
- * for one that isn't named, its ending, its place on the list, and what it
+ * What shown.json holds: the technologies, and for each site its name, its ending, its place on the list, and what it
  * shows, as places in the list of technologies.
  */
 export function shown(sites) {
@@ -110,8 +120,8 @@ export function shown(sites) {
 	const place = new Map(ids.map((id, index) => [id, index]));
 	return {
 		technologies: ids,
-		sites: sites.map(({ site, unnamed, rank, ids }) => [
-			unnamed ? null : site,
+		sites: sites.map(({ site, rank, ids }) => [
+			site,
 			site.split(".").at(-1),
 			rank,
 			ids.map((id) => place.get(id)).sort((a, b) => a - b),
@@ -126,8 +136,7 @@ export const written = ({ technologies, sites }) =>
 		.join(",\n")}\n]}\n`;
 
 /**
- * The text of a month's results, a site to a line: its name, or null for one
- * that isn't named, its place on its list, the day it was visited, and each
+ * The text of a month's results, a site to a line: its name, its place on its list, the day it was visited, and each
  * technology's place in the list of technologies, with the version if known.
  * The place on the list is what tells a site apart from month to month, as the
  * address it leads to can change.
@@ -138,9 +147,9 @@ export function writtenResults(lists) {
 		a < b ? -1 : 1,
 	);
 	const place = new Map(ids.map((id, index) => [id, index]));
-	const line = ({ site, unnamed, rank, date, ids, versions }) =>
+	const line = ({ site, rank, date, ids, versions }) =>
 		JSON.stringify([
-			unnamed ? null : site,
+			site,
 			rank,
 			date,
 			ids

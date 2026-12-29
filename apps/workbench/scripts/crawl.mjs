@@ -48,6 +48,9 @@
 //                                 rare for the crawl can pass on 2 live sites
 //                                 instead, which `pnpm live` opens and records
 //
+// Adult, betting, piracy, malware and scam sites are left out of both lists,
+// where `null` holds their place: see leaveOut in shown.mjs.
+//
 // The sites are the top of a Tranco list, a public ranking kept in the
 // repository so every crawl visits the same ones, and a sample of smaller
 // sites drawn from lower in the same list. Each is visited once a month, as an
@@ -60,7 +63,13 @@
 // added after the crawl is checked against every saved site without visiting
 // any of them again.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+	existsSync,
+	mkdirSync,
+	readFileSync,
+	statSync,
+	writeFileSync,
+} from "node:fs";
 import { availableParallelism } from "node:os";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -80,6 +89,7 @@ import { writeCombinations } from "./combinations.mjs";
 import { compare } from "./compare.mjs";
 import {
 	asMonth,
+	everySite,
 	finished,
 	folder,
 	newest,
@@ -89,13 +99,14 @@ import {
 	whole,
 } from "./months.mjs";
 import {
+	LEFT_OUT,
+	leaveOut,
 	once,
 	resultsPath,
 	SHOWN,
 	shown,
 	siteOf,
 	STORE,
-	unnamed,
 	written,
 	writtenResults,
 } from "./shown.mjs";
@@ -131,7 +142,10 @@ const save = (host, month, record) =>
 export const load = (host, month) =>
 	JSON.parse(gunzipSync(readFileSync(pathOf(host, month))).toString("utf8"));
 
-/** The hosts of a list in crawl/, or none if it isn't there. */
+/**
+ * The hosts of a list in crawl/, or none if it isn't there. The place of a site
+ * left out holds `null`, so the others keep their rank.
+ */
 const listed = (path) => (existsSync(at(path)) ? json(path).sites : []);
 
 /**
@@ -162,7 +176,10 @@ export const inList = (hosts, list) => {
 /** The saved sites a new signal may come from: all but the holdout. */
 const readable = (list, month) => {
 	const hidden = holdout();
-	return inList(saved(month), list).filter((host) => !hidden.has(host));
+	const visited = new Set(everySite());
+	return inList(saved(month), list).filter(
+		(host) => visited.has(host) && !hidden.has(host),
+	);
 };
 
 // Runs inside the page: the names a technology could leave, whatever it is.
@@ -353,7 +370,7 @@ function drawSample(csv) {
 		.split(/\r?\n/)
 		.map((line) => line.split(",")[1]);
 	const top = json(SITES);
-	if (top.sites.some((host, index) => rows[index] !== host))
+	if (top.sites.some((host, index) => host && rows[index] !== host))
 		throw new Error(`${csv} is not Tranco list ${top.list}`);
 	const ranks = { from: 100_001, to: 1_000_000, count: 1000, seed: 14 };
 	const sample = {
@@ -363,7 +380,7 @@ function drawSample(csv) {
 		generated: top.generated,
 		ranks: [ranks.from, ranks.to],
 		seed: ranks.seed,
-		sites: draw(rows, ranks),
+		sites: draw(rows, ranks).map((host) => (leaveOut({ host }) ? null : host)),
 	};
 	writeFileSync(at(SAMPLE), `${JSON.stringify(sample, null, "\t")}\n`);
 	console.log(`Wrote ${SAMPLE.slice(3)}: ${sample.sites.length} sites.`);
@@ -371,7 +388,9 @@ function drawSample(csv) {
 
 async function crawl({ retry, limit, list, month }) {
 	const { chromium } = await import("playwright");
-	const sites = json(LISTS[list] ?? SITES).sites.slice(0, limit);
+	const sites = json(LISTS[list] ?? SITES)
+		.sites.slice(0, limit)
+		.filter(Boolean);
 	mkdirSync(folder(month), { recursive: true });
 	const done = new Set(saved(month));
 	const todo = sites.filter((host) => {
@@ -407,8 +426,15 @@ async function crawl({ retry, limit, list, month }) {
 						setTimeout(() => reject(new Error("took over 60 seconds")), 60_000),
 					),
 				]);
-				save(host, month, record);
-				opened++;
+				if (leaveOut(record)) {
+					// what it showed isn't kept, only that it was visited
+					const { date } = record;
+					save(host, month, { host, error: LEFT_OUT, date, again: true });
+					console.log(`Left out: ${host}`);
+				} else {
+					save(host, month, record);
+					opened++;
+				}
 			} catch (error) {
 				const message = String(error.message).split("\n")[0];
 				save(host, month, {
@@ -428,6 +454,17 @@ async function crawl({ retry, limit, list, month }) {
 	await Promise.all(Array.from({ length: 8 }, worker));
 	await browser.close();
 	console.log(`Done: ${opened} of ${todo.length} opened.`);
+	// also those found before the crawl was stopped and started again: a saved
+	// page is never this small
+	const left = sites.filter(
+		(host) =>
+			statSync(pathOf(host, month), { throwIfNoEntry: false })?.size < 1000 &&
+			load(host, month).error === LEFT_OUT,
+	);
+	if (left.length)
+		console.log(
+			`${left.length} turned out to be adult, betting, piracy or scam sites, and nothing of them was kept. Put null in their place in crawl/${list ?? "sites"}.json, so they aren't opened again: ${left.join(", ")}`,
+		);
 }
 
 /** The fields of a saved site a search looks in, each as lines of text. */
@@ -632,7 +669,10 @@ export async function selectors(reader, html, wanted) {
 		return await within(reader.page);
 	} catch {
 		reader.page.close().catch(() => {});
-		reader.page = await reader.context.newPage();
+		// the browser itself can close, late in a long run
+		if (reader.browser.isConnected())
+			reader.page = await reader.context.newPage();
+		else Object.assign(reader, await reader.again());
 		return within(reader.page).catch(() => ({}));
 	}
 }
@@ -648,7 +688,12 @@ export async function reader(chromium) {
 		javaScriptEnabled: false,
 		offline: true,
 	});
-	return { browser, context, page: await context.newPage() };
+	return {
+		browser,
+		context,
+		page: await context.newPage(),
+		again: () => reader(chromium),
+	};
 }
 
 // One share of the saved sites, read with the whole catalog: what each shows,
@@ -672,7 +717,6 @@ async function reportShare(hosts, month, id, comparing) {
 		read.push({
 			host,
 			site: siteOf(record),
-			unnamed: unnamed(record),
 			date: record.date.slice(0, 10),
 			ids: found.map((one) => one.id),
 			// what the saved page alone says, to set one month against another
@@ -742,7 +786,8 @@ const table = (list, sites) => {
 		);
 	return {
 		sites: opened,
-		visited: list.length,
+		visited: list.filter(Boolean).length,
+		left: list.filter((host) => host === null).length,
 		opened: opened.length,
 		answered: list.filter((host) => sites.has(host)).length,
 		days: opened.map((site) => site.date).sort(),
@@ -879,7 +924,7 @@ function readme(topTable, sampleTable) {
 	const lines = [
 		"# Crawl",
 		"",
-		`How many of the sites in [\`sites.json\`](sites.json), the top ${listed(SITES).length} of Tranco list [${list}](${url}), show each technology, and below, how many of a sample of smaller sites from the same list. Written by \`pnpm crawl --report\` from the pages \`pnpm crawl\` saved; see [\`scripts/crawl.mjs\`](../scripts/crawl.mjs).`,
+		`How many of the sites in [\`sites.json\`](sites.json), the top ${listed(SITES).length.toLocaleString("en")} of Tranco list [${list}](${url}) without ${topTable.left} adult, betting, piracy and scam sites, show each technology, and below, how many of a sample of smaller sites from the same list. Written by \`pnpm crawl --report\` from the pages \`pnpm crawl\` saved; see [\`scripts/crawl.mjs\`](../scripts/crawl.mjs).`,
 		"",
 		`${topTable.answered} of ${topTable.visited} addresses showed a page of their own, and led to ${topTable.opened} different sites. Each site is counted once. One that answered with an error or a block page is left out, and many of the top addresses are servers with no page, such as CDNs and APIs. Only counts are written here. [\`pages.json\`](pages.json) has the numbers prisharp.com's technology pages draw, with up to 10 example sites for a technology, and \`pnpm crawl --report <id>\` lists the saved sites that show one, with the evidence.`,
 		"",
@@ -892,7 +937,7 @@ function readme(topTable, sampleTable) {
 			"",
 			"## Smaller sites",
 			"",
-			`${sample.sites.length} sites in [\`sample.json\`](sample.json), drawn at random from ranks ${sample.ranks[0].toLocaleString("en")} to ${sample.ranks[1].toLocaleString("en")} of the same list by \`pnpm crawl --draw\`, with seed ${sample.seed}. ${sampleTable.answered} of ${sampleTable.visited} saved addresses showed a page of their own, and led to ${sampleTable.opened} different sites.`,
+			`${sample.sites.length} sites in [\`sample.json\`](sample.json), drawn at random from ranks ${sample.ranks[0].toLocaleString("en")} to ${sample.ranks[1].toLocaleString("en")} of the same list by \`pnpm crawl --draw\`, with seed ${sample.seed}, less ${sampleTable.left} left out like those above. ${sampleTable.answered} of ${sampleTable.visited} saved addresses showed a page of their own, and led to ${sampleTable.opened} different sites.`,
 			...(sample.cost
 				? [
 						"",

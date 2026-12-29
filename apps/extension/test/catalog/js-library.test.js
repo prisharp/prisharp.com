@@ -459,7 +459,7 @@ test("Shiki and tRPC, from what they leave in the page and its requests", () => 
 			name: "tRPC",
 			page: {
 				resources: [
-					"https://crushon.ai/api/trpc/banner.getBannerList?batch=1&input=%7B%220%22%3A%7B%7D%7D",
+					"https://example.com/api/trpc/banner.getBannerList?batch=1&input=%7B%220%22%3A%7B%7D%7D",
 				],
 			},
 		},
@@ -500,7 +500,7 @@ test("Partytown, from the scripts it moves, its settings and its files", () => {
 			name: "Partytown",
 			page: {
 				resources: [
-					"https://www.redgifs.com/~partytown/partytown-sandbox-sw.html?1797179462843",
+					"https://example.com/~partytown/partytown-sandbox-sw.html?1797179462843",
 				],
 			},
 		},

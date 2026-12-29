@@ -187,7 +187,7 @@ test("5 technologies from the crawl of the top 10,000 sites, from what one of th
 			name: "Ivory Search",
 			page: {
 				resources: [
-					"https://desikamababa.com/wp-content/plugins/add-search-to-menu/public/css/ivory-search.min.css?ver=5.5.20",
+					"https://example.com/wp-content/plugins/add-search-to-menu/public/css/ivory-search.min.css?ver=5.5.20",
 				],
 			},
 		},
@@ -728,7 +728,7 @@ test("the WordPress plugins of Phase 29, from their folders and what they write"
 			name: "Perfmatters",
 			page: {
 				resources: [
-					"https://example.com/wp-content/cache/perfmatters/www.bfvideo.site/fonts/1a76fef4fe74.google-fonts.min.css",
+					"https://example.com/wp-content/cache/perfmatters/example.com/fonts/1a76fef4fe74.google-fonts.min.css",
 				],
 			},
 		},
@@ -947,7 +947,7 @@ test("each is found from what the crawled sites show of it", () => {
 			name: "Ajax Search Lite",
 			page: {
 				resources: [
-					"https://naijared.com/wp-content/plugins/ajax-search-lite/css/style.basic.css?ver=4.14.9",
+					"https://example.com/wp-content/plugins/ajax-search-lite/css/style.basic.css?ver=4.14.9",
 				],
 			},
 		},
@@ -1139,7 +1139,7 @@ test("each is found from what the crawled sites show of it", () => {
 			name: "PublishPress Taxonomies",
 			page: {
 				resources: [
-					"https://curiowhisper.com/wp-content/plugins/simple-tags/assets/frontend/css/frontend.css",
+					"https://example.com/wp-content/plugins/simple-tags/assets/frontend/css/frontend.css",
 				],
 			},
 		},
@@ -1407,7 +1407,7 @@ test("each is found from what the crawled sites show of it", () => {
 			name: "Categories Images",
 			page: {
 				resources: [
-					"https://www.zaiim.com/wp-content/plugins/categories-images/assets/css/zci-styles.css",
+					"https://example.com/wp-content/plugins/categories-images/assets/css/zci-styles.css",
 				],
 			},
 		},

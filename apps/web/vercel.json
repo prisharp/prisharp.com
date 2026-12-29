@@ -22,6 +22,11 @@
 	],
 	"redirects": [
 		{
+			"source": "/technologies/:name(exoclick|trafficstars){/}?",
+			"destination": "/technologies/",
+			"permanent": false
+		},
+		{
 			"source": "/chrome",
 			"destination": "https://chromewebstore.google.com/detail/prisharp-see-what-any-sit/ahjcmijihodolfhcdeapnbmpihkoolhn",
 			"permanent": false
