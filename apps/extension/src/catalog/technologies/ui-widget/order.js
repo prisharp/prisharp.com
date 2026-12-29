@@ -55,4 +55,5 @@ export default [
 	"number-flow",
 	"transitions-dev",
 	"instafeed",
+	"skullet",
 ];

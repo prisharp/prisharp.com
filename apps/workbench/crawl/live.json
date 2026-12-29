@@ -161,6 +161,23 @@
 			}
 		]
 	},
+	"skullet": {
+		"date": "2026-12-29",
+		"sites": [
+			{
+				"url": "https://www.heroicons-animated.com",
+				"evidence": "Attribute: skullet-…"
+			},
+			{
+				"url": "https://lapse.hackclub.com",
+				"evidence": "Attribute: skullet-…"
+			},
+			{
+				"url": "https://bird.com",
+				"evidence": "Attribute: skullet-…"
+			}
+		]
+	},
 	"untitled-ui": {
 		"date": "2026-12-29",
 		"sites": [

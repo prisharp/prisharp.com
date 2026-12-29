@@ -591,7 +591,7 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   i18next comes from Simple Icons.
 // - coss ui: the icon coss.com serves, its black tile in the panel's ink in
 //   the dark theme.
-// - Profound, affectUI, Untitled UI and Efferd: the icon each one's
+// - Profound, affectUI, Skullet, Untitled UI and Efferd: the icon each one's
 //   site serves, the last two cut to 128px. The black tiles of Profound,
 //   affectUI and Efferd are in the panel's ink in the dark theme.
 // - Phase 29, WordPress plugins: the icon each one's page on wordpress.org
@@ -1399,6 +1399,7 @@ const local = {
 	xenforo: false,
 	unbounce: true,
 	profound: true,
+	skullet: false,
 	"untitled-ui": false,
 	affectui: true,
 	efferd: true,

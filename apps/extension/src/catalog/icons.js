@@ -773,6 +773,7 @@ export const icons = {
 	"xenforo": false,
 	"unbounce": true,
 	"profound": true,
+	"skullet": false,
 	"untitled-ui": false,
 	"affectui": true,
 	"efferd": true,
