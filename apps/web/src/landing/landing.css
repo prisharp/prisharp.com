@@ -1,0 +1,418 @@
+@import "@fontsource-variable/geist";
+
+/* The home page, always dark: what its classes can't say. */
+html:root {
+	color-scheme: dark;
+	background: #08090d;
+	scroll-behavior: smooth;
+	scroll-padding-top: 5rem;
+}
+
+[data-page] {
+	overflow-x: clip;
+	letter-spacing: -0.011em;
+	-webkit-font-smoothing: antialiased;
+}
+
+[data-title] {
+	font-size: clamp(1.875rem, 3.75vw, 3rem);
+	line-height: 1.04;
+	letter-spacing: -0.045em;
+}
+[data-title="first"] {
+	font-size: min(11.4vw, 3.375rem);
+}
+[data-title="last"] {
+	font-size: 2.45rem;
+}
+@media (min-width: 48rem) {
+	[data-title="first"] {
+		font-size: clamp(3.25rem, min(5.9vw, 10.4vh), 5.25rem);
+	}
+	[data-title="last"] {
+		font-size: clamp(2.5rem, 5vw, 4.125rem);
+	}
+}
+
+/* No box: only a shade behind the header, once there's something under it. */
+[data-head]::before {
+	content: "";
+	position: absolute;
+	inset: 0 -50vw -2rem;
+	z-index: -1;
+	pointer-events: none;
+	background: linear-gradient(
+		rgb(7 8 12/0.97) 45%,
+		rgb(7 8 12/0.78) 68%,
+		transparent
+	);
+	opacity: 0;
+	transition: opacity 400ms;
+}
+[data-head][data-scrolled]::before {
+	opacity: 1;
+}
+
+/* the buttons: white and lit from above, or quiet, in the same shape */
+[data-button] {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	height: 2.875rem;
+	padding-inline: 1.25rem;
+	border: 0;
+	border-radius: 11px;
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+	text-decoration: none;
+	color: #0a0b10;
+	background: linear-gradient(#fff, #d6dae6);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		inset 0 -1px 0 rgb(10 12 20/0.14),
+		0 0 0 1px rgb(255 255 255/0.12),
+		0 1px 2px rgb(0 0 0/0.5),
+		0 10px 28px -8px rgb(190 200 255/0.32);
+	cursor: pointer;
+	user-select: none;
+	transition:
+		filter 150ms,
+		box-shadow 250ms,
+		transform 150ms;
+}
+[data-button]:hover {
+	filter: brightness(1.05);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		inset 0 -1px 0 rgb(10 12 20/0.14),
+		0 0 0 1px rgb(255 255 255/0.2),
+		0 1px 2px rgb(0 0 0/0.5),
+		0 12px 38px -6px rgb(190 200 255/0.55);
+}
+[data-button]:active {
+	transform: scale(0.98);
+}
+[data-button]:focus-visible {
+	outline: 2px solid #8394ff;
+	outline-offset: 3px;
+}
+[data-button="small"] {
+	height: 2.25rem;
+	padding-inline: 0.875rem;
+	border-radius: 9px;
+	font-size: 0.875rem;
+}
+[data-button="quiet"] {
+	color: #f2f4f9;
+	background: linear-gradient(rgb(255 255 255/0.13), rgb(255 255 255/0.055));
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255/0.16),
+		inset 0 0 0 1px rgb(255 255 255/0.07),
+		0 1px 2px rgb(0 0 0/0.5),
+		0 10px 24px -12px #000;
+	backdrop-filter: blur(8px);
+}
+[data-button="quiet"]:hover {
+	filter: none;
+	background: linear-gradient(rgb(255 255 255/0.19), rgb(255 255 255/0.09));
+}
+[data-arrow] {
+	transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-button]:hover [data-arrow] {
+	transform: translateX(3px);
+}
+
+/* the scene: how long it stays on screen, and where its second half starts */
+[data-scene] {
+	height: 357vh;
+}
+[data-anchor] {
+	top: 128vh;
+}
+@media (min-width: 48rem) {
+	[data-scene] {
+		height: 372vh;
+	}
+	[data-anchor] {
+		top: 143vh;
+	}
+}
+[data-stage]::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	height: 22%;
+	pointer-events: none;
+	background: linear-gradient(transparent, rgb(8 9 13/0.35) 55%, #08090d);
+}
+/* a browser that can't draw it gets a picture of it */
+[data-stage][data-still] {
+	background: url("./end-tall.webp") 50% 100% / 100% auto no-repeat;
+}
+@media (min-width: 48rem) {
+	[data-stage][data-still] {
+		background: url("./end-wide.webp") 50% 50% / cover;
+	}
+}
+[data-evidence]::before {
+	content: "";
+	position: absolute;
+	inset: -3rem -7.5rem -4.5rem -5rem;
+	z-index: -1;
+	background: radial-gradient(
+		closest-side,
+		rgb(7 8 12/0.86),
+		rgb(7 8 12/0.5) 60%,
+		transparent
+	);
+}
+[data-hint] {
+	translate: -50% 0;
+}
+[data-hint]::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: 0;
+	width: 1px;
+	height: 1.25rem;
+	background: linear-gradient(#fff, transparent);
+	animation: falling 1.8s infinite cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes falling {
+	from {
+		transform: scaleY(0);
+		transform-origin: top;
+	}
+	50% {
+		transform: scaleY(1);
+		transform-origin: top;
+	}
+	51% {
+		transform-origin: bottom;
+	}
+	to {
+		transform: scaleY(0);
+		transform-origin: bottom;
+	}
+}
+
+/* the wall: from white through the rainbow, column by column */
+[data-wall] {
+	display: grid;
+	grid-template-columns: repeat(8, 1fr);
+	grid-auto-rows: 2.75rem;
+	margin-inline: -0.375rem;
+}
+[data-wall] > span {
+	position: relative;
+	display: grid;
+	place-items: center;
+}
+/* a phone has room for two in three */
+[data-wall] > :nth-child(3n) {
+	display: none;
+}
+@media (min-width: 48rem) {
+	[data-wall] {
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		grid-auto-rows: auto;
+		grid-template-columns: none;
+		grid-template-rows: repeat(7, 3.875rem);
+		margin-inline: -0.625rem;
+	}
+	[data-wall] > :nth-child(3n) {
+		display: grid;
+	}
+}
+
+[data-wall] > span::after {
+	content: attr(data-name);
+	position: absolute;
+	left: 50%;
+	top: calc(100% - 10px);
+	z-index: 2;
+	translate: -50% 0;
+	padding: 2px 7px;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	line-height: 1.5;
+	white-space: nowrap;
+	background: #07080c;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 150ms;
+}
+@media (hover: hover) {
+	[data-wall] > span:hover::after {
+		opacity: 1;
+	}
+	[data-wall] > span:hover > img {
+		scale: 1.35;
+	}
+}
+
+/* the graph */
+[data-graph] {
+	touch-action: pan-y;
+}
+[data-graph] text {
+	fill: #9aa1b2;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+[data-line] {
+	fill: none;
+	stroke: #7d859a;
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+	opacity: 0.6;
+}
+[data-line="main"] {
+	stroke: revert-layer;
+	stroke-width: 3;
+	opacity: 1;
+}
+[data-point] {
+	stroke: #07080c;
+	stroke-width: 2;
+}
+[data-key] {
+	width: 2rem;
+	height: 2rem;
+	border-radius: 9px;
+	background: linear-gradient(#242938, #12151d);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255/0.2),
+		inset 0 0 0 1px rgb(255 255 255/0.1),
+		0 12px 26px -8px #000;
+}
+[data-end="main"] > [data-key] {
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 11px;
+}
+@media (min-width: 48rem) {
+	[data-key] {
+		width: 2.625rem;
+		height: 2.625rem;
+		border-radius: 11px;
+	}
+	[data-end="main"] > [data-key] {
+		width: 3.375rem;
+		height: 3.375rem;
+		border-radius: 15px;
+	}
+}
+[data-end-name] {
+	opacity: var(--named, 0);
+}
+[data-figure] {
+	letter-spacing: -0.04em;
+}
+[data-unseen] {
+	clip-path: inset(50%);
+}
+
+/* the end: a still of the same light, which fades into the page */
+[data-ending-image] {
+	background: url("./end-tall.webp") 50% 100% / 100% auto no-repeat;
+	mask: linear-gradient(transparent 34%, #000 58%, #000 88%, transparent);
+}
+@media (min-width: 48rem) {
+	[data-ending] {
+		display: flex;
+		align-items: center;
+		height: min(100vh, 53.75rem);
+		min-height: 38.75rem;
+	}
+	[data-ending-image] {
+		background: url("./end-wide.webp") 50% 50% / cover;
+		mask: linear-gradient(
+			transparent,
+			rgb(0 0 0/0.25) 12%,
+			#000 32%,
+			#000 74%,
+			rgb(0 0 0/0.3) 92%,
+			transparent
+		);
+	}
+}
+
+/* what plays once: the first words, and each part as it comes on screen */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+	[data-head] {
+		animation: sharpen 1s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+	[data-title="first"] {
+		animation: sharpen 1.3s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+	[data-title="first"] + p {
+		animation: sharpen 1.3s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+	[data-buttons] {
+		animation: sharpen 1.3s 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+	[data-reveal] {
+		transition:
+			opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+			transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+			filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	[data-reveal]:not([data-in]) {
+		opacity: 0;
+		transform: translateY(26px);
+		filter: blur(10px);
+	}
+	[data-wall] img {
+		transition:
+			filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--column)*70ms),
+			opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--column)*70ms),
+			scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	[data-wall]:not([data-in]) img {
+		filter: brightness(0) invert(1);
+		opacity: 0.1;
+	}
+}
+@keyframes sharpen {
+	from {
+		opacity: 0;
+		filter: blur(12px);
+		transform: translateY(18px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	[data-hint]::after {
+		animation: none;
+	}
+	[data-button],
+	[data-arrow],
+	[data-head]::before {
+		transition: none;
+	}
+}
+
+/* While the window that says where to get it is open, the page behind it goes
+   black and white, so the window is the only thing in color. */
+[data-page] > * {
+	transition: filter 250ms ease-out;
+}
+[data-page]:has([role="dialog"][data-open]) > :not(:has([role="dialog"])) {
+	filter: grayscale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-page] > * {
+		transition: none;
+	}
+}

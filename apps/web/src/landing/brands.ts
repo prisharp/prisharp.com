@@ -1,0 +1,41 @@
+/** The names in the light, each in its logo's color, in the rainbow's order. */
+export const BRANDS: [name: string, color: string][] = [
+	["YouTube", "#ff0000"],
+	["Svelte", "#ff3e00"],
+	["PostHog", "#f55302"],
+	["Cloudflare", "#f38020"],
+	["Mailchimp", "#ffe01b"],
+	["Shopify", "#96bf48"],
+	["GSAP", "#42e65a"],
+	["Supabase", "#38c184"],
+	["Vue", "#41b783"],
+	["Nuxt", "#00dc82"],
+	["Tailwind", "#06b6d4"],
+	["React", "#61dafb"],
+	["Vimeo", "#1ab7ea"],
+	["WordPress", "#21759b"],
+	["jQuery", "#0769ad"],
+	["Webflow", "#146ef5"],
+	["Algolia", "#003dff"],
+	["Stripe", "#543bfd"],
+	["Clerk", "#6c47ff"],
+	["Mixpanel", "#7856ff"],
+	["WooCommerce", "#8941ff"],
+	["Vite", "#9446ff"],
+	["Bootstrap", "#7e13f8"],
+	["Gatsby", "#663399"],
+	["Angular", "#f226ab"],
+	["Astro", "#e33a9f"],
+	["Klarna", "#ffb3c7"],
+];
+
+/** The ones the page opens on. The rest join them as it scrolls. */
+export const FIRST = [
+	"Svelte",
+	"Mailchimp",
+	"Shopify",
+	"React",
+	"Webflow",
+	"Vite",
+	"Angular",
+];

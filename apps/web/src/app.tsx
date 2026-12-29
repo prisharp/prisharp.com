@@ -1,128 +1,120 @@
-import { useHotkey } from "@tanstack/react-hotkeys";
-import { useState } from "react";
-import { EDGE, FIREFOX, UNSUPPORTED } from "@/browser";
-import { Band } from "@/components/band";
-import { Footer } from "@/components/footer";
-import Threads from "@/components/threads";
-import { Header } from "@/components/header";
-import { FIRST, Hero } from "@/components/hero";
-import { Marquee } from "@/components/marquee";
-import { typed } from "virtual:catalog";
-import { Proof } from "@/components/panel";
-import type { Found } from "@/demo";
-import { DarkContext, useDark } from "@/theme";
+import { useEffect } from "react";
+import { BROWSER, UNSUPPORTED } from "@/browser";
+import { GITHUB } from "@/links";
+import { Add, AddProvider } from "@/landing/add";
+import { Graph } from "@/landing/graph/graph";
+import { Head } from "@/landing/head";
+import { LogosProvider } from "@/landing/logos";
+import { Mark } from "@/landing/mark";
+import { Reveal } from "@/landing/reveal";
+import { Prism } from "@/landing/scene/prism";
+import { COLUMN, STRONG, TEXT, Title, TITLE } from "@/landing/section";
+import { Wall } from "@/landing/wall";
+import "@/landing/landing.css";
 
-const STEPS = [
-	UNSUPPORTED
-		? {
-				title: "Open it on a computer",
-				text: "Prisharp is an extension for Chrome and Firefox on a computer. Phones, tablets and Safari can't run it.",
-			}
-		: FIREFOX
-			? {
-					title: "Add it to Firefox",
-					text: "Prisharp isn't on Firefox Add-ons yet. Until it is, download the .zip and load it from about:debugging.",
-				}
-			: EDGE
-				? {
-						title: "Add it to Edge",
-						text: "One click from Edge Add-ons.",
-					}
-				: {
-						title: "Add it to Chrome",
-						text: "One click from the Chrome Web Store. Opera, Brave, Arc and Helium take it too.",
-					},
-	{
-		title: "Open any site",
-		text: "Prisharp counts what it finds on its icon. Nothing is sent anywhere.",
-	},
-	{
-		title: "Click the icon",
-		text: "See what the page is built with, then open any result for the evidence.",
-	},
+const LINKS = [
+	["/docs/", "Docs"],
+	["/trends/", "Trends"],
+	["/combinations/", "Combinations"],
+	["/privacy/", "Privacy"],
+	[GITHUB, "GitHub"],
 ];
 
-// A and L press the hero's buttons. Typing in a field never triggers them, and
-// neither does an open dialog, which covers the buttons.
-const press = (id: string) => () => {
-	if (document.querySelector('[role="dialog"][data-open]')) return;
-	document.getElementById(id)?.click();
-};
-
-/** A typed name's entry, in the shape the popup's evidence page reads. */
-const found = (name: string): Found => {
-	const tech = typed.find((entry) => entry.name === name) ?? typed[0];
-	return { ...tech, icon: tech.icon ?? tech.id };
-};
+/** The other browsers it can be added to. */
+const OTHERS = ["Chrome", "Edge", "Opera", "Brave", "Dia"]
+	.filter((name) => name !== BROWSER)
+	.join(", ");
 
 export function App() {
-	const dark = useDark();
-	// the evidence follows the name the heading has typed
-	const [named, setNamed] = useState(FIRST);
-	const proof = found(named);
-
-	useHotkey("A", press("install"));
-	useHotkey("L", press("learn"));
+	// the page is drawn after its address is read, so a link to one of its parts
+	// has to be followed once more
+	useEffect(() => {
+		const part = location.hash.slice(1);
+		if (part) document.getElementById(part)?.scrollIntoView();
+	}, []);
 
 	return (
-		<DarkContext.Provider value={dark}>
+		<LogosProvider>
 			<div
 				data-page
-				className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label"
+				className="bg:night c:label ff:geist fs:md lh:5 s::bg:accent/25 s::c:label"
 			>
-				<Band>
-					<Header />
-				</Band>
-				<main className="d:f fd:c fg:1 min-h:0">
-					<Band grow className="d:f fd:c @lg:fd:r">
-						<Hero onName={setNamed} />
-						<div
-							data-stage
-							className="p:r d:f fg:1 min-h:96 o:h btw:1 btc:line blc:line @lg:fg:0 @lg:fs:0 @lg:w:100 @lg:btw:0 @lg:blw:1"
+				<AddProvider>
+					<Head />
+					<main>
+						<Prism />
+						<Wall />
+						<section
+							id="trends"
+							className={`${COLUMN} p:r pt:22 pb:4 @md:pt:32 @md:pb:10`}
 						>
+							<Title
+								title={
+									<>
+										See what everyone
+										<br />
+										else is using
+									</>
+								}
+								text={
+									<>
+										The most popular sites lean on{" "}
+										<b className={STRONG}>React</b>. Further down the list,{" "}
+										<b className={STRONG}>jQuery</b> takes over.
+									</>
+								}
+							/>
+							<Graph />
+						</section>
+						<section id="end" data-ending className="p:r o:h mt:18 @md:mt:22">
 							<div
+								data-ending-image
 								aria-hidden="true"
-								className="p:a t:0 l:0 w:100% h:100% us:none"
+								className="p:a t:0 l:0 w:100% h:100%"
+							/>
+							<Reveal
+								className={`${COLUMN} p:r pt:10 pb:117 @md:pt:27 @md:pb:0`}
 							>
-								<Threads color={dark ? "#8394ff" : "#2b44ff"} angle={60} />
-							</div>
-							{/* On a phone the panel fills the room the page has left and
-							    scrolls inside it, so it never pushes the page taller; on
-							    wider screens it sets the stage's height. */}
-							<div className="p:a t:0 l:0 d:f ai:c jc:c w:100% h:100% p:4 @md:p:r @md:fg:1 @md:h:auto @lg:p:6">
-								<Proof tech={proof} />
-							</div>
-						</div>
-					</Band>
-					<Band>
-						<Marquee />
-					</Band>
-					<Band>
-						<ol
-							aria-label="How it works"
-							className="m:0 p:0 sst:none d:g gtc:3"
-						>
-							{STEPS.map((step, index) => (
-								<li
-									key={step.title}
-									className={`d:f fd:c g:2 py:4 px:3 @md:py:5 @md:px:8 ${index > 0 ? "blw:1 blc:line" : ""}`}
+								<h2 data-title="last" className={TITLE}>
+									Which site are
+									<br />
+									you curious about?
+								</h2>
+								<p className={`${TEXT} max-w:98 my:6 fs:lg`}>
+									Add Prisharp, open the site and click the icon. You’ll see{" "}
+									<b className={STRONG}>what it’s made of</b> and{" "}
+									<b className={STRONG}>how Prisharp knows</b>.
+								</p>
+								<Add />
+								<p className={`${TEXT} mt:4 fs:sm`}>
+									{UNSUPPORTED
+										? "It’s an extension for Chrome, Edge and Firefox on a computer."
+										: `Also for ${OTHERS} and Helium`}
+								</p>
+							</Reveal>
+						</section>
+					</main>
+					<footer
+						className={`${COLUMN} d:f fd:c g:6 pt:7 pb:10 btw:1 btc:line fs:sm c:hint @md:fd:r @md:ai:c @md:jc:sb @md:py:8`}
+					>
+						<span className="d:f c:label">
+							<Mark />
+						</span>
+						<nav aria-label="Site" className="d:f fw:w cg:5 rg:3 @md:cg:6">
+							{LINKS.map(([url, name]) => (
+								<a
+									key={url}
+									href={url}
+									className="c:hint td:none tp:c tdu:150 h:c:white fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
 								>
-									<h2 className="m:0 ff:mono fs:sm fw:500 @md:fs:md">
-										<span aria-hidden="true">{index + 1}.</span> {step.title}
-									</h2>
-									{/* On a phone the three sit side by side, titles only */}
-									<p className="d:none m:0 fs:sm c:hint lh:5 @md:d:b">
-										{step.text}
-									</p>
-								</li>
+									{name}
+								</a>
 							))}
-						</ol>
-					</Band>
-				</main>
-				<Band last>
-					<Footer />
-				</Band>
+						</nav>
+						<span>© 2026 Prisharp · MIT License</span>
+					</footer>
+				</AddProvider>
 			</div>
-		</DarkContext.Provider>
+		</LogosProvider>
 	);
 }

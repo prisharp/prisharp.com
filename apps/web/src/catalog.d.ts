@@ -22,7 +22,7 @@ type CatalogEntry = {
 	}[];
 };
 
-/** What the landing page shows: a fixed slice, however big the catalog. */
+/** What every page can use: a fixed slice, however big the catalog. */
 declare module "virtual:catalog" {
 	/** How many technologies Prisharp detects. */
 	export const count: number;
@@ -39,12 +39,31 @@ declare module "virtual:catalog" {
 	export const categoryCounts: [string, number][];
 	/** How many technologies are in no release yet, only in the dev build. */
 	export const recentCount: number;
-	/** The names the heading types, best known first, with their evidence. */
+	/** The best known technologies a site is built with, with their evidence. */
 	export const typed: CatalogEntry[];
-	/** The marquee's technologies, best known first. */
-	export const marks: { id: string; name: string; icon: string }[];
 	/** The URL of each logo file the slice uses, by file name. */
 	export const logos: Record<string, string>;
+}
+
+/** What the landing page draws. */
+declare module "virtual:catalog/landing" {
+	/** The wall's logos, by file name, each with the technology it stands for. */
+	export const wall: { icon: string; name: string }[];
+	/** The graph's technologies, most used first. */
+	export const lines: {
+		id: string;
+		name: string;
+		/** How many of the top sites that showed their page have it. */
+		count: number;
+		/** The same around each place on the list, from the most popular down. */
+		bands: import("./technologies/numbers").Point[];
+	}[];
+	/** The names of the technologies whose evidence it can show, by id. */
+	export const names: Record<string, string>;
+	/** How many top sites showed their page, and the last day, as 2026-12-13. */
+	export const visits: { opened: number; to: string };
+	/** Loads the URL of every logo the page draws, by file name. */
+	export const loadLogos: () => Promise<Record<string, string>>;
 }
 
 /** Every technology. Not for the landing page, which would grow with it. */

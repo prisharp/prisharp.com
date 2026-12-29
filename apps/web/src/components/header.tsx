@@ -25,14 +25,9 @@ export function Header({
 				className={`@md:d:f @md:fg:1 @md:fb:0 jc:fe ${UNSUPPORTED ? "d:none" : "d:f"}`}
 			>
 				{!UNSUPPORTED && (
-					// the hero's button, which opens where to get it from; on a page
-					// without one, the browsers page says the same
 					<Button
-						onClick={() => {
-							const install = document.getElementById("install");
-							if (install) install.click();
-							else location.href = "/docs/browsers/";
-						}}
+						render={<a href="/docs/browsers/" />}
+						nativeButton={false}
 						size="sm"
 						shape="none"
 						className="us:none"

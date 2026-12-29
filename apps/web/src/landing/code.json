@@ -1,0 +1,72 @@
+{
+	"shop": [
+		"<title>Autumn collection</title>",
+		"<meta name=\"viewport\" content=\"width=device-width\">",
+		"<link rel=\"preload\" as=\"style\" href=\"/base.css\">",
+		"<link rel=\"icon\" href=\"/favicon.svg\">",
+		"<header class=\"header\" id=\"top\">",
+		"<nav class=\"menu\" aria-label=\"Main\">",
+		"<ul class=\"grid product-grid\">",
+		"<li class=\"product\">Wool coat</li>"
+	],
+	"blog": [
+		"<title>Notes from the field</title>",
+		"<meta name=\"description\" content=\"A journal\">",
+		"<link rel=\"alternate\" type=\"application/rss+xml\">",
+		"<link rel=\"stylesheet\" href=\"/style.css\">",
+		"<header class=\"site-header\">",
+		"<main class=\"content\" id=\"main\">",
+		"<article class=\"post\">",
+		"<h2>A week by the sea</h2>"
+	],
+	"shopify": [
+		"<title>Autumn collection</title>",
+		"<meta name=\"viewport\" content=\"width=device-width\">",
+		"<link rel=\"canonical\" href=\"/collections/autumn\">",
+		"<link rel=\"preload\" as=\"style\" href=\"/base.css\">",
+		"<body class=\"template-collection\">",
+		"<header class=\"header\" id=\"top\">",
+		"<a class=\"header__logo\" href=\"/\">Home</a>",
+		"<ul class=\"grid product-grid\">"
+	],
+	"react": [
+		"function create(type, props, parent) {",
+		"  const root = ownerDocument(parent);",
+		"  const node = root.createElement(type);",
+		"  let next = parent.firstChild;",
+		"  node[propsKey] = props;",
+		"  setInitialProperties(node, type, props);",
+		"  return node;",
+		"}"
+	],
+	"jquery": [
+		"(function (window) {",
+		"  const doc = window.document;",
+		"  const root = doc.documentElement;",
+		"  const menu = doc.querySelector(\".menu\");",
+		"  if (menu) menu.hidden = false;",
+		"  root.classList.add(\"ready\");",
+		"  return v;",
+		"})(window);"
+	],
+	"wordpress": [
+		"<title>Notes from the field</title>",
+		"<meta name=\"robots\" content=\"max-image-preview:large\">",
+		"<link rel=\"alternate\" type=\"application/rss+xml\">",
+		"<style id=\"global-styles-inline-css\">",
+		"</head>",
+		"<body class=\"home blog\">",
+		"<main class=\"site-main\" id=\"primary\">",
+		"<article class=\"post type-post\">"
+	],
+	"stripe": [
+		"<h1>Checkout</h1>",
+		"<form id=\"payment\" method=\"post\" action=\"/pay\">",
+		"<label for=\"email\">Email</label>",
+		"<input id=\"email\" type=\"email\" required>",
+		"<div id=\"card-element\"></div>",
+		"<button type=\"submit\">Pay now</button>",
+		"</form>",
+		"<footer class=\"legal\">"
+	]
+}

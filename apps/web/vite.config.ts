@@ -8,8 +8,9 @@ import { defineConfig, type Plugin } from "vite-plus";
 import { brands, categories, technologies } from "extension/technologies";
 import { icons as logoFiles } from "extension/icons";
 import { CHROME_ONLY, firefox, SHIPPED, shipped } from "extension/firefox";
-import { icons as simpleMarks } from "./src/marks";
-import { marquee, typed } from "./src/slices";
+import { EVIDENCE } from "./src/landing/evidence";
+import { WALL } from "./src/landing/wall-logos";
+import { typed } from "./src/slices";
 import { slug } from "./src/slug";
 import { ABOUT } from "./src/technologies/about";
 import { lines } from "./src/technologies/colors";
@@ -234,24 +235,16 @@ function logoModule(icons: string[], query = "url") {
 }
 
 /**
- * The landing page's module: the count, the heading's names with their
- * evidence, the marquee's marks, and the logo files those need, and nothing
- * else, so the page doesn't grow with the catalog.
+ * What every page can use: the count, the downloads, the best known names with
+ * their evidence and their logos, and nothing else, so a page doesn't grow with
+ * the catalog.
  */
-function landing() {
+function shared() {
 	const list = entries();
 	const named = typed(list);
-	const marks = marquee(list, hasLogo).map(({ id, name, icon }) => ({
-		id,
-		name,
-		icon: icon ?? id,
-	}));
-	// the marquee draws a Simple Icons mark when it has one, else the logo
-	const pictured = [
-		...named.map((tech) => tech.icon ?? tech.id),
-		...marks.filter((mark) => !(mark.id in simpleMarks)).map((m) => m.icon),
-	];
-	const { imports, logos } = logoModule(pictured);
+	const { imports, logos } = logoModule(
+		named.map((tech) => tech.icon ?? tech.id),
+	);
 	return [
 		...imports,
 		`export const count = ${list.length};`,
@@ -263,8 +256,68 @@ function landing() {
 		`export const categoryCounts = ${JSON.stringify(categories.map((name) => [name, list.filter((tech) => tech.category === name).length]))};`,
 		`export const recentCount = ${unreleased().length};`,
 		`export const typed = ${JSON.stringify(named)};`,
-		`export const marks = ${JSON.stringify(marks)};`,
 		`export const logos = ${logos};`,
+	].join("\n");
+}
+
+/** The technologies in the landing page's graph. */
+const GRAPHED = ["jquery", "react", "tailwind", "nextjs", "wordpress"];
+
+/**
+ * What the landing page draws besides: the wall's names, and how many sites use
+ * a few technologies, from the most popular sites down. The logos are a module
+ * of their own, which loads after the page.
+ */
+function landing() {
+	const { sites } = JSON.parse(readFileSync(COUNTS, "utf8"));
+	const { pages }: Pages = JSON.parse(readFileSync(NUMBERED, "utf8"));
+	const used = (id: string): number => sites.counts[id] ?? 0;
+	// one logo can stand for several technologies: the most used names it
+	const wall = WALL.map((icon) => {
+		const [tech] = technologies
+			.filter((tech) => (tech.icon ?? tech.id) === icon)
+			.sort((a, b) => used(b.id) - used(a.id));
+		if (!tech) throw new Error(`No technology has the wall's logo ${icon}`);
+		return { icon, name: tech.name };
+	});
+	const known = (id: string) => {
+		const tech = technologies.find((tech) => tech.id === id);
+		if (!tech)
+			throw new Error(`The landing page names ${id}, not in the catalog`);
+		return tech;
+	};
+	const lines = GRAPHED.map((id) => ({
+		id,
+		name: known(id).name,
+		count: used(id),
+		bands: pages[id].peers.find((peer) => peer.id === id)?.bands,
+	}));
+	const names = EVIDENCE.map(({ id }) => [id, known(id).name]);
+	return [
+		`export const wall = ${JSON.stringify(wall)};`,
+		`export const lines = ${JSON.stringify(lines)};`,
+		`export const names = ${JSON.stringify(Object.fromEntries(names))};`,
+		`export const visits = ${JSON.stringify({ opened: sites.opened, to: sites.to })};`,
+		`export const loadLogos = () => import(${JSON.stringify(LANDING_LOGOS)}).then((m) => m.logos);`,
+	].join("\n");
+}
+
+/**
+ * The landing page's logos, each in the version for a dark page. They are in
+ * the module itself, as one file for each would be over a hundred requests.
+ */
+function landingLogos() {
+	const files = [
+		...new Set([...WALL, ...GRAPHED, ...EVIDENCE.map(({ id }) => id)]),
+	];
+	const dark = (icon: string) =>
+		(logoFiles as Record<string, boolean>)[icon] ? `${icon}-dark` : icon;
+	return [
+		...files.map(
+			(icon, index) =>
+				`import logo${index} from ${JSON.stringify(`${extension}/assets/icons/tech/${dark(icon)}.svg?inline`)};`,
+		),
+		`export const logos = { ${files.map((icon, index) => `${JSON.stringify(icon)}: logo${index}`).join(", ")} };`,
 	].join("\n");
 }
 
@@ -535,6 +588,8 @@ function listLogos(name: string) {
 	return [...imports, `export const logos = ${logos};`].join("\n");
 }
 
+const LANDING = `${CATALOG}/landing`;
+const LANDING_LOGOS = `${LANDING}/logos`;
 const ALL = `${CATALOG}/all`;
 const DOCS = `${CATALOG}/docs`;
 const TECH_PAGES = `${CATALOG}/pages`;
@@ -546,6 +601,8 @@ const LOGOS = `${DOCS}/logos/`;
 const RECENT = "recent";
 const MODULES = [
 	CATALOG,
+	LANDING,
+	LANDING_LOGOS,
 	ALL,
 	DOCS,
 	TECH_PAGES,
@@ -581,7 +638,9 @@ const catalog = (): Plugin => ({
 			? `\0${id}`
 			: undefined,
 	load(id) {
-		if (id === `\0${CATALOG}`) return landing();
+		if (id === `\0${CATALOG}`) return shared();
+		if (id === `\0${LANDING}`) return landing();
+		if (id === `\0${LANDING_LOGOS}`) return landingLogos();
 		if (id === `\0${ALL}`) {
 			return [
 				`export const catalog = ${JSON.stringify(entries().map((tech) => ({ ...tech, page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`,
