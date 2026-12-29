@@ -1411,3 +1411,21 @@ test("look-alikes of the 6 marketing tools claim none of them", () => {
 		[],
 	);
 });
+
+test("Profound, from its pixel or its queue, and not from a link to its site", () => {
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	for (const overrides of [
+		{ resources: ["https://pixel.profound.click/sdk/v1/p.core.js"] },
+		{ resources: ["https://events.profound.click/api/v1/events"] },
+		{ js: { "pfq.__core": true } },
+	]) {
+		assert.deepEqual(found(overrides), ["Profound"]);
+	}
+	assert.deepEqual(
+		found({
+			resources: ["https://static.tryprofound.com/favicons/v1/auto.svg"],
+			html: '<a href="https://www.tryprofound.com">Profound</a>',
+		}),
+		[],
+	);
+});

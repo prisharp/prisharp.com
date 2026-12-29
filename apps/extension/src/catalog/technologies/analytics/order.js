@@ -121,4 +121,5 @@ export default [
 	"dynamics-365-marketing",
 	"lead-forensics",
 	"albacross",
+	"profound",
 ];
