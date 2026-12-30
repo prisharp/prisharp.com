@@ -1,7 +1,7 @@
 import { BRANDS, FIRST } from "../brands";
 import type { Evidence } from "../evidence";
-import { clamp, isCalm, mix, ramp, smooth, WIDE } from "../math";
-import { link, type Program, texture, upload } from "./gl";
+import { clamp, isCalm, mix, ramp, smooth, WIDE } from "@/math";
+import { link, type Program, texture, upload } from "@/gl";
 import {
 	CODE,
 	code,
@@ -24,7 +24,7 @@ import GLASS_FRAG from "./shaders/glass.frag?raw";
 import LIGHT from "./shaders/light.glsl?raw";
 import NAME_FRAG from "./shaders/name.frag?raw";
 import SCREEN_FRAG from "./shaders/screen.frag?raw";
-import SCREEN_VERT from "./shaders/screen.vert?raw";
+import SCREEN_VERT from "@/screen.vert?raw";
 
 /** How far the story goes for each screen scrolled. */
 const PACE = 2.4;

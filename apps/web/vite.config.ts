@@ -10,11 +10,10 @@ import { icons as logoFiles } from "extension/icons";
 import { CHROME_ONLY, firefox, SHIPPED, shipped } from "extension/firefox";
 import { EVIDENCE } from "./src/landing/evidence";
 import { WALL } from "./src/landing/wall-logos";
-import { typed } from "./src/slices";
 import { slug } from "./src/slug";
 import { ABOUT } from "./src/technologies/about";
-import { lines } from "./src/technologies/colors";
-import { named, nearest, type Pages } from "./src/technologies/numbers";
+import { seen } from "./src/technologies/colors";
+import type { Pages } from "./src/technologies/numbers";
 import { examples } from "./src/technologies/pattern";
 import { CHANGELOG, releases, SINCE, type Since } from "./scripts/since";
 
@@ -235,18 +234,12 @@ function logoModule(icons: string[], query = "url") {
 }
 
 /**
- * What every page can use: the count, the downloads, the best known names with
- * their evidence and their logos, and nothing else, so a page doesn't grow with
- * the catalog.
+ * What every page can use: the count, the downloads and the permissions, and
+ * nothing else, so a page doesn't grow with the catalog.
  */
 function shared() {
 	const list = entries();
-	const named = typed(list);
-	const { imports, logos } = logoModule(
-		named.map((tech) => tech.icon ?? tech.id),
-	);
 	return [
-		...imports,
 		`export const count = ${list.length};`,
 		`export const zip = ${JSON.stringify(`/${ZIP}`)};`,
 		`export const firefoxZip = ${JSON.stringify(`/${FIREFOX_ZIP}`)};`,
@@ -255,8 +248,6 @@ function shared() {
 		`export const hostPermissions = ${JSON.stringify(MANIFEST.host_permissions ?? [])};`,
 		`export const categoryCounts = ${JSON.stringify(categories.map((name) => [name, list.filter((tech) => tech.category === name).length]))};`,
 		`export const recentCount = ${unreleased().length};`,
-		`export const typed = ${JSON.stringify(named)};`,
-		`export const logos = ${logos};`,
 	].join("\n");
 }
 
@@ -270,7 +261,6 @@ const GRAPHED = ["jquery", "react", "tailwind", "nextjs", "wordpress"];
  */
 function landing() {
 	const { sites } = JSON.parse(readFileSync(COUNTS, "utf8"));
-	const { pages }: Pages = JSON.parse(readFileSync(NUMBERED, "utf8"));
 	const used = (id: string): number => sites.counts[id] ?? 0;
 	// one logo can stand for several technologies: the most used names it
 	const wall = WALL.map((icon) => {
@@ -290,7 +280,10 @@ function landing() {
 		id,
 		name: known(id).name,
 		count: used(id),
-		bands: pages[id].peers.find((peer) => peer.id === id)?.bands,
+		icon: known(id).icon ?? id,
+		path: addressOf(known(id).name),
+		color: colorOf(id),
+		values: valuesOf(id),
 	}));
 	const names = EVIDENCE.map(({ id }) => [id, known(id).name]);
 	return [
@@ -395,27 +388,19 @@ function traces(id: string) {
 const COLORS = fileURLToPath(
 	new URL("./src/technologies/colors.json", import.meta.url),
 );
-/** A technology with no logo to take a color from. */
-const NO_LOGO = ["#7a8092"];
-
-/** The colors of a page's lines, by technology, its own chosen first. */
-function lineColors(id: string, peers: string[]) {
-	const logos: Record<string, string[]> = JSON.parse(
-		readFileSync(COLORS, "utf8"),
-	);
-	const icons = new Map(technologies.map((tech) => [tech.id, tech.icon]));
-	const order = [id, ...peers.filter((peer) => peer !== id)];
-	const colors = lines(
-		order.map((peer) => {
-			const icon = icons.get(peer) ?? peer;
-			return { light: logos[icon] ?? NO_LOGO, dark: logos[`${icon}-dark`] };
-		}),
-	);
-	return Object.fromEntries(order.map((peer, at) => [peer, colors[at]]));
+let logoColors: Record<string, string[]> | undefined;
+/** A technology's own color, from its logo for a dark page. */
+function colorOf(id: string) {
+	logoColors ??= JSON.parse(readFileSync(COLORS, "utf8")) as Record<
+		string,
+		string[]
+	>;
+	const icon = technologies.find((tech) => tech.id === id)?.icon ?? id;
+	return seen((logoColors[`${icon}-dark`] ?? logoColors[icon])?.[0]);
 }
 
 let numbered: Pages | undefined;
-/** What a page draws: its numbers, and the sites named for each of its lines. */
+/** A page's numbers, and the sites named for its technology. */
 const numbersOf = (id: string) => {
 	numbered ??= JSON.parse(readFileSync(NUMBERED, "utf8")) as Pages;
 	const { pages, examples } = numbered;
@@ -423,13 +408,14 @@ const numbersOf = (id: string) => {
 	if (!page) {
 		throw new Error(`${id} has no numbers: run pnpm pages in apps/workbench`);
 	}
-	return {
-		page,
-		examples: Object.fromEntries(
-			page.peers.map((peer) => [peer.id, examples[peer.id]]),
-		),
-	};
+	return { page, sites: examples[id].map(([host]) => host) };
 };
+
+/** Its share of the sites around each place on the list, in percent. */
+const valuesOf = (id: string) =>
+	(numbersOf(id).page.peers.find((peer) => peer.id === id)?.bands ?? []).map(
+		([, on, of]) => (of ? Math.round((1000 * on) / of) / 10 : 0),
+	);
 
 /**
  * The technologies with a page of their own, most used first: only what a list
@@ -448,6 +434,7 @@ function readList() {
 			icon: tech.icon,
 			category: tech.category,
 			path: addressOf(tech.name),
+			color: colorOf(tech.id),
 			top: (sites.counts[tech.id] ?? 0) as number,
 			/** What only its own page says. */
 			detail: {
@@ -484,34 +471,35 @@ type Combined = {
 const combined = (): Combined[] =>
 	JSON.parse(readFileSync(COMBINED, "utf8")).combinations;
 
-/** How many combinations the trends page shows, before the link to all of them. */
+/** How many stacks the trends page shows, before the link to all of them. */
 const TASTE = 5;
 
 /**
  * What the trends page draws: every technology on at least 1 in 100 sites of
- * either list, how many show it, and the most used combinations.
+ * either list, how many show it, and the most used stacks.
  */
 function trends() {
 	const all = combined();
-	const combinations = all
-		.slice(0, TASTE)
-		.map(({ ids, count }) => ({ ids, count }));
+	const stacks = all.slice(0, TASTE).map(({ ids, count }) => ({ ids, count }));
 	return [
 		...counted(
-			new Set(combinations.flatMap(({ ids }) => ids)),
+			new Set(stacks.flatMap(({ ids }) => ids)),
 			(tech) => tech.listed,
 		),
-		`export const combinations = ${JSON.stringify(combinations)};`,
-		`export const combined = ${all.length};`,
+		`export const stacks = ${JSON.stringify(stacks)};`,
+		`export const stackCount = ${all.length};`,
 	].join("\n");
 }
 
-/** What the combinations page draws: each, with the sites named for it. */
-function combinationsPage() {
-	const combinations = combined();
+/** What the stacks page draws: each, with the sites named for it. */
+function stacksPage() {
+	const stacks = combined().map(({ sites, ...stack }) => ({
+		...stack,
+		sites: sites.map(([host]) => host),
+	}));
 	return [
-		...counted(new Set(combinations.flatMap(({ ids }) => ids))),
-		`export const combinations = ${JSON.stringify(combinations)};`,
+		...counted(new Set(stacks.flatMap(({ ids }) => ids))),
+		`export const stacks = ${JSON.stringify(stacks)};`,
 	].join("\n");
 }
 
@@ -528,7 +516,12 @@ function counted(
 			name: tech.name,
 			icon: tech.icon ?? tech.id,
 			category: tech.category,
-			path: hasPage(tech.id) ? addressOf(tech.name) : undefined,
+			// one with no page of its own opens in the list of all of them
+			path: hasPage(tech.id)
+				? addressOf(tech.name)
+				: `/docs/technologies/?t=${tech.id}#${slug(tech.category)}`,
+			color: colorOf(tech.id),
+			values: hasPage(tech.id) ? valuesOf(tech.id) : [],
 			top: (sites.counts[tech.id] ?? 0) as number,
 			small: (sample.counts[tech.id] ?? 0) as number,
 		}))
@@ -553,25 +546,17 @@ function counted(
 
 /** What one technology's page needs that the list doesn't have. */
 function techPage(id: string) {
-	const { page, examples } = numbersOf(id);
-	const colors = lineColors(
-		id,
-		page.peers.map((peer) => peer.id),
-	);
+	const { page, sites } = numbersOf(id);
+	const { total, count, place, endings, also } = page;
 	const detail = listed().find((tech) => tech.id === id)?.detail;
-	// every technology the page names, for its name and logo
-	const near = nearest(id, listed()).list.map((tech) => tech.id);
-	const tools = Object.fromEntries(
-		technologies
-			.filter((tech) => [id, ...named(page), ...near].includes(tech.id))
-			.map((tech) => [
-				tech.id,
-				{ name: tech.name, icon: tech.icon ?? tech.id },
-			]),
-	);
+	// itself, then the most used others of its category that have a page
+	const lines = [id, ...page.peers.map((peer) => peer.id)]
+		.filter((peer, at, all) => hasPage(peer) && all.indexOf(peer) === at)
+		.slice(0, 5)
+		.map((peer) => ({ id: peer, values: valuesOf(peer) }));
 	return [
 		`export const detail = ${JSON.stringify(detail)};`,
-		`export const page = ${JSON.stringify({ ...page, colors, examples, tools })};`,
+		`export const page = ${JSON.stringify({ total, count, place, endings, also: also.filter((tech) => hasPage(tech.id)), sites, lines })};`,
 	].join("\n");
 }
 
@@ -594,7 +579,7 @@ const ALL = `${CATALOG}/all`;
 const DOCS = `${CATALOG}/docs`;
 const TECH_PAGES = `${CATALOG}/pages`;
 const TRENDS = `${CATALOG}/trends`;
-const COMBINATIONS = `${CATALOG}/combinations`;
+const STACKS = `${CATALOG}/stacks`;
 const NUMBERS = `${TECH_PAGES}/numbers/`;
 const LIST_LOGOS = `${TECH_PAGES}/logos`;
 const LOGOS = `${DOCS}/logos/`;
@@ -608,7 +593,7 @@ const MODULES = [
 	TECH_PAGES,
 	LIST_LOGOS,
 	TRENDS,
-	COMBINATIONS,
+	STACKS,
 ];
 const FOLDERS = [LOGOS, NUMBERS];
 
@@ -650,16 +635,11 @@ const catalog = (): Plugin => ({
 		if (id === `\0${DOCS}`) return docs();
 		if (id === `\0${TECH_PAGES}`) return techPages();
 		if (id === `\0${TRENDS}`) return trends();
-		if (id === `\0${COMBINATIONS}`) return combinationsPage();
+		if (id === `\0${STACKS}`) return stacksPage();
 		if (id === `\0${LIST_LOGOS}`) {
 			// in one file for every page, as one for each logo would be hundreds
-			const drawn = new Set(
-				listed().flatMap(({ id }) => [id, ...named(numbersOf(id).page)]),
-			);
 			const { imports, logos } = logoModule(
-				technologies
-					.filter((tech) => drawn.has(tech.id))
-					.map((tech) => tech.icon ?? tech.id),
+				listed().map((tech) => tech.icon ?? tech.id),
 				"url&no-inline",
 			);
 			return [...imports, `export const logos = ${logos};`].join("\n");
@@ -686,9 +666,7 @@ export default defineConfig({
 					new URL("./privacy/index.html", import.meta.url),
 				),
 				trends: fileURLToPath(new URL("./trends/index.html", import.meta.url)),
-				combinations: fileURLToPath(
-					new URL("./combinations/index.html", import.meta.url),
-				),
+				stacks: fileURLToPath(new URL("./stacks/index.html", import.meta.url)),
 				media: fileURLToPath(new URL("./media/index.html", import.meta.url)),
 				technologies: fileURLToPath(
 					new URL("./technologies/index.html", import.meta.url),

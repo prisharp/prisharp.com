@@ -1,0 +1,87 @@
+/* The prism on a technology's page: one picture, and its light on its own, so
+   the light can take any color. */
+[data-prism] {
+	position: relative;
+	overflow: hidden;
+	height: min(37.5rem, calc(100svh - 7.5rem));
+	min-height: 32.5rem;
+	border-radius: 1.5rem;
+	background: #1d1f25 url("./wide.webp") 0 100% / cover no-repeat;
+}
+[data-prism="small"] {
+	height: 22.5rem;
+	min-height: 0;
+}
+[data-beam] {
+	position: absolute;
+	inset: 0;
+	background: var(--color);
+	mask: url("./wide-beam.webp") 0 100% / cover no-repeat;
+	animation: beam 7s ease-in-out infinite alternate;
+}
+@keyframes beam {
+	from {
+		opacity: 0.86;
+	}
+}
+[data-floor] {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform-origin: 0 0;
+}
+[data-floor]:not([data-placed]) {
+	visibility: hidden;
+}
+[data-floor] > code {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform-origin: 0 0;
+	font:
+		500 1em/1 "Geist Mono Variable",
+		ui-monospace,
+		monospace;
+	letter-spacing: 0;
+	white-space: pre;
+}
+[data-floor] > code + code {
+	color: #bdcbf2;
+	opacity: 0.2;
+	mask: linear-gradient(90deg, transparent, #000 25%, #000 60%, transparent);
+}
+/* its name at one end and what it is at the other */
+@media (min-width: 48rem) {
+	[data-prism] > [data-over] {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 26.875rem);
+		align-content: start;
+		gap: 3rem;
+		padding: 2.25rem 2.25rem 0;
+	}
+}
+@media (max-width: 47.99rem) {
+	[data-prism] {
+		height: 35.625rem;
+		min-height: 0;
+		border-radius: 1.25rem;
+		background-image: url("./tall.webp");
+		background-position: 0 0;
+	}
+	[data-beam] {
+		mask-image: url("./tall-beam.webp");
+		mask-position: 0 0;
+	}
+	[data-prism="small"] {
+		height: 16.25rem;
+		background-position: 0 53%;
+	}
+	[data-prism="small"] > [data-beam] {
+		mask-position: 0 53%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-beam] {
+		animation: none;
+	}
+}

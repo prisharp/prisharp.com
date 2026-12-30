@@ -2,7 +2,7 @@ export const REPO = "https://github.com/prisharp/prisharp.com";
 
 export const GITHUB = "https://github.com/prisharp";
 
-/** The extension on the Chrome Web Store. Opera, Brave, Arc and Helium
+/** The extension on the Chrome Web Store. Opera, Brave, Dia and Helium
  * install from it too. */
 export const STORE =
 	"https://chromewebstore.google.com/detail/prisharp-see-what-any-sit/ahjcmijihodolfhcdeapnbmpihkoolhn";

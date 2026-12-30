@@ -1,8 +1,7 @@
 import { defineConfig } from "stylecentcss";
 
-// Cool grey and cobalt. The names are the components' own tokens, so they
-// draw in the site's colors through their props alone; the values are the
-// site's.
+// The names are the components' own tokens, so they draw in the site's colors
+// through their props alone.
 export default defineConfig({
 	source: ["./src/**/*.{js,jsx,ts,tsx}"],
 	theme: {
@@ -31,70 +30,45 @@ export default defineConfig({
 		},
 
 		fonts: {
-			// the home page's
-			geist: '"Geist Variable", ui-sans-serif, system-ui, sans-serif',
-			sans: '"Instrument Serif", ui-serif, Georgia, serif',
+			sans: '"Geist Variable", ui-sans-serif, system-ui, sans-serif',
 			mono: '"Geist Mono Variable", ui-monospace, Menlo, Consolas, monospace',
 		},
 
+		// every page is dark: one color for the page, and lighter ones only for
+		// what floats over it, for fields and for what is picked
 		colors: {
-			// the page
-			paper: { light: "#f3f4f7", dark: "#0d0f14" },
+			paper: "#08090d",
+			// what floats over the page, such as a drawer or the search
+			raised: "#12141b",
+			// a field, a menu, or the row that is picked
+			well: "#1c1f29",
+			// the row pointed at in a menu
+			over: "#292d39",
 
-			// the home page, which is always dark, and its text between label and hint
-			night: "#08090d",
+			// text: what matters, the rest, and the quietest
+			label: "#f2f4f9",
 			soft: "#c3c8d6",
+			hint: "#9aa1b2",
+			quiet: "#7d8495",
+			line: "#1f222c",
 
-			label: { light: "#101218", dark: "#eef0f5" },
-			hint: { light: "#5b6070", dark: "#9aa1b2" },
-			line: { light: "#e0e2e8", dark: "#1e222b" },
-
-			// the one accent: the threads, the main action, "built with?"
-			accent: { light: "#2b44ff", dark: "#8394ff" },
-
+			accent: "#8394ff",
 			// one that is shutting down, or no longer supported
-			warn: { light: "#a34a00", dark: "#ffb070" },
+			warn: "#ffb070",
 
-			// the mark's sky: a step lighter than the accent, so its two tones stay apart
-			logo: { light: "#8394ff", dark: "#b7c2ff" },
-
-			// the components' surfaces and edges
-			raised: { light: "#ffffff", dark: "#161921" },
-
-			well: { light: "#eaecf1", dark: "#0a0c10" },
-			fill: { light: "#2b44ff", dark: "#8394ff" },
-			// the edge of what is lit in the accent
-			"fill-edge": { light: "#1c30c9", dark: "#6a7df5" },
-			"on-fill": { light: "#ffffff", dark: "#0d0f14" },
-			rim: { light: "#c7cbd5", dark: "#2f3542" },
-			shadow: { light: "#b9bfcc", dark: "#000000" },
-			check: { light: "#1f35d6", dark: "#a5b2ff" },
-			focus: { light: "#2b44ff", dark: "#8394ff" },
-
-			field: {
-				light: "oklch(1 0 none)",
-				dark: "oklch(0.215 0.007 290)",
-			},
-
-			edge: {
-				light: "oklch(0.18 0.008 286)",
-				dark: "oklch(0.1 0.004 290)",
-			},
-
-			chip: {
-				light: "oklch(0.958 0.003 286)",
-				dark: "oklch(0.3 0.008 290)",
-			},
-
-			on: {
-				light: "oklch(0.27 0.009 286)",
-				dark: "oklch(0.93 0.005 286)",
-			},
-
-			knob: {
-				light: "oklch(1 0 none)",
-				dark: "oklch(0.36 0.008 290)",
-			},
+			// the components' own names for the same colors
+			fill: "#eef0f5",
+			"fill-edge": "#ffffff",
+			"on-fill": "#0a0b10",
+			rim: "#2a2e3a",
+			shadow: "#000000",
+			check: "#f2f4f9",
+			focus: "#c9d0e6",
+			field: "#1c1f29",
+			edge: "#c3c8d6",
+			chip: "#292d39",
+			on: "#f2f4f9",
+			knob: "#3a3f4d",
 		},
 
 		easings: {
@@ -104,14 +78,13 @@ export default defineConfig({
 		},
 
 		boxShadow: {
-			// raised like glass, as the popup's switches and radios are: a white key
-			// with a lit rim, and one lit in the accent with a glow
-			key: "inset 0 0 0 1px light-dark(oklch(1 0 0), oklch(1 0 0 / .05)), inset 0 -6px 6px light-dark(oklch(0.18 0.008 286 / .03), oklch(0 0 0 / .12)), 0 2px 3px light-dark(oklch(0.18 0.008 286 / .08), oklch(0 0 0 / .4))",
-			lit: "inset 0 0 0 2px oklch(1 0 0 / .28), 0 3px 8px light-dark(#2b44ff40, #8394ff59)",
+			// a key lit from above, and one that is picked
+			key: "inset 0 1px 0 rgb(255 255 255 / .08), 0 1px 2px rgb(0 0 0 / .4)",
+			lit: "inset 0 1px 0 #ffffff, 0 1px 2px rgb(0 0 0 / .5)",
 			"key-fill":
-				"inset 0 1px 0 light-dark(oklch(1 0 0 / .14), oklch(1 0 0 / .7)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .25), oklch(0 0 0 / 0)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .2), oklch(0 0 0 / .35))",
-			sunk: "inset 0 1px 2px light-dark(oklch(0 0 0 / .05), oklch(0 0 0 / .45))",
-			pop: "0 12px 28px -12px light-dark(oklch(0 0 0 / .16), oklch(0 0 0 / .7)), 0 2px 6px -2px light-dark(oklch(0 0 0 / .05), oklch(0 0 0 / .3))",
+				"inset 0 1px 0 rgb(255 255 255 / .3), 0 1px 2px rgb(0 0 0 / .4)",
+			sunk: "inset 0 1px 2px rgb(0 0 0 / .45)",
+			pop: "0 24px 48px -12px #000000",
 		},
 	},
 });

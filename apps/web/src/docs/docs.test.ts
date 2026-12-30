@@ -4,6 +4,7 @@ import { catalog, categories, recentLogos } from "virtual:catalog/docs";
 import { expect, it } from "vite-plus/test";
 import { CATEGORIES, LISTS, RECENT } from "./category";
 import { GROUP_NAMES, GROUPS } from "./groups";
+import { TRACES } from "./how";
 import { CATEGORY_ICONS, GROUP_ICONS } from "./icons";
 import { matches, predict } from "./search";
 import { USES } from "./uses";
@@ -22,6 +23,18 @@ it("shows all of a technology's evidence, not the home page's three", () => {
 	expect(catalog.some((tech) => tech.evidence.some((line) => line.weak))).toBe(
 		true,
 	);
+});
+
+it("shows what Next.js leaves on How it works", () => {
+	const next = catalog
+		.filter((tech) => tech.name.startsWith("Next.js"))
+		.flatMap((tech) => tech.evidence.map((line) => line.text));
+	for (const trace of TRACES) {
+		expect(
+			next.some((text) => text.includes(trace)),
+			trace,
+		).toBe(true);
+	}
 });
 
 it("says what every permission in the manifest is for", () => {

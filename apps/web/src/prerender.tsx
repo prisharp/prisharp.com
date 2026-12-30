@@ -5,15 +5,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { count } from "virtual:catalog";
 import { catalog } from "virtual:catalog/docs";
 import { crawl, pages } from "virtual:catalog/pages";
-import { page as combinations } from "./combinations/main";
 import { CATEGORIES } from "./docs/category";
 import { page as docs } from "./docs/main";
 import { page as home } from "./main";
 import { page as media } from "./media";
 import { page as privacy } from "./privacy";
+import { page as stacks } from "./stacks/main";
 import { page as trends } from "./trends/main";
-import { INDEX, number, pageOf, share, titleOf } from "./technologies/head";
+import { INDEX, pageOf, titleOf } from "./technologies/head";
 import { draw, load } from "./technologies/main";
+import { number, share } from "./technologies/words";
 
 const PAGES: Record<string, ReactNode> = {
 	"/": home,
@@ -23,7 +24,7 @@ const PAGES: Record<string, ReactNode> = {
 	"/docs/permissions/": docs,
 	"/privacy/": privacy,
 	"/trends/": trends,
-	"/combinations/": combinations,
+	"/stacks/": stacks,
 	"/media/": media,
 	[INDEX]: draw(await load()),
 	...Object.fromEntries(
@@ -38,7 +39,7 @@ const PAGES: Record<string, ReactNode> = {
 /** Every public page's path. */
 export const paths = Object.keys(PAGES);
 
-/** A page's HTML, as a light, wide browser first draws it. */
+/** A page's HTML, as a narrow browser first draws it. */
 export function html(path: string) {
 	Object.assign(globalThis, {
 		location: {
@@ -81,7 +82,7 @@ export const llms = () =>
 		"- [Technologies](https://prisharp.com/docs/technologies/): everything it detects",
 		`- [Most used technologies](https://prisharp.com${INDEX}): how many sites use each`,
 		"- [Trends](https://prisharp.com/trends/): what popular sites and smaller ones use",
-		"- [Combinations](https://prisharp.com/combinations/): which technologies popular sites use together, and how many use each combination",
+		"- [Stacks](https://prisharp.com/stacks/): which technologies popular sites use together, and how many use each stack",
 		"- [Permissions](https://prisharp.com/docs/permissions/): what it asks the browser for, and why",
 		"- [Privacy](https://prisharp.com/privacy/): what it reads, and what leaves the browser",
 		"",

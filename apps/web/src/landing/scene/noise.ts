@@ -1,4 +1,4 @@
-import { clamp, mix, smooth } from "../math";
+import { clamp, mix, smooth } from "@/math";
 
 export const NOISE = 256;
 

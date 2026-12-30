@@ -1,270 +1,234 @@
-import { useContext, useState, type ReactNode } from "react";
+import { useMemo } from "react";
+import { IconArrowUpRight } from "@tabler/icons-react";
 import {
-	IconArrowRight,
-	IconArrowUpRight,
-	IconFlag,
-} from "@tabler/icons-react";
-import { crawl, pages, type TechPage } from "virtual:catalog/pages";
+	crawl,
+	pages,
+	type Counted,
+	type Detail,
+	type Listed,
+} from "virtual:catalog/pages";
+import { NOTE } from "@/components/compare";
 import { Ending } from "@/components/ending";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import Threads from "@/components/threads";
-import Button from "@/components/ui/button";
-import { slug } from "@/docs/category";
-import { Code, LINK } from "@/docs/layout";
-import { DarkContext } from "@/theme";
-import { Board, Mark } from "./board";
-import { day, INDEX } from "./head";
-import { nearest, type Drawn } from "./numbers";
+import { Graph, type Line } from "@/components/graph/graph";
+import { Logo } from "@/components/logo";
+import { Heading, LINK, PART, TEXT, TITLE } from "@/components/section";
+import { slug } from "@/slug";
+import { Traces } from "./evidence";
+import { INDEX } from "./head";
+import { Names } from "./names";
+import { Prism } from "./prism/prism";
 import { reportOf } from "./report";
-import { FOCUS, Open, SiteDrawer, type List } from "./sites";
-import { number, percent } from "./words";
+import { day, listOf, number, percent, share } from "./words";
 
-const VISITED = day(crawl.sites.to);
-const BUTTON = "h:10 px:4 g:2 fs:sm us:none";
+const byId = new Map(pages.map((tech) => [tech.id, tech]));
+const listed = (id: string) => byId.get(id) as Listed;
 
-/** One band of the page, as wide as the board needs. */
-function Wide({
+/** How many others of its category the page names, and of its sites. */
+const MORE = 14;
+const SITES = 8;
+
+const inCategory = (category: string) =>
+	pages.filter((tech) => tech.category === category);
+
+/** What it is, over the prism whose light has its color. */
+function Hero({ tech, detail }: { tech: Listed; detail: Detail }) {
+	const site = new URL(detail.website).hostname.replace(/^www\./, "");
+	return (
+		<Prism color={tech.color} traces={detail.evidence.map(({ text }) => text)}>
+			<div data-over className="p:a i:0 d:f fd:c pt:5 px:5">
+				<div className="min-w:0">
+					<div className="d:f ai:c g:4 @md:g:5">
+						<Logo
+							name={tech.icon ?? tech.id}
+							label={tech.name}
+							className="w:9 h:9 @md:w:14 @md:h:14"
+						/>
+						<h1
+							data-title={tech.name.length > 11 ? "part" : "page"}
+							className={`${TITLE} min-w:0 ow:bw`}
+						>
+							{tech.name}
+						</h1>
+					</div>
+					<a
+						href={`${INDEX}?category=${slug(tech.category)}`}
+						className="d:ib mt:2 c:soft td:none h:c:white fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus @md:mt:3 @md:fs:lg"
+					>
+						{tech.category}
+					</a>
+				</div>
+				<div className="d:f fd:c fg:1 ai:fs min-w:0 @md:d:b">
+					<p data-about className="m:0 mt:3 c:soft tw:p @md:mt:0">
+						{detail.about}
+					</p>
+					<Ending tech={detail} className="mt:3" />
+					<a
+						href={detail.website}
+						target="_blank"
+						rel="noreferrer"
+						data-button="quiet"
+						className="mt:auto mb:5 @md:mt:5 @md:mb:0"
+					>
+						{site}
+						<IconArrowUpRight aria-hidden="true" size={16} />
+					</a>
+				</div>
+			</div>
+		</Prism>
+	);
+}
+
+const ROW = "d:f ai:c g:3 py:3 btw:1 btc:line c:soft td:none min-w:0 ow:a";
+
+function Column({
+	title,
 	children,
-	className = "",
-	last = false,
 }: {
-	children: ReactNode;
-	className?: string;
-	last?: boolean;
+	title: string;
+	children: React.ReactNode;
 }) {
 	return (
-		<div className={last ? "" : "bbw:1 bbc:line"}>
-			<div
-				className={`p:r w:100% max-w:300 mx:auto @md:blw:1 @md:brw:1 @md:blc:line @md:brc:line ${className}`}
-			>
-				{children}
-			</div>
-		</div>
+		<section className="min-w:0">
+			<h2 data-title="small" className="m:0 pb:3 fw:500">
+				{title}
+			</h2>
+			<ul className="m:0 p:0 sst:none">{children}</ul>
+		</section>
 	);
 }
 
-function Title({ children }: { children: ReactNode }) {
-	return (
-		<h2 data-title className="m:0 ff:sans fw:400 fs:3xl lh:2">
-			{children}
-		</h2>
-	);
-}
+const Share = ({ children }: { children: string }) => (
+	<b className="ml:auto fw:500 c:hint fvn:tn">{children}</b>
+);
 
-/** What it is, and the traces that give it away. */
-function Tell({ tech }: { tech: TechPage }) {
-	const weak = tech.evidence.some((line) => line.weak);
+export function Technology({
+	tech,
+	detail,
+	page,
+}: {
+	tech: Listed;
+	detail: Detail;
+	page: Counted;
+}) {
+	const { name, category } = tech;
+	const lines = useMemo<Line[]>(
+		() =>
+			page.lines.map(({ id, values }) => {
+				const line = listed(id);
+				return { ...line, icon: line.icon ?? id, values };
+			}),
+		[page],
+	);
+	const same = inCategory(category);
+	// a small category shows the most used of all instead
+	const own = same.length > 3;
+	const others = (own ? same : pages)
+		.filter((other) => other !== tech)
+		.slice(0, MORE);
+	const { evidence, implies } = detail;
 	return (
-		<section className="d:f fd:c g:5 min-w:0">
-			<Title>How to tell if a site uses {tech.name}</Title>
-			<p className="m:0 c:hint lh:6">
-				{tech.evidence.length === 1
-					? "Prisharp looks for this when a page loads:"
-					: weak
-						? "Prisharp looks for these when a page loads. One is enough, unless it says it needs a second:"
-						: "Prisharp looks for these when a page loads, and one is enough:"}
-			</p>
-			<ul className="m:0 p:0 sst:none btw:1 btc:line">
-				{tech.evidence.map(({ kind, text, weak }) => (
-					<li
-						key={`${kind} ${text}`}
-						className="d:f fd:c g:2 py:3 bbw:1 bbc:line @sm:fd:r @sm:g:4"
-					>
-						<span className="w:28 fs:0 fs:sm c:hint">{kind}</span>
-						<span className="fg:1 min-w:0">
-							<Code>{text}</Code>
-						</span>
-						{weak && (
-							<span className="fs:0 fs:sm c:hint">needs a second trace</span>
-						)}
-					</li>
-				))}
-			</ul>
-			{tech.implies.length > 0 && (
-				<p className="m:0 c:hint lh:6">
-					A site with {tech.name} also shows{" "}
-					{new Intl.ListFormat("en").format(tech.implies)}, which comes with it.
+		<>
+			<Hero tech={tech} detail={detail} />
+
+			<section className={PART}>
+				<Heading>
+					{share(page.count, page.total)} of popular sites use {name}
+				</Heading>
+				<p className={`${TEXT} mt:2 mb:6`}>
+					{number(page.count)} of {number(page.total)} sites.
+					{page.place && ` Number ${page.place} in ${category}.`}
 				</p>
-			)}
-			<p className="m:0 c:hint lh:6">
-				The{" "}
-				<a href="/docs/browsers/" className={LINK}>
-					free browser extension
-				</a>{" "}
-				checks any page you open, and shows what it found.
-			</p>
-		</section>
-	);
-}
+				<Graph lines={lines} />
+				<p className={`${TEXT} pt:3 fs:sm`}>{NOTE}</p>
+			</section>
 
-/** Other pages: the closest by use in its category, or in any if it's alone. */
-function Others({ tech }: { tech: TechPage }) {
-	const { alike, more, list } = nearest(tech.id, pages);
-	return (
-		<section className="d:f fd:c g:5 min-w:0">
-			<Title>
-				{alike
-					? `More from ${tech.category}`
-					: `About as popular as ${tech.name}`}
-			</Title>
-			<ul className="m:0 p:0 sst:none btw:1 btc:line">
-				{list.map((other) => (
-					<li key={other.id} data-row className="bbw:1 bbc:line">
-						<a
-							href={other.path}
-							className={`d:f ai:c g:3 py:3 fs:sm c:label td:none h:c:accent ${FOCUS}`}
-						>
-							<Mark id={other.id} className="w:6 h:6" lazy />
-							<span className="fg:1 min-w:0 ow:bw">{other.name}</span>
-							<span className="c:hint">
-								{percent(other.top, crawl.sites.opened)}
-							</span>
-						</a>
-					</li>
-				))}
-			</ul>
-			<a
-				href={more ? `${INDEX}?category=${slug(tech.category)}` : INDEX}
-				className={`as:fs d:if ai:c g:1 fs:sm c:hint td:none h:c:accent ${FOCUS}`}
-			>
-				{more
-					? `All ${more + list.length + 1} in ${tech.category}`
-					: `The ${pages.length} most used technologies`}
-				<IconArrowRight aria-hidden="true" className="w:4 h:4" />
-			</a>
-		</section>
-	);
-}
+			<section className={PART}>
+				<Heading>What gives {name} away</Heading>
+				<p className={`${TEXT} mt:2 mb:6`}>
+					{evidence.length === 1
+						? "Prisharp looks for this when a page loads."
+						: evidence.some(({ weak }) => weak)
+							? "One is enough, unless it says it needs a second."
+							: "One of these is enough."}
+					{implies.length > 0 &&
+						` ${listOf(implies)} ${implies.length > 1 ? "come" : "comes"} with it.`}
+				</p>
+				<Traces list={evidence} color={tech.color} />
+			</section>
 
-/** A technology's page: what it is, its numbers, and how to tell it's there. */
-export function Technology({ tech, page }: { tech: TechPage; page: Drawn }) {
-	const dark = useContext(DarkContext);
-	const [list, setList] = useState<List | null>(null);
-	const [shown, setShown] = useState(false);
-	const [host, setHost] = useState<HTMLElement | null>(null);
-	const open = (next: List) => {
-		setList(next);
-		setShown(true);
-	};
-	const site = new URL(tech.website).hostname.replace(/^www\./, "");
-	return (
-		<Open.Provider value={open}>
-			<div
-				ref={setHost}
-				className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label"
-			>
-				<Wide>
-					<Header />
-				</Wide>
-				<main className="d:f fd:c fg:1">
-					<Wide className="d:f o:h">
-						<div className="d:f fd:c @md:fd:r @md:ai:c g:6 @md:g:8 fg:1 min-w:0 py:10 px:4 @md:px:8">
-							<Mark
-								id={tech.id}
-								className="w:20 h:20 @md:w:28 @md:h:28 fs:5xl"
-							/>
-							<div className="fg:1 min-w:0">
-								<h1
-									data-title
-									className="m:0 ff:sans fw:400 fs:5xl @md:fs:7xl lh:1 ow:bw"
-								>
-									{tech.name}
-								</h1>
-								<p className="m:0 mt:3 ff:sans fs:3xl lh:3">
+			<div className={`${PART} d:g gtc:1 g:11 @md:gtc:3 @md:g:14`}>
+				{page.also.length > 0 && (
+					<Column title="Often used with">
+						{page.also.slice(0, SITES).map(({ id, count }) => {
+							const other = listed(id);
+							return (
+								<li key={id}>
 									<a
-										href={`/docs/technologies/?t=${tech.id}#${slug(tech.category)}`}
-										className={`c:hint td:none h:c:accent ${FOCUS}`}
+										href={other.path}
+										className={`${ROW} h:c:white fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus`}
 									>
-										{tech.category}
+										<Logo
+											name={other.icon ?? id}
+											label={other.name}
+											lazy
+											className="w:5 h:5"
+										/>
+										<span className="min-w:0">{other.name}</span>
+										<Share>{percent(count, page.count)}</Share>
 									</a>
-								</p>
-								<Ending tech={tech} className="mt:4" />
-								<p className="m:0 mt:4 max-w:140 fs:sm c:hint lh:6">
-									{tech.about}
-								</p>
-								<div className="d:f fw:w g:2 mt:5">
-									{page.examples[tech.id].length > 0 && (
-										<Button
-											shape="none"
-											className={BUTTON}
-											onClick={() =>
-												open({
-													name: tech.name,
-													count: page.count,
-													sites: page.examples[tech.id],
-												})
-											}
-										>
-											See {page.examples[tech.id].length} of{" "}
-											{number(page.count)} sites
-										</Button>
-									)}
-									<Button
-										shape="none"
-										variant="secondary"
-										nativeButton={false}
-										render={<a href={tech.website} />}
-										className={`${BUTTON} max-w:100%`}
-									>
-										<span className="min-w:0 o:h to:e ws:nw">{site}</span>
-										<IconArrowUpRight aria-hidden="true" className="w:4 h:4" />
-									</Button>
-								</div>
-							</div>
-						</div>
-						<div
-							aria-hidden="true"
-							className="d:none @lg:d:b p:r fs:0 w:100 o:h blw:1 blc:line us:none"
-						>
-							<div className="p:a t:0 l:0 w:100% h:100%">
-								<Threads color={dark ? "#8394ff" : "#2b44ff"} angle={60} />
-							</div>
-						</div>
-					</Wide>
-					<Wide className="p:4 @md:p:8">
-						<Board tech={tech} page={page} />
-						<div className="d:f fw:w ai:c jc:sb g:4 mt:8 fs:sm c:hint lh:6">
-							<p className="m:0 max-w:180">
-								<strong className="fw:500 c:label">Updated {VISITED}.</strong>{" "}
-								From the home pages of {number(page.total)} sites that showed
-								theirs, from {number(crawl.sites.sites)} of the 10,000 most
-								visited addresses of the{" "}
-								<a href={crawl.url} className={LINK}>
-									Tranco list
-								</a>
-								. Addresses that lead to the same site count once.
-							</p>
-							<Button
-								shape="none"
-								variant="secondary"
-								nativeButton={false}
-								render={<a href={reportOf(tech.name)} />}
-								className={BUTTON}
-							>
-								<IconFlag aria-hidden="true" className="w:4 h:4" />
-								Something wrong?
-							</Button>
-						</div>
-					</Wide>
-					<Wide className="d:g g:12 py:12 px:4 @md:px:8 @lg:gtc:2">
-						<Tell tech={tech} />
-						<Others tech={tech} />
-					</Wide>
-				</main>
-				<Wide last>
-					<Footer />
-				</Wide>
-				{host && (
-					<SiteDrawer
-						list={list}
-						visited={VISITED}
-						container={host}
-						open={shown}
-						onOpenChange={setShown}
-					/>
+								</li>
+							);
+						})}
+					</Column>
+				)}
+				{page.endings.length > 0 && (
+					<Column title="By domain ending">
+						{page.endings
+							.toSorted((a, b) => b.on / b.sites - a.on / a.sites)
+							.slice(0, SITES)
+							.map(({ end, on, sites }) => (
+								<li key={end} className={ROW}>
+									.{end}
+									<Share>{percent(on, sites)}</Share>
+								</li>
+							))}
+					</Column>
+				)}
+				{page.sites.length > 0 && (
+					<Column title="Sites that use it">
+						{page.sites.slice(0, SITES).map((site) => (
+							<li key={site} className={ROW}>
+								{site}
+							</li>
+						))}
+					</Column>
 				)}
 			</div>
-		</Open.Provider>
+
+			<section className={PART}>
+				<Heading>
+					{own ? `More from ${category}` : "Other technologies"}
+				</Heading>
+				<div className="mt:6">
+					<Names list={others} />
+				</div>
+				<a href={INDEX} data-button="small quiet" className="mt:7">
+					All {pages.length} technologies
+				</a>
+			</section>
+
+			<p className={`${TEXT} max-w:180 mt:16 fs:sm`}>
+				Updated {day(crawl.sites.to)}. From the home pages of{" "}
+				{number(page.total)} sites that showed theirs, of{" "}
+				{number(crawl.sites.sites)} visited from the top 10,000 of the{" "}
+				<a href={crawl.url} className={LINK}>
+					Tranco list
+				</a>
+				, a public ranking. Addresses that lead to the same site count once.{" "}
+				<a href={reportOf(name)} className={LINK}>
+					Something wrong?
+				</a>
+			</p>
+		</>
 	);
 }

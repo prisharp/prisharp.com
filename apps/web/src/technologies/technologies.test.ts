@@ -7,7 +7,9 @@ import counted from "../../../workbench/crawl/counts.json";
 import { ABOUT } from "./about";
 import { examples } from "./pattern";
 import { filterOf, matching } from "./filter";
-import { pageOf, share } from "./head";
+import { pageOf } from "./head";
+import { TALL_PICTURE, placed, WIDE_PICTURE } from "./prism/place";
+import { linesOf } from "./traces";
 
 // every page's own part, loaded once
 const loaded = Object.fromEntries(
@@ -76,9 +78,26 @@ it("filters the list by name and category, as an address says", () => {
 	expect(names("?category=nothing")).toHaveLength(pages.length);
 });
 
-it("writes a share to a tenth", () => {
-	expect(share(1952, 7888)).toBe("24.7%");
-	expect(share(3, 7379)).toBe("<0.1%");
+it("lays up to three traces of every page on the light", () => {
+	for (const tech of pages) {
+		const { evidence } = loaded[tech.id].detail;
+		const lines = linesOf(evidence.map(({ text }) => text));
+		expect(lines.length, tech.name).toBeGreaterThan(0);
+		expect(lines.length, tech.name).toBeLessThanOrEqual(3);
+		for (const camera of [WIDE_PICTURE, TALL_PICTURE]) {
+			for (const place of placed(camera, lines, camera.width)) {
+				expect(place, tech.name).not.toContain("NaN");
+			}
+		}
+	}
+	expect(linesOf(["https://a.com/x.js", "//a.com/x.js", "id…"])).toEqual([
+		"a.com/x.js",
+	]);
+	// what's between is kept, and one too long is last
+	expect(linesOf(["b".repeat(60), "a.com/…/x.js"])).toEqual([
+		"a.com/…/x.js",
+		`${"b".repeat(43)}…`,
+	]);
 });
 
 it("writes a fingerprint as the text it matches", () => {

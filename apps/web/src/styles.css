@@ -1,11 +1,536 @@
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
 @stylecent;
 
+/* What every page shares and its classes can't say. All of it is dark: solid,
+   with a lighter surface only for what floats over the page. */
+html:root {
+	color-scheme: dark;
+	background: #08090d;
+	scroll-behavior: smooth;
+	scroll-padding-top: 6rem;
+}
+body {
+	background: #08090d;
+	font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+	letter-spacing: -0.011em;
+	-webkit-font-smoothing: antialiased;
+}
+code,
+kbd {
+	font-variant-ligatures: none;
+	letter-spacing: -0.02em;
+}
+[data-page] {
+	overflow-x: clip;
+}
 /* A logo keeps its own proportions, letterboxed in its square: Parcel is 4:3,
    and cover cropped it. */
 [data-logo] {
 	object-fit: contain;
+}
+[data-thin] {
+	scrollbar-width: thin;
+	scrollbar-color: #2c303c transparent;
+}
+
+[data-steps] {
+	list-style: decimal;
+}
+
+/* headings */
+[data-title] {
+	font-size: clamp(1.875rem, 3.75vw, 3rem);
+	line-height: 1.04;
+	letter-spacing: -0.045em;
+}
+[data-title="page"] {
+	font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+}
+[data-title="part"] {
+	font-size: clamp(1.5rem, 2.3vw, 1.875rem);
+	line-height: 1.12;
+	letter-spacing: -0.035em;
+}
+
+[data-title="small"] {
+	font-size: 1.1875rem;
+	letter-spacing: -0.025em;
+}
+
+/* the header */
+/* No box: only a shade behind the header, once there's something under it. */
+[data-head]::before {
+	content: "";
+	position: absolute;
+	inset: 0 -50vw -2rem;
+	z-index: -1;
+	pointer-events: none;
+	background: linear-gradient(
+		rgb(7 8 12/0.97) 45%,
+		rgb(7 8 12/0.78) 68%,
+		transparent
+	);
+	opacity: 0;
+	transition: opacity 400ms;
+}
+[data-head][data-scrolled]::before {
+	opacity: 1;
+}
+
+/* the buttons: white and lit from above, or quiet, in the same shape */
+[data-button] {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	height: 2.875rem;
+	padding-inline: 1.25rem;
+	border: 0;
+	border-radius: 11px;
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+	text-decoration: none;
+	color: #0a0b10;
+	background: linear-gradient(#fff, #d6dae6);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		inset 0 -1px 0 rgb(10 12 20/0.14),
+		0 0 0 1px rgb(255 255 255/0.12),
+		0 1px 2px rgb(0 0 0/0.5),
+		0 10px 28px -8px rgb(190 200 255/0.32);
+	cursor: pointer;
+	user-select: none;
+	transition:
+		filter 150ms,
+		box-shadow 250ms,
+		transform 150ms;
+}
+[data-button]:hover {
+	filter: brightness(1.05);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		inset 0 -1px 0 rgb(10 12 20/0.14),
+		0 0 0 1px rgb(255 255 255/0.2),
+		0 1px 2px rgb(0 0 0/0.5),
+		0 12px 38px -6px rgb(190 200 255/0.55);
+}
+[data-button]:active {
+	transform: scale(0.98);
+}
+[data-button]:focus-visible {
+	outline: 2px solid #8394ff;
+	outline-offset: 3px;
+}
+[data-button~="small"] {
+	height: 2.25rem;
+	padding-inline: 0.875rem;
+	border-radius: 9px;
+	font-size: 0.875rem;
+}
+[data-button~="quiet"] {
+	color: #f2f4f9;
+	background: linear-gradient(rgb(255 255 255/0.13), rgb(255 255 255/0.055));
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255/0.16),
+		inset 0 0 0 1px rgb(255 255 255/0.07),
+		0 1px 2px rgb(0 0 0/0.5),
+		0 10px 24px -12px #000;
+	backdrop-filter: blur(8px);
+}
+[data-button~="quiet"]:hover {
+	filter: none;
+	background: linear-gradient(rgb(255 255 255/0.19), rgb(255 255 255/0.09));
+}
+[data-arrow] {
+	transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-button]:hover [data-arrow] {
+	transform: translateX(3px);
+}
+
+/* the graph */
+[data-graph] {
+	touch-action: pan-y;
+}
+[data-graph] text {
+	fill: #9aa1b2;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+[data-line] {
+	fill: none;
+	stroke: #7d859a;
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+	opacity: 0.6;
+}
+[data-line="main"] {
+	stroke: revert-layer;
+	stroke-width: 3;
+	opacity: 1;
+}
+[data-point] {
+	stroke: #08090d;
+	stroke-width: 2;
+}
+[data-key] {
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 9px;
+	background: linear-gradient(#252833, #161820);
+	box-shadow: inset 0 1px 0 rgb(255 255 255/0.1);
+}
+[data-end="main"] > [data-key] {
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 11px;
+}
+@media (min-width: 48rem) {
+	[data-key] {
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 11px;
+	}
+	[data-end="main"] > [data-key] {
+		width: 3.125rem;
+		height: 3.125rem;
+		border-radius: 14px;
+	}
+}
+[data-end-name] {
+	opacity: var(--named, 0);
+}
+[data-figure] {
+	letter-spacing: -0.04em;
+}
+[data-unseen] {
+	clip-path: inset(50%);
+}
+
+/* what comes into place: the header, and each part the first time it's on
+   screen */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+	[data-reveal] {
+		transition:
+			opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+			transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+			filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	[data-reveal]:not([data-in]) {
+		opacity: 0;
+		transform: translateY(26px);
+		filter: blur(10px);
+	}
+}
+@keyframes sharpen {
+	from {
+		opacity: 0;
+		filter: blur(12px);
+		transform: translateY(18px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	html:root {
+		scroll-behavior: auto;
+	}
+	[data-button],
+	[data-arrow],
+	[data-head]::before {
+		transition: none;
+	}
+}
+
+/* While the window that says where to get it is open, the page behind it goes
+   black and white, so the window is the only thing in color. */
+[data-page] > * {
+	transition: filter 250ms ease-out;
+}
+[data-page]:has([data-open] [data-get]) > :not(:has([data-get])) {
+	filter: grayscale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-page] > * {
+		transition: none;
+	}
+}
+
+/* two texts side by side */
+[data-two] {
+	display: grid;
+	gap: 1rem;
+	margin-top: 1.25rem;
+}
+@media (min-width: 48rem) {
+	[data-two] {
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+	}
+}
+
+/* the graph beside a list to pick from: the list scrolls on its own where
+   there's room for both, and is as long as it is on a phone */
+[data-compare] {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2rem;
+}
+@media (min-width: 48rem) {
+	[data-list] {
+		height: 28.75rem;
+		overflow-y: auto;
+		padding-right: 0.25rem;
+	}
+}
+@media (min-width: 64rem) {
+	[data-compare] {
+		grid-template-columns: minmax(0, 1fr) 24.5rem;
+	}
+	[data-list] {
+		height: 35rem;
+	}
+}
+
+/* a table to pick rows of: the whole row is its button */
+[data-rows] {
+	width: 100%;
+	border-spacing: 0 2px;
+	border-collapse: separate;
+	font-size: 0.9375rem;
+	color: #c3c8d6;
+}
+[data-rows] tr {
+	position: relative;
+}
+[data-rows] th,
+[data-rows] td {
+	padding: 0.25rem 0;
+	font-weight: 500;
+	text-align: left;
+}
+[data-rows] td {
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+[data-rows] :is(th, td):nth-child(n + 2) {
+	width: 4.25rem;
+	text-align: right;
+}
+[data-rows] :is(th, td):last-child {
+	width: 2.75rem;
+}
+[data-rows] :is(th, td):first-child {
+	padding-left: 1rem;
+	border-radius: 1rem 0 0 1rem;
+}
+[data-rows] :is(th, td):last-child {
+	padding-right: 0.25rem;
+	border-radius: 0 1rem 1rem 0;
+}
+[data-rows] thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	height: 2.5rem;
+	font-size: 0.875rem;
+	color: #9aa1b2;
+	border-radius: 0;
+	background: #08090d;
+}
+[data-rows] tbody tr:is(:hover, [data-on]) > * {
+	color: #fff;
+	background: #1c1f29;
+}
+[data-pick] {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	width: 100%;
+	min-height: 2.5rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	line-height: 1.3;
+	letter-spacing: inherit;
+	text-align: left;
+	color: inherit;
+}
+button[data-pick] {
+	cursor: pointer;
+	outline: 0;
+}
+button[data-pick]::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 1rem;
+}
+button[data-pick]:focus-visible::after {
+	outline: 2px solid #c9d0e6;
+	outline-offset: -2px;
+}
+[data-rows] td a {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	margin-left: auto;
+	border-radius: 0.625rem;
+	color: #7d8495;
+}
+[data-rows] td a:hover {
+	color: #fff;
+	background: #292d39;
+}
+[data-rows] td a:focus-visible {
+	outline: 2px solid #c9d0e6;
+}
+
+/* stacks, each a row to open or to pick */
+[data-stacks] > li + li {
+	margin-top: 2px;
+}
+[data-stacks] > li:is(:hover, [data-on]) > * {
+	color: #fff;
+	background: #1c1f29;
+}
+@media (max-width: 47.99rem) {
+	[data-rows] {
+		font-size: 0.875rem;
+	}
+	[data-rows] :is(th, td):first-child {
+		padding-left: 0.625rem;
+	}
+	[data-rows] :is(th, td):nth-child(n + 2) {
+		width: 3.75rem;
+	}
+	[data-stacks] > li > * {
+		padding-inline: 0.625rem;
+	}
+}
+
+/* names as large as they are used */
+[data-names] {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.5625rem 1.125rem;
+}
+[data-names] a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.42em;
+	font-size: calc(14px + var(--size) * 0.26px);
+	font-weight: 500;
+	line-height: 1.25;
+	letter-spacing: -0.035em;
+	text-decoration: none;
+	color: #d5d9e4;
+	transition: color 200ms;
+}
+[data-names] a:hover {
+	color: var(--color);
+}
+[data-names] a:focus-visible {
+	outline: 2px solid #c9d0e6;
+	outline-offset: 2px;
+}
+[data-names] small {
+	align-self: flex-end;
+	padding-bottom: 0.18em;
+	font-size: 0.8125rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	font-variant-numeric: tabular-nums;
+	color: #7d8495;
+}
+[data-list-of-names] {
+	padding-top: 1.125rem;
+}
+@media (min-width: 48rem) {
+	[data-names] {
+		gap: 0.625rem 1.875rem;
+	}
+	[data-names] a {
+		font-size: calc(var(--size) * 1px);
+	}
+	/* the categories beside the names, each scrolling on its own */
+	[data-directory] {
+		display: grid;
+		grid-template-columns: 14.5rem minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr);
+		gap: 0.5rem;
+		height: clamp(35rem, calc(100svh - 9.375rem), 51.25rem);
+	}
+	[data-directory] > label {
+		grid-column: 1 / -1;
+	}
+	[data-list-of-names] {
+		overflow-y: auto;
+		padding: 1rem 0 1.5rem 2rem;
+	}
+}
+
+/* what a technology is: as much of it as a phone has room for over the light */
+@media (max-width: 47.99rem) {
+	[data-about] {
+		display: -webkit-box;
+		overflow: hidden;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 6;
+	}
+}
+
+/* the docs: their pages at the side, or in a row over the page on a phone */
+[data-docs-menu] {
+	margin: 0 -1.25rem 1.5rem;
+	padding-inline: 1.25rem;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+@media (min-width: 48rem) {
+	[data-docs] {
+		display: grid;
+		grid-template-columns: 14.5rem minmax(0, 1fr);
+		gap: 3rem;
+	}
+	[data-docs-menu] {
+		position: sticky;
+		top: 6.25rem;
+		align-self: start;
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+	}
+	/* with every category in it, taller than the screen, so it scrolls along */
+	[data-docs-menu="long"] {
+		position: static;
+	}
+}
+[data-part-of-text] {
+	display: grid;
+	gap: 0.5rem;
+	padding-block: 1.125rem;
+}
+[data-part-of-text] + [data-part-of-text] {
+	border-top: 1px solid #1f222c;
+}
+@media (min-width: 48rem) {
+	[data-part-of-text] {
+		grid-template-columns: 13.75rem minmax(0, 1fr);
+		gap: 2.5rem;
+		padding-block: 1.5rem;
+	}
 }

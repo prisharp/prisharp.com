@@ -1,95 +1,51 @@
-import { StrictMode, type ReactNode } from "react";
-import { IconArrowRight } from "@tabler/icons-react";
-import { SkulletProvider } from "skullet/react";
+import { StrictMode } from "react";
 import { count } from "virtual:catalog";
 import {
 	crawl,
 	loadLogos,
 	numbers,
 	pages,
+	type Counted,
 	type Detail,
 } from "virtual:catalog/pages";
-import { Band } from "@/components/band";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { LogosContext } from "@/components/logo";
-import { TooltipProvider } from "@/components/tooltip";
-import { LINK, Text } from "@/docs/layout";
-import { SKELETON } from "@/docs/skeleton";
+import { Inner } from "@/components/page";
+import { LINK, Opening, TEXT } from "@/components/section";
 import { mount } from "@/mount";
-import { DarkContext, useDark } from "@/theme";
-import { ToolsContext } from "./board";
-import { day, number, pageOf } from "./head";
-import type { Drawn, Tools } from "./numbers";
-import { Ranking } from "./ranking";
+import { Directory } from "./directory";
+import { pageOf } from "./head";
 import { Technology } from "./technology";
+import { day, number } from "./words";
 import "../styles.css";
 
-const VISITED = day(crawl.sites.to);
-
-const QUIET =
-	"as:fs d:if ai:c g:1 fs:sm c:hint td:none h:c:accent fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
-
-/** Where the numbers come from, and what they leave out. */
-function Source() {
-	return (
-		<Text>
-			Prisharp opened the home pages of {number(crawl.sites.sites)} of the top
-			10,000 sites of the{" "}
-			<a href={crawl.url} className={LINK}>
-				Tranco list
-			</a>
-			, a public ranking, on {VISITED}, and of {number(crawl.sample.sites)}{" "}
-			smaller sites drawn at random from lower in it, on {day(crawl.sample.to)}.
-			The shares are of the sites that showed their page, not an error or a
-			block page, and addresses that lead to the same site count once. Only the
-			home page was read, so a technology used on a site's other pages is not
-			counted.
-		</Text>
-	);
-}
-
+/** Every technology with a page of its own. */
 function Index() {
 	return (
 		<>
-			<header className="d:f fd:c g:3">
-				<h1 className="m:0 ff:sans fw:400 fs:4xl @md:fs:5xl lh:1">
-					The most used technologies on the web
-				</h1>
-				<p className="m:0 max-w:160 fs:md c:hint lh:5">
-					{pages.length} of the most used, counted on{" "}
-					{number(crawl.sites.opened)} popular sites, with the share of them
-					that use each.
-				</p>
-			</header>
-			<Ranking />
-			<div className="max-w:160">
-				<Source />
-			</div>
-			<a href="/trends/" className={QUIET}>
-				Popular sites next to smaller ones, and what they use together
-				<IconArrowRight aria-hidden="true" className="fs:0 w:4 h:4" />
-			</a>
-			<a href="/docs/technologies/" className={QUIET}>
-				All {count} technologies Prisharp detects
-				<IconArrowRight aria-hidden="true" className="w:4 h:4" />
-			</a>
+			<Opening title="The most used technologies">
+				Counted on {number(crawl.sites.opened)} popular sites. The larger the
+				name, the more sites use it.
+			</Opening>
+			<Directory />
+			<p className={`${TEXT} max-w:180 mt:12 fs:sm`}>
+				The {pages.length} most used of the{" "}
+				<a href="/docs/technologies/" className={LINK}>
+					{number(count)} technologies Prisharp detects
+				</a>
+				. Prisharp opened the home pages of {number(crawl.sites.sites)} of the
+				top 10,000 sites of the{" "}
+				<a href={crawl.url} className={LINK}>
+					Tranco list
+				</a>
+				, a public ranking, on {day(crawl.sites.to)}. The shares are of the
+				sites that showed their page, not an error or a block page, and
+				addresses that lead to the same site count once. Only the home page was
+				read, so a technology used on a site's other pages is not counted.{" "}
+				<a href="/trends/" className={LINK}>
+					Compare popular sites with smaller ones
+				</a>
+				.
+			</p>
 		</>
-	);
-}
-
-/** One band of a page, across the width a board needs. */
-function Page({ children }: { children: ReactNode }) {
-	return (
-		<div className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label">
-			<Band>
-				<Header />
-			</Band>
-			<main className="d:f fd:c fg:1">{children}</main>
-			<Band last>
-				<Footer />
-			</Band>
-		</div>
 	);
 }
 
@@ -97,47 +53,23 @@ function Page({ children }: { children: ReactNode }) {
 export type Loaded = {
 	logos: Record<string, string>;
 	detail?: Detail;
-	page?: Drawn;
+	page?: Counted;
 };
 
-const LISTED: Tools = Object.fromEntries(
-	pages.map(({ id, name, icon }) => [id, { name, icon: icon ?? id }]),
-);
-
 function Technologies({ logos, detail, page }: Loaded) {
-	const dark = useDark();
 	const tech = pageOf(location.pathname);
+	const own = tech && detail && page;
 	return (
-		<DarkContext.Provider value={dark}>
-			<LogosContext.Provider value={logos}>
-				{tech && detail && page ? (
-					<ToolsContext.Provider value={page.tools}>
-						<Technology tech={{ ...tech, ...detail }} page={page} />
-					</ToolsContext.Provider>
-				) : (
-					<ToolsContext.Provider value={LISTED}>
-						<Page>
-							<Band grow>
-								<article className="d:f fd:c g:12 py:10 px:4 @md:py:14 @md:px:8">
-									<Index />
-								</article>
-							</Band>
-						</Page>
-					</ToolsContext.Provider>
-				)}
-			</LogosContext.Provider>
-		</DarkContext.Provider>
+		<Inner logos={logos} close={Boolean(own)}>
+			{own ? <Technology tech={tech} detail={detail} page={page} /> : <Index />}
+		</Inner>
 	);
 }
 
 /** An address's page, with what it draws. */
 export const draw = (loaded: Loaded) => (
 	<StrictMode>
-		<SkulletProvider mode="system" theme={SKELETON}>
-			<TooltipProvider>
-				<Technologies {...loaded} />
-			</TooltipProvider>
-		</SkulletProvider>
+		<Technologies {...loaded} />
 	</StrictMode>
 );
 

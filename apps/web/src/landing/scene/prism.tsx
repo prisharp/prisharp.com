@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { names } from "virtual:catalog/landing";
 import { UNSUPPORTED } from "@/browser";
-import { Add } from "../add";
+import { Add } from "@/components/add";
 import { draw, EVIDENCE, pick } from "../evidence";
-import { Logo } from "../logos";
-import { COLUMN, STRONG, TEXT, TITLE } from "../section";
+import { Logo } from "@/components/logo";
+import { COLUMN, STRONG, TEXT, TITLE } from "@/components/section";
 import { startScene } from "./scene";
 
 const LAYER = "p:a l:0 r:0 zi:10";
@@ -129,7 +129,7 @@ export function Prism() {
 										aria-label={one.name}
 										aria-current={on ? "true" : undefined}
 										onClick={() => scene.current?.show(index)}
-										className={`d:f ai:c g:3 p:0 bw:0 bg:transparent ff:geist fs:lg fw:500 c:p pe:auto tp:o tdu:300 h:o:100 h:c:white fv:os:s fv:ow:2 fv:oo:4 fv:oc:label @prm:tp:none ${on ? "o:100 c:white" : "o:60 c:hint"}`}
+										className={`d:f ai:c g:3 p:0 bw:0 bg:transparent ff:sans fs:lg fw:500 c:p pe:auto tp:o tdu:300 h:o:100 h:c:white fv:os:s fv:ow:2 fv:oo:4 fv:oc:label @prm:tp:none ${on ? "o:100 c:white" : "o:60 c:hint"}`}
 									>
 										<Logo name={one.id} className="w:6 h:6" />
 										<span className={on ? "" : "d:none @md:d:i"}>

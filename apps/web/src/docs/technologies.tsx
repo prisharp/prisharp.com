@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Skeleton } from "skullet/react";
 import {
 	catalog,
@@ -8,37 +8,25 @@ import {
 	store,
 } from "virtual:catalog/docs";
 import { EndingLabel } from "@/components/ending";
-import { LogosContext } from "@/components/logo";
+import { Logo, LogosContext } from "@/components/logo";
+import { LINK } from "@/components/section";
 import { Tooltip } from "@/components/tooltip";
 import Button from "@/components/ui/button";
 import Drawer from "@/components/ui/drawer";
-import type { Found } from "@/demo";
 import { REPO } from "@/links";
-import { DarkContext } from "@/theme";
 import { RECENT, useCategory } from "./category";
 import { useColumns, usePhone } from "./columns";
 import { EvidenceDrawer } from "./evidence";
 import { CategoryIndex } from "./index-list";
-import { LINK, Text } from "./layout";
+import { Text } from "./layout";
 import { screenRows } from "./skeleton";
 
 type Tech = (typeof catalog)[number];
 
 const REQUEST = `${REPO}/issues/new?template=technology.yml`;
 
-/** A technology as the popup's evidence page reads it. Weak traces say so. */
-const found = (tech: Tech): Found => ({
-	...tech,
-	icon: tech.icon ?? tech.id,
-	evidence: tech.evidence.map(({ kind, text, weak }) => ({
-		kind,
-		text,
-		value: weak ? "counts half" : undefined,
-	})),
-});
-
-/** A technology's logo, in its dark variant on a dark page, else its letter. */
-function Logo({
+/** A technology's logo: a blank square until its category's are here. */
+function Mark({
 	tech,
 	ready,
 	big = false,
@@ -48,36 +36,11 @@ function Logo({
 	/** As the drawer draws it, over the evidence. */
 	big?: boolean;
 }) {
-	const dark = useContext(DarkContext);
-	const logos = useContext(LogosContext);
-	const icon = tech.icon ?? tech.id;
-	const file = dark && `${icon}-dark` in logos ? `${icon}-dark` : icon;
-	const size = big ? 48 : 20;
-	const box = big ? "w:12 h:12 fs:0" : "w:5 h:5 fs:0";
-	// a blank square until the category's logos arrive, so no letter flashes
-	// first; the list draws it as a skeleton
-	if (!ready) return <span aria-hidden="true" className={`${box} bg:well`} />;
-	if (!(file in logos)) {
-		return (
-			<span
-				aria-hidden="true"
-				className={`${box} d:f ai:c jc:c bg:well c:hint fs:sm fw:500`}
-			>
-				{tech.name[0]}
-			</span>
-		);
-	}
-	return (
-		<img
-			src={logos[file]}
-			alt=""
-			width={size}
-			height={size}
-			loading="lazy"
-			draggable={false}
-			data-logo
-			className={box}
-		/>
+	const box = big ? "w:12 h:12" : "w:5 h:5";
+	return ready ? (
+		<Logo name={tech.icon ?? tech.id} label={tech.name} lazy className={box} />
+	) : (
+		<span aria-hidden="true" className={`fs:0 br:sm bg:well ${box}`} />
 	);
 }
 
@@ -179,12 +142,6 @@ export function Technologies() {
 	);
 	// the phone's index, in a drawer of its own
 	const [index, setIndex] = useState(false);
-	// drawers open inside the docs, so they take its font and colors
-	const [page, setPage] = useState<HTMLElement | null>(null);
-	useEffect(
-		() => setPage(document.querySelector<HTMLElement>("[data-docs]")),
-		[],
-	);
 
 	const shown = listOf(category);
 	// a new technology's logo comes with its category's or the recently added's
@@ -247,17 +204,13 @@ export function Technologies() {
 	return (
 		<LogosContext.Provider value={logos}>
 			<>
-				{page && (
-					<EvidenceDrawer
-						tech={found(picked)}
-						page={picked.page}
-						logo={<Logo tech={picked} ready={drawn(picked)} big />}
-						phone={phone}
-						container={page}
-						open={sheet}
-						onOpenChange={(next) => (next ? setSheet(true) : close())}
-					/>
-				)}
+				<EvidenceDrawer
+					tech={picked}
+					logo={<Mark tech={picked} ready={drawn(picked)} big />}
+					phone={phone}
+					open={sheet}
+					onOpenChange={(next) => (next ? setSheet(true) : close())}
+				/>
 
 				<div className="d:f fd:c g:5">
 					<div className="d:f fw:w ai:c jc:sb g:3">
@@ -270,14 +223,12 @@ export function Technologies() {
 						{category !== RECENT && <Key list={shown} />}
 						{/* on wider screens the index is in the side menu */}
 						<Drawer
-							container={page}
 							trigger="Categories"
 							open={index}
 							onOpenChange={setIndex}
 							side="bottom"
 							handle
 							size="sm"
-							shape="none"
 							title="Categories"
 							closeLabel="Close"
 							className="@md:d:none"
@@ -303,17 +254,16 @@ export function Technologies() {
 								return (
 									<li key={tech.id}>
 										<Button
-											variant={here ? "secondary" : "ghost"}
+											variant="ghost"
 											size="sm"
-											shape="none"
 											aria-haspopup="dialog"
 											aria-expanded={here}
 											onClick={() => pick(tech)}
-											className={`w:100% h:auto min-h:10 py:2 px:0 g:2 @sm:px:2 jc:fs @sm:jc:sb ta:l ws:n fw:400 h:bg:raised ${here ? "c:accent" : ""}`}
+											className={`w:100% h:auto min-h:10 py:2 px:0 g:2 @sm:px:3 jc:fs @sm:jc:sb ta:l ws:n fw:500 c:soft h:bg:transparent h:c:white ${here ? "bg:well c:white" : ""}`}
 										>
-											<span className="d:f ai:c g:2 min-w:0">
-												<Logo tech={tech} ready={drawn(tech)} />
-												<span className="fs:sm min-w:0 ow:bw">
+											<span className="d:f ai:c g:3 min-w:0">
+												<Mark tech={tech} ready={drawn(tech)} />
+												<span className="fs:md lh:3 min-w:0 ow:bw">
 													{tech.name}
 													<EndingLabel tech={tech} />
 													{/* all of these are dev only, so each says its category */}

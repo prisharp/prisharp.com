@@ -1,24 +1,4 @@
-@import "@fontsource-variable/geist";
-
-/* The home page, always dark: what its classes can't say. */
-html:root {
-	color-scheme: dark;
-	background: #08090d;
-	scroll-behavior: smooth;
-	scroll-padding-top: 5rem;
-}
-
-[data-page] {
-	overflow-x: clip;
-	letter-spacing: -0.011em;
-	-webkit-font-smoothing: antialiased;
-}
-
-[data-title] {
-	font-size: clamp(1.875rem, 3.75vw, 3rem);
-	line-height: 1.04;
-	letter-spacing: -0.045em;
-}
+/* The home page: what its classes can't say. */
 [data-title="first"] {
 	font-size: min(11.4vw, 3.375rem);
 }
@@ -32,98 +12,6 @@ html:root {
 	[data-title="last"] {
 		font-size: clamp(2.5rem, 5vw, 4.125rem);
 	}
-}
-
-/* No box: only a shade behind the header, once there's something under it. */
-[data-head]::before {
-	content: "";
-	position: absolute;
-	inset: 0 -50vw -2rem;
-	z-index: -1;
-	pointer-events: none;
-	background: linear-gradient(
-		rgb(7 8 12/0.97) 45%,
-		rgb(7 8 12/0.78) 68%,
-		transparent
-	);
-	opacity: 0;
-	transition: opacity 400ms;
-}
-[data-head][data-scrolled]::before {
-	opacity: 1;
-}
-
-/* the buttons: white and lit from above, or quiet, in the same shape */
-[data-button] {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.625rem;
-	height: 2.875rem;
-	padding-inline: 1.25rem;
-	border: 0;
-	border-radius: 11px;
-	font: inherit;
-	font-size: 0.9375rem;
-	font-weight: 500;
-	letter-spacing: -0.02em;
-	white-space: nowrap;
-	text-decoration: none;
-	color: #0a0b10;
-	background: linear-gradient(#fff, #d6dae6);
-	box-shadow:
-		inset 0 1px 0 #fff,
-		inset 0 -1px 0 rgb(10 12 20/0.14),
-		0 0 0 1px rgb(255 255 255/0.12),
-		0 1px 2px rgb(0 0 0/0.5),
-		0 10px 28px -8px rgb(190 200 255/0.32);
-	cursor: pointer;
-	user-select: none;
-	transition:
-		filter 150ms,
-		box-shadow 250ms,
-		transform 150ms;
-}
-[data-button]:hover {
-	filter: brightness(1.05);
-	box-shadow:
-		inset 0 1px 0 #fff,
-		inset 0 -1px 0 rgb(10 12 20/0.14),
-		0 0 0 1px rgb(255 255 255/0.2),
-		0 1px 2px rgb(0 0 0/0.5),
-		0 12px 38px -6px rgb(190 200 255/0.55);
-}
-[data-button]:active {
-	transform: scale(0.98);
-}
-[data-button]:focus-visible {
-	outline: 2px solid #8394ff;
-	outline-offset: 3px;
-}
-[data-button="small"] {
-	height: 2.25rem;
-	padding-inline: 0.875rem;
-	border-radius: 9px;
-	font-size: 0.875rem;
-}
-[data-button="quiet"] {
-	color: #f2f4f9;
-	background: linear-gradient(rgb(255 255 255/0.13), rgb(255 255 255/0.055));
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255/0.16),
-		inset 0 0 0 1px rgb(255 255 255/0.07),
-		0 1px 2px rgb(0 0 0/0.5),
-		0 10px 24px -12px #000;
-	backdrop-filter: blur(8px);
-}
-[data-button="quiet"]:hover {
-	filter: none;
-	background: linear-gradient(rgb(255 255 255/0.19), rgb(255 255 255/0.09));
-}
-[data-arrow] {
-	transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-[data-button]:hover [data-arrow] {
-	transform: translateX(3px);
 }
 
 /* the scene: how long it stays on screen, and where its second half starts */
@@ -243,7 +131,7 @@ html:root {
 	font-weight: 500;
 	line-height: 1.5;
 	white-space: nowrap;
-	background: #07080c;
+	background: #08090d;
 	opacity: 0;
 	pointer-events: none;
 	transition: opacity 150ms;
@@ -255,70 +143,6 @@ html:root {
 	[data-wall] > span:hover > img {
 		scale: 1.35;
 	}
-}
-
-/* the graph */
-[data-graph] {
-	touch-action: pan-y;
-}
-[data-graph] text {
-	fill: #9aa1b2;
-	font-size: 0.8125rem;
-	font-weight: 500;
-	font-variant-numeric: tabular-nums;
-}
-[data-line] {
-	fill: none;
-	stroke: #7d859a;
-	stroke-width: 1.5;
-	stroke-linejoin: round;
-	stroke-linecap: round;
-	opacity: 0.6;
-}
-[data-line="main"] {
-	stroke: revert-layer;
-	stroke-width: 3;
-	opacity: 1;
-}
-[data-point] {
-	stroke: #07080c;
-	stroke-width: 2;
-}
-[data-key] {
-	width: 2rem;
-	height: 2rem;
-	border-radius: 9px;
-	background: linear-gradient(#242938, #12151d);
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255/0.2),
-		inset 0 0 0 1px rgb(255 255 255/0.1),
-		0 12px 26px -8px #000;
-}
-[data-end="main"] > [data-key] {
-	width: 2.5rem;
-	height: 2.5rem;
-	border-radius: 11px;
-}
-@media (min-width: 48rem) {
-	[data-key] {
-		width: 2.625rem;
-		height: 2.625rem;
-		border-radius: 11px;
-	}
-	[data-end="main"] > [data-key] {
-		width: 3.375rem;
-		height: 3.375rem;
-		border-radius: 15px;
-	}
-}
-[data-end-name] {
-	opacity: var(--named, 0);
-}
-[data-figure] {
-	letter-spacing: -0.04em;
-}
-[data-unseen] {
-	clip-path: inset(50%);
 }
 
 /* the end: a still of the same light, which fades into the page */
@@ -360,17 +184,6 @@ html:root {
 	[data-buttons] {
 		animation: sharpen 1.3s 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
-	[data-reveal] {
-		transition:
-			opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-			transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-			filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-	[data-reveal]:not([data-in]) {
-		opacity: 0;
-		transform: translateY(26px);
-		filter: blur(10px);
-	}
 	[data-wall] img {
 		transition:
 			filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--column)*70ms),
@@ -382,37 +195,8 @@ html:root {
 		opacity: 0.1;
 	}
 }
-@keyframes sharpen {
-	from {
-		opacity: 0;
-		filter: blur(12px);
-		transform: translateY(18px);
-	}
-}
 @media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
 	[data-hint]::after {
 		animation: none;
-	}
-	[data-button],
-	[data-arrow],
-	[data-head]::before {
-		transition: none;
-	}
-}
-
-/* While the window that says where to get it is open, the page behind it goes
-   black and white, so the window is the only thing in color. */
-[data-page] > * {
-	transition: filter 250ms ease-out;
-}
-[data-page]:has([role="dialog"][data-open]) > :not(:has([role="dialog"])) {
-	filter: grayscale(1);
-}
-@media (prefers-reduced-motion: reduce) {
-	[data-page] > * {
-		transition: none;
 	}
 }

@@ -2,31 +2,47 @@ import { crawl, technologies, type Trend } from "virtual:catalog/trends";
 
 export const byId = new Map(technologies.map((tech) => [tech.id, tech]));
 
-/** Its shares of the sites that showed their page, from 0 to 1. */
-export const topShare = (tech: Trend) => tech.top / crawl.sites.opened;
-export const smallShare = (tech: Trend) => tech.small / crawl.sample.opened;
-
-/** The orders the list can be in, by the name its menu gives each. */
-export const ORDERS: Record<string, (tech: Trend) => number> = {
-	"Most used on popular sites": topShare,
-	"Most used on smaller sites": smallShare,
-	"More on popular sites": (tech) => topShare(tech) - smallShare(tech),
-	"More on smaller sites": (tech) => smallShare(tech) - topShare(tech),
+/** The two lists of sites, with a technology's share of each, from 0 to 1. */
+export const SHARES = {
+	popular: (tech: Trend) => tech.top / crawl.sites.opened,
+	smaller: (tech: Trend) => tech.small / crawl.sample.opened,
 };
-export const FIRST = Object.keys(ORDERS)[0];
+export type Sites = keyof typeof SHARES;
 
-/** The technologies on enough sites, in one of the orders. */
-export const ranked = (order: string, category = "") =>
+/** The technologies on enough sites, the most used on one of the lists first. */
+export const ranked = (sites: Sites, category = "") =>
 	technologies
 		.filter((tech) => tech.listed && (!category || tech.category === category))
-		.sort((a, b) => ORDERS[order](b) - ORDERS[order](a));
+		.sort((a, b) => SHARES[sites](b) - SHARES[sites](a));
 
 /** The categories the list has, A to Z. */
 export const CATEGORIES = [
-	...new Set(ranked(FIRST).map((tech) => tech.category)),
+	...new Set(ranked("popular").map((tech) => tech.category)),
 ].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
 
-/** The widest bar: the biggest share on either list. */
-export const MOST = Math.max(
-	...ranked(FIRST).flatMap((tech) => [topShare(tech), smallShare(tech)]),
-);
+/** The ones the graph starts with. */
+const FIRST = ["jquery", "react", "tailwind", "nextjs", "wordpress"];
+/** How many it compares at most. */
+export const LINES = 6;
+
+/** The most used on popular sites first, as the graph colors the first two. */
+export const inOrder = (list: Trend[]) =>
+	list.toSorted((a, b) => b.top - a.top);
+
+/** What the graph shows of a category: its most used, or a few known names. */
+export const startOf = (category: string) =>
+	category
+		? ranked("popular", category)
+				.filter((tech) => tech.values.length > 0)
+				.slice(0, 5)
+		: inOrder(FIRST.map((id) => byId.get(id) as Trend));
+
+/** The graph's technologies with one more, or without it if it's there. */
+export function toggled(list: Trend[], tech: Trend) {
+	if (list.includes(tech)) {
+		// one line at least
+		return list.length > 1 ? list.filter((other) => other !== tech) : list;
+	}
+	// the ones that have been there the shortest stay
+	return [...list, tech].slice(-LINES);
+}
