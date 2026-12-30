@@ -1,17 +1,13 @@
-import { crawl, numbers as loaders, pages } from "virtual:catalog/pages";
+import { numbers as loaders, pages } from "virtual:catalog/pages";
 import { expect, it } from "vite-plus/test";
-import { COMPANIES } from "./companies";
 import {
 	examples,
 	MOST_EXAMPLES,
-	named,
-	nearest,
 	numbers,
 	pagesOf,
 	read,
 	type Shown,
 } from "./numbers";
-import { reportOf } from "./report";
 import * as words from "./words";
 
 // every page's own part, loaded once
@@ -87,103 +83,43 @@ it("keeps examples for each line of a page's chart", () => {
 	expect(examples.react).toEqual([["a.com", 1]]);
 });
 
-it("says how many without saying more than the numbers", () => {
-	expect(words.many(0.96)).toBe("Almost every");
-	expect(words.many(0.51)).toBe("Most");
-	expect(words.many(0.5)).toBe("Loads of");
+it("writes shares and counts", () => {
 	expect(words.percent(1, 1000)).toBe("0.1%");
 	expect(words.percent(1, 10_000)).toBe("<0.1%");
 	expect(words.percent(96, 10_000)).toBe("1%");
 	expect(words.percent(0, 1000)).toBe("0%");
+	expect(words.share(1952, 7888)).toBe("24.7%");
+	expect(words.share(3, 7379)).toBe("<0.1%");
 	expect(words.sitesOf(1)).toBe("1 site");
+	expect(words.sitesOf(1952)).toBe("1,952 sites");
+	expect(words.listOf(["React", "Vue", "Svelte"])).toBe(
+		"React, Vue and Svelte",
+	);
+	expect(words.day("2026-12-13")).toBe("13 December 2026");
 });
 
-it("writes the headings of every page from its own numbers", async () => {
-	for (const tech of pages) {
-		const { detail, page } = loaded[tech.id];
-		const name = (id: string) => page.tools[id].name;
-		expect(words.called(tech.category), tech.category).toBe(true);
-		expect(page.count, tech.name).toBe(tech.top);
-		for (const id of named(page)) expect(page.tools[id], id).toBeTruthy();
-		const known = page.known.map((host) => COMPANIES[host]);
-		const headings = [
-			words.ranking(tech, page, name),
-			...(page.examples[tech.id].length > 0
-				? [
-						words.first(
-							tech,
-							page,
-							known,
-							page.examples[tech.id].map(([host]) => host),
-						),
-					]
-				: []),
-			words.sizes(
-				tech,
-				[page.count, page.total],
-				[detail.small, crawl.sample.opened],
-			),
-			words.endings(tech, page),
-			words.also(tech, page, name),
-			...(page.split ? [words.split(tech, page, name)] : []),
-		];
-		for (const { title, mark } of headings) {
-			expect(title).not.toMatch(/undefined|NaN|(?<!1)[123]th /);
-			for (const part of mark) expect(title).toContain(part);
-		}
-		if (page.split) {
-			const sum = page.split.reduce((all, part) => all + part.count, 0);
-			expect(sum, tech.name).toBe(page.count);
-		}
-	}
-});
-
-it("has examples for every line of every page's chart", async () => {
+it("counts each page's sites as its list does", () => {
 	for (const tech of pages) {
 		const { page } = loaded[tech.id];
-		for (const { id, count } of page.peers) {
-			expect(page.examples[id].length, id).toBeLessThanOrEqual(count / 2);
-		}
+		expect(page.count, tech.name).toBe(tech.top);
+		expect(page.sites.length, tech.name).toBeLessThanOrEqual(
+			Math.min(MOST_EXAMPLES, page.count / 2),
+		);
 	}
 });
 
-it("claims nothing from a handful of sites", () => {
-	const tech = { name: "Rare", category: "Maps" };
-	const page = numbers("vue", sites, LIST);
-	expect(words.endings(tech, page).title).toContain("by domain");
-	expect(words.sizes(tech, [20, 7000], [1, 800]).title).toContain("on big");
-	expect(words.sizes(tech, [700, 7000], [20, 800]).title).toContain("more");
-	const place = (place: number) =>
-		words.ranking(tech, { ...page, place }, (id) => id).title;
-	expect(place(1)).toContain("Rare is the most used");
-	expect(
-		words.ranking(tech, { ...page, place: 1, count: 100 }, (id) => id).title,
-	).toContain("most people use");
-	expect(place(2)).toContain("second most");
-	expect(place(21)).toContain("21st most");
-	expect(place(42)).toContain("42nd most");
-	expect(place(12)).toContain("12th most");
-	const first = (hosts: string[]) => words.first(tech, page, [], hosts).title;
-	expect(first(["a.com"])).toBe("a.com uses Rare");
-	expect(first(["a.com", "b.com"])).toBe("a.com and b.com use Rare");
-});
-
-it("leads to the closest of its category, or of all when it's alone", () => {
-	const list = Array.from({ length: 20 }, (_, at) => ({
-		id: `${at}`,
-		category: at === 19 ? "Maps" : "CDN",
-	}));
-	const near = (id: string) =>
-		nearest(id, list).list.map((one) => Number(one.id));
-	expect(near("0")).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-	expect(near("9")).toEqual([5, 6, 7, 8, 10, 11, 12, 13]);
-	expect(near("18")).toEqual([10, 11, 12, 13, 14, 15, 16, 17]);
-	expect(nearest("9", list).more).toBe(10);
-	expect(nearest("19", list).alike).toBe(false);
-	expect(near("19")).toHaveLength(8);
-});
-
-it("fills the technology in on the report form", () => {
-	expect(reportOf("Next.js")).toContain("template=wrong.yml");
-	expect(reportOf("Next.js")).toContain("technology=Next.js");
+it("draws each page's graph from technologies with a page, its own first", () => {
+	const ids = new Set(pages.map((tech) => tech.id));
+	const points = loaded.react.page.lines[0].values.length;
+	for (const tech of pages) {
+		const { lines, also } = loaded[tech.id].page;
+		expect(lines[0].id).toBe(tech.id);
+		expect(lines.length, tech.name).toBeLessThanOrEqual(5);
+		for (const { id, values } of lines) {
+			expect(ids.has(id), id).toBe(true);
+			expect(values, id).toHaveLength(points);
+			expect(Math.max(...values), id).toBeLessThanOrEqual(100);
+		}
+		for (const { id } of also) expect(ids.has(id), id).toBe(true);
+	}
 });

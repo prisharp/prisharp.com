@@ -1,7 +1,8 @@
 import { Fragment } from "react";
 import { catalog } from "virtual:catalog/docs";
+import { LINK } from "@/components/section";
 import { CATEGORIES } from "./category";
-import { Heading, LINK, Text } from "./layout";
+import { Part, Text } from "./layout";
 
 /**
  * Every technology by name, under its category: what the technologies page
@@ -9,10 +10,9 @@ import { Heading, LINK, Text } from "./layout";
  */
 export function Names() {
 	return (
-		<div className="d:f fd:c g:6">
+		<div>
 			{CATEGORIES.map(([category]) => (
-				<section key={category} className="d:f fd:c g:2">
-					<Heading>{category}</Heading>
+				<Part key={category} title={category}>
 					<Text>
 						{catalog
 							.filter((tech) => tech.category === category)
@@ -32,7 +32,7 @@ export function Names() {
 								</Fragment>
 							))}
 					</Text>
-				</section>
+				</Part>
 			))}
 		</div>
 	);

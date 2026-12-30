@@ -1,5 +1,5 @@
 // Which technologies the top sites use together, two or three at a time, for
-// prisharp.com/combinations: how many sites show each, and up to 10 of them as
+// prisharp.com/stacks: how many sites show each, and up to 10 of them as
 // examples, only from the sites crawl/pages.json already names.
 //
 //   pnpm combinations    write crawl/combinations.json from the list in

@@ -22,7 +22,7 @@ type CatalogEntry = {
 	}[];
 };
 
-/** What every page can use: a fixed slice, however big the catalog. */
+/** What every page can use, the same size however big the catalog. */
 declare module "virtual:catalog" {
 	/** How many technologies Prisharp detects. */
 	export const count: number;
@@ -39,10 +39,6 @@ declare module "virtual:catalog" {
 	export const categoryCounts: [string, number][];
 	/** How many technologies are in no release yet, only in the dev build. */
 	export const recentCount: number;
-	/** The best known technologies a site is built with, with their evidence. */
-	export const typed: CatalogEntry[];
-	/** The URL of each logo file the slice uses, by file name. */
-	export const logos: Record<string, string>;
 }
 
 /** What the landing page draws. */
@@ -50,14 +46,10 @@ declare module "virtual:catalog/landing" {
 	/** The wall's logos, by file name, each with the technology it stands for. */
 	export const wall: { icon: string; name: string }[];
 	/** The graph's technologies, most used first. */
-	export const lines: {
-		id: string;
-		name: string;
+	export const lines: (import("./components/graph/graph").Line & {
 		/** How many of the top sites that showed their page have it. */
 		count: number;
-		/** The same around each place on the list, from the most popular down. */
-		bands: import("./technologies/numbers").Point[];
-	}[];
+	})[];
 	/** The names of the technologies whose evidence it can show, by id. */
 	export const names: Record<string, string>;
 	/** How many top sites showed their page, and the last day, as 2026-12-13. */
@@ -88,6 +80,8 @@ declare module "virtual:catalog/pages" {
 		category: string;
 		/** Its address: /technologies/next-js/. */
 		path: string;
+		/** Its logo's color, as it's seen on the page. */
+		color: string;
 		/** How many of the top sites that showed their page have it. */
 		top: number;
 	};
@@ -101,7 +95,21 @@ declare module "virtual:catalog/pages" {
 		/** How many of the smaller sites that showed their page have it. */
 		small: number;
 	};
-	export type TechPage = Listed & Detail;
+	/** What it counts, out of `total` sites that showed their page. */
+	export type Counted = {
+		total: number;
+		count: number;
+		/** Its place in its category; none for a part of one there, like a plugin. */
+		place?: number;
+		/** How many of the sites with each domain ending have it. */
+		endings: { end: string; on: number; sites: number }[];
+		/** What its sites use most often besides it. */
+		also: { id: string; count: number }[];
+		/** The best placed of its sites, by name. */
+		sites: string[];
+		/** It and others of its category, with their share around each place. */
+		lines: { id: string; values: number[] }[];
+	};
 	type List = {
 		/** How many sites were visited, and how many showed their page. */
 		sites: number;
@@ -120,7 +128,7 @@ declare module "virtual:catalog/pages" {
 		string,
 		() => Promise<{
 			detail: Detail;
-			page: import("./technologies/numbers").Drawn;
+			page: Counted;
 		}>
 	>;
 }
@@ -133,35 +141,38 @@ declare module "virtual:catalog/trends" {
 		/** Its logo's file name. */
 		icon: string;
 		category: string;
-		/** The address of its own page, if it has one. */
-		path?: string;
+		/** The address of its own page, or its place in the docs' list. */
+		path: string;
+		color: string;
+		/** Its share around each place on the list; none without a page of its own. */
+		values: number[];
 		/** How many of the top sites that showed their page have it, and of the smaller. */
 		top: number;
 		small: number;
-		/** Whether it's on enough sites for the list, not only in a combination. */
+		/** Whether it's on enough sites for the list, not only in a stack. */
 		listed: boolean;
 	};
 	export const technologies: Trend[];
-	/** The few combinations on the most top sites, and how many there are in all. */
-	export const combinations: { ids: string[]; count: number }[];
-	export const combined: number;
+	/** The few stacks on the most top sites, and how many there are in all. */
+	export const stacks: { ids: string[]; count: number }[];
+	export const stackCount: number;
 	export const crawl: typeof import("virtual:catalog/pages").crawl;
 	export const logos: Record<string, string>;
 }
 
-/** What the combinations page draws. */
-declare module "virtual:catalog/combinations" {
+/** What the stacks page draws. */
+declare module "virtual:catalog/stacks" {
 	export type Trend = import("virtual:catalog/trends").Trend;
-	export type Combined = {
+	export type Stack = {
 		ids: string[];
 		/** How many of the top sites show all of them, and the few that are named. */
 		count: number;
-		sites: import("./technologies/numbers").Example[];
+		sites: string[];
 	};
-	/** Every technology in a combination. */
+	/** Every technology in a stack. */
 	export const technologies: Trend[];
 	/** What the top sites use together, most sites first. */
-	export const combinations: Combined[];
+	export const stacks: Stack[];
 	export const crawl: typeof import("virtual:catalog/pages").crawl;
 	export const logos: Record<string, string>;
 }

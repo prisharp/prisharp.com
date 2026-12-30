@@ -83,11 +83,11 @@ export const RADIUS = {
   /** A control that grows past one line: a textarea, a field of chips. */
   box: { none: "", rounded: "br:lg", pill: "br:xxl" },
   /** Rows inside a list or popup: menu items, options, links & small close buttons. */
-  item: { none: "", rounded: "br:md", pill: "br:9999" },
+  item: { none: "", rounded: "br:lg", pill: "br:9999" },
   /** Areas that hold wrapping text or data, such as a quote or a chart tile; never round enough to read as a pill. */
   block: { none: "", rounded: "br:md", pill: "br:xl" },
   /** Popups, dialogs, cards & panels. */
-  popup: { none: "", rounded: "br:xl", pill: "br:3xl" },
+  popup: { none: "", rounded: "br:3xl", pill: "br:3xl" },
   /** A key set inside a control's 1px border & 4px padding, such as a slider's fill in its well: the control's corner less those 5px. */
   controlInset: { none: "", rounded: "br:calc(0.1875rem)", pill: "br:9999" },
   /** A block set inside a popup's 1px border & 4px padding: the popup's corner less those 5px, so the two are concentric. */

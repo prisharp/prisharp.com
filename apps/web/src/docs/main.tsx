@@ -1,34 +1,29 @@
 import {
 	lazy,
 	StrictMode,
+	Suspense,
 	useCallback,
 	useContext,
 	useEffect,
+	useRef,
 	useState,
 	type ReactNode,
 } from "react";
-import { IconArrowRight, IconMenu2 } from "@tabler/icons-react";
-import { SkeletonSuspense, SkulletProvider } from "skullet/react";
+import { IconArrowRight } from "@tabler/icons-react";
+import { SkulletProvider } from "skullet/react";
 import { count } from "virtual:catalog";
-import { Band } from "@/components/band";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import Badge from "@/components/ui/badge";
-import Button from "@/components/ui/button";
-import Drawer from "@/components/ui/drawer";
+import { Inner } from "@/components/page";
+import { TEXT, TITLE } from "@/components/section";
 import { TooltipProvider } from "@/components/tooltip";
 import { mount } from "@/mount";
-import { DarkContext, useDark } from "@/theme";
 import { Browsers } from "./browsers";
 import { How } from "./how";
 import { RECENT, useCategory } from "./category";
-import { PAGE_ICONS } from "./icons";
 import { CategoryIndex } from "./index-list";
 import { DocLink, follow, GoContext, PAGES, type Page } from "./layout";
 import { Names } from "./names";
 import { Permissions } from "./permissions";
 import { SKELETON } from "./skeleton";
-import { TechnologiesShape } from "./shape";
 import "../styles.css";
 
 // the list carries every technology and logo, so it loads on its own, and
@@ -65,129 +60,62 @@ const pageOf = (path: string): Page =>
 
 const TECHNOLOGIES: Page = "/docs/technologies/";
 
-/** A docs page's link, as the side menu and the phone's drawer both list it. */
-function PageLink({
-	page,
-	current,
-	className,
-	onPick,
-}: {
-	page: (typeof PAGES)[number];
-	current: Page;
-	className: string;
-	/** Called once it is followed in place, as the phone's drawer closes on it. */
-	onPick?: () => void;
-}) {
-	const go = useContext(GoContext);
-	const here = page.href === current;
-	const Icon = PAGE_ICONS[page.href];
-	return (
-		<a
-			href={page.href}
-			onClick={follow((next) => {
-				onPick?.();
-				go(next);
-			}, page.href)}
-			onPointerEnter={page.href === TECHNOLOGIES ? load : undefined}
-			aria-current={here ? "page" : undefined}
-			className={`d:f ai:c g:2 fs:sm td:none ws:nw fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus ${className} ${
-				here ? "c:accent fw:500" : "c:hint h:c:label"
-			}`}
-		>
-			<Icon aria-hidden="true" className="fs:0 w:4 h:4" />
-			{page.title}
-			{page.href === TECHNOLOGIES && (
-				// the catalog's own count, so it grows with it
-				<Badge size="sm" shape="none">
-					{count}
-				</Badge>
-			)}
-		</a>
-	);
-}
-
-/** The side menu, from the width that has room for it. */
+/** The docs' pages: at the side, or in a row over the page on a phone. */
 function Menu({ current }: { current: Page }) {
+	const go = useContext(GoContext);
 	const category = useCategory();
-	// the index can make the menu taller than a screen, so it scrolls with the page
-	const indexed = current === TECHNOLOGIES;
+	// the row on a phone scrolls to the page it's on
+	const row = useRef<HTMLElement>(null);
+	useEffect(() => {
+		const link = row.current?.querySelector<HTMLElement>("[aria-current=page]");
+		if (row.current && link) {
+			const spare = row.current.clientWidth - link.offsetWidth;
+			row.current.scrollLeft = link.offsetLeft - spare / 2;
+		}
+	}, [current]);
 	return (
 		<nav
+			ref={row}
 			aria-label="Docs"
-			className="d:none fs:0 @md:d:b @md:w:70 @md:brw:1 @md:brc:line"
+			data-docs-menu={current === TECHNOLOGIES ? "long" : ""}
 		>
-			<ul
-				className={`m:0 p:0 py:10 sst:none d:f fd:c ${indexed ? "" : "p:st t:0"}`}
-			>
-				{PAGES.map((page) => (
-					<li key={page.href} className="fs:0">
-						<PageLink page={page} current={current} className="py:2 px:8" />
-						{page.href === TECHNOLOGIES && indexed && (
-							<nav aria-label="Categories" className="pt:1 pb:3 pl:5 pr:3">
-								<CategoryIndex current={category} />
-							</nav>
-						)}
-					</li>
-				))}
+			<ul className="d:f m:0 p:0 sst:none @md:fd:c">
+				{PAGES.map((page) => {
+					const here = page.href === current;
+					return (
+						<li key={page.href} className="fs:0">
+							<a
+								href={page.href}
+								onClick={follow(go, page.href)}
+								onPointerEnter={page.href === TECHNOLOGIES ? load : undefined}
+								aria-current={here ? "page" : undefined}
+								className={`d:f ai:c jc:sb g:3 py:2 px:3 br:xl fw:500 td:none ws:nw tp:c tdu:150 h:c:white fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus @md:px:4 ${here ? "bg:raised c:white" : "c:hint"}`}
+							>
+								{page.title}
+								{page.href === TECHNOLOGIES && (
+									// the catalog's own count, so it grows with it
+									<span className="d:none fs:sm fw:400 c:quiet fvn:tn @md:d:i">
+										{count.toLocaleString("en")}
+									</span>
+								)}
+							</a>
+							{page.href === TECHNOLOGIES && here && (
+								<nav
+									aria-label="Categories"
+									className="d:none pt:2 pb:3 pl:1 @md:d:b"
+								>
+									<CategoryIndex current={category} />
+								</nav>
+							)}
+						</li>
+					);
+				})}
 			</ul>
 		</nav>
 	);
 }
 
-/** The same pages on a phone, in a drawer from the right that the header opens. */
-function PhoneMenu({
-	current,
-	container,
-}: {
-	current: Page;
-	container: HTMLElement | null;
-}) {
-	const [open, setOpen] = useState(false);
-	return (
-		<Drawer
-			container={container}
-			render={
-				<Button
-					variant="secondary"
-					size="sm"
-					shape="none"
-					aria-label="Open the docs menu"
-				>
-					<IconMenu2 aria-hidden="true" className="w:4 h:4" />
-				</Button>
-			}
-			open={open}
-			onOpenChange={setOpen}
-			side="right"
-			size="sm"
-			shape="none"
-			title="Docs"
-			showClose
-			bar="h:14 px:4"
-			className="or:2 fs:0 w:8 px:0 @md:d:none"
-		>
-			<nav aria-label="Docs">
-				<ul className="m:0 p:0 sst:none d:f fd:c">
-					{PAGES.map((page) => (
-						<li key={page.href}>
-							<PageLink
-								page={page}
-								current={current}
-								className="min-h:11"
-								onPick={() => setOpen(false)}
-							/>
-						</li>
-					))}
-				</ul>
-			</nav>
-		</Drawer>
-	);
-}
-
 function Docs() {
-	const dark = useDark();
-	// the drawer opens inside the docs, so it takes their font and colors
-	const [root, setRoot] = useState<HTMLElement | null>(null);
 	const [current, setCurrent] = useState(() => pageOf(location.pathname));
 	const index = PAGES.findIndex((page) => page.href === current);
 	const { title } = PAGES[index];
@@ -228,59 +156,38 @@ function Docs() {
 
 	return (
 		<GoContext.Provider value={go}>
-			<DarkContext.Provider value={dark}>
-				<div
-					ref={setRoot}
-					data-docs
-					className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label"
-				>
-					<Band>
-						<Header menu={<PhoneMenu current={current} container={root} />} />
-					</Band>
-					<main className="d:f fd:c fg:1">
-						<Band grow className="d:f fd:c @md:fd:r">
-							<Menu current={current} />
-							<article className="d:f fd:c g:8 fg:1 min-w:0 py:8 px:4 @md:py:12 @md:px:8">
-								<header className="d:f fd:c g:3 max-w:160">
-									<h1 className="m:0 ff:sans fw:400 fs:4xl @md:fs:5xl lh:1">
-										{heading}
-									</h1>
-									<p className="m:0 fs:md c:hint lh:5">{lead}</p>
-								</header>
-								{/* while the list loads, a skeleton of it in its place */}
-								<SkeletonSuspense
-									id="technologies"
-									label="Loading technologies"
-									skeleton={<TechnologiesShape category={category} />}
-								>
-									{VIEWS[current].view()}
-								</SkeletonSuspense>
-								{next && (
-									<DocLink
-										page={next.href}
-										className="as:fs d:if ai:c g:1 fs:sm c:hint td:none h:c:accent fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
-									>
-										<span>
-											Next: <span className="c:label">{next.title}</span>
-										</span>
-										<IconArrowRight aria-hidden="true" className="w:4 h:4" />
-									</DocLink>
-								)}
-							</article>
-						</Band>
-					</main>
-					<Band last>
-						<Footer />
-					</Band>
+			<Inner>
+				<div data-docs>
+					<Menu current={current} />
+					<article className="min-w:0">
+						<header className="mb:7 @md:mb:9">
+							<h1 data-title="page" className={TITLE}>
+								{heading}
+							</h1>
+							<p className={`${TEXT} max-w:140 mt:3 @md:fs:lg`}>{lead}</p>
+						</header>
+						<Suspense fallback={<p className={TEXT}>Loading technologies…</p>}>
+							{VIEWS[current].view()}
+						</Suspense>
+						{next && (
+							<DocLink
+								page={next.href}
+								className="d:if ai:c g:2 mt:8 fw:500 c:soft td:none h:c:white fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+							>
+								Next: {next.title}
+								<IconArrowRight aria-hidden="true" size={16} />
+							</DocLink>
+						)}
+					</article>
 				</div>
-			</DarkContext.Provider>
+			</Inner>
 		</GoContext.Provider>
 	);
 }
 
 export const page = mount(
 	<StrictMode>
-		<SkulletProvider mode="system" theme={SKELETON}>
+		<SkulletProvider mode="dark" theme={SKELETON}>
 			<TooltipProvider>
 				<Docs />
 			</TooltipProvider>

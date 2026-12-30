@@ -1,10 +1,10 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { count } from "virtual:catalog";
 import { wall } from "virtual:catalog/landing";
-import { Logo } from "./logos";
-import { isCalm } from "./math";
-import { useSeen } from "./reveal";
-import { COLUMN, STRONG, Title } from "./section";
+import { Logo } from "@/components/logo";
+import { isCalm } from "@/math";
+import { useSeen } from "@/components/reveal";
+import { COLUMN, STRONG, Title } from "@/components/section";
 import { ROWS } from "./wall-logos";
 
 /** How long the count takes, in milliseconds. */

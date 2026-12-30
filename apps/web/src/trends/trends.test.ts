@@ -1,21 +1,24 @@
-import { combinations, crawl, technologies } from "virtual:catalog/trends";
+import { crawl, stacks, technologies } from "virtual:catalog/trends";
 import { expect, it } from "vite-plus/test";
 import counted from "../../../workbench/crawl/counts.json";
 import {
+	byId,
 	CATEGORIES,
-	FIRST,
-	MOST,
-	ORDERS,
+	inOrder,
+	LINES,
 	ranked,
-	smallShare,
-	topShare,
+	SHARES,
+	startOf,
+	toggled,
+	type Sites,
 } from "./trends";
 
 const top: Record<string, number> = counted.sites.counts;
 const small: Record<string, number> = counted.sample.counts;
+const LISTS = Object.keys(SHARES) as Sites[];
 
 it("lists each technology on 1 in 100 sites of either list, as counted", () => {
-	const listed = ranked(FIRST);
+	const listed = ranked("popular");
 	expect(listed.map((tech) => tech.id).sort()).toEqual(
 		[...new Set([...Object.keys(top), ...Object.keys(small)])]
 			.filter(
@@ -28,27 +31,47 @@ it("lists each technology on 1 in 100 sites of either list, as counted", () => {
 	for (const tech of listed) {
 		expect(tech.top, tech.name).toBe(top[tech.id] ?? 0);
 		expect(tech.small, tech.name).toBe(small[tech.id] ?? 0);
-		expect(topShare(tech), tech.name).toBeLessThanOrEqual(MOST);
-		expect(smallShare(tech), tech.name).toBeLessThanOrEqual(MOST);
 	}
 });
 
-it("puts the list in each order, and leaves one category", () => {
-	for (const [name, by] of Object.entries(ORDERS)) {
-		const values = ranked(name).map(by);
-		expect(values, name).toEqual([...values].sort((a, b) => b - a));
+it("puts either list's most used first, and leaves one category", () => {
+	for (const sites of LISTS) {
+		const values = ranked(sites).map(SHARES[sites]);
+		expect(values, sites).toEqual([...values].sort((a, b) => b - a));
+		expect(values[0]).toBeLessThanOrEqual(1);
 	}
 	for (const category of CATEGORIES) {
-		const list = ranked(FIRST, category);
+		const list = ranked("smaller", category);
 		expect(list.length, category).toBeGreaterThan(0);
 		for (const tech of list) expect(tech.category).toBe(category);
 	}
 });
 
-it("counts no combination on more sites than any one of its technologies", () => {
+it("starts the graph with technologies it can draw, as many as it takes", () => {
+	for (const category of ["", ...CATEGORIES]) {
+		const start = startOf(category);
+		expect(start.length, category).toBeLessThanOrEqual(LINES);
+		for (const { name, values } of start) {
+			expect(values.length, name).toBe(byId.get("react")?.values.length);
+		}
+		expect(start).toEqual(inOrder(start));
+	}
+});
+
+it("compares up to six, and never none", () => {
+	const list = ranked("popular");
+	const one = toggled([], list[0]);
+	expect(toggled(one, list[0])).toEqual(one);
+	const two = toggled(one, list[1]);
+	expect(toggled(two, list[0])).toEqual([list[1]]);
+	const full = list.slice(0, LINES);
+	expect(toggled(full, list[LINES])).toEqual(list.slice(1, LINES + 1));
+});
+
+it("counts no stack on more sites than any one of its technologies", () => {
 	const ids = new Set(technologies.map((tech) => tech.id));
-	expect(combinations.length).toBeGreaterThan(0);
-	for (const { ids: used, count } of combinations) {
+	expect(stacks.length).toBeGreaterThan(0);
+	for (const { ids: used, count } of stacks) {
 		for (const id of used) {
 			expect(ids.has(id), id).toBe(true);
 			expect(count, used.join()).toBeLessThanOrEqual(top[id]);

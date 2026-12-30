@@ -1,7 +1,6 @@
 /**
  * Well-known companies in the crawl, by the address of their site: the best
- * known first, as a page's table takes the first eight that use a technology.
- * Their icons are in ./companies, under the same address.
+ * known first. `pnpm pages`, in apps/workbench, names them in a page's numbers.
  */
 export const COMPANIES: Record<string, string> = {
 	"netflix.com": "Netflix",

@@ -27,7 +27,7 @@ function Count({ count, open }: { count: number; open?: boolean }) {
 	);
 }
 
-/** A list's link. The one on screen is raised in the accent. */
+/** A list's link. The one on screen has a surface. */
 function Entry({
 	icon: Icon,
 	name,
@@ -47,12 +47,11 @@ function Entry({
 		<Button
 			render={<a href={`#${slug(name)}`} />}
 			nativeButton={false}
-			variant={here ? "secondary" : "ghost"}
+			variant="ghost"
 			size="sm"
-			shape="none"
 			aria-current={here ? "true" : undefined}
 			onClick={onPick}
-			className={`w:100% jc:sb fw:400 td:none h:bg:raised ${here ? "c:accent" : "c:label"}`}
+			className={`w:100% jc:sb px:3 ta:l fw:400 td:none h:bg:transparent h:c:white ${here ? "bg:well h:bg:well c:white" : "c:hint"}`}
 		>
 			<span className="d:f ai:c g:2">
 				{Icon && <Icon aria-hidden="true" className="fs:0 w:4 h:4" />}
@@ -113,9 +112,8 @@ export function CategoryIndex({
 										<Button
 											variant="ghost"
 											size="sm"
-											shape="none"
 											// the one with the category on screen, open or not
-											className={`w:100% jc:sb h:bg:raised ${name === groupOf(current) ? "c:accent" : ""}`}
+											className={`w:100% jc:sb px:3 ta:l h:bg:transparent h:c:white ${name === groupOf(current) ? "c:white" : "c:hint"}`}
 										/>
 									}
 								>
@@ -127,7 +125,7 @@ export function CategoryIndex({
 								</Accordion.Trigger>
 							</Accordion.Header>
 							<Accordion.Panel className="o:h h:var(--accordion-panel-height) tp:h tdu:200 ttf:out-quart opening:h:0 closing:h:0 @prm:tp:none">
-								<ul className="m:0 p:0 pl:10 pb:2 sst:none d:f fd:c">
+								<ul className="m:0 p:0 pl:3 pb:2 sst:none d:f fd:c">
 									{categories.map(([category, size]) => (
 										<li key={category}>
 											<Entry

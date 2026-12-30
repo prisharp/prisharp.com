@@ -21,10 +21,10 @@ const SWIPE: Record<Side, "down" | "up" | "left" | "right"> = {
 };
 
 const VIEWPORTS: Record<Side, string> = {
-  bottom: "d:f p:f i:0 fd:c ai:c jc:fe",
-  top: "d:f p:f i:0 fd:c ai:c jc:fs",
-  left: "d:f p:f i:0 jc:fs",
-  right: "d:f p:f i:0 jc:fe",
+  bottom: "d:f p:f i:0 zi:60 fd:c ai:c jc:fe",
+  top: "d:f p:f i:0 zi:60 fd:c ai:c jc:fs",
+  left: "d:f p:f i:0 zi:60 jc:fs",
+  right: "d:f p:f i:0 zi:60 jc:fe",
 };
 
 // thin enough to leave the page's own edge controls alone
@@ -347,7 +347,7 @@ export default function DrawerBase({
       <Drawer.Portal container={container}>
         {modal === true && (
         <Drawer.Backdrop
-          className={`p:f i:0 min-h:dvh bg:shadow/30 ${
+          className={`p:f i:0 zi:60 min-h:dvh bg:shadow/30 ${
             animated
               ? "tp:o tdu:300 ttf:out-quart opening:o:0 closing:o:0 closing:tdu:200 closing:ttf:eo swiping:tp:none @prm:tp:none"
               : ""
