@@ -21,6 +21,14 @@ export function share(count: number, of: number) {
 export const listOf = (names: string[]) =>
 	new Intl.ListFormat("en-GB").format(names);
 
+/** A month of visits, 2026-12, as "December 2026". */
+export const monthOf = (month: string) =>
+	new Intl.DateTimeFormat("en-GB", {
+		month: "long",
+		year: "numeric",
+		timeZone: "UTC",
+	}).format(new Date(`${month}-01`));
+
 /** The day of a visit, as "13 December 2026". */
 export const day = (date: string) =>
 	new Intl.DateTimeFormat("en-GB", {

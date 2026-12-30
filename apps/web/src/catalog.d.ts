@@ -156,6 +156,8 @@ declare module "virtual:catalog/trends" {
 	/** The few stacks on the most top sites, and how many there are in all. */
 	export const stacks: { ids: string[]; count: number }[];
 	export const stackCount: number;
+	/** What changed since the month before; none while only one is counted. */
+	export const changed: import("./trends/changes").Changes | undefined;
 	export const crawl: typeof import("virtual:catalog/pages").crawl;
 	export const logos: Record<string, string>;
 }
