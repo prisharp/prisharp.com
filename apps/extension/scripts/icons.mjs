@@ -618,6 +618,7 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   its own site does.
 // - Phase 33, forums, blogs and courses: XenForo is its site's PNG, and LearnDash
 //   the mark its site shows, Liquid Web's, with a second file in the panel's ink.
+// - Cal.com: the icon its site serves, cut to 128px.
 // - WordPress themes: the icon each one's own site serves, cut to 128px.
 //   Enfold's is published only at 16px. Genesis shows StudioPress's, and it
 //   and Woodmart get a second file in the panel's ink. Zox News has none, so it
@@ -913,6 +914,7 @@ const local = {
 	didomi: false,
 	dioxus: false,
 	divi: false,
+	"cal-com": false,
 	genesis: true,
 	bricks: false,
 	salient: false,

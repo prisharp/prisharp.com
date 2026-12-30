@@ -8,6 +8,7 @@ export default [
 	"wisepops",
 	"optimonk",
 	"calendly",
+	"cal-com",
 	"formspree",
 	"qualtrics",
 	"medallia",

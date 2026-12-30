@@ -569,3 +569,35 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("Cal.com from its booking widget, not from a link to a booking page", () => {
+	finds([
+		// goldsky.com's home page, and nestcontent.com/book-a-call
+		{
+			name: "Cal.com",
+			page: { resources: ["https://app.cal.com/embed/embed.js"] },
+		},
+		{
+			name: "Cal.com",
+			page: {
+				resources: [
+					"https://app.cal.com/robin-laires/embed?layout=month_view&embedType=inline&ui.color-scheme=light&embed=book-a-call",
+				],
+			},
+		},
+		{ name: "Cal.com", page: { js: { "Cal.fingerprint": "09b6bc7" } } },
+	]);
+	for (const overrides of [
+		// as databar.ai and notte.cc link to theirs
+		{ html: '<a href="https://cal.com/team/notte/demo">Book a demo</a>' },
+		// a picture from its host, its own site, and another site's embed
+		{ resources: ["https://app.cal.com/api/avatar/12cc6ce3.png"] },
+		{ resources: ["https://cal.com/landing/logo.svg"] },
+		{ resources: ["https://app.mycal.com/embed/embed.js"] },
+		// a calendar of a site's own under the same name
+		{ js: { Cal: true } },
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes("Cal.com"), JSON.stringify(overrides));
+	}
+});

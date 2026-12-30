@@ -67,6 +67,19 @@
 			}
 		]
 	},
+	"cal-com": {
+		"date": "2026-12-30",
+		"sites": [
+			{
+				"url": "https://nestcontent.com/book-a-call",
+				"evidence": "Resource: //app.cal.com/embed/embed.js"
+			},
+			{
+				"url": "https://goldsky.com",
+				"evidence": "Resource: //app.cal.com/embed/embed.js"
+			}
+		]
+	},
 	"decagon": {
 		"date": "2026-12-26",
 		"sites": [

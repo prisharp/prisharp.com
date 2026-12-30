@@ -275,6 +275,7 @@ export const icons = {
 	"didomi": false,
 	"dioxus": false,
 	"divi": false,
+	"cal-com": false,
 	"genesis": true,
 	"bricks": false,
 	"salient": false,
