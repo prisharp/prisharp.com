@@ -451,3 +451,42 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("component collections, from the names their code keeps once copied", () => {
+	const react = { domKey: ["__reactFiber$"] };
+	const cases = [
+		[
+			"Magic UI",
+			"--border-beam-width",
+			'e.style.setProperty("--magicui-theme-vt-clip-from",a)',
+		],
+		[
+			"Aceternity UI",
+			"--glowingeffect-border-width",
+			'{"--glowingeffect-border-width":`${n}px`}',
+		],
+		["Cult UI", "pixel-heading"],
+		["8bitcn/ui", "dark:border-ring"],
+		["SmoothUI", ".siri-orb"],
+		["Spell UI", "--shimmer-contrast", 'x.displayName="SpellUI.Spinner"'],
+		[
+			"beUI",
+			".beui-text-shimmer",
+			"`@keyframes beui-text-shimmer{from{background-position:200% 0}}`",
+		],
+	];
+	for (const [name, sign, code] of cases) {
+		const { signals } = technologies.find((one) => one.name === name);
+		const { dom } = signals.find((signal) => signal.dom?.includes(sign));
+		const element = { dom: { [`${dom}|`]: true } };
+		const found = (overrides) => names(detect(page(overrides), technologies));
+		assert.ok(found({ ...react, ...element }).includes(name), name);
+		// a port to Vue or Svelte writes the same names
+		assert.ok(!found(element).includes(name), `${name} without React`);
+		if (code)
+			assert.ok(
+				found({ ...react, script: scripts(code) }).includes(name),
+				name,
+			);
+	}
+});

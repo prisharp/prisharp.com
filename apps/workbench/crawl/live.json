@@ -1,4 +1,38 @@
 {
+	"8bitcn-ui": {
+		"date": "2026-12-30",
+		"sites": [
+			{
+				"url": "https://pinkesh-exe.vercel.app",
+				"evidence": "Element: [class~='border-x-6'][class~='dark:border-ring'], [class~='border-y-6'][class~='dark:border-ring']"
+			},
+			{
+				"url": "https://life-quest.keyurib.workers.dev",
+				"evidence": "Element: [class~='border-x-6'][class~='dark:border-ring'], [class~='border-y-6'][class~='dark:border-ring']"
+			},
+			{
+				"url": "https://poketap.raphaelparmentier.fr",
+				"evidence": "Element: [class~='border-x-6'][class~='dark:border-ring'], [class~='border-y-6'][class~='dark:border-ring']"
+			}
+		]
+	},
+	"aceternity-ui": {
+		"date": "2026-12-30",
+		"sites": [
+			{
+				"url": "https://trycreatorai.com",
+				"evidence": "Element: [style*='--glowingeffect-border-width'], [class*='[--conic-position:from_'], [class*='[--cell-border-color:'], [class~='animate-meteor-effect'], #paint0_radial_242_278"
+			},
+			{
+				"url": "https://www.rekurve.ai",
+				"evidence": "Element: [style*='--glowingeffect-border-width'], [class*='[--conic-position:from_'], [class*='[--cell-border-color:'], [class~='animate-meteor-effect'], #paint0_radial_242_278"
+			},
+			{
+				"url": "https://syaamilfaiq.com",
+				"evidence": "Element: [style*='--glowingeffect-border-width'], [class*='[--conic-position:from_'], [class*='[--cell-border-color:'], [class~='animate-meteor-effect'], #paint0_radial_242_278"
+			}
+		]
+	},
 	"affectui": {
 		"date": "2026-12-29",
 		"sites": [
@@ -42,6 +76,19 @@
 			}
 		]
 	},
+	"beui": {
+		"date": "2026-12-30",
+		"sites": [
+			{
+				"url": "https://giomjds.vercel.app",
+				"evidence": "Element: .beui-text-shimmer, [data-beui-vt]"
+			},
+			{
+				"url": "https://kang-portfolio.vercel.app",
+				"evidence": "Element: .beui-text-shimmer, [data-beui-vt]"
+			}
+		]
+	},
 	"bolt": {
 		"date": "2026-12-26",
 		"sites": [
@@ -77,6 +124,19 @@
 			{
 				"url": "https://goldsky.com",
 				"evidence": "Resource: //app.cal.com/embed/embed.js"
+			}
+		]
+	},
+	"cult-ui": {
+		"date": "2026-12-30",
+		"sites": [
+			{
+				"url": "https://openrep-so.vercel.app",
+				"evidence": "Element: [data-slot='pixel-heading'], [data-slot='pixel-heading-label'], [data-slot^='agent-suggest-']"
+			},
+			{
+				"url": "https://openluma.vercel.app",
+				"evidence": "Element: [data-slot='pixel-heading'], [data-slot='pixel-heading-label'], [data-slot^='agent-suggest-']"
 			}
 		]
 	},
@@ -174,6 +234,23 @@
 			}
 		]
 	},
+	"magic-ui": {
+		"date": "2026-12-30",
+		"sites": [
+			{
+				"url": "https://nightbell.app",
+				"evidence": "Element: [style*='--border-beam-width'], [style*='--shiny-width'], [style*='--neon-first-color']"
+			},
+			{
+				"url": "https://burr.apache.org",
+				"evidence": "Element: [style*='--border-beam-width'], [style*='--shiny-width'], [style*='--neon-first-color']"
+			},
+			{
+				"url": "https://www.helixque.com",
+				"evidence": "Element: [style*='--border-beam-width'], [style*='--shiny-width'], [style*='--neon-first-color']"
+			}
+		]
+	},
 	"neve": {
 		"date": "2026-12-29",
 		"sites": [
@@ -264,6 +341,19 @@
 			}
 		]
 	},
+	"smoothui": {
+		"date": "2026-12-30",
+		"sites": [
+			{
+				"url": "https://project-1414.vercel.app",
+				"evidence": "Element: .siri-orb[style*='--blur-amount'], [class*='sui-agent-orb']"
+			},
+			{
+				"url": "https://portfolio-sable-beta-65.vercel.app",
+				"evidence": "Element: .siri-orb[style*='--blur-amount'], [class*='sui-agent-orb']"
+			}
+		]
+	},
 	"sovrn": {
 		"date": "2026-12-29",
 		"sites": [
@@ -274,6 +364,23 @@
 			{
 				"url": "https://www.head-fi.org",
 				"evidence": "Resource: //cdn.viglink.com/api/vglnk.js"
+			}
+		]
+	},
+	"spell-ui": {
+		"date": "2026-12-30",
+		"sites": [
+			{
+				"url": "https://www.superglobe.in",
+				"evidence": "Element: [class*='[--shimmer-contrast:'], [class*='[--gradient-wave-base:']"
+			},
+			{
+				"url": "https://ai-catchcopy.vercel.app",
+				"evidence": "Element: [class*='[--shimmer-contrast:'], [class*='[--gradient-wave-base:']"
+			},
+			{
+				"url": "https://chapelofpraise.vercel.app",
+				"evidence": "Element: [class*='[--shimmer-contrast:'], [class*='[--gradient-wave-base:']"
 			}
 		]
 	},
