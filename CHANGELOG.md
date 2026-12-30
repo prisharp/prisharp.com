@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - CDN: NitroPack, Adobe Dynamic Media, Alibaba Cloud CDN, Azion, CDN77, esm.sh, JSPM, MerlinCDN, RawGit, ShortPixel
   - CMS: Sitecore, Liferay, Bitrix, Plone, Magnolia, Optimizely CMS, Sitefinity, Kentico, Terminalfour, Ibexa, CivicPlus, OpenCms, Blogger, vBulletin, XenForo, Blitz, Contensis, Edlio, Helix Ultimate, Kernel Video Sharing, Labrador CMS, Rhymix, SEOmatic, SharePoint
   - Code editor: CKEditor, MediumEditor, Quill, TinyMCE
-  - Component library: coss ui, Untitled UI, affectUI, Efferd, Layui, Untitled UI design kit, U.S. Web Design System
+  - Component library: coss ui, Untitled UI, affectUI, Efferd, Magic UI, Aceternity UI, Cult UI, 8bitcn/ui, SmoothUI, Spell UI, beUI, Layui, Untitled UI design kit, U.S. Web Design System
   - Cookie consent: Borlabs Cookie, AppConsent, Consent Pro, Cookie Consent by Osano, Cookie Reports, CookieChimp, Efilli, Evidon, FastCMP, Fides, Gravito, iframemanager, Privacy Tools, Relyance AI, tarteaucitron.js, TermsFeed, TrueVault, UniConsent, Utiq, Yett
   - CSS framework: FlatifyCSS
   - Customer support: Sierra, Decagon, Inkeep, 1mind, Amazon Connect, Carrot quest, ChatPlus, Cobrowse, Dialogflow Messenger, Engageware, Flipdesk, Front Chat, iAdvize, KARAKURI, NiCE CXone, Nuance Digital Engagement Platform, Octadesk, Salesforce Chat, Social Intents, Spara, Talkdesk, UserVoice, Verint, Yellow.ai, Zalo

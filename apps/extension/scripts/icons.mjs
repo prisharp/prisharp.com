@@ -595,6 +595,9 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 // - Profound, affectUI, Skullet, Untitled UI and Efferd: the icon each one's
 //   site serves, the last two cut to 128px. The black tiles of Profound,
 //   affectUI and Efferd are in the panel's ink in the dark theme.
+// - Phase 47, component collections: the icon each one's site serves. The
+//   black tiles of Aceternity UI, 8bitcn/ui and Spell UI are in the panel's ink
+//   in the dark theme, and SmoothUI's cup in its ink in both.
 // - Phase 29, WordPress plugins: the icon each one's page on wordpress.org
 //   shows, cut to 128px, and one still frame where it moves. Those not sold
 //   there show their own site's: GP Premium (GeneratePress's, in the panel's
@@ -1427,6 +1430,13 @@ const local = {
 	"untitled-ui": false,
 	affectui: true,
 	efferd: true,
+	"magic-ui": false,
+	"aceternity-ui": true,
+	"cult-ui": false,
+	"8bitcn-ui": true,
+	smoothui: true,
+	"spell-ui": true,
+	beui: false,
 	remotion: false,
 	"index-exchange": true,
 	sovrn: false,

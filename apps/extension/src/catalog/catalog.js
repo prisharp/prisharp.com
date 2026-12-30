@@ -7262,6 +7262,123 @@ export const technologies = [
 		],
 	},
 	{
+		id: "magic-ui",
+		name: "Magic UI",
+		website: "https://magicui.design",
+		category: "Component library",
+		// ports to other frameworks write the same names
+		requires: ["react"],
+		signals: [
+			// the sizes its border beam, shiny text and neon card set on themselves.
+			// `--shimmer-color` and its marquee's `--duration` are other kits' too.
+			{
+				dom: "[style*='--border-beam-width'], [style*='--shiny-width'], [style*='--neon-first-color']",
+			},
+			// its theme toggle, in its code
+			{
+				script: /--magicui-theme-(?:toggle-vt-duration|vt-clip-from)/,
+				label: "its theme toggle's names in its code",
+			},
+		],
+	},
+	{
+		id: "aceternity-ui",
+		name: "Aceternity UI",
+		website: "https://ui.aceternity.com",
+		category: "Component library",
+		// ports to other frameworks write the same names
+		requires: ["react"],
+		signals: [
+			// the settings its glowing effect, lamp and ripple grid keep on their
+			// elements, the class of its meteors, and the drawing of its beams
+			{
+				dom: "[style*='--glowingeffect-border-width'], [class*='[--conic-position:from_'], [class*='[--cell-border-color:'], [class~='animate-meteor-effect'], #paint0_radial_242_278",
+			},
+			{
+				script: /["'`]--glowingeffect-border-width["'`]/,
+				label: "its glowing effect's names in its code",
+			},
+		],
+	},
+	{
+		id: "cult-ui",
+		name: "Cult UI",
+		website: "https://www.cult-ui.com",
+		category: "Component library",
+		// ports to other frameworks write the same names
+		requires: ["react"],
+		signals: [
+			// slot names only Cult UI writes. Its cards carry no name on the page.
+			{
+				dom: "[data-slot='pixel-heading'], [data-slot='pixel-heading-label'], [data-slot^='agent-suggest-']",
+			},
+		],
+	},
+	{
+		id: "8bitcn-ui",
+		name: "8bitcn/ui",
+		website: "https://www.8bitcn.com",
+		category: "Component library",
+		// ports to other frameworks write the same names
+		requires: ["react"],
+		signals: [
+			// the name its components now give their border
+			{ dom: "[data-pixel-border]" },
+			// the thick edges it draws around a component, as separate elements in
+			// its earlier ones
+			{
+				dom: "[class~='border-x-6'][class~='dark:border-ring'], [class~='border-y-6'][class~='dark:border-ring']",
+			},
+		],
+	},
+	{
+		id: "smoothui",
+		name: "SmoothUI",
+		website: "https://smoothui.dev",
+		category: "Component library",
+		// ports to other frameworks write the same names
+		requires: ["react"],
+		signals: [
+			// its two orbs. The sizes its other components read, such as
+			// `--sui-control`, are in their stylesheet alone.
+			{ dom: ".siri-orb[style*='--blur-amount'], [class*='sui-agent-orb']" },
+		],
+	},
+	{
+		id: "spell-ui",
+		name: "Spell UI",
+		website: "https://spell.sh",
+		category: "Component library",
+		// ports to other frameworks write the same names
+		requires: ["react"],
+		signals: [
+			// the colors its shimmer text and its gradient wave text set in a class
+			{
+				dom: "[class*='[--shimmer-contrast:'], [class*='[--gradient-wave-base:']",
+			},
+			// the names it gives its spinners, in their code
+			{
+				script: /["'`]SpellUI\.\w+["'`]/,
+				label: "its components' names in its code",
+			},
+		],
+	},
+	{
+		id: "beui",
+		name: "beUI",
+		website: "https://beui.dev",
+		category: "Component library",
+		// ports to other frameworks write the same names
+		requires: ["react"],
+		signals: [
+			{ dom: ".beui-text-shimmer, [data-beui-vt]" },
+			{
+				script: /@keyframes beui-(?:text-shimmer|rect-reveal)\b/,
+				label: "its animations' names in its code",
+			},
+		],
+	},
+	{
 		id: "mui",
 		name: "MUI",
 		website: "https://mui.com",
