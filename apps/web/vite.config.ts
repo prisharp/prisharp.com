@@ -1,7 +1,7 @@
 import react from "@vitejs/plugin-react";
 import stylecent from "@stylecent/vite";
 import { strToU8, zipSync } from "fflate";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite-plus";
@@ -15,6 +15,7 @@ import { ABOUT } from "./src/technologies/about";
 import { seen } from "./src/technologies/colors";
 import type { Pages } from "./src/technologies/numbers";
 import { examples } from "./src/technologies/pattern";
+import { changes, type Compared, latest } from "./src/trends/changes";
 import { CHANGELOG, releases, SINCE, type Since } from "./scripts/since";
 
 const extension = fileURLToPath(new URL("../extension", import.meta.url));
@@ -345,6 +346,21 @@ const NUMBERED = fileURLToPath(
 const COMBINED = fileURLToPath(
 	new URL("../workbench/crawl/combinations.json", import.meta.url),
 );
+/** How the months compare, written by the same report once there are two. */
+const COMPARED = fileURLToPath(
+	new URL("../workbench/crawl/changes.json", import.meta.url),
+);
+const MONTHS = fileURLToPath(
+	new URL("../workbench/crawl/months", import.meta.url),
+);
+/** The last two months compared; none while only one is counted. */
+function compared() {
+	if (!existsSync(COMPARED)) return undefined;
+	const newest = readdirSync(MONTHS)
+		.map((name) => name.replace(/\.json$/, ""))
+		.reduce((a, b) => (a > b ? a : b));
+	return latest(JSON.parse(readFileSync(COMPARED, "utf8")) as Compared, newest);
+}
 const RANKING = fileURLToPath(
 	new URL("../workbench/crawl/sites.json", import.meta.url),
 );
@@ -481,6 +497,7 @@ const TASTE = 5;
 function trends() {
 	const all = combined();
 	const stacks = all.slice(0, TASTE).map(({ ids, count }) => ({ ids, count }));
+	const months = compared();
 	return [
 		...counted(
 			new Set(stacks.flatMap(({ ids }) => ids)),
@@ -488,8 +505,23 @@ function trends() {
 		),
 		`export const stacks = ${JSON.stringify(stacks)};`,
 		`export const stackCount = ${all.length};`,
+		`export const changed = ${months ? JSON.stringify(changes(months, onEnough())) : "undefined"};`,
 	].join("\n");
 }
+
+/** The technologies on enough sites for the trends page's list. */
+function onEnough() {
+	const { sites, sample } = JSON.parse(readFileSync(COUNTS, "utf8"));
+	return technologies
+		.map((tech) => tech.id)
+		.filter((id) => enough(sites, id) || enough(sample, id));
+}
+
+/** Whether at least 1 in 100 sites of a list show it. */
+const enough = (
+	list: { opened: number; counts: Record<string, number> },
+	id: string,
+) => (list.counts[id] ?? 0) >= list.opened / 100;
 
 /** What the stacks page draws: each, with the sites named for it. */
 function stacksPage() {
@@ -527,8 +559,7 @@ function counted(
 		}))
 		.map((tech) => ({
 			...tech,
-			listed:
-				tech.top >= sites.opened / 100 || tech.small >= sample.opened / 100,
+			listed: enough(sites, tech.id) || enough(sample, tech.id),
 		}))
 		.filter((tech) => ids.has(tech.id) || also(tech));
 	const { imports, logos } = logoModule(

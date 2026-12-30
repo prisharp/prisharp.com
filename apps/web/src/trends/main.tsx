@@ -4,6 +4,7 @@ import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import {
+	changed,
 	crawl,
 	logos,
 	stackCount,
@@ -24,7 +25,8 @@ import {
 import Select from "@/components/ui/select";
 import { mount } from "@/mount";
 import { Row, ROW } from "@/stacks/row";
-import { day, number, share } from "@/technologies/words";
+import { day, monthOf, number, share } from "@/technologies/words";
+import { type Changes, LEAST, type Move } from "./changes";
 import { Towers } from "./towers/towers";
 import {
 	byId,
@@ -197,6 +199,63 @@ function Table({
 	);
 }
 
+/** Technologies on more sites than the month before, or on fewer. */
+function Moves({ title, list }: { title: string; list: Move[] }) {
+	return (
+		<section className="min-w:0">
+			<h3 data-title="small" className="m:0 pb:3 fw:500">
+				{title}
+			</h3>
+			{list.length === 0 ? (
+				<p className={TEXT}>None.</p>
+			) : (
+				<ul data-stacks className="m:0 p:0 sst:none">
+					{list.map(({ id, before, after }) => {
+						const tech = byId.get(id) as Trend;
+						return (
+							<li key={id}>
+								<a href={tech.path} className={ROW}>
+									<Logo
+										name={tech.icon}
+										label={tech.name}
+										lazy
+										className="w:5 h:5"
+									/>
+									<span className="fg:1 min-w:0 fw:500 ow:bw">{tech.name}</span>
+									<span className="fs:0 ta:r fvn:tn c:label">
+										{after > before ? "+" : "−"}
+										{number(Math.abs(after - before))}
+										<span className="d:b fs:sm c:hint">
+											{number(before)} to {number(after)}
+										</span>
+									</span>
+								</a>
+							</li>
+						);
+					})}
+				</ul>
+			)}
+		</section>
+	);
+}
+
+/** What moved since the month before, on the sites seen in both. */
+function Changed({ from, to, sites, up, down }: Changes) {
+	return (
+		<section className={PART}>
+			<Heading>What changed since {monthOf(from)}</Heading>
+			<p className={`${TEXT} mt:2 mb:6`}>
+				On the {number(sites)} popular sites that showed their page in both{" "}
+				{monthOf(from)} and {monthOf(to)}.
+			</p>
+			<div className="d:g gtc:1 g:11 @md:gtc:2 @md:g:14">
+				<Moves title="On more sites" list={up} />
+				<Moves title="On fewer sites" list={down} />
+			</div>
+		</section>
+	);
+}
+
 /** Where the numbers come from, and what they can't say. */
 function Counted() {
 	return (
@@ -223,9 +282,10 @@ function Counted() {
 					smaller ones are here. The real numbers are higher. Only home pages
 					were read, sites that answered with an error or blocked the visit are
 					left out, and a tool that runs only on the server leaves nothing to
-					see. None of this comes from people who use the extension. {MONTH} is
-					the first month counted. Once the same sites are visited again, this
-					page will show what changed.
+					see. None of this comes from people who use the extension.{" "}
+					{changed
+						? `What changed is counted only on sites that showed their page in both months, from what the page itself says, so its numbers can be lower than the ones above. A change of fewer than ${LEAST} sites is not listed.`
+						: `${MONTH} is the first month counted. Once the same sites are visited again, this page will show what changed.`}
 				</p>
 			</div>
 		</section>
@@ -254,6 +314,7 @@ function Trends() {
 					if (start.length > 0) setPicked(start);
 				}}
 			/>
+			{changed && <Changed {...changed} />}
 			<section className={PART}>
 				<div className="mb:5 @md:mb:6">
 					<Heading>From the most popular sites to the least</Heading>
