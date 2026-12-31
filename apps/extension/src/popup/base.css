@@ -30,6 +30,12 @@
 	content: "";
 }
 
+/* Inside a page, the popup is a round card, and a scrollbar would cut its
+   corners: a long list scrolls without one. */
+[data-framed] {
+	scrollbar-width: none;
+}
+
 /* A logo keeps its own proportions, letterboxed in its square: Parcel is 4:3,
    and cover cropped it. */
 img[data-logo] {
@@ -78,7 +84,7 @@ li:has(> [data-visit]:hover) > [data-lit] {
 		inset 0 1px 0 rgb(255 255 255 / 0.12),
 		inset 0 0 0 1px rgb(255 255 255 / 0.06);
 }
-li:is(:hover, :has(> [data-visit]:focus-visible)) [data-name] {
+li:is(:hover, :has(> [data-visit]:focus-visible)) > [data-lit] [data-name] {
 	mask: linear-gradient(to left, transparent 1.75rem, #000 2.75rem);
 }
 

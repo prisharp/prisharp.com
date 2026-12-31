@@ -3,8 +3,8 @@
 // sent anywhere. Prisharp holds access to every site for this, so the count
 // is there before anyone clicks.
 //
-// A page it can't read, such as the Chrome Web Store, gets a red cross and no
-// popup. A blank tab, a new tab or one of the browser's own pages gets
+// A page it can't read, such as the Chrome Web Store, gets a red cross, and
+// clicking the icon there opens nothing. A blank tab, a new tab or one of the browser's own pages gets
 // nothing: the browser doesn't show Prisharp their address, and there is
 // nothing on them to read.
 
@@ -12,11 +12,11 @@ import { collect } from "../page/collect.js";
 import { detect, merge, probes } from "../engine/detect.js";
 import { categories, technologies } from "../catalog/catalog.js";
 import {
-	POPUP,
 	blocked,
 	forget,
 	idle,
 	loading,
+	readable,
 	repaint,
 	show,
 } from "./badge.js";
@@ -33,9 +33,6 @@ const stop = (tabId) => {
 	clearTimeout(timers.get(tabId));
 	timers.delete(tabId);
 };
-
-/** Whether a tab holds a page Prisharp can try to read. */
-const readable = (url) => /^https?:/.test(url ?? "");
 
 /** Reads a tab's page, or `null` when the browser keeps Prisharp out. */
 async function look(tab) {
@@ -93,7 +90,7 @@ const countAll = async () => {
 chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
 	if (change.status === "loading") {
 		// while it loads, the popup reads the page itself
-		void loading(tabId, readable(tab.url) ? POPUP : "").catch(() => {});
+		void loading(tabId, readable(tab.url)).catch(() => {});
 		stop(tabId);
 		void drop(tabId);
 	}

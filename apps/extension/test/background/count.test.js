@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vite-plus/test";
-import { POPUP, badge } from "../../src/background/badge.js";
+import { badge } from "../../src/background/badge.js";
 import { firefox } from "../../scripts/firefox.mjs";
 import { page } from "../helpers.js";
 
@@ -53,7 +53,6 @@ test("installed, each open tab gets its count, a red cross, or nothing", async (
 		{ id: 4 },
 	];
 	const badges = {};
-	const popups = {};
 	globalThis.chrome = {
 		runtime: { onInstalled: on("installed"), onStartup: on("startup") },
 		tabs: {
@@ -71,9 +70,6 @@ test("installed, each open tab gets its count, a red cross, or nothing", async (
 			},
 		},
 		action: {
-			setPopup: async ({ tabId, popup }) => {
-				popups[tabId] = popup;
-			},
 			setBadgeBackgroundColor: async () => {},
 			setBadgeTextColor: async () => {},
 			setBadgeText: async ({ tabId, text }) => {
@@ -86,7 +82,6 @@ test("installed, each open tab gets its count, a red cross, or nothing", async (
 		await listeners.installed({ reason: "install" });
 		await new Promise((resolve) => setTimeout(resolve, 50));
 		assert.deepEqual(badges, { 1: "1", 2: "1", 3: "×", 4: "" });
-		assert.deepEqual(popups, { 1: POPUP, 2: POPUP, 3: "", 4: "" });
 	} finally {
 		delete globalThis.chrome;
 	}

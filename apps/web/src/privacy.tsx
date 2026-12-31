@@ -61,6 +61,14 @@ function Privacy() {
 				</Text>
 			</Part>
 
+			<Part title="The popup inside the page">
+				<Text>
+					In Chrome, a click on the icon opens the popup inside the page you are
+					on. The site can tell that something is open there, but it can't read
+					what the popup shows.
+				</Text>
+			</Part>
+
 			<Part title="Showing evidence on the page">
 				<Text>
 					When you click Show on page beside a piece of evidence, Prisharp

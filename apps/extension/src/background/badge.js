@@ -9,8 +9,8 @@
 
 import { icon } from "./icon.js";
 
-/** The popup the icon opens, as the manifest names it. */
-export const POPUP = "src/popup/popup.html";
+/** Whether a tab holds a page Prisharp can try to read. */
+export const readable = (url) => /^https?:/.test(url ?? "");
 
 /** What the tag says: nothing when nothing was found. */
 export const badge = (count) =>
@@ -47,23 +47,26 @@ export async function tag(tabId, label) {
 	});
 }
 
-async function paint(tabId, label, popup) {
-	await chrome.action.setPopup?.({ tabId, popup });
+async function paint(tabId, label, opens) {
+	// Firefox opens its own popup (see scripts/firefox.mjs), so it has to be
+	// taken off a page with nothing to show. In Chrome, click.js opens it.
+	const popup = chrome.runtime?.getManifest?.().action.default_popup;
+	if (popup) await chrome.action.setPopup({ tabId, popup: opens ? popup : "" });
 	await chrome.storage?.session?.set({ [key(tabId)]: label });
 	await tag(tabId, label);
 }
 
-/** Puts the count on a tab's icon, which opens the popup. */
-export const show = (tabId, count) => paint(tabId, badge(count), POPUP);
+/** Puts the count on a tab's icon. */
+export const show = (tabId, count) => paint(tabId, badge(count), true);
 
 /** A page that can't be read: a red cross, and no popup to open. */
-export const blocked = (tabId) => paint(tabId, CROSS, "");
+export const blocked = (tabId) => paint(tabId, CROSS, false);
 
 /** A blank tab or the browser's own page: the mark alone, and no popup. */
-export const idle = (tabId) => paint(tabId, "", "");
+export const idle = (tabId) => paint(tabId, "", false);
 
 /** A page still loading: the mark alone until it's read. */
-export const loading = (tabId, popup) => paint(tabId, "", popup);
+export const loading = (tabId, opens) => paint(tabId, "", opens);
 
 /** Draws every tab's icon again, after the toolbar turns light or dark. */
 export async function repaint() {
