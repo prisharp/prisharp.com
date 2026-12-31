@@ -15,6 +15,7 @@ import { ABOUT } from "./src/technologies/about";
 import { seen } from "./src/technologies/colors";
 import type { Pages } from "./src/technologies/numbers";
 import { examples } from "./src/technologies/pattern";
+import { linesOf } from "./src/technologies/traces";
 import { changes, type Compared, latest } from "./src/trends/changes";
 
 const extension = fileURLToPath(new URL("../extension", import.meta.url));
@@ -424,6 +425,32 @@ function readList() {
 		.sort((a, b) => b.top - a.top);
 }
 
+/**
+ * What the page for a wrong address knows: every technology, most used first,
+ * and for one with no page of its own, the traces to lay in the light.
+ */
+function known() {
+	const { sites } = JSON.parse(readFileSync(COUNTS, "utf8"));
+	const used = (id: string): number => sites.counts[id] ?? 0;
+	return [...technologies]
+		.sort((a, b) => used(b.id) - used(a.id))
+		.map(({ id, name, website, signals }) => {
+			if (hasPage(id)) return { id, name, page: addressOf(name) };
+			// code before the words that stand for some
+			const labels = new Set((signals as Signal[]).map(({ label }) => label));
+			const texts = traces(id).map(({ text }) => text);
+			const lines = linesOf([
+				...texts.filter((text) => !labels.has(text)),
+				...texts.filter((text) => labels.has(text)),
+			]);
+			if (lines.length) return { id, name, website, lines };
+			// one with no trace of its own, like Laravel, shows what brings it in
+			const by = technologies.filter(({ implies }) => implies?.includes(id));
+			const names = by.map(({ name }) => name).slice(0, 3);
+			return { id, name, website, lines: names, brought: true };
+		});
+}
+
 function techPages() {
 	const { sites, sample } = JSON.parse(readFileSync(COUNTS, "utf8"));
 	const { url } = JSON.parse(readFileSync(RANKING, "utf8"));
@@ -567,6 +594,7 @@ const ALL = `${CATALOG}/all`;
 const EVERYTHING = `${CATALOG}/evidence`;
 const TECH_PAGES = `${CATALOG}/pages`;
 const TRENDS = `${CATALOG}/trends`;
+const KNOWN = `${CATALOG}/known`;
 const STACKS = `${CATALOG}/stacks`;
 const NUMBERS = `${TECH_PAGES}/numbers/`;
 const LIST_LOGOS = `${TECH_PAGES}/logos`;
@@ -583,6 +611,7 @@ const MODULES = [
 	USED,
 	TRENDS,
 	STACKS,
+	KNOWN,
 ];
 const FOLDERS = [LOGOS, NUMBERS];
 
@@ -601,8 +630,11 @@ const catalog = (): Plugin => ({
 	// answers their addresses with it
 	configureServer(server) {
 		server.middlewares.use((request, _response, next) => {
-			if (/^\/technologies\/[\w-]+\/?(?:\?|$)/.test(request.url ?? "")) {
-				request.url = "/technologies/index.html";
+			const path = request.url?.replace(/[?#].*/, "").replace(/\/?$/, "/");
+			if (/^\/technologies\/[\w-]+\/$/.test(path ?? "")) {
+				request.url = listed().some((tech) => tech.path === path)
+					? "/technologies/index.html"
+					: "/404.html";
 			}
 			next();
 		});
@@ -625,6 +657,9 @@ const catalog = (): Plugin => ({
 		if (id === `\0${TECH_PAGES}`) return techPages();
 		if (id === `\0${TRENDS}`) return trends();
 		if (id === `\0${STACKS}`) return stacksPage();
+		if (id === `\0${KNOWN}`) {
+			return `export const known = ${JSON.stringify(known())};`;
+		}
 		if (id === `\0${LIST_LOGOS}`) {
 			// in one file for every page, as one for each logo would be hundreds
 			const { imports, logos } = logoModule(
@@ -663,6 +698,7 @@ export default defineConfig({
 				),
 				trends: fileURLToPath(new URL("./trends/index.html", import.meta.url)),
 				stacks: fileURLToPath(new URL("./stacks/index.html", import.meta.url)),
+				missing: fileURLToPath(new URL("./404.html", import.meta.url)),
 				media: fileURLToPath(new URL("./media/index.html", import.meta.url)),
 				technologies: fileURLToPath(
 					new URL("./technologies/index.html", import.meta.url),
