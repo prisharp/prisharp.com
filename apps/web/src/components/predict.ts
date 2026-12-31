@@ -5,14 +5,6 @@ const fold = (text: string) =>
 		.toLowerCase()
 		.replace(/[^a-z0-9]/g, "");
 
-/**
- * Whether a technology's name matches what was typed, ignoring case, spaces
- * and punctuation, so "nextjs" finds Next.js and "tail wind" Tailwind.
- * An empty query matches everything.
- */
-export const matches = (name: string, query: string) =>
-	fold(name).includes(fold(query));
-
 /** A technology the search predicts, and what to show after what was typed. */
 export type Prediction<T> = {
 	tech: T;

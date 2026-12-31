@@ -1,6 +1,6 @@
 const agent = typeof navigator !== "undefined" ? navigator.userAgent : "";
 
-/** Whether the page is open in Firefox, which takes the Firefox build. */
+/** Whether the page is open in Firefox, which has no listing in its store yet. */
 export const FIREFOX = /Firefox\//.test(agent);
 
 /** Whether the page is open in Edge, which installs from Edge Add-ons. */

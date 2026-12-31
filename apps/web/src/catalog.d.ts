@@ -13,11 +13,11 @@ type CatalogEntry = {
 	ending?: Ending;
 	/** The names of what it brings in. */
 	implies: string[];
-	/** Up to three traces Prisharp looks for, without values; all of them in the docs. */
+	/** Up to three traces Prisharp looks for, without values; all of them where it's opened. */
 	evidence: {
 		kind: string;
 		text: string;
-		/** Counts half, so it needs a second trace. Only in the docs. */
+		/** Counts half, so it needs a second trace. Only where it's opened. */
 		weak?: boolean;
 	}[];
 };
@@ -26,19 +26,8 @@ type CatalogEntry = {
 declare module "virtual:catalog" {
 	/** How many technologies Prisharp detects. */
 	export const count: number;
-	/** The zip download's path, named after the extension's version. */
-	export const zip: string;
-	/** The Firefox build's zip, named the same way. */
-	export const firefoxZip: string;
-	/** What each build asks the browser for, from its manifest. */
-	export const permissions: string[];
-	export const firefoxPermissions: string[];
-	/** The sites Prisharp may read, for the count on the toolbar icon. */
-	export const hostPermissions: string[];
 	/** Each category with how many technologies it holds, in the popup's order. */
 	export const categoryCounts: [string, number][];
-	/** How many technologies are in no release yet, only in the dev build. */
-	export const recentCount: number;
 }
 
 /** What the landing page draws. */
@@ -141,7 +130,7 @@ declare module "virtual:catalog/trends" {
 		/** Its logo's file name. */
 		icon: string;
 		category: string;
-		/** The address of its own page, or its place in the docs' list. */
+		/** The address of its own page, or the list opened on it. */
 		path: string;
 		color: string;
 		/** Its share around each place on the list; none without a page of its own. */
@@ -179,20 +168,7 @@ declare module "virtual:catalog/stacks" {
 	export const logos: Record<string, string>;
 }
 
-/** The docs' list: every technology with all of its evidence. */
-declare module "virtual:catalog/docs" {
-	export const catalog: (CatalogEntry & {
-		/** The release it first shipped in; none while it's only in the dev build. */
-		since?: string;
-		/** The address of its own page, if it has one: /technologies/next-js/. */
-		page?: string;
-	})[];
-	/** The release in the stores: the latest in the changelog. */
-	export const store: string;
-	/** The categories, in the order the popup lists them. */
-	export const categories: string[];
-	/** Loads one category's logo files, by file name, in the order of `categories`. */
-	export const logoLoaders: (() => Promise<Record<string, string>>)[];
-	/** Loads the logo files of the technologies in no release yet. */
-	export const recentLogos: () => Promise<Record<string, string>>;
+/** Every technology with all of its evidence, for the ones opened from the list. */
+declare module "virtual:catalog/evidence" {
+	export const catalog: typeof import("virtual:catalog/all").catalog;
 }

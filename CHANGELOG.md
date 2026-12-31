@@ -63,12 +63,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bolt also shows on a site with its own domain, when the site has the "Made in Bolt" badge, the header Bolt's hosting sends or Bolt's share image. Before, only an address on `bolt.host` showed it.
 - Stylecent also shows on sites built with version 3 of Yumma CSS, its earlier name. Before, only sites built with version 4 or with Stylecent itself showed it.
 - A technology's page on prisharp.com names its 10 most visited sites, where it listed every one.
-- [prisharp.com/docs/technologies](https://prisharp.com/docs/technologies/) lists its 45 categories in 8 groups, such as Websites & stores and Marketing & analytics, with one group open at a time. On a phone, the technologies are in two columns.
+- prisharp.com has no docs any more. "Add to Chrome" and "Add to Edge" open the store directly, and Firefox shows that it is coming. The search on [prisharp.com/technologies](https://prisharp.com/technologies/) finds every technology Prisharp detects, also those with no page of their own.
 
 ### Fixed
 
 - Webpack no longer shows on a page where only another company's embedded script was built with it, such as Stripe's payment script or a cookie banner. It still shows when the site's own code was.
-- In the box that adds Prisharp to a browser, on [prisharp.com](https://prisharp.com), "Permissions" starts where the checkboxes above it start and no longer touches its list. The dots in the box are square.
 
 ## [1.6.0] - 2026-12-25
 

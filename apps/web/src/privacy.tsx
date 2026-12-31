@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { Inner } from "@/components/page";
 import { LINK, TEXT, TITLE } from "@/components/section";
-import { Part, Text } from "@/docs/layout";
+import { Part, Text } from "@/components/text";
 import { REPO } from "@/links";
 import { mount } from "@/mount";
 import "./styles.css";

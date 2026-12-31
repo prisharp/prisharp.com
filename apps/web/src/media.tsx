@@ -1,7 +1,7 @@
 import { StrictMode, useState } from "react";
 import { Inner } from "@/components/page";
 import { Opening } from "@/components/section";
-import { Part, Text } from "@/docs/layout";
+import { Part, Text } from "@/components/text";
 import { LOGOS, MEDIA } from "@/media-kit";
 import { mount } from "@/mount";
 import "./styles.css";

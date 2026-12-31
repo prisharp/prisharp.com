@@ -18,16 +18,10 @@ const bright = (color: string) => {
 export function Prism({
 	color,
 	traces,
-	small = false,
-	label,
 	children,
 }: {
 	color: string;
 	traces: string[];
-	/** Without room for text over it, as a figure in the docs. */
-	small?: boolean;
-	/** What it shows, where the traces aren't said beside it. */
-	label?: string;
 	children?: ReactNode;
 }) {
 	const box = useRef<HTMLDivElement>(null);
@@ -45,7 +39,7 @@ export function Prism({
 			// the picture covers the box, as the style sheet draws it
 			const scale = Math.max(width / camera.width, height / camera.height);
 			const spare = height - camera.height * scale;
-			const top = wide ? spare : small ? spare * 0.53 : 0;
+			const top = wide ? spare : 0;
 			floor.style.transform = `translateY(${top}px) scale(${scale})`;
 			const words = [...floor.children] as HTMLElement[];
 			const places = placed(
@@ -62,14 +56,12 @@ export function Prism({
 		const watch = new ResizeObserver(place);
 		watch.observe(element);
 		return () => watch.disconnect();
-	}, [small, traces]);
+	}, [traces]);
 
 	return (
 		<div
 			ref={box}
-			data-prism={small ? "small" : ""}
-			role={label ? "img" : undefined}
-			aria-label={label}
+			data-prism
 			style={{ "--color": color } as React.CSSProperties}
 		>
 			<span data-beam aria-hidden="true" />

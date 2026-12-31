@@ -3,18 +3,15 @@ import {
 	IconAd2,
 	IconAppWindow,
 	IconArticle,
-	IconBook,
 	IconBrandCss3,
 	IconBrandJavascript,
 	IconBrandWordpress,
 	IconBrush,
 	IconBriefcase,
-	IconBrowser,
 	IconBuilding,
 	IconCalendarEvent,
 	IconCategory,
 	IconChartBar,
-	IconClockPlus,
 	IconCloud,
 	IconBraces,
 	IconCode,
@@ -42,38 +39,14 @@ import {
 	IconSearch,
 	IconServer2,
 	IconServerCog,
-	IconShieldLock,
 	IconShoppingCart,
 	IconSitemap,
 	IconSparkles,
-	IconStack2,
 	IconStar,
 	IconTypography,
 	IconWorldWww,
 	type Icon,
 } from "@tabler/icons-react";
-import { RECENT } from "./category";
-import type { Page } from "./layout";
-
-/** Each docs page's icon in the side menu. */
-export const PAGE_ICONS: Record<Page, Icon> = {
-	"/docs/": IconBook,
-	"/docs/browsers/": IconBrowser,
-	"/docs/technologies/": IconStack2,
-	"/docs/permissions/": IconShieldLock,
-};
-
-/** Each group's icon in the technologies' index. */
-export const GROUP_ICONS: Record<string, Icon> = {
-	"Websites & stores": IconWorldWww,
-	"Code & frameworks": IconCode,
-	"Design & interface": IconPalette,
-	"Page features": IconPuzzle,
-	"Hosting & servers": IconServer2,
-	"Marketing & analytics": IconChartBar,
-	"Business tools": IconBriefcase,
-	"Privacy & security": IconShieldLock,
-};
 
 /** Each category's icon, where the search finds one. */
 export const CATEGORY_ICONS: Record<string, Icon> = {
@@ -124,6 +97,6 @@ export const CATEGORY_ICONS: Record<string, Icon> = {
 	"WordPress theme": IconBrush,
 };
 
-/** A category's icon, the recently added's, or a plain one for a category added since. */
+/** A category's icon, or a plain one for a category added since. */
 export const categoryIcon = (name: string): Icon =>
-	name === RECENT ? IconClockPlus : (CATEGORY_ICONS[name] ?? IconCategory);
+	CATEGORY_ICONS[name] ?? IconCategory;

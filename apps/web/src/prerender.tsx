@@ -2,11 +2,9 @@
 // the built site. It is built on its own, for Node, after the site.
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { count } from "virtual:catalog";
-import { catalog } from "virtual:catalog/docs";
+import { categoryCounts, count } from "virtual:catalog";
+import { catalog } from "virtual:catalog/all";
 import { crawl, pages } from "virtual:catalog/pages";
-import { CATEGORIES } from "./docs/category";
-import { page as docs } from "./docs/main";
 import { page as home } from "./main";
 import { page as media } from "./media";
 import { page as privacy } from "./privacy";
@@ -18,10 +16,6 @@ import { number, share } from "./technologies/words";
 
 const PAGES: Record<string, ReactNode> = {
 	"/": home,
-	"/docs/": docs,
-	"/docs/browsers/": docs,
-	"/docs/technologies/": docs,
-	"/docs/permissions/": docs,
 	"/privacy/": privacy,
 	"/trends/": trends,
 	"/stacks/": stacks,
@@ -72,18 +66,14 @@ export const llms = () =>
 	[
 		"# Prisharp",
 		"",
-		`> A free browser extension for Chrome, Edge and Firefox that shows what a site is built with. It detects ${count} technologies and shows the evidence it found for each.`,
+		`> A free browser extension for Chrome and Edge that shows what a site is built with. It detects ${count} technologies and shows the evidence it found for each.`,
 		"",
 		"## Pages",
 		"",
 		"- [Home](https://prisharp.com/): what Prisharp does and how to add it",
-		"- [How it works](https://prisharp.com/docs/): the evidence it collects and how it weighs it",
-		"- [Browsers](https://prisharp.com/docs/browsers/): where it runs and how to install it",
-		"- [Technologies](https://prisharp.com/docs/technologies/): everything it detects",
-		`- [Most used technologies](https://prisharp.com${INDEX}): how many sites use each`,
+		`- [Technologies](https://prisharp.com${INDEX}): how many sites use the most used ones, and a search through everything it detects`,
 		"- [Trends](https://prisharp.com/trends/): what popular sites and smaller ones use",
 		"- [Stacks](https://prisharp.com/stacks/): which technologies popular sites use together, and how many use each stack",
-		"- [Permissions](https://prisharp.com/docs/permissions/): what it asks the browser for, and why",
 		"- [Privacy](https://prisharp.com/privacy/): what it reads, and what leaves the browser",
 		"",
 		"## How many sites use a technology",
@@ -97,12 +87,14 @@ export const llms = () =>
 		"",
 		"## Technologies",
 		"",
-		...CATEGORIES.map(
-			([category]) =>
-				`- ${category}: ${catalog
-					.filter((tech) => tech.category === category)
-					.map((tech) => tech.name)
-					.join(", ")}`,
-		),
+		...[...categoryCounts]
+			.sort(([a], [b]) => a.localeCompare(b, "en", { sensitivity: "base" }))
+			.map(
+				([category]) =>
+					`- ${category}: ${catalog
+						.filter((tech) => tech.category === category)
+						.map((tech) => tech.name)
+						.join(", ")}`,
+			),
 		"",
 	].join("\n");

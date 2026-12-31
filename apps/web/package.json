@@ -2,15 +2,14 @@
 	"name": "web",
 	"version": "0.0.0",
 	"private": true,
-	"description": "prisharp.com: what Prisharp is, and its docs.",
+	"description": "prisharp.com: what Prisharp is.",
 	"license": "MIT",
 	"type": "module",
 	"scripts": {
 		"dev": "vp dev",
 		"build": "vp build && vp build --ssr src/prerender.tsx --outDir node_modules/.prerender && node scripts/prerender.ts",
 		"preview": "vp preview",
-		"test": "vp test run",
-		"since": "node scripts/since.ts"
+		"test": "vp test run"
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",
@@ -20,8 +19,7 @@
 		"@tanstack/react-hotkeys": "0.27.2",
 		"extension": "workspace:*",
 		"react": "^19.3.1",
-		"react-dom": "^19.3.1",
-		"skullet": "^0.0.3"
+		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
 		"@stylecent/vite": "^1.0.0",

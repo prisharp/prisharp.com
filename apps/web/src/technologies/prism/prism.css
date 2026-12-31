@@ -8,10 +8,6 @@
 	border-radius: 1.5rem;
 	background: #1d1f25 url("./wide.webp") 0 100% / cover no-repeat;
 }
-[data-prism="small"] {
-	height: 22.5rem;
-	min-height: 0;
-}
 [data-beam] {
 	position: absolute;
 	inset: 0;
@@ -71,13 +67,6 @@
 	[data-beam] {
 		mask-image: url("./tall-beam.webp");
 		mask-position: 0 0;
-	}
-	[data-prism="small"] {
-		height: 16.25rem;
-		background-position: 0 53%;
-	}
-	[data-prism="small"] > [data-beam] {
-		mask-position: 0 53%;
 	}
 }
 @media (prefers-reduced-motion: reduce) {

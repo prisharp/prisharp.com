@@ -22,6 +22,21 @@
 	],
 	"redirects": [
 		{
+			"source": "/docs/technologies{/}?",
+			"destination": "/technologies/",
+			"permanent": true
+		},
+		{
+			"source": "/docs/permissions{/}?",
+			"destination": "/privacy/",
+			"permanent": true
+		},
+		{
+			"source": "/docs{/:page}?{/}?",
+			"destination": "/",
+			"permanent": true
+		},
+		{
 			"source": "/combinations{/}?",
 			"destination": "/stacks/",
 			"permanent": true

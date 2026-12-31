@@ -1,14 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { IconSearch } from "@tabler/icons-react";
-import { count } from "virtual:catalog";
 import { pages } from "virtual:catalog/pages";
 import { More, useNarrow } from "@/components/compare";
 import { LINK, TEXT } from "@/components/section";
 import Select from "@/components/ui/select";
+import { REPO } from "@/links";
 import { slug } from "@/slug";
 import { filterOf, matching, type Filter } from "./filter";
 import { Names } from "./names";
-import { number } from "./words";
+
+// every technology, for the ones with no page of their own: it loads once
+// something is searched for, or one of them is opened
+const loadRest = () => import("./rest");
+const Rest = lazy(loadRest);
+
+const REQUEST = `${REPO}/issues/new?template=technology.yml`;
 
 /** How many names a phone shows before it's asked for all. */
 const SOME = 40;
@@ -31,8 +37,16 @@ export function Directory() {
 	const [full, setFull] = useState(false);
 	const narrow = useNarrow();
 	const names = useRef<HTMLDivElement>(null);
+	// one with no page of its own, by its id, which opens over the list
+	const [open, setOpen] = useState(() =>
+		new URLSearchParams(location.search).get("t"),
+	);
+	// how many more the search finds among those with no page
+	const [more, setMore] = useState(0);
 	const { query, category } = filter;
 	const list = matching(pages, filter);
+	const searching = query.trim() !== "" || list.length === 0;
+	const found = list.length + (searching ? more : 0);
 	const all = full || !narrow || query !== "" || category !== "";
 	const set = (next: Partial<Filter>) => {
 		setFilter({ ...filter, ...next });
@@ -46,13 +60,15 @@ export function Directory() {
 		search.delete("category");
 		if (query.trim()) search.set("q", query.trim());
 		if (category) search.set("category", slug(category));
+		search.delete("t");
+		if (open) search.set("t", open);
 		const text = search.toString();
 		history.replaceState(
 			history.state,
 			"",
 			`${location.pathname}${text && `?${text}`}${location.hash}`,
 		);
-	}, [query, category]);
+	}, [query, category, open]);
 
 	return (
 		<section aria-label="Technologies" data-directory>
@@ -70,7 +86,7 @@ export function Directory() {
 					className="fg:1 min-w:0 h:13 p:0 bw:0 bg:transparent ff:sans fs:lg fw:500 c:label os:none p::c:quiet @md:h:15"
 				/>
 				<span role="status" className="fs:0 fs:sm fvn:tn">
-					{list.length === 1 ? "1 technology" : `${list.length} technologies`}
+					{found === 1 ? "1 technology" : `${found} technologies`}
 				</span>
 			</label>
 			<Select
@@ -107,14 +123,23 @@ export function Directory() {
 				)}
 			</nav>
 			<div ref={names} data-thin data-list-of-names>
-				{list.length > 0 ? (
-					<Names list={all ? list : list.slice(0, SOME)} />
-				) : (
+				{list.length > 0 && <Names list={all ? list : list.slice(0, SOME)} />}
+				{(searching || open) && (
+					<Suspense>
+						<Rest
+							filter={searching ? filter : undefined}
+							open={open}
+							onOpen={setOpen}
+							onCount={setMore}
+							narrow={narrow}
+						/>
+					</Suspense>
+				)}
+				{found === 0 && (
 					<p className={TEXT}>
-						Nothing here by that name. Prisharp detects {number(count)}{" "}
-						technologies, and only the {pages.length} most used have a page.{" "}
-						<a href="/docs/technologies/" className={LINK}>
-							See all of them
+						Nothing here by that name. Prisharp may not detect it yet.{" "}
+						<a href={REQUEST} className={LINK}>
+							Request it
 						</a>
 						.
 					</p>

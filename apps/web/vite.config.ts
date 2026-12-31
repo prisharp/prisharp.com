@@ -16,7 +16,6 @@ import { seen } from "./src/technologies/colors";
 import type { Pages } from "./src/technologies/numbers";
 import { examples } from "./src/technologies/pattern";
 import { changes, type Compared, latest } from "./src/trends/changes";
-import { CHANGELOG, releases, SINCE, type Since } from "./scripts/since";
 
 const extension = fileURLToPath(new URL("../extension", import.meta.url));
 
@@ -94,9 +93,6 @@ const download = (): Plugin => {
 };
 
 const CATALOG = "virtual:catalog";
-
-/** The docs' pages under /docs/, each its own HTML entry. "" is /docs/ itself. */
-const DOC_PAGES = ["", "browsers", "technologies", "permissions"];
 
 const clip = (text: string, max = 60) => {
 	const line = text.replace(/\s+/g, " ").trim();
@@ -194,22 +190,6 @@ function entries(all = false) {
 	return list;
 }
 
-/** The release each technology first shipped in; none if it's only in the dev build. */
-function shippedIn() {
-	const firsts: Since = JSON.parse(readFileSync(SINCE, "utf8"));
-	return new Map(
-		Object.entries(firsts).flatMap(([version, ids]) =>
-			ids.map((id) => [id, version] as const),
-		),
-	);
-}
-
-/** The technologies in no release yet, for the docs' "Recently added". */
-function unreleased() {
-	const added = shippedIn();
-	return technologies.filter((tech) => !added.has(tech.id));
-}
-
 const hasLogo = (icon: string) => icon in logoFiles;
 
 /**
@@ -235,20 +215,14 @@ function logoModule(icons: string[], query = "url") {
 }
 
 /**
- * What every page can use: the count, the downloads and the permissions, and
- * nothing else, so a page doesn't grow with the catalog.
+ * What every page can use: the counts and nothing else, so a page doesn't grow
+ * with the catalog.
  */
 function shared() {
 	const list = entries();
 	return [
 		`export const count = ${list.length};`,
-		`export const zip = ${JSON.stringify(`/${ZIP}`)};`,
-		`export const firefoxZip = ${JSON.stringify(`/${FIREFOX_ZIP}`)};`,
-		`export const permissions = ${JSON.stringify(MANIFEST.permissions)};`,
-		`export const firefoxPermissions = ${JSON.stringify(firefox(MANIFEST).permissions)};`,
-		`export const hostPermissions = ${JSON.stringify(MANIFEST.host_permissions ?? [])};`,
 		`export const categoryCounts = ${JSON.stringify(categories.map((name) => [name, list.filter((tech) => tech.category === name).length]))};`,
-		`export const recentCount = ${unreleased().length};`,
 	].join("\n");
 }
 
@@ -315,24 +289,9 @@ function landingLogos() {
 	].join("\n");
 }
 
-/**
- * The docs' technologies page: every technology with all of its evidence and
- * the categories in the popup's order, so the list can't fall out of date.
- * Each category's logos are a module of their own, loaded as it comes into
- * view, so the page doesn't wait for all of them. Each technology carries the
- * release it first shipped in, none if it's only in the dev build so far, and
- * the stores carry the changelog's latest release.
- */
-function docs() {
-	const added = shippedIn();
-	const store = releases(readFileSync(CHANGELOG, "utf8")).at(-1);
-	return [
-		`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, since: added.get(tech.id), page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`,
-		`export const store = ${JSON.stringify(store)};`,
-		...LOADERS,
-		`export const recentLogos = ${loader(RECENT)};`,
-	].join("\n");
-}
+/** Every technology with all of its evidence, which only one opened from the list needs. */
+const everything = () =>
+	`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`;
 
 /** What the crawl of popular sites counted, written by `pnpm crawl --report`. */
 const COUNTS = fileURLToPath(
@@ -551,7 +510,7 @@ function counted(
 			// one with no page of its own opens in the list of all of them
 			path: hasPage(tech.id)
 				? addressOf(tech.name)
-				: `/docs/technologies/?t=${tech.id}#${slug(tech.category)}`,
+				: `/technologies/?t=${tech.id}`,
 			color: colorOf(tech.id),
 			values: hasPage(tech.id) ? valuesOf(tech.id) : [],
 			top: (sites.counts[tech.id] ?? 0) as number,
@@ -591,14 +550,11 @@ function techPage(id: string) {
 	].join("\n");
 }
 
-/** The logo files of one category, or of the recently added, by file name. */
+/** The logo files of one category, by file name. */
 function listLogos(name: string) {
-	const list =
-		name === RECENT
-			? unreleased()
-			: technologies.filter(
-					(tech) => tech.category === categories[Number(name)],
-				);
+	const list = technologies.filter(
+		(tech) => tech.category === categories[Number(name)],
+	);
 	const icons = list.map((tech) => tech.icon ?? tech.id);
 	const { imports, logos } = logoModule(icons);
 	return [...imports, `export const logos = ${logos};`].join("\n");
@@ -607,20 +563,19 @@ function listLogos(name: string) {
 const LANDING = `${CATALOG}/landing`;
 const LANDING_LOGOS = `${LANDING}/logos`;
 const ALL = `${CATALOG}/all`;
-const DOCS = `${CATALOG}/docs`;
+const EVERYTHING = `${CATALOG}/evidence`;
 const TECH_PAGES = `${CATALOG}/pages`;
 const TRENDS = `${CATALOG}/trends`;
 const STACKS = `${CATALOG}/stacks`;
 const NUMBERS = `${TECH_PAGES}/numbers/`;
 const LIST_LOGOS = `${TECH_PAGES}/logos`;
-const LOGOS = `${DOCS}/logos/`;
-const RECENT = "recent";
+const LOGOS = `${ALL}/logos/`;
 const MODULES = [
 	CATALOG,
 	LANDING,
 	LANDING_LOGOS,
 	ALL,
-	DOCS,
+	EVERYTHING,
 	TECH_PAGES,
 	LIST_LOGOS,
 	TRENDS,
@@ -628,8 +583,8 @@ const MODULES = [
 ];
 const FOLDERS = [LOGOS, NUMBERS];
 
-/** Code that loads one list's logos, by the category's place or by name. */
-const loader = (name: string | number) =>
+/** Code that loads one category's logos, by its place. */
+const loader = (name: number) =>
 	`() => import(${JSON.stringify(`${LOGOS}${name}`)}).then((m) => m.logos)`;
 /** The categories in the popup's order, and what loads each one's logos. */
 const LOADERS = [
@@ -663,7 +618,7 @@ const catalog = (): Plugin => ({
 				...LOADERS,
 			].join("\n");
 		}
-		if (id === `\0${DOCS}`) return docs();
+		if (id === `\0${EVERYTHING}`) return everything();
 		if (id === `\0${TECH_PAGES}`) return techPages();
 		if (id === `\0${TRENDS}`) return trends();
 		if (id === `\0${STACKS}`) return stacksPage();
@@ -701,17 +656,6 @@ export default defineConfig({
 				media: fileURLToPath(new URL("./media/index.html", import.meta.url)),
 				technologies: fileURLToPath(
 					new URL("./technologies/index.html", import.meta.url),
-				),
-				...Object.fromEntries(
-					DOC_PAGES.map((page) => [
-						`docs-${page || "index"}`,
-						fileURLToPath(
-							new URL(
-								`./docs/${page ? `${page}/` : ""}index.html`,
-								import.meta.url,
-							),
-						),
-					]),
 				),
 			},
 		},

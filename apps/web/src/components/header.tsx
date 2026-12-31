@@ -9,7 +9,6 @@ const LINKS = [
 	["/technologies/", "Technologies"],
 	["/trends/", "Trends"],
 	["/stacks/", "Stacks"],
-	["/docs/", "Docs"],
 ] as const;
 
 const FOCUS = "br:md fv:os:s fv:ow:2 fv:oc:focus";

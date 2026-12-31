@@ -95,7 +95,7 @@ export function Prism() {
 					</div>
 					{UNSUPPORTED && (
 						<p className={`${TEXT} mt:4 fs:sm`}>
-							It’s an extension for Chrome, Edge and Firefox on a computer.
+							It’s an extension for Chrome and Edge on a computer.
 						</p>
 					)}
 				</div>

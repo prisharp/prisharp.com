@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { AddProvider } from "./add";
 import { Footer } from "./footer";
 import { Header } from "./header";
 import { LogosContext } from "./logo";
@@ -18,11 +17,9 @@ export function Page({
 			data-page
 			className="d:f fd:c min-h:dvh bg:paper c:label ff:sans fs:md lh:5 s::bg:accent/25 s::c:label"
 		>
-			<AddProvider>
-				<Header />
-				<main className={`fg:1 ${className}`}>{children}</main>
-				<Footer />
-			</AddProvider>
+			<Header />
+			<main className={`fg:1 ${className}`}>{children}</main>
+			<Footer />
 		</div>
 	);
 }

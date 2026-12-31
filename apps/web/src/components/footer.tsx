@@ -6,7 +6,6 @@ const LINKS = [
 	["/technologies/", "Technologies"],
 	["/trends/", "Trends"],
 	["/stacks/", "Stacks"],
-	["/docs/", "Docs"],
 	["/privacy/", "Privacy"],
 	[GITHUB, "GitHub"],
 ];

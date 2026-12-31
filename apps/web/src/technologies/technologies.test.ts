@@ -1,7 +1,8 @@
 import { technologies } from "extension/technologies";
 import { icons } from "extension/icons";
 import { crawl, loadLogos, numbers, pages } from "virtual:catalog/pages";
-import { catalog } from "virtual:catalog/docs";
+import { categories } from "virtual:catalog/all";
+import { catalog } from "virtual:catalog/evidence";
 import { expect, it } from "vite-plus/test";
 import counted from "../../../workbench/crawl/counts.json";
 import { ABOUT } from "./about";
@@ -48,7 +49,7 @@ it("has the logo of each one that has a logo", async () => {
 	}
 });
 
-it("finds a page by its address, and marks it in the docs' list", () => {
+it("finds a page by its address, and marks it in the whole list", () => {
 	expect(pageOf("/technologies/react/")?.name).toBe("React");
 	expect(pageOf("/technologies/react/index.html")?.name).toBe("React");
 	expect(pageOf("/technologies/react")?.name).toBe("React");
@@ -124,4 +125,20 @@ it("shows no pattern as code, and the value a header is matched by", async () =>
 	expect(traces("nginx")).toEqual(["server: nginx"]);
 	expect(traces("nextjs")).toContain("x-powered-by: next.js");
 	expect(traces("cloudflare")).toContain("cf-ray");
+});
+
+it("lists every technology Prisharp detects, in a category it groups by", () => {
+	expect(catalog.map((tech) => tech.id)).toEqual(
+		technologies.map((tech) => tech.id),
+	);
+	for (const tech of catalog) {
+		expect(categories, tech.name).toContain(tech.category);
+	}
+});
+
+it("shows all of a technology's evidence, not only three", () => {
+	expect(catalog.some((tech) => tech.evidence.length > 3)).toBe(true);
+	expect(catalog.some((tech) => tech.evidence.some((line) => line.weak))).toBe(
+		true,
+	);
 });
