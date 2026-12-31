@@ -1,4 +1,4 @@
-import { StrictMode, useMemo, useState } from "react";
+import { StrictMode, useMemo, useRef, useState } from "react";
 import { Button as Press } from "@base-ui/react/button";
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
@@ -29,6 +29,7 @@ import { day, monthOf, number, share } from "@/technologies/words";
 import { type Changes, LEAST, type Move } from "./changes";
 import { Towers } from "./towers/towers";
 import {
+	between,
 	byId,
 	CATEGORIES,
 	inOrder,
@@ -116,12 +117,22 @@ function Table({
 }: {
 	category: string;
 	picked: Trend[];
-	onPick: (tech: Trend) => void;
+	onPick: (list: Trend[]) => void;
 }) {
 	const [order, setOrder] = useState<Sites>("popular");
 	const [all, setAll] = useState(false);
 	const narrow = useNarrow();
 	const list = ranked(order, category);
+	// the last one picked by itself, where Shift starts from
+	const last = useRef<Trend>(null);
+	const pick = (tech: Trend, run: boolean) => {
+		if (run && last.current) {
+			onPick(between(list, last.current, tech));
+			return;
+		}
+		last.current = tech;
+		onPick(toggled(picked, tech));
+	};
 	const shown = all || !narrow ? list : list.slice(0, SOME);
 	return (
 		<>
@@ -170,7 +181,16 @@ function Table({
 									{tech.values.length > 0 ? (
 										<Toggle
 											pressed={on}
-											onPressedChange={() => onPick(tech)}
+											onPressedChange={(_, { event }) =>
+												pick(
+													tech,
+													"shiftKey" in event && event.shiftKey === true,
+												)
+											}
+											// Shift would select the text between them too
+											onMouseDown={(event) => {
+												if (event.shiftKey) event.preventDefault();
+											}}
 											data-pick
 										>
 											{name}
@@ -320,6 +340,10 @@ function Trends() {
 					<Heading>From the most popular sites to the least</Heading>
 					<p className={`${TEXT} mt:2`}>
 						Pick up to six technologies to compare them.
+						<span className="@pc:d:none">
+							{" "}
+							Hold Shift to pick all between two.
+						</span>
 					</p>
 				</div>
 				<Compare lines={lines}>
@@ -327,7 +351,7 @@ function Trends() {
 						key={category}
 						category={category}
 						picked={picked}
-						onPick={(tech) => setPicked(toggled(picked, tech))}
+						onPick={setPicked}
 					/>
 				</Compare>
 			</section>
