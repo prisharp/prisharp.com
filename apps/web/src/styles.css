@@ -194,6 +194,27 @@ body:has([data-menu][data-open]) [data-head] {
 	opacity: 0;
 }
 
+/* its buttons keep their size, so a narrow window where Prisharp can be added,
+   with a button more than a phone, gets less space between them, and the
+   narrowest only the symbol of the logo */
+[data-head] > * {
+	flex-shrink: 0;
+}
+@media (max-width: 23.9375rem) {
+	[data-head]:has(> [data-button] + [data-button]) {
+		gap: 0.375rem;
+	}
+}
+@media (max-width: 22.4375rem) {
+	[data-head]:has(> [data-button] + [data-button]) [data-word] {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
+
 /* A window grows out of what opened it: its glass starts where that was, with
    its size and its corners, and goes back there as it closes (grow.tsx). The
    edges are what moves, so nothing on the glass is stretched. */

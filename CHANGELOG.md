@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On tablets and computers, the prism on prisharp.com's home page and the page for an address that doesn't exist sit in a rounded frame.
 - On prisharp.com, the phone's menu, the search, the menus to pick from and a technology's traces grow out of what opens them, and go back into it as they close.
 
+### Fixed
+
+- In a browser window narrower than 384 px, the header of prisharp.com keeps its search and menu buttons whole. At 320 px, the menu button was off the screen and the search button had no icon.
+
 ## [2.0.0] - 2026-12-31
 
 ### Added
