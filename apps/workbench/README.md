@@ -4,7 +4,7 @@ The crawl of popular sites and the head-to-head with Wappalyzer, kept apart from
 
 ```bash
 pnpm install
-pnpm test       # the crawl's, the benchmark's and the release notes' own tests
+pnpm test       # the crawl's and the benchmark's own tests
 ```
 
 The browser comes from Playwright, a dev dependency of this app only.
@@ -76,7 +76,6 @@ scripts/
   bench.mjs       the head-to-head with Wappalyzer
   pick.mjs        the candidate sites for each of the benchmark's groups
   look.mjs        what each later look at a page adds
-  notes.mjs       the release notes, from CHANGELOG.md, for the release workflow
 test/           their tests
 bench/          the head-to-head with Wappalyzer: sites, verdicts, results and the rules
 crawl/          the sites the crawl visits, how many show each technology, and
