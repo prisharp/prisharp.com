@@ -86,7 +86,7 @@ const LIFT: Partial<Record<Side, string>> = {
   top: "calc(var(--drawer-snap-point-offset, 0px) * (1 - min(var(--nested-drawers, 0), 1)) - min(var(--nested-drawers, 0), 1) * (var(--drawer-height, 0px) - var(--drawer-frontmost-height, 0px) - 1.25rem))",
 };
 
-const SURFACE = "p:r d:f fd:c bg:raised bc:line c:label bw:1 bs-o:pop";
+const SURFACE = "p:r d:f fd:c c:label";
 
 export interface DrawerProps {
   /**
@@ -274,11 +274,12 @@ export default function DrawerBase({
     <Drawer.Close
                 render={
                   <Button
+                    data-glass="field"
                     // alone, it is above the scrolling content, which comes later and would cover it
                     className={merge(
                       outline,
                       bar === undefined ? "p:a r:4 t:4 zi:10" : "fs:0",
-                      "d:f ai:c jc:c w:7 h:7 p:0 bw:1 bg:raised bs-o:key bc:rim c:label h:bg:well",
+                      "d:f ai:c jc:c w:8 h:8 p:0 bw:0 bg:transparent c:hint h:c:white",
                       RADIUS.item[shape],
                     )}
                   />
@@ -292,7 +293,7 @@ export default function DrawerBase({
   const grip = vertical && handle && (
     <div
       aria-hidden
-      className={`fs:0 w:12 h:1 mx:auto bg:line ${shape === "none" ? "" : "br:9999"}`}
+      className={`fs:0 w:12 h:1 mx:auto bg:white/25 ${shape === "none" ? "" : "br:9999"}`}
     />
   );
 
@@ -363,6 +364,7 @@ export default function DrawerBase({
         {/* a drawer that leaves the page usable lets clicks through everywhere but itself */}
         <Drawer.Viewport className={merge(VIEWPORTS[side], modal === true ? "" : "pe:none")}>
           <Drawer.Popup
+            data-glass={flyout ? undefined : ""}
             className={merge(popupClasses, popupClassName)}
             // the snap offset and the nested lift ride on translate, so they add to the swipe's transform
             style={vertical ? { translate: `0 ${LIFT[side]}` } : undefined}
@@ -421,7 +423,7 @@ export default function DrawerBase({
 
 // the card inside a flyout's padding; an edge drawer is its own card
 function Surface({ flyout, className, children }: { flyout: boolean; className: string; children: ReactNode }) {
-  return flyout ? <div className={className}>{children}</div> : children;
+  return flyout ? <div data-glass className={className}>{children}</div> : children;
 }
 
 export interface DrawerIndentProps {

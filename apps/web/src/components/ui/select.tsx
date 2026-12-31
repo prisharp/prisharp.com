@@ -5,6 +5,8 @@ import { Scroll } from "./style";
 export interface Option {
 	value: string;
 	label: string;
+	/** What its row lights up in; the site's own when left out. */
+	color?: string;
 }
 
 /** A menu to pick one from, on a surface of its own. */
@@ -48,15 +50,19 @@ export default function Select({
 					align="end"
 					className="ow:0 zi:20"
 				>
-					<Base.Popup className="d:f fd:c w:max(16rem,var(--anchor-width)) max-w:calc(100vw-2rem) max-h:min(var(--available-height),22rem) o:h br:xxl bg:well bs-o:pop c:label ff:sans os:none tor:var(--transform-origin) tp:ot tdu:200 ttf:out-quart opening:o:0 opening:s:97 closing:o:0 closing:s:97 closing:tdu:100 closing:ttf:eo @prm:tp:none">
+					<Base.Popup
+						data-glass
+						className="d:f fd:c w:max(16rem,var(--anchor-width)) max-w:calc(100vw-2rem) max-h:min(var(--available-height),22rem) o:h br:xxl c:label ff:sans os:none tor:var(--transform-origin) tp:ot tdu:200 ttf:out-quart opening:o:0 opening:s:97 closing:o:0 closing:s:97 closing:tdu:100 closing:ttf:eo @prm:tp:none">
 						<Scroll className="f:1" viewport="p:1 ob:c">
 							<Base.List className="os:none">
 								{options.map((option) => (
 									<Base.Item
 										key={option.value}
 										value={option.value}
+										data-lit
+										style={{ "--color": option.color } as React.CSSProperties}
 										className={({ highlighted }) =>
-											`d:f ai:c jc:sb g:2 px:3 py:2 br:xl fs:md c:p us:none os:none ${highlighted ? "bg:over c:white" : "c:soft"}`
+											`d:f ai:c jc:sb g:2 px:3 py:2 br:xl fs:md c:p us:none os:none ${highlighted ? "c:white" : "c:soft"}`
 										}
 									>
 										<Base.ItemText className="min-w:0 ow:bw">

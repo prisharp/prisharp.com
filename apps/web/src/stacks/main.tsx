@@ -16,7 +16,7 @@ import Select from "@/components/ui/select";
 import { isCalm } from "@/math";
 import { mount } from "@/mount";
 import { day, listOf, number } from "@/technologies/words";
-import { Row, ROW } from "./row";
+import { lightOf, Row, ROW } from "./row";
 import { PARTS, type Stack, stackOf, stacksWith } from "./stacks";
 import "../styles.css";
 
@@ -74,7 +74,11 @@ function Stacks() {
 						label="Technology"
 						options={[
 							{ value: "", label: "Any technology" },
-							...PARTS.map(({ id, name }) => ({ value: id, label: name })),
+							...PARTS.map(({ id, name, color }) => ({
+								value: id,
+								label: name,
+								color,
+							})),
 						]}
 						value={part}
 						onChange={(id) => {
@@ -102,7 +106,14 @@ function Stacks() {
 				>
 					<ul key={part} data-stacks className="m:0 p:0 sst:none">
 						{shown.map((stack) => (
-							<li key={stack.key} data-on={stack === picked ? "" : undefined}>
+							<li
+								key={stack.key}
+								data-lit
+								data-on={stack === picked ? "" : undefined}
+								style={
+									{ "--color": lightOf(stack.tools) } as React.CSSProperties
+								}
+							>
 								<button
 									type="button"
 									aria-pressed={stack === picked}

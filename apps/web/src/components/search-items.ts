@@ -19,6 +19,8 @@ export type Item = {
 	/** Its mark: a technology's logo file, or a category's or a page's icon. */
 	mark: { logo: string; category: string } | { icon: Icon };
 	url: string;
+	/** What its row lights up in; the site's own where it has none. */
+	color?: string;
 };
 
 const PAGES: [name: string, url: string, icon: Icon][] = [
@@ -40,6 +42,7 @@ export const items: Item[] = [
 			kind: tech.category,
 			mark: { logo: tech.icon ?? tech.id, category: tech.category },
 			url: tech.page ?? `/technologies/?t=${tech.id}`,
+			color: tech.color,
 		})),
 	...[...categoryCounts]
 		.sort(([a], [b]) => a.localeCompare(b, "en", { sensitivity: "base" }))

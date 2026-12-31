@@ -160,6 +160,91 @@ kbd {
 	transform: translateX(3px);
 }
 
+/* what floats over the page, in the quiet button's glass */
+[data-glass] {
+	background:
+		linear-gradient(rgb(255 255 255/0.12), rgb(255 255 255/0.045)),
+		rgb(15 17 24/0.6);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255/0.2),
+		inset 0 0 0 1px rgb(255 255 255/0.08),
+		0 30px 60px -16px #000;
+	backdrop-filter: blur(26px) saturate(1.6);
+}
+/* the lines between its rows, which the page's own color would hide */
+[data-glass] li {
+	border-color: rgb(255 255 255/0.12);
+}
+/* a field, or a small button, sunk into it */
+[data-glass="field"] {
+	background: linear-gradient(rgb(255 255 255/0.03), rgb(255 255 255/0.075));
+	box-shadow:
+		inset 0 1px 3px rgb(0 0 0/0.45),
+		inset 0 0 0 1px rgb(255 255 255/0.07);
+	backdrop-filter: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+	[data-glass]:not([data-glass="field"]) {
+		background: #1c1f29;
+		backdrop-filter: none;
+	}
+}
+/* the header leaves for the phone's menu, which would blur it */
+body:has([data-menu][data-open]) [data-head] {
+	opacity: 0;
+}
+
+/* a row that lights up from its left in its own color: all of it when it's
+   picked, some of it when it's pointed at */
+[data-lit] {
+	position: relative;
+	isolation: isolate;
+}
+/* a table's row would make a cell of it, so there its first cell draws it */
+[data-lit]:not(tr)::before,
+[data-lit]:not(tr)::after,
+tr[data-lit] > :first-child::before,
+tr[data-lit] > :first-child::after {
+	--light: var(--color, #8394ff);
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border-radius: inherit;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 150ms;
+}
+[data-lit]::before,
+tr[data-lit] > :first-child::before {
+	background: linear-gradient(
+		90deg,
+		color-mix(in srgb, var(--light) 42%, transparent),
+		color-mix(in srgb, var(--light) 12%, transparent) 55%,
+		transparent
+	);
+}
+[data-lit]::after,
+tr[data-lit] > :first-child::after {
+	padding: 1px;
+	background: linear-gradient(90deg, var(--light), transparent 60%);
+	mask:
+		linear-gradient(#000 0 0) content-box exclude,
+		linear-gradient(#000 0 0);
+}
+[data-lit]:hover::before,
+[data-lit]:hover::after,
+tr[data-lit]:hover > :first-child::before,
+tr[data-lit]:hover > :first-child::after {
+	opacity: 0.45;
+}
+[data-lit]:is([data-on], [data-highlighted], [aria-current])::before,
+[data-lit]:is([data-on], [data-highlighted], [aria-current])::after,
+tr[data-lit][data-on] > :first-child::before,
+tr[data-lit][data-on] > :first-child::after {
+	opacity: 1;
+}
+
 /* the graph */
 [data-graph] {
 	touch-action: pan-y;
@@ -241,6 +326,10 @@ kbd {
 	}
 	[data-button],
 	[data-arrow],
+	[data-lit]::before,
+	[data-lit]::after,
+	[data-lit] > :first-child::before,
+	[data-lit] > :first-child::after,
 	[data-head]::before {
 		transition: none;
 	}
@@ -328,9 +417,14 @@ kbd {
 	border-radius: 0;
 	background: #08090d;
 }
+[data-rows] tbody tr > :first-child::before,
+[data-rows] tbody tr > :first-child::after,
+[data-ranks] td:first-child::before,
+[data-ranks] td:first-child::after {
+	border-radius: 1rem;
+}
 [data-rows] tbody tr:is(:hover, [data-on]) > * {
 	color: #fff;
-	background: #1c1f29;
 }
 [data-pick] {
 	display: flex;
@@ -374,7 +468,7 @@ button[data-pick]:focus-visible::after {
 }
 [data-rows] td a:hover {
 	color: #fff;
-	background: #292d39;
+	background: rgb(255 255 255/0.1);
 }
 [data-rows] td a:focus-visible {
 	outline: 2px solid #c9d0e6;
@@ -384,9 +478,11 @@ button[data-pick]:focus-visible::after {
 [data-stacks] > li + li {
 	margin-top: 2px;
 }
+[data-stacks] > li {
+	border-radius: 1rem;
+}
 [data-stacks] > li:is(:hover, [data-on]) > * {
 	color: #fff;
-	background: #1c1f29;
 }
 @media (max-width: 47.99rem) {
 	[data-rows] {
@@ -520,9 +616,6 @@ ul[data-names="rest"] a {
 }
 [data-ranks] :is(th, td):nth-child(4) {
 	display: none;
-}
-[data-ranks] [data-picked] {
-	background: #12141b;
 }
 /* the categories with a single technology */
 [data-ones] {

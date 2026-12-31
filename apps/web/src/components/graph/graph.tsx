@@ -488,7 +488,8 @@ export function Graph({
 			{at !== undefined && (
 				<div
 					ref={tip}
-					className="p:a t:0 l:0 zi:10 py:3 px:4 br:xxl bg:well c:hint fs:sm ws:nw pe:none bs-o:pop"
+					data-glass
+					className="p:a t:0 l:0 zi:10 py:3 px:4 br:xxl c:hint fs:sm ws:nw pe:none"
 				>
 					<Values lines={lines} at={at} />
 				</div>

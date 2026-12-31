@@ -160,7 +160,10 @@ export function StripTip() {
 						sideOffset={14}
 						className="zi:50 pe:none"
 					>
-						<Tooltip.Popup className="d:f g:2 px:3 py:1 br:lg bg:well c:label fs:sm ws:nw bs-o:md">
+						<Tooltip.Popup
+							data-glass
+							className="d:f g:2 px:3 py:1 br:lg c:label fs:sm ws:nw"
+						>
 							{payload && (
 								<>
 									{payload.name}
