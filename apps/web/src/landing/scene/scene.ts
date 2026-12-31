@@ -12,6 +12,7 @@ import {
 	names,
 	START,
 } from "./lettering";
+import { dot, FACING, look, OUT, type Vector } from "./camera";
 import { NOISE, noise } from "./noise";
 import CODE_FRAG from "./shaders/code.frag?raw";
 import DUST_FRAG from "./shaders/dust.frag?raw";
@@ -33,26 +34,7 @@ const STEP = 0.85;
 /** How long the code takes to stop shuffling, in seconds. */
 const SHUFFLE = 1.15;
 const DUST = 130;
-const FACING = Math.PI / 180;
 
-type Vector = [number, number, number];
-const dot = (a: Vector, b: Vector) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-
-/** Which way is right, forward and up for a camera turned and tilted so. */
-function look(turn: number, tilt: number) {
-	const c = Math.cos(turn);
-	const s = Math.sin(turn);
-	const a = Math.cos(tilt);
-	const b = Math.sin(tilt);
-	return {
-		RT: [c, 0, s] as Vector,
-		FW: [s * a, -b, -c * a] as Vector,
-		UP: [s * b, a, -c * b] as Vector,
-	};
-}
-
-// the light leaves the glass this way, over the floor
-const OUT = [Math.cos(30 * FACING), Math.sin(30 * FACING)] as const;
 // and starts to spread here, a little inside it
 const SPREAD = [0.716 - OUT[0] * 0.22, -OUT[1] * 0.22] as const;
 

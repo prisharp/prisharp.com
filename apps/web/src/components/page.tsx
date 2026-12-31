@@ -8,9 +8,12 @@ import { COLUMN } from "./section";
 export function Page({
 	children,
 	className = "",
+	footer = true,
 }: {
 	children: ReactNode;
 	className?: string;
+	/** Off for a page that fits the screen, with nothing to scroll to. */
+	footer?: boolean;
 }) {
 	return (
 		<div
@@ -19,7 +22,7 @@ export function Page({
 		>
 			<Header />
 			<main className={`fg:1 ${className}`}>{children}</main>
-			<Footer />
+			{footer && <Footer />}
 		</div>
 	);
 }

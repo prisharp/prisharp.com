@@ -27,6 +27,9 @@ void main() {
 		float m = nz(q * .045 + vec2(T * .0016 + y * .13, -T * .0011)).r *
 							nz(q * .11 + vec2(-T * .0027, y * .31 + T * .0019)).g;
 		m = smoothstep(.10, .52, m);
+#ifdef WHITE
+		m *= smoothstep(9., 4., t);
+#endif
 		c += (light(q, .35 + y) * .28 + vec3(.0065, .0075, .0115) * exp(-dot(q, q) * .02)) *
 				 m * exp(-y * 1.25);
 	}

@@ -2,6 +2,7 @@ precision highp float;
 precision highp sampler2D;
 uniform vec2 R, P, DOUT;
 uniform float S, CAM, H, T, NB, END, GO, OPEN;
+// WHITE: one light with no colors, that weakens on its way and has rays drifting in it
 uniform vec3 RT, UP, FW;
 uniform sampler2D FAN, NZ;
 const vec3 TG = vec3(0., .2, 0.);
@@ -53,15 +54,28 @@ vec3 light(vec2 q, float soft) {
 	float a = dot(o, DOUT), l = dot(o, vec2(-DOUT.y, DOUT.x)),
 				out_ = smoothstep(.60, .70 + soft * 2.2, dot(q, vec2(.866, -.5)));
 	if (a > 0.) {
-		float h = a * H + .02, s = l / h, ab = abs(l), sf = .03 + .05 * h + soft * .3;
+		float h = a * H + .02, s = l / h, ab = abs(l),
+#ifdef WHITE
+					sf = .02 + .16 * h + soft * .3;
+#else
+					sf = .03 + .05 * h + soft * .3;
+#endif
 		vec3 f = texture(FAN, vec2(clamp(s * .5 + .5, .002, .998), .5)).rgb;
 		f *= f;
 		f *= mix(1., 1. / max(max(f.r, max(f.g, f.b)), .08), .62);
+#ifdef WHITE
+		float rays = .38 + 1.5 * smoothstep(.25, .8, nz(vec2(s * .16 + T * .02, a * .008 + .2)).r) *
+														 (.55 + .9 * nz(vec2(s * .6 - T * .032, a * .006 + .4)).g);
+		float sh = mix(.8, rays, smoothstep(.3, 1.8, a)) * (1. - .45 * s * s);
+		float fall = 1.3 / (1. + .045 * a * a) * (1. - smoothstep(END, END + 1.8, a)) * OPEN *
+								 out_ * mix(1., flow(a + 1.21, s * NB * .022 + .31), .8 * exp(-a * .4));
+#else
 		float sh = .62 + .85 * nz(vec2(s * NB * .035 + .3, a * .006)).r *
 												 nz(vec2(s * NB * .11, a * .004 + .4)).g * 1.9;
 		float fall = 1.75 / (1. + .17 * a + .010 * a * a) *
 								 (1. - smoothstep(END, END + 1.8, a)) * OPEN * out_ *
 								 flow(a + 1.21, s * NB * .022 + .31);
+#endif
 		f = mix(f, vec3(1., .97, .93), .75 * exp(-max(a - .2, 0.) * 2.2));
 		c += f * fall *
 				 (sh * (1. - smoothstep(h - sf, h + sf, ab)) +
@@ -75,5 +89,9 @@ vec3 floorAt(vec2 q) {
 	vec4 n = nz(q * .19);
 	float g = .72 + .55 * n.b;
 	vec3 b = vec3(.010, .0115, .017) * (1.5 * exp(-r2 * .03) + .30 * exp(-r2 * .004)) * g;
+#ifdef WHITE
+	return b + light(q, 0.) * (.84 + .2 * n.b);
+#else
 	return b + light(q, 0.) * (.62 + .5 * n.b);
+#endif
 }
