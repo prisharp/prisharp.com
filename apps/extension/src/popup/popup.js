@@ -36,7 +36,9 @@ const OUTLINE = "fv:os:s fv:ow:2 fv:oc:focus";
 
 // A round card: a group, a match, a setting. Its glass is in base.css, by
 // data-card, data-row and data-key.
-const CARD = "br:xl bs-o:card";
+// Corners share a centre: an inner radius is the outer one less the gap, so
+// 16px here is 8px on a row 8px in, and 4px on a label 12px in.
+const CARD = "br:xxl bs-o:card";
 
 // A card that is one button: Site checks, Copy the list, and Settings with
 // only its icon.
@@ -54,7 +56,7 @@ const BACK =
 // A group's heading, which opens and closes it, and the strip of logos it
 // shows while closed.
 const GROUP =
-	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 br:xl bg:transparent c:label ff:sans fs:sm ta:l c:p h:bs-o:pane fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 br:xxl bg:transparent c:label ff:sans fs:sm ta:l c:p h:bs-o:pane fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 const TILE = "d:f ai:c jc:c w:7 h:7";
 const STRIP = 5;
 
@@ -72,15 +74,15 @@ const EMPTY = `${BOX} bg:sunk bs-o:sunk`;
 
 // A tag: brighter for what stands out (a version, what a check found) or grey
 // for the rest.
-const CHIP = "d:if ai:c h:6 px:2 br:md bg:well fs:xs fw:500 ws:nw";
+const CHIP = "d:if ai:c h:6 px:2 br:sm bg:well fs:xs fw:500 ws:nw";
 const BRIGHT_CHIP = `${CHIP} c:label`;
 const GREY_CHIP = `${CHIP} c:hint`;
 // a theme's folder can be any length, so its tag wraps
 const WRAP_CHIP =
-	"d:if ai:c min-h:6 max-w:100% px:2 br:md bg:well fs:xs fw:500 ow:bw c:label";
+	"d:if ai:c min-h:6 max-w:100% px:2 br:sm bg:well fs:xs fw:500 ow:bw c:label";
 
 // "Show on page": a small button on a match's line.
-const SHOW = `d:if ai:c fs:0 h:6 px:2 bw:0 br:md bg:well c:label h:c:hint ff:sans fs:xs fw:500 ws:nw c:p ${OUTLINE}`;
+const SHOW = `d:if ai:c fs:0 h:6 px:2 bw:0 br:sm bg:well c:label h:c:hint ff:sans fs:xs fw:500 ws:nw c:p ${OUTLINE}`;
 
 // A setting that is on or off: a track sunk into the glass, clear when on,
 // and its knob, drawn by ::after, which lights up then and widens while held
@@ -101,7 +103,7 @@ const RADIO = [
 	"on:b::bg:lit on:b::bs-o:lit a:b::s:90",
 	"a::p:a a::t:3 a::l:calc(0.375rem) a::w:2 a::h:2 a::br:50% a::bg:hint a::o:0 a::s:0 a::tp:a a::tdu:200 a::ttf:spring @prm:a::tp:none",
 	"h:a::o:40 h:a::s:100 on:a::bg:fill on:a::bs-o:glow on:a::o:100 on:a::s:100",
-	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus",
+	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus d:pe:none",
 ].join(" ");
 const CHOICE = "d:f g:4";
 
@@ -142,7 +144,7 @@ function icon(tech, size) {
 	const name = tech.icon ?? tech.id;
 	const letter = () => {
 		const span = document.createElement("span");
-		span.className = `${size} d:f ai:c jc:c fs:0 br:md bg:well ff:sans fs:sm c:hint`;
+		span.className = `${size} d:f ai:c jc:c fs:0 br:sm bg:well ff:sans fs:sm c:hint`;
 		span.textContent = tech.name[0];
 		return span;
 	};
@@ -665,7 +667,18 @@ for (const button of document.querySelectorAll("[data-switch]")) {
 	button.addEventListener("click", () => {
 		change(name, !setting(name));
 		button.ariaChecked = String(setting(name));
+		paintNeeds();
 	});
+}
+
+// A choice that another setting turns on can't be picked while that one is off.
+function paintNeeds() {
+	for (const group of document.querySelectorAll("[data-needs]")) {
+		const off = !setting(group.dataset.needs);
+		group.ariaDisabled = String(off);
+		group.previousElementSibling.style.opacity = off ? 0.5 : "";
+		for (const radio of group.children) radio.disabled = off;
+	}
 }
 
 // A group of radios: Tab reaches the one picked, and the arrow keys pick the
@@ -714,6 +727,7 @@ for (const group of document.querySelectorAll("[data-choice]")) {
 	paint();
 	group.replaceChildren(...radios);
 }
+paintNeeds();
 
 $("version").textContent = `Prisharp ${chrome.runtime.getManifest().version}`;
 
