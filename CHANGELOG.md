@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-31
+
 ### Added
 
 - A label on a technology that is shutting down or that its makers no longer support, in the popup and on prisharp.com, with the date and a link to the official page that says so. Lemon Squeezy is shutting down on 31 March 2027, AngularJS has not been supported since January 2022, Google Optimize shut down on 30 September 2023, and Koala on 30 September 2025.
