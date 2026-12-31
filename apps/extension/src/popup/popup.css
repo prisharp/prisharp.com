@@ -228,16 +228,16 @@ hr {
   border-radius: 0.5rem;
 }
 
-.br\:md {
-  border-radius: 0.375rem;
-}
-
 .br\:sm {
   border-radius: 0.25rem;
 }
 
 .br\:xl {
   border-radius: 0.75rem;
+}
+
+.br\:xxl {
+  border-radius: 1rem;
 }
 
 .bs-o\:card {
@@ -306,6 +306,10 @@ hr {
 
 .d\:if {
   display: inline-flex;
+}
+
+.d\:pe\:none:disabled {
+  pointer-events: none;
 }
 
 .fd\:c {
