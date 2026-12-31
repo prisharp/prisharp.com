@@ -11,6 +11,8 @@ out vec4 o;
 
 // a floor's height
 const float FH = .135;
+// half its width, and how far it turns for each unit it rises
+const float HALF = .235, TWIST = .6;
 
 float h1(vec3 p) {
 	p = fract(p * vec3(.1031, .1030, .0973));
@@ -53,41 +55,36 @@ vec3 sky(vec3 r) {
 	return c;
 }
 
-// the glass inside the balconies
-float core(vec3 p) {
-	vec2 q = abs(p.xz) - .17;
-	return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - .05;
+// how far to the building, from a point in its own room: a square that turns
+// as it rises, with its corners a little round
+float sd(vec3 p, float H) {
+	vec3 q = abs(rot(p, p.y * TWIST) - vec3(0, H * .5, 0)) - vec3(HALF - .015, H * .5 - .015, HALF - .015);
+	float d = length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - .015;
+	// the turn makes it look farther than it is
+	return max(d * .8, -p.y);
 }
-
-// how far to the building, from a point in its own room
-float sd(vec3 p, float H, int id) {
-	float c = core(p), y = H - p.y - .012,
-				ed = c - (.055 + .045 * sin(atan(p.z, p.x) * 2. + p.y * 2.1 + float(id) * 1.7)),
-				slab = max(ed * .7, abs(y - FH * max(0., round(y / FH))) - .012);
-	return max(min(max(c, p.y - H), max(slab, p.y - H)), -p.y);
-}
-bool march(vec3 o, vec3 d, float H, int id, float a, float b, out float t) {
+bool march(vec3 o, vec3 d, float H, float a, float b, out float t) {
 	t = a;
 	for (int k = 0; k < 110; k++) {
-		float x = sd(o + d * t, H, id);
+		float x = sd(o + d * t, H);
 		if (x < .0008) return true;
 		t += x;
 		if (t > b) break;
 	}
 	return false;
 }
-vec3 nor(vec3 p, float H, int id) {
+vec3 nor(vec3 p, float H) {
 	vec2 e = vec2(.0012, -.0012);
-	return normalize(e.xyy * sd(p + e.xyy, H, id) + e.yyx * sd(p + e.yyx, H, id) +
-									 e.yxy * sd(p + e.yxy, H, id) + e.xxx * sd(p + e.xxx, H, id));
+	return normalize(e.xyy * sd(p + e.xyy, H) + e.yyx * sd(p + e.yyx, H) +
+									 e.yxy * sd(p + e.yxy, H) + e.xxx * sd(p + e.xxx, H));
 }
 int find(vec3 e, vec3 d, out float t) {
 	vec3 n;
 	float a;
-	int i = hit(e, d, -1, 1.62, a, n);
+	int i = hit(e, d, -1, 1.25, a, n);
 	if (i < 0) return -1;
 	vec4 b = T[i];
-	return march(rot(e - vec3(b.x, 0, 0), b.w), rot(d, b.w), b.y, i, a, a + 1.6, t) ? i : -1;
+	return march(rot(e - vec3(b.x, 0, 0), b.w), rot(d, b.w), b.y, a, a + 1.6, t) ? i : -1;
 }
 
 // what a pane shows of the others
@@ -105,25 +102,16 @@ vec3 around(vec3 p, vec3 r, int i) {
 
 vec3 face(int i, vec3 p, vec3 d, float px, bool far) {
 	vec4 b = T[i];
-	vec3 k = C[i].rgb, q = rot(p - vec3(b.x, 0, 0), b.w), v = rot(d, b.w), n = nor(q, b.y, i),
-			 wn = rot(n, -b.w), concrete = vec3(.66, .69, .76), col;
+	vec3 k = C[i].rgb, q = rot(p - vec3(b.x, 0, 0), b.w), v = rot(d, b.w), n = nor(q, b.y),
+			 wn = rot(n, -b.w), z = rot(q, q.y * TWIST), m = rot(n, q.y * TWIST), col;
 	float dn = max(.05, -dot(v, n)), y = b.y - q.y, w = max(px, .004), dim = .16 + .84 * C[i].a;
-	bool slab = core(q) > .004;
-	if (n.y > .7) {
-		return (slab ? vec3(.42, .45, .52) * .35 : k * .10 + .03 + sky(vec3(0, 1, 0))) * dim;
-	}
-	if (core(q) > .006) {
-		// a balcony, lit from the room under it, and from two sides
-		float key = max(0., dot(wn, normalize(vec3(-.75, .35, -.6)))) * .85 +
-								max(0., dot(wn, normalize(vec3(.8, .2, -.5)))) * .3;
-		col = n.y < -.5 ? k * .55 + concrete * .03 : concrete * (key * .62 + .09) + k * .10;
-		return col * dim * (1. + .25 * smoothstep(1., 1.2, C[i].a));
-	}
+	if (n.y > .7) return (k * .10 + .03 + sky(vec3(0, 1, 0))) * dim;
 	// behind each pane a room, with its light on the ceiling
-	const float pw = .108;
-	bool side = abs(n.x) > abs(n.z);
+	const float pw = .10;
+	bool side = abs(m.x) > abs(m.z);
 	float id = float(i) * 7. + (side ? 3. : 0.);
-	vec2 g = vec2(((side ? q.z : q.x) + 2.) / pw, y / FH), c = floor(g), f = fract(g);
+	float u = (side ? z.z : z.x) + .25;
+	vec2 g = vec2(u / pw, y / FH), c = floor(g), f = fract(g);
 	float up = v.y > 0. ? f.y * FH / max(v.y, 1e-3) : (1. - f.y) * FH / max(-v.y, 1e-3);
 	bool ceiling = up < .16 / dn;
 	float who = h1(vec3(floor(c.x / 2.), c.y, id)),
@@ -138,10 +126,13 @@ vec3 face(int i, vec3 p, vec3 d, float px, bool far) {
 	float fr = .24 + .76 * pow(1. - max(0., -dot(d, nw)), 3.);
 	vec3 r = reflect(d, nw), e = far ? sky(r) : around(p, r, i);
 	col = room * (1. - fr) + e * fr * 1.3;
-	col *= mix(.45, 1.1, smoothstep(0., .5, f.y));
-	// the steel between the panes
-	float lx = min(f.x, 1. - f.x) * pw * dn;
-	col = mix(col, vec3(.030, .034, .045) + sky(r) * .18, (1. - smoothstep(w * .55, w * 1.45, lx)) * .5);
+	// the steel between the panes and the floors
+	float lx = min(f.x, 1. - f.x) * pw * dn, ly = f.y * FH;
+	col = mix(col, vec3(.030, .034, .045) + sky(r) * .18,
+						max((1. - smoothstep(w * .55, w * 1.45, lx)) * .4, (1. - smoothstep(w, w * 2., ly)) * .8));
+	// the corners that turn, lit, and the light under the roof
+	col += (k * .6 + .32) * (1. - smoothstep(w, w * 2.4, min(u, .5 - u)));
+	col += k * .5 * exp(-y * 6.);
 	return col * dim * (1. + .25 * smoothstep(1., 1.2, C[i].a));
 }
 
