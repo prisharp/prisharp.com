@@ -243,43 +243,8 @@ body:has([data-menu][data-open]) [data-head] {
 	inherits: true;
 	initial-value: 0px;
 }
-/* An iPhone's screen has round corners, and a window by its edge follows them:
-   the screen's radius less the space between the two. Safari doesn't say the
-   radius, but each size of iPhone has its own. */
-@supports (-webkit-touch-callout: none) {
-	@media (device-width: 375px) and (device-height: 812px),
-		(device-width: 414px) and (device-height: 896px) {
-		:root {
-			--screen: 41px;
-		}
-	}
-	@media (device-width: 390px) and (device-height: 844px) {
-		:root {
-			--screen: 47px;
-		}
-	}
-	@media (device-width: 393px) and (device-height: 852px),
-		(device-width: 430px) and (device-height: 932px) {
-		:root {
-			--screen: 55px;
-		}
-	}
-	@media (device-width: 402px) and (device-height: 874px),
-		(device-width: 420px) and (device-height: 912px),
-		(device-width: 440px) and (device-height: 956px) {
-		:root {
-			--screen: 62px;
-		}
-	}
-	@media (device-width: 428px) and (device-height: 926px) {
-		:root {
-			--screen: 53px;
-		}
-	}
-}
 [data-grow] {
-	--round: 1.5rem;
-	--corner: var(--round);
+	--corner: 1.5rem;
 	isolation: isolate;
 	transition-property:
 		--edge-top, --edge-right, --edge-bottom, --edge-left, --corner;
@@ -302,23 +267,6 @@ body:has([data-menu][data-open]) [data-head] {
 }
 [data-grow][data-ending-style] {
 	transition-duration: 300ms;
-}
-/* 8px from the edge of the screen */
-@media (max-width: 47.99rem) {
-	[data-grow]:is([data-grow="menu"], [data-grow="drawer"]) {
-		--round: max(1.5rem, var(--screen, 0px) - 0.5rem);
-	}
-}
-/* what's by a corner follows it too, and keeps clear of the rounder ones */
-[data-grow="drawer"] [data-glass="field"] {
-	margin: calc((var(--round) - 1.5rem) * 0.15);
-	border-radius: calc(var(--round) - 1rem);
-}
-[data-grow="menu"] [data-lit] {
-	border-radius: calc(var(--round) - 0.5rem);
-}
-[data-grow="menu"] [data-stays] {
-	padding-inline: calc(0.25rem + max(0px, var(--corner) - 1.5rem) * 0.27);
 }
 /* the phone's menu starts as a bar over the header */
 [data-grow="menu"] {
@@ -362,7 +310,7 @@ body:has([data-menu][data-open]) [data-head] {
 	--edge-right: 0px;
 	--edge-bottom: 0px;
 	--edge-left: 0px;
-	--corner: var(--round);
+	--corner: 1.5rem;
 }
 /* the phone's bar and a row have no glass of their own to start from */
 [data-grow]:is([data-grow="menu"], [data-grow="drawer"])[data-starting-style]
