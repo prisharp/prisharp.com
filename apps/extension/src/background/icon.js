@@ -15,14 +15,14 @@ const TEXT = "#ffffff";
 const TOOLBAR = { light: "#f1f3f4", dark: "#35363a" };
 
 let font;
-/** Outfit, the popup's typeface, once: a system sans-serif if it won't load. */
-function outfit() {
+/** Geist, the popup's typeface, once: a system sans-serif if it won't load. */
+function geist() {
 	font ??= (async () => {
 		const fonts = globalThis.fonts ?? globalThis.document?.fonts;
 		if (!fonts || typeof FontFace === "undefined") return;
 		const face = new FontFace(
-			"Outfit",
-			`url(${chrome.runtime.getURL("assets/fonts/outfit.woff2")})`,
+			"Geist",
+			`url(${chrome.runtime.getURL("assets/fonts/geist.woff2")})`,
 			{ weight: "100 900" },
 		);
 		fonts.add(await face.load());
@@ -84,7 +84,7 @@ async function draw(label, tone, size) {
 		const type = Math.round(
 			radius * (label.length > 2 ? 1 : label.length > 1 ? 1.2 : 1.45),
 		);
-		ctx.font = `600 ${type}px Outfit, sans-serif`;
+		ctx.font = `600 ${type}px Geist, sans-serif`;
 		ctx.fillStyle = TEXT;
 		ctx.textAlign = "center";
 		ctx.textBaseline = "middle";
@@ -99,7 +99,7 @@ async function draw(label, tone, size) {
  */
 export async function icon(label, tone) {
 	if (typeof OffscreenCanvas === "undefined") return null;
-	await outfit();
+	await geist();
 	const images = await Promise.all(
 		SIZES.map((size) => draw(label, tone, size)),
 	);
