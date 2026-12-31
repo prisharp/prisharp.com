@@ -194,6 +194,193 @@ body:has([data-menu][data-open]) [data-head] {
 	opacity: 0;
 }
 
+/* A window grows out of what opened it: its glass starts where that was, with
+   its size and its corners, and goes back there as it closes (grow.tsx). The
+   edges are what moves, so nothing on the glass is stretched. */
+@property --edge-top {
+	syntax: "<length-percentage>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --edge-right {
+	syntax: "<length-percentage>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --edge-bottom {
+	syntax: "<length-percentage>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --edge-left {
+	syntax: "<length-percentage>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --corner {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+[data-grow] {
+	--corner: 1.5rem;
+	isolation: isolate;
+	transition-property:
+		--edge-top, --edge-right, --edge-bottom, --edge-left, --corner;
+	transition-duration: 480ms;
+	transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-grow="select"] {
+	--corner: 1rem;
+}
+[data-grow]:is([data-starting-style], [data-ending-style]) {
+	--edge-top: var(--from-top, 0px);
+	--edge-right: var(--from-right, 0px);
+	--edge-bottom: var(--from-bottom, 0px);
+	--edge-left: var(--from-left, 0px);
+	--corner: 9px;
+}
+/* it starts there at once, wherever it is put */
+[data-grow][data-starting-style] {
+	transition: none;
+}
+[data-grow][data-ending-style] {
+	transition-duration: 300ms;
+}
+/* the phone's menu starts as a bar over the header */
+[data-grow="menu"] {
+	--from-bottom: calc(100% - 3rem);
+}
+/* one that picks starts as its button, which it covers */
+[data-grow="select"] {
+	--from-left: calc(100% - var(--anchor-width));
+	--from-bottom: calc(100% - var(--anchor-height));
+}
+[data-grow="select"][data-side="top"] {
+	--from-top: calc(100% - var(--anchor-height));
+	--from-bottom: 0px;
+}
+[data-grow="select"][data-side="top"] > [data-within] {
+	flex-direction: column-reverse;
+}
+[data-grown] {
+	position: absolute;
+	z-index: -1;
+	inset: var(--edge-top) var(--edge-right) var(--edge-bottom) var(--edge-left);
+	border-radius: var(--corner);
+	transition: opacity 120ms;
+}
+[data-within] {
+	clip-path: inset(
+		var(--edge-top) var(--edge-right) var(--edge-bottom) var(--edge-left) round
+			var(--corner)
+	);
+}
+/* a drawer follows the finger, and leaves the way it was dragged */
+[data-grow="drawer"] {
+	transition-property:
+		--edge-top, --edge-right, --edge-bottom, --edge-left, --corner, transform;
+}
+[data-grow="drawer"][data-swiping] {
+	transition: none;
+}
+[data-grow="drawer"][data-ending-style][data-swipe-dismiss] {
+	--edge-top: 0px;
+	--edge-right: 0px;
+	--edge-bottom: 0px;
+	--edge-left: 0px;
+	--corner: 1.5rem;
+}
+/* the phone's bar and a row have no glass of their own to start from */
+[data-grow]:is([data-grow="menu"], [data-grow="drawer"])[data-starting-style]
+	[data-grown] {
+	opacity: 0;
+}
+[data-grow][data-ending-style] [data-grown] {
+	opacity: 0;
+	transition-delay: 180ms;
+}
+[data-within] > * {
+	transition: opacity 240ms 60ms;
+}
+[data-grow][data-starting-style] [data-within] > :not([data-stays]) {
+	opacity: 0;
+}
+[data-grow][data-ending-style] [data-within] > :not([data-stays]) {
+	opacity: 0;
+	transition: opacity 140ms;
+}
+[data-rise] > * {
+	transition:
+		opacity 320ms,
+		translate 480ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(60ms + 35ms * var(--row, 7));
+}
+[data-rise] > :nth-child(1) {
+	--row: 0;
+}
+[data-rise] > :nth-child(2) {
+	--row: 1;
+}
+[data-rise] > :nth-child(3) {
+	--row: 2;
+}
+[data-rise] > :nth-child(4) {
+	--row: 3;
+}
+[data-rise] > :nth-child(5) {
+	--row: 4;
+}
+[data-rise] > :nth-child(6) {
+	--row: 5;
+}
+[data-rise] > :nth-child(7) {
+	--row: 6;
+}
+[data-grow][data-starting-style] [data-rise] > * {
+	opacity: 0;
+	translate: 0 1rem;
+}
+/* the sign that turns as it opens, such as a menu's lines into a cross */
+[data-turns] {
+	transition: rotate 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-grow]:is([data-starting-style], [data-ending-style]) [data-turns] {
+	rotate: var(--turned, -90deg);
+}
+/* the name on the button, which rolls over into another as it opens */
+[data-rolls] {
+	display: grid;
+	height: 1lh;
+	overflow: hidden;
+}
+[data-rolls] > * {
+	height: 1lh;
+	translate: 0 -100%;
+	transition: translate 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-grow]:is([data-starting-style], [data-ending-style]) [data-rolls] > * {
+	translate: 0;
+}
+[data-turns="over"] {
+	--turned: 0deg;
+	rotate: 180deg;
+}
+/* its button has become the window */
+[data-button][data-becomes][data-popup-open] {
+	opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-grow],
+	[data-grown],
+	[data-within] > *,
+	[data-rise] > *,
+	[data-rolls] > *,
+	[data-turns] {
+		transition: none;
+	}
+}
+
 /* a row that's a pane of the same glass: clear when it's picked, faint when
    it's pointed at */
 [data-lit] {

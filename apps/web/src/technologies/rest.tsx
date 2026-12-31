@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { categories, logoLoaders } from "virtual:catalog/all";
 import { catalog } from "virtual:catalog/evidence";
 import { Logo, LogosContext } from "@/components/logo";
@@ -33,6 +33,13 @@ export default function Rest({
 	// the last one opened stays in the drawer while it closes
 	const [last, setLast] = useState(asked);
 	if (asked && asked !== last) setLast(asked);
+	const rows = useRef<HTMLUListElement>(null);
+	const id = last?.id;
+	const opener = useCallback(
+		() =>
+			rows.current?.querySelector<HTMLElement>(`[data-tech="${id}"]`) ?? null,
+		[id],
+	);
 	useEffect(() => onCount(list.length), [list, onCount]);
 
 	const [logos, setLogos] = useState<Record<string, string>>({});
@@ -55,11 +62,12 @@ export default function Rest({
 
 	return (
 		<LogosContext value={logos}>
-			<ul data-names="rest" className="m:0 p:0 sst:none">
+			<ul ref={rows} data-names="rest" className="m:0 p:0 sst:none">
 				{list.map((tech) => (
 					<li key={tech.id}>
 						<a
 							href={`/technologies/?t=${tech.id}`}
+							data-tech={tech.id}
 							aria-haspopup="dialog"
 							onClick={(event) => {
 								// a new tab or window opens it there
@@ -83,6 +91,7 @@ export default function Rest({
 				<EvidenceDrawer
 					tech={last}
 					phone={narrow}
+					opener={opener}
 					open={Boolean(asked)}
 					onOpenChange={(next) => !next && onOpen(null)}
 				/>
