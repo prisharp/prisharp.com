@@ -29,7 +29,7 @@ test("Stylecent shows from its config on a dev server", () => {
 	assert.deepEqual(found, ["Stylecent"]);
 });
 
-test("Stylecent shows on a site built with Yumma CSS 3, its earlier name", () => {
+test("Stylecent shows on a site built with an older version", () => {
 	const fields =
 		"button:not([class]),input:not([class]),optgroup:not([class]),select:not([class]),textarea:not([class])";
 	const classes = ".ai-c{align-items:center}.d-f{display:flex}";
@@ -46,7 +46,7 @@ test("Stylecent shows on a site built with Yumma CSS 3, its earlier name", () =>
 	}
 });
 
-test("short classes of a site's own, as Yumma CSS 3 writes them, are not Stylecent", () => {
+test("short classes of a site's own, as its older versions write them, are not Stylecent", () => {
 	// as on ibtimes.com, masterovit.ru and gembah.com
 	for (const css of [
 		".ai-c{align-items:center}.jc-sb{justify-content:space-between}.order-3{order:3}",

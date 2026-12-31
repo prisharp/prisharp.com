@@ -10,6 +10,26 @@
 	transform: translateY(calc(-100% - var(--height, 0px) - 0.375rem));
 	will-change: transform;
 }
+/* another technology in a tower's place comes in as its color does */
+@media (prefers-reduced-motion: no-preference) {
+	[data-towers] :is([data-logo], [data-name]) {
+		animation: come 500ms ease-out;
+	}
+}
+@keyframes come {
+	from {
+		opacity: 0;
+	}
+}
+/* over a tower too, the pointer is on its link */
+[data-towers] a::before {
+	content: "";
+	position: absolute;
+	bottom: 100%;
+	left: 12%;
+	right: 12%;
+	height: calc(var(--height, 0px) + 3.875rem);
+}
 /* where the towers can't be drawn: a plain column of each one's color */
 [data-towers][data-flat] i {
 	display: block;
