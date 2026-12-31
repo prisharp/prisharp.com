@@ -28,13 +28,18 @@ export default defineConfig({
 			sunk: "rgb(0 0 0 / .35)",
 			lit: "rgb(255 255 255 / .2)",
 			fill: "#f2f4f9",
-			focus: "#c9d0e6",
+			focus: "#ffffff",
 		},
 		boxShadow: {
 			// a card of glass: its edge, lit from above, and the shadow under it
 			card: "inset 0 1px 0 rgb(255 255 255 / .16), inset 0 0 0 1px rgb(255 255 255 / .07), 0 1px 2px rgb(0 0 0 / .5), 0 10px 24px -14px #000",
 			// a clearer pane on a card: the row under the pointer
 			pane: "inset 0 1px 0 rgb(255 255 255 / .12), inset 0 0 0 1px rgb(255 255 255 / .06)",
+			// what the keyboard is on: light on its top edge, and a halo around it
+			// or inside it
+			halo: "inset 0 1px 0 rgb(255 255 255 / .6), 0 0 0 3px rgb(255 255 255 / .08)",
+			"halo-in":
+				"inset 0 1px 0 rgb(255 255 255 / .6), inset 0 0 0 4px rgb(255 255 255 / .05)",
 			// a switch, a radio or a check, off and on
 			sunk: "inset 0 1px 3px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(255 255 255 / .17)",
 			lit: "inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(255 255 255 / .16)",

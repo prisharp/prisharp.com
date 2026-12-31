@@ -59,6 +59,81 @@ img[data-logo] {
 	);
 }
 
+/* Grow: the page that grows covers the one under it, with the glass of a card
+   on its edge (motion.js). */
+[data-layer] {
+	background: #08090d;
+}
+[data-pane] {
+	position: absolute;
+	z-index: 2;
+	pointer-events: none;
+	background: linear-gradient(
+		rgb(255 255 255 / 0.095),
+		rgb(255 255 255 / 0.04)
+	);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.3),
+		inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+/* Fuse: closed groups next to each other are one pane, and an open one stands
+   apart. Each pane slides its round corners past the edge where two meet and is
+   cut there, so only straight sides are left, and the light runs from the top of
+   the first to the bottom of the last. */
+@property --fuse-up {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --fuse-down {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --lit-top {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0.095;
+}
+@property --lit-bottom {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0.04;
+}
+[data-fuse] {
+	position: relative;
+	isolation: isolate;
+}
+[data-fuse] + [data-fuse] {
+	margin-top: 0.5rem;
+}
+[data-fuse]:not([data-open]) + [data-fuse]:not([data-open]) {
+	--fuse-up: 1rem;
+	--lit-top: 0.0675;
+	margin-top: 0;
+}
+[data-fuse]:not([data-open]):has(+ [data-fuse]:not([data-open])) {
+	--fuse-down: 1rem;
+	--lit-bottom: 0.0675;
+}
+[data-fuse]::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: calc(var(--fuse-up) * -1) 0 calc(var(--fuse-down) * -1);
+	clip-path: inset(var(--fuse-up) 0 var(--fuse-down));
+	border-radius: 1rem;
+	background: linear-gradient(
+		rgb(255 255 255 / var(--lit-top)) var(--fuse-up),
+		rgb(255 255 255 / var(--lit-bottom)) calc(100% - var(--fuse-down))
+	);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.16),
+		inset 0 0 0 1px rgb(255 255 255 / 0.07);
+	pointer-events: none;
+}
+
 /* The site's own spacing for Geist. */
 body {
 	letter-spacing: -0.011em;
