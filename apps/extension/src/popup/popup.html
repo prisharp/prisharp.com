@@ -12,12 +12,12 @@
 	     settings, and the site checks. Classes for the repeated parts (cards,
 	     back buttons, settings) are set in popup.js. -->
 	<body class="m:0 w:96 bg:paper c:label ff:sans fs:sm">
-		<main>
+		<main class="p:r">
 			<section id="home" aria-label="Technologies" class="d:f fd:c g:2 p:3">
 				<!-- The site's address leads. The logotype, as on prisharp.com, is on
 				     every page, so a screenshot of the popup says which extension it
 				     is. -->
-				<header class="d:f ai:c jc:sb g:4 px:1 pt:1 pb:1">
+				<header class="d:f ai:c jc:sb g:4 h:13 px:1">
 					<div class="min-w:0">
 						<h1
 							id="host"
@@ -44,7 +44,7 @@
 					</span>
 				</header>
 				<!-- One card per group of categories, drawn in popup.js. -->
-				<ul id="list" hidden class="d:f fd:c g:2 m:0 p:0 lst:none"></ul>
+				<ul id="list" hidden class="m:0 p:0 lst:none"></ul>
 				<div id="copies" hidden>
 					<button id="copy" type="button" data-row>
 						<span data-caption>Copy the list</span>
@@ -109,7 +109,7 @@
 							href="#"
 							target="_blank"
 							rel="noreferrer"
-							class="fs:0 max-w:40 fs:xs c:hint td:none o:h to:e ws:nw h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+							class="fs:0 max-w:40 fs:xs c:hint td:none o:h to:e ws:nw h:td:u br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45"
 						></a>
 					</div>
 					<p id="tags" class="d:f fw:w ai:c g:2 m:0 mt:3 fs:xs"></p>
@@ -125,7 +125,7 @@
 							href="#"
 							target="_blank"
 							rel="noreferrer"
-							class="c:label td:none h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+							class="c:label td:none h:td:u br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45"
 						></a>
 					</p>
 				</div>

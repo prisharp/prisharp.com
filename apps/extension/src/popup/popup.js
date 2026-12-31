@@ -3,6 +3,7 @@ import { collect, offers } from "../page/collect.js";
 import { detect, merge, probes } from "../engine/detect.js";
 import { recall, remember } from "../background/looks.js";
 import { endingOf } from "../engine/ending.js";
+import { fuse, grow } from "./motion.js";
 import { grouped } from "./groups.js";
 import { icons } from "../catalog/icons.js";
 import { linkOf } from "./link.js";
@@ -22,6 +23,8 @@ const detail = $("detail");
 const settings = $("settings");
 const offersPage = $("offers");
 const pages = [home, detail, settings, offersPage];
+// The page being shown: while one grows, the one it leaves is still drawn.
+let current = home;
 const status = $("status");
 const list = $("list");
 const copies = $("copies");
@@ -32,7 +35,7 @@ const offersLink = $("offers-link");
 // The tab the popup read, for "Show on page".
 let tabId;
 
-const OUTLINE = "fv:os:s fv:ow:2 fv:oc:focus";
+const OUTLINE = "fv:os:s fv:ow:1 fv:oo:0 fv:oc:focus/15 fv:bs-o:halo";
 
 // A round card: a group, a match, a setting. Its glass is in base.css, by
 // data-card, data-row and data-key.
@@ -47,27 +50,27 @@ const KEY = `d:f ai:c jc:c fs:0 w:11 h:11 p:0 bw:0 ${CARD} bg:transparent c:hint
 
 // A quiet button that reads as text: Copy, Copy the list.
 const TEXT =
-	"d:if ai:c g:2 bw:0 p:0 bg:transparent c:label ff:sans fs:xs c:p h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"d:if ai:c g:2 bw:0 p:0 bg:transparent c:label ff:sans fs:xs c:p h:td:u fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45";
 
 // Back to the page before, in the hint's color: "All 7 technologies".
 const BACK =
-	"d:if ai:c g:2 h:8 bw:0 p:0 bg:transparent c:hint h:c:label ff:sans fs:xs c:p fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"d:if ai:c g:2 h:8 bw:0 p:0 bg:transparent c:hint h:c:label ff:sans fs:xs c:p fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45";
 
 // A group's heading, which opens and closes it, and the strip of logos it
 // shows while closed.
 const GROUP =
-	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 br:xxl bg:transparent c:label ff:sans fs:sm ta:l c:p h:bs-o:pane fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 br:xxl bg:transparent c:label ff:sans fs:sm ta:l c:p h:bs-o:pane fv:os:s fv:ow:1 fv:oo:-1 fv:oc:focus/15 fv:bs-o:halo-in";
 const TILE = "d:f ai:c jc:c w:7 h:7";
 const STRIP = 5;
 
 // A technology in a group: two to a row, its logo and name, which wraps
 // rather than being cut short.
 const CELL =
-	"d:f ai:c g:3 w:100% min-h:10 py:1 px:1 bw:0 br:lg bg:transparent c:label ff:sans fs:sm lh:2 ta:l c:p h:bs-o:pane fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% min-h:10 py:1 px:1 bw:0 br:lg bg:transparent c:label ff:sans fs:sm lh:2 ta:l c:p h:bs-o:pane fv:os:s fv:ow:1 fv:oo:-1 fv:oc:focus/15 fv:bs-o:halo-in";
 
 // A site check's row, and the box before it: ticked for found, empty for not.
 const OFFER =
-	"d:f ai:c g:3 w:100% min-h:10 p:0 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:c:hint fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% min-h:10 p:0 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:c:hint fv:os:s fv:ow:1 fv:oo:-1 fv:oc:focus/15 fv:bs-o:halo-in";
 const BOX = "d:f ai:c jc:c fs:0 w:5 h:5 br:50%";
 const TICKED = `${BOX} bg:lit bs-o:lit c:label`;
 const EMPTY = `${BOX} bg:sunk bs-o:sunk`;
@@ -92,7 +95,7 @@ const SWITCH = [
 	"on:bg:lit on:bs-o:lit",
 	"a::p:a a::t:1 a::l:1 a::w:4 a::h:4 a::br:50% a::bg:hint a::bs-o:knob on:a::bg:fill on:a::bs-o:glow a::tp:a a::tdu:300 a::ttf:spring @prm:a::tp:none",
 	"on:a::l:5 a:a::w:5 on:a:a::l:4",
-	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus",
+	"fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45",
 ].join(" ");
 
 // One of a setting's choices: a radio, its ring drawn by ::before and its
@@ -103,14 +106,14 @@ const RADIO = [
 	"on:b::bg:lit on:b::bs-o:lit a:b::s:90",
 	"a::p:a a::t:3 a::l:calc(0.375rem) a::w:2 a::h:2 a::br:50% a::bg:hint a::o:0 a::s:0 a::tp:a a::tdu:200 a::ttf:spring @prm:a::tp:none",
 	"h:a::o:40 h:a::s:100 on:a::bg:fill on:a::bs-o:glow on:a::o:100 on:a::s:100",
-	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus d:pe:none",
+	"fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45 d:pe:none",
 ].join(" ");
 const CHOICE = "d:f g:4";
 
 // A setting's row, and a link at the foot of the page.
 const SETTING = "d:f ai:c g:3 min-h:11";
 const FOOTER =
-	"c:hint td:none h:c:label h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"c:hint td:none h:c:label h:td:u fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45";
 
 const hostOf = (url) => new URL(url).hostname.replace(/^www\./, "");
 
@@ -184,8 +187,15 @@ function resize(change) {
 	}
 }
 
-// Shows one page, easing the popup to its height, and slides the page in.
-function go(page, from = "translateY(4px)", change = () => {}) {
+// Shows one page: out of the button that opens it, or, going back, by the page
+// before shrinking into that button. Without one, it only comes in.
+function go(page, { opener, back = false, change = () => {} } = {}) {
+	const old = current;
+	current = page;
+	if (opener && old !== page) {
+		grow({ main, old, page, opener, back, change });
+		return;
+	}
 	resize(() => {
 		for (const other of pages) other.hidden = other !== page;
 		change();
@@ -193,7 +203,7 @@ function go(page, from = "translateY(4px)", change = () => {}) {
 	if (still.matches) return;
 	page.animate(
 		[
-			{ opacity: 0, transform: from },
+			{ opacity: 0, transform: "translateY(4px)" },
 			{ opacity: 1, transform: "none" },
 		],
 		{ duration: 220, easing: EASE },
@@ -208,19 +218,19 @@ let offerReturn = null;
 let detailFrom = home;
 
 function goHome() {
-	go(home, "translateX(-16px)");
+	go(home, { opener: returnTo, back: true });
 	returnTo?.focus();
 }
 
 function goBack() {
-	if (!detail.hidden && detailFrom === offersPage) {
-		go(offersPage, "translateX(-16px)");
+	if (current === detail && detailFrom === offersPage) {
+		go(offersPage, { opener: offerReturn, back: true });
 		offerReturn?.focus();
 	} else goHome();
 }
 
 document.addEventListener("keydown", (event) => {
-	if (event.key !== "Escape" || !home.hidden) return;
+	if (event.key !== "Escape" || current === home) return;
 	event.preventDefault();
 	goBack();
 });
@@ -389,7 +399,7 @@ function view(tech, { back, badge, tags, heading, link }, row, from = home) {
 	if (from === home) returnTo = row;
 	else offerReturn = row;
 	detailFrom = from;
-	go(detail, "translateX(16px)");
+	go(detail, { opener: row });
 	$("back").focus();
 }
 
@@ -500,14 +510,14 @@ async function readOffers() {
 const offersOpen = $("offers-open");
 offersOpen.addEventListener("click", () => {
 	returnTo = offersOpen;
-	go(offersPage, "translateX(16px)");
+	go(offersPage, { opener: offersOpen });
 	$("offers-back").focus();
 });
 
 function paintOffers() {
 	const hide = !setting("showOffers") || !offerItems;
 	if (offersLink.hidden === hide) return;
-	if (home.hidden) offersLink.hidden = hide;
+	if (current !== home) offersLink.hidden = hide;
 	else resize(() => (offersLink.hidden = hide));
 }
 
@@ -576,12 +586,16 @@ function group({ name, techs }, index, all) {
 		heading.ariaExpanded = String(expanded);
 		cells.hidden = opened.hidden = !expanded;
 		strip.hidden = closed.hidden = expanded;
+		item.toggleAttribute("data-open", expanded);
 	};
-	heading.addEventListener("click", () => resize(() => toggle(cells.hidden)));
+	heading.addEventListener("click", () =>
+		fuse([...list.children], cells, () =>
+			toggle(heading.ariaExpanded !== "true"),
+		),
+	);
 
 	const item = document.createElement("li");
-	item.className = CARD;
-	item.dataset.card = "";
+	item.dataset.fuse = "";
 	const top = document.createElement("h2");
 	top.className = "m:0";
 	top.append(heading);
@@ -623,11 +637,13 @@ let pageUrl = "";
 
 function show(all, hostname) {
 	found = { all, hostname };
-	go(home, undefined, () => {
-		status.textContent = `${all.length} ${
-			all.length === 1 ? "technology" : "technologies"
-		}`;
-		paintList();
+	go(home, {
+		change: () => {
+			status.textContent = `${all.length} ${
+				all.length === 1 ? "technology" : "technologies"
+			}`;
+			paintList();
+		},
 	});
 }
 
@@ -734,7 +750,7 @@ $("version").textContent = `Prisharp ${chrome.runtime.getManifest().version}`;
 const openSettings = $("open-settings");
 openSettings.addEventListener("click", () => {
 	returnTo = openSettings;
-	go(settings, "translateX(16px)");
+	go(settings, { opener: openSettings });
 	$("settings-back").focus();
 });
 

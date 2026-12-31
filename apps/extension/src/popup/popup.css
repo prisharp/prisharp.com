@@ -408,12 +408,28 @@ hr {
   font-size: 0.75rem;
 }
 
-.fv\:oc\:focus:focus-visible {
-  outline-color: oklch(0.859 0.031 272);
+.fv\:bs-o\:halo:focus-visible {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 0 0 3px rgb(255 255 255 / .08);
 }
 
-.fv\:oo\:-2:focus-visible {
-  outline-offset: -2px;
+.fv\:bs-o\:halo-in:focus-visible {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 0 0 4px rgb(255 255 255 / .05);
+}
+
+.fv\:oc\:focus\/15:focus-visible {
+  outline-color: color-mix(in oklch, oklch(1 0 180) 15%, transparent);
+}
+
+.fv\:oc\:focus\/45:focus-visible {
+  outline-color: color-mix(in oklch, oklch(1 0 180) 45%, transparent);
+}
+
+.fv\:oo\:-1:focus-visible {
+  outline-offset: -1px;
+}
+
+.fv\:oo\:0:focus-visible {
+  outline-offset: 0;
 }
 
 .fv\:oo\:2:focus-visible {
@@ -424,8 +440,8 @@ hr {
   outline-style: solid;
 }
 
-.fv\:ow\:2:focus-visible {
-  outline-width: 2px;
+.fv\:ow\:1:focus-visible {
+  outline-width: 1px;
 }
 
 .fw\:400 {
@@ -454,6 +470,10 @@ hr {
 
 .h\:11 {
   height: 2.75rem;
+}
+
+.h\:13 {
+  height: 3.25rem;
 }
 
 .h\:4 {
@@ -590,10 +610,6 @@ hr {
 
 .p\:r {
   position: relative;
-}
-
-.pb\:1 {
-  padding-bottom: .25rem;
 }
 
 .pb\:2 {
