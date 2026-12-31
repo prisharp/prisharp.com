@@ -21,9 +21,10 @@ import "../styles.css";
 function Index() {
 	return (
 		<>
-			<Opening title="The most used technologies">
-				Counted on {number(crawl.sites.opened)} popular sites. The larger the
-				name, the more sites use it.
+			<Opening title="What popular sites are built with">
+				Counted on {number(crawl.sites.opened)} of them, on{" "}
+				{day(crawl.sites.to)}. The wider the light, the larger its part of the
+				category.
 			</Opening>
 			<Directory />
 			<p className={`${TEXT} max-w:180 mt:12 fs:sm`}>

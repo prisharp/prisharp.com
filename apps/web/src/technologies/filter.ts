@@ -15,7 +15,7 @@ export function filterOf(search: string): Filter {
 }
 
 /** Letters and digits alone, so "nextjs" finds Next.js. */
-const plain = (text: string) =>
+export const plain = (text: string) =>
 	text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 /** The technologies of a category whose name has the text in it, in order. */

@@ -6,10 +6,12 @@ import { catalog } from "virtual:catalog/evidence";
 import { expect, it } from "vite-plus/test";
 import counted from "../../../workbench/crawl/counts.json";
 import { ABOUT } from "./about";
+import { answerOf, CATEGORIES } from "./answer";
 import { examples } from "./pattern";
 import { filterOf, matching } from "./filter";
 import { pageOf } from "./head";
 import { TALL_PICTURE, placed, WIDE_PICTURE } from "./prism/place";
+import { partsOf } from "./strips/strip";
 import { linesOf } from "./traces";
 
 // every page's own part, loaded once
@@ -77,6 +79,42 @@ it("filters the list by name and category, as an address says", () => {
 	expect(names("?q=vue&category=ui-framework")).toEqual(["Vue"]);
 	expect(names("?q=---")).toEqual([]);
 	expect(names("?category=nothing")).toHaveLength(pages.length);
+});
+
+it("answers with one technology, one category, or what has the name", () => {
+	const asked = (search: string) => answerOf(filterOf(search));
+	expect(asked("?q=nextjs").tech?.name).toBe("Next.js");
+	expect(asked("?q=react").tech?.name).toBe("React");
+	expect(asked("?q=react").found.length).toBeGreaterThan(0);
+	expect(asked("?q=cms").one?.list[0].name).toBe("WordPress");
+	expect(asked("?q=cookie%20consent").one?.name).toBe("Cookie consent");
+	expect(asked("?category=ui-framework").one?.name).toBe("UI framework");
+	expect(asked("?q=cook").categories.map(({ name }) => name)).toEqual([
+		"Cookie consent",
+	]);
+	expect(asked("?q=---")).toEqual({ found: [], categories: [] });
+	expect(asked("")).toEqual({ found: [], categories: [] });
+	expect(CATEGORIES.flatMap(({ list }) => list)).toHaveLength(pages.length);
+});
+
+it("splits a strip by use, and writes a name only where it has room", () => {
+	const letters = (text: string, size: number) => text.length * size * 0.6;
+	for (const { name, list } of CATEGORIES) {
+		for (const width of [320, 1096]) {
+			const parts = partsOf(list, width, width < 768, undefined, letters);
+			for (const [at, { from, fit, tech }] of parts.entries()) {
+				const wide = (parts[at + 1]?.from ?? width) - from;
+				if (fit === "name")
+					expect(wide, `${tech.name} in ${name}`).toBeGreaterThan(
+						letters(tech.name, width < 768 ? 13 : 15),
+					);
+			}
+			const last = list[list.length - 1];
+			expect(partsOf(list, width, width < 768, last, letters).at(-1)?.fit).toBe(
+				"name",
+			);
+		}
+	}
 });
 
 it("lays up to three traces of every page on the light", () => {

@@ -112,6 +112,13 @@ declare module "virtual:catalog/pages" {
 	export const crawl: { url: string; sites: List; sample: List };
 	/** Loads the URL of every logo the pages draw, by file name. */
 	export const loadLogos: () => Promise<Record<string, string>>;
+	/**
+	 * Loads what the list says of each once it's asked for: its place in its
+	 * category, as on its own page, and a few of the best placed of its sites.
+	 */
+	export const loadUsed: () => Promise<
+		Record<string, { place?: number; sites: string[] }>
+	>;
 	/** Loads what a page draws, by the technology's id. */
 	export const numbers: Record<
 		string,

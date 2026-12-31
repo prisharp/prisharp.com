@@ -434,6 +434,7 @@ function techPages() {
 		`export const pages = ${JSON.stringify(list)};`,
 		`export const crawl = ${JSON.stringify({ url, sites: visits(sites), sample: visits(sample) })};`,
 		`export const loadLogos = () => import(${JSON.stringify(LIST_LOGOS)}).then((m) => m.logos);`,
+		`export const loadUsed = () => import(${JSON.stringify(USED)}).then((m) => m.used);`,
 		`export const numbers = { ${list.map(({ id }) => `${JSON.stringify(id)}: () => import(${JSON.stringify(`${NUMBERS}${id}`)})`).join(", ")} };`,
 	].join("\n");
 }
@@ -569,6 +570,7 @@ const TRENDS = `${CATALOG}/trends`;
 const STACKS = `${CATALOG}/stacks`;
 const NUMBERS = `${TECH_PAGES}/numbers/`;
 const LIST_LOGOS = `${TECH_PAGES}/logos`;
+const USED = `${TECH_PAGES}/used`;
 const LOGOS = `${ALL}/logos/`;
 const MODULES = [
 	CATALOG,
@@ -578,6 +580,7 @@ const MODULES = [
 	EVERYTHING,
 	TECH_PAGES,
 	LIST_LOGOS,
+	USED,
 	TRENDS,
 	STACKS,
 ];
@@ -629,6 +632,13 @@ const catalog = (): Plugin => ({
 				"url&no-inline",
 			);
 			return [...imports, `export const logos = ${logos};`].join("\n");
+		}
+		if (id === `\0${USED}`) {
+			const used = listed().map((tech) => {
+				const { page, sites } = numbersOf(tech.id);
+				return [tech.id, { place: page.place, sites: sites.slice(0, 5) }];
+			});
+			return `export const used = ${JSON.stringify(Object.fromEntries(used))};`;
 		}
 		if (id.startsWith(`\0${NUMBERS}`)) {
 			return techPage(id.slice(NUMBERS.length + 1));
