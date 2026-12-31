@@ -30,8 +30,20 @@ async function watch() {
 	});
 }
 
-chrome.runtime.onMessage.addListener((message) => {
+// The settings kept by a version before 2.0.0 (see offscreen.js), unless some
+// were changed since.
+async function adopt(kept) {
+	const KEY = "prisharp:settings";
+	if ((await chrome.storage.local.get(KEY))[KEY]) return;
+	await chrome.storage.local.set({ [KEY]: JSON.parse(kept) });
+}
+
+chrome.runtime.onMessage.addListener((message, _sender, reply) => {
 	if (message?.type === "scheme") void tint(message.dark);
+	if (message?.type === "settings") {
+		void adopt(message.kept).then(() => reply(true));
+		return true;
+	}
 });
 chrome.runtime.onStartup.addListener(() => void watch());
 chrome.runtime.onInstalled.addListener(() => void watch());
