@@ -1,0 +1,77 @@
+/* The prism in the corner of a page that doesn't exist, and the light over it
+   when there is evidence to show. */
+[data-missing] {
+	/* as wide as the picture is drawn, to keep the words beside the glass */
+	--picture: max(100vw, 160svh, 54.4rem);
+	position: relative;
+	overflow: hidden;
+	min-height: max(100svh, 34rem);
+	background: #1b1b1b url("./wide.webp") 0 100% / cover no-repeat;
+}
+[data-light] {
+	position: absolute;
+	inset: 0;
+	background: url("./wide-light.webp") 0 100% / cover no-repeat;
+	animation: lights 700ms 150ms ease-out backwards;
+}
+@keyframes lights {
+	from {
+		opacity: 0;
+	}
+}
+[data-light] > [data-floor] {
+	color: #0b0b0c;
+}
+[data-light] code + code {
+	color: inherit;
+	opacity: 1;
+	mask: none;
+}
+[data-words] {
+	position: absolute;
+	right: 1.25rem;
+	bottom: 3.5rem;
+	left: calc(var(--picture) * 0.455);
+	max-width: 36rem;
+}
+[data-words] a:not(:hover) {
+	text-decoration-color: rgb(255 255 255/0.42);
+}
+@media not (min-aspect-ratio: 5/4) {
+	[data-missing] {
+		min-height: max(100svh, 48rem, 190vw);
+		background-image: url("./tall.webp");
+		background-position: 0 0;
+	}
+	[data-light] {
+		background-image: url("./tall-light.webp");
+		background-position: 0 0;
+	}
+	[data-words] {
+		bottom: 2.25rem;
+		left: 1.25rem;
+	}
+	@media (min-width: 30rem) {
+		[data-missing] {
+			min-height: max(100svh, 48rem);
+		}
+		[data-words] {
+			bottom: 3.5rem;
+			left: 45%;
+		}
+	}
+}
+/* the header's controls are over the light, so they go dark */
+[data-page]:has([data-missing="lit"])
+	[data-head]:not([data-scrolled])
+	:is([data-button], button) {
+	color: #f2f4f9;
+	background: #0b0b0d;
+	box-shadow: 0 0 0 1px rgb(255 255 255/0.13);
+	backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-light] {
+		animation: none;
+	}
+}

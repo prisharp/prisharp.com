@@ -179,3 +179,19 @@ declare module "virtual:catalog/stacks" {
 declare module "virtual:catalog/evidence" {
 	export const catalog: typeof import("virtual:catalog/all").catalog;
 }
+
+/** What the page for a wrong address knows. */
+declare module "virtual:catalog/known" {
+	/** Every technology, most used first. */
+	export const known: {
+		id: string;
+		name: string;
+		/** The address of its own page, if it has one. */
+		page?: string;
+		/** Its official site, and up to three of its traces: only without a page. */
+		website?: string;
+		lines?: string[];
+		/** The lines name what brings it in, as it has no trace of its own. */
+		brought?: boolean;
+	}[];
+}
