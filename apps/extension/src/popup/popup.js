@@ -34,13 +34,14 @@ let tabId;
 
 const OUTLINE = "fv:os:s fv:ow:2 fv:oc:focus";
 
-// A round card: a group, a match, a setting.
-const CARD = "bg:raised br:xl bs-o:card";
+// A round card: a group, a match, a setting. Its glass is in base.css, by
+// data-card, data-row and data-key.
+const CARD = "br:xl bs-o:card";
 
 // A card that is one button: Site checks, Copy the list, and Settings with
 // only its icon.
-const ROW = `d:f ai:c g:2 w:100% h:11 px:3 bw:0 ${CARD} c:label ff:sans fs:sm ta:l c:p h:bg:over ${OUTLINE}`;
-const KEY = `d:f ai:c jc:c fs:0 w:11 h:11 p:0 bw:0 ${CARD} c:hint c:p h:bg:over h:c:label ${OUTLINE}`;
+const ROW = `d:f ai:c g:2 w:100% h:11 px:3 bw:0 ${CARD} bg:transparent c:label ff:sans fs:sm ta:l c:p ${OUTLINE}`;
+const KEY = `d:f ai:c jc:c fs:0 w:11 h:11 p:0 bw:0 ${CARD} bg:transparent c:hint c:p h:c:label ${OUTLINE}`;
 
 // A quiet button that reads as text: Copy, Copy the list.
 const TEXT =
@@ -53,14 +54,14 @@ const BACK =
 // A group's heading, which opens and closes it, and the strip of logos it
 // shows while closed.
 const GROUP =
-	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 br:xl bg:transparent c:label ff:sans fs:sm ta:l c:p h:bg:over fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 br:xl bg:transparent c:label ff:sans fs:sm ta:l c:p h:bs-o:pane fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 const TILE = "d:f ai:c jc:c w:7 h:7";
 const STRIP = 5;
 
 // A technology in a group: two to a row, its logo and name, which wraps
 // rather than being cut short.
 const CELL =
-	"d:f ai:c g:3 w:100% min-h:10 py:1 px:1 bw:0 br:lg bg:transparent c:label ff:sans fs:sm lh:2 ta:l c:p h:bg:over fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% min-h:10 py:1 px:1 bw:0 br:lg bg:transparent c:label ff:sans fs:sm lh:2 ta:l c:p h:bs-o:pane fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
 // A site check's row, and the box before it: ticked for found, empty for not.
 const OFFER =
@@ -309,6 +310,7 @@ function inspect(tech, where) {
 function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 	const item = document.createElement("li");
 	item.className = `d:f fd:c g:2 p:3 ${CARD}`;
+	item.dataset.card = "";
 
 	const top = document.createElement("span");
 	top.className = "d:f ai:c g:2 min-w:0 min-h:6";
@@ -532,6 +534,7 @@ function cell(tech, all) {
 	const button = document.createElement("button");
 	button.type = "button";
 	button.className = CELL;
+	button.dataset.lit = "";
 	button.setAttribute(
 		"aria-label",
 		`${[label(tech), ending?.label, tech.category].filter(Boolean).join(", ")}. Show the evidence`,
@@ -554,6 +557,7 @@ function group({ name, techs }, index, all) {
 	const heading = document.createElement("button");
 	heading.type = "button";
 	heading.className = GROUP;
+	heading.dataset.lit = "";
 	heading.setAttribute("aria-controls", `group-${index}`);
 	heading.setAttribute("aria-label", `${name}, ${techs.length}`);
 	const title = document.createElement("span");
@@ -593,6 +597,7 @@ function group({ name, techs }, index, all) {
 
 	const item = document.createElement("li");
 	item.className = CARD;
+	item.dataset.card = "";
 	const top = document.createElement("h2");
 	top.className = "m:0";
 	top.append(heading);

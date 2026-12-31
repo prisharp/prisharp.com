@@ -208,10 +208,6 @@ hr {
   background-color: light-dark(oklch(0.967 0.004 271), oklch(0.141 0.009 273));
 }
 
-.bg\:raised {
-  background-color: light-dark(oklch(1 0 180), oklch(0.192 0.015 272));
-}
-
 .bg\:rim {
   background-color: light-dark(oklch(0.783 0.019 269), oklch(0.369 0.025 270));
 }
@@ -221,7 +217,7 @@ hr {
 }
 
 .bg\:well {
-  background-color: light-dark(oklch(0.949 0.007 269), oklch(0.241 0.02 272));
+  background-color: light-dark(oklch(0.156 0.017 273 / 0.065), oklch(1 0 180 / 0.1));
 }
 
 .br\:50\% {
@@ -245,7 +241,7 @@ hr {
 }
 
 .bs-o\:card {
-  box-shadow: inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / .05)), 0 1px 2px light-dark(rgb(10 12 20 / .06), transparent);
+  box-shadow: inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / .16)), inset 0 0 0 1px light-dark(rgb(10 12 20 / .06), rgb(255 255 255 / .07)), 0 1px 2px light-dark(rgb(10 12 20 / .06), rgb(0 0 0 / .5)), 0 10px 24px -14px light-dark(rgb(10 12 20 / .22), #000);
 }
 
 .bs-o\:ring {
@@ -253,7 +249,7 @@ hr {
 }
 
 .btc\:line {
-  border-top-color: light-dark(oklch(0.931 0.008 271), oklch(0.253 0.019 272));
+  border-top-color: light-dark(oklch(0.156 0.017 273 / 0.08), oklch(1 0 180 / 0.1));
 }
 
 .btw\:1 {
@@ -681,8 +677,8 @@ hr {
     scale: 1;
   }
   
-  .h\:bg\:over:hover {
-    background-color: light-dark(oklch(0.922 0.011 270), oklch(0.241 0.02 272));
+  .h\:bs-o\:pane:hover {
+    box-shadow: inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / .12)), inset 0 0 0 1px light-dark(rgb(10 12 20 / .05), rgb(255 255 255 / .06));
   }
   
   .h\:c\:hint:hover {

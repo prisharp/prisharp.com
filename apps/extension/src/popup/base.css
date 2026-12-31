@@ -36,6 +36,29 @@ img[data-logo] {
 	object-fit: contain;
 }
 
+/* The site's glass, lit from above: a card, one that is a button under the
+   pointer, and the row on a card that the pointer is on. */
+[data-card],
+[data-row],
+[data-key] {
+	background-image: linear-gradient(
+		light-dark(#fff, rgb(255 255 255 / 0.095)),
+		light-dark(rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.04))
+	);
+}
+:is([data-row], [data-key]):hover {
+	background-image: linear-gradient(
+		light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.15)),
+		light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.075))
+	);
+}
+[data-lit]:hover {
+	background-image: linear-gradient(
+		light-dark(rgb(10 12 20 / 0.035), rgb(255 255 255 / 0.1)),
+		light-dark(rgb(10 12 20 / 0.06), rgb(255 255 255 / 0.05))
+	);
+}
+
 /* The site's own spacing for Geist. */
 body {
 	letter-spacing: -0.011em;
