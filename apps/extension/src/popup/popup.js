@@ -34,13 +34,14 @@ let tabId;
 
 const OUTLINE = "fv:os:s fv:ow:2 fv:oc:focus";
 
-// A round card: a group, a match, a setting.
-const CARD = "bg:raised br:xl bs-o:card";
+// A round card: a group, a match, a setting. Its glass is in base.css, by
+// data-card, data-row and data-key.
+const CARD = "br:xl bs-o:card";
 
 // A card that is one button: Site checks, Copy the list, and Settings with
 // only its icon.
-const ROW = `d:f ai:c g:2 w:100% h:11 px:3 bw:0 ${CARD} c:label ff:sans fs:sm ta:l c:p h:bg:over ${OUTLINE}`;
-const KEY = `d:f ai:c jc:c fs:0 w:11 h:11 p:0 bw:0 ${CARD} c:hint c:p h:bg:over h:c:label ${OUTLINE}`;
+const ROW = `d:f ai:c g:2 w:100% h:11 px:3 bw:0 ${CARD} bg:transparent c:label ff:sans fs:sm ta:l c:p ${OUTLINE}`;
+const KEY = `d:f ai:c jc:c fs:0 w:11 h:11 p:0 bw:0 ${CARD} bg:transparent c:hint c:p h:c:label ${OUTLINE}`;
 
 // A quiet button that reads as text: Copy, Copy the list.
 const TEXT =
@@ -53,21 +54,21 @@ const BACK =
 // A group's heading, which opens and closes it, and the strip of logos it
 // shows while closed.
 const GROUP =
-	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 br:xl bg:transparent c:label ff:sans fs:sm ta:l c:p h:bg:over fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 br:xl bg:transparent c:label ff:sans fs:sm ta:l c:p h:bs-o:pane fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 const TILE = "d:f ai:c jc:c w:7 h:7";
 const STRIP = 5;
 
 // A technology in a group: two to a row, its logo and name, which wraps
 // rather than being cut short.
 const CELL =
-	"d:f ai:c g:3 w:100% min-h:10 py:1 px:1 bw:0 br:lg bg:transparent c:label ff:sans fs:sm lh:2 ta:l c:p h:bg:over fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% min-h:10 py:1 px:1 bw:0 br:lg bg:transparent c:label ff:sans fs:sm lh:2 ta:l c:p h:bs-o:pane fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
 // A site check's row, and the box before it: ticked for found, empty for not.
 const OFFER =
 	"d:f ai:c g:3 w:100% min-h:10 p:0 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:c:hint fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 const BOX = "d:f ai:c jc:c fs:0 w:5 h:5 br:50%";
-const TICKED = `${BOX} bg:fill c:on-fill`;
-const EMPTY = `${BOX} bs-o:ring`;
+const TICKED = `${BOX} bg:lit bs-o:lit c:label`;
+const EMPTY = `${BOX} bg:sunk bs-o:sunk`;
 
 // A tag: brighter for what stands out (a version, what a check found) or grey
 // for the rest.
@@ -81,12 +82,13 @@ const WRAP_CHIP =
 // "Show on page": a small button on a match's line.
 const SHOW = `d:if ai:c fs:0 h:6 px:2 bw:0 br:md bg:well c:label h:c:hint ff:sans fs:xs fw:500 ws:nw c:p ${OUTLINE}`;
 
-// A setting that is on or off: a switch, its knob drawn by ::after,
-// which widens while held down.
+// A setting that is on or off: a track sunk into the glass, clear when on,
+// and its knob, drawn by ::after, which lights up then and widens while held
+// down.
 const SWITCH = [
-	"p:r d:b fs:0 w:10 h:6 bw:0 br:xl p:0 bg:rim c:p tp:a tdu:200 @prm:tp:none",
-	"on:bg:fill",
-	"a::p:a a::t:1 a::l:1 a::w:4 a::h:4 a::br:50% a::bg:white on:a::bg:on-fill a::tp:a a::tdu:300 a::ttf:spring @prm:a::tp:none",
+	"p:r d:b fs:0 w:10 h:6 bw:0 br:xl p:0 bg:sunk bs-o:sunk c:p tp:a tdu:200 @prm:tp:none",
+	"on:bg:lit on:bs-o:lit",
+	"a::p:a a::t:1 a::l:1 a::w:4 a::h:4 a::br:50% a::bg:hint a::bs-o:knob on:a::bg:fill on:a::bs-o:glow a::tp:a a::tdu:300 a::ttf:spring @prm:a::tp:none",
 	"on:a::l:5 a:a::w:5 on:a:a::l:4",
 	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus",
 ].join(" ");
@@ -95,10 +97,10 @@ const SWITCH = [
 // dot by ::after, then its name. Under the pointer a grey dot shows.
 const RADIO = [
 	"p:r d:f ai:c g:2 h:8 bw:0 p:0 bg:transparent c:hint ff:sans fs:xs c:p tp:c tdu:150 h:c:label on:c:label",
-	"b::d:b b::fs:0 b::w:5 b::h:5 b::br:50% b::bs-o:ring b::tp:a b::tdu:200 @prm:b::tp:none",
-	"on:b::bg:fill on:b::bs-o:none a:b::s:90",
+	"b::d:b b::fs:0 b::w:5 b::h:5 b::br:50% b::bg:sunk b::bs-o:sunk b::tp:a b::tdu:200 @prm:b::tp:none",
+	"on:b::bg:lit on:b::bs-o:lit a:b::s:90",
 	"a::p:a a::t:3 a::l:calc(0.375rem) a::w:2 a::h:2 a::br:50% a::bg:hint a::o:0 a::s:0 a::tp:a a::tdu:200 a::ttf:spring @prm:a::tp:none",
-	"h:a::o:40 h:a::s:100 on:a::bg:on-fill on:a::o:100 on:a::s:100",
+	"h:a::o:40 h:a::s:100 on:a::bg:fill on:a::bs-o:glow on:a::o:100 on:a::s:100",
 	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus",
 ].join(" ");
 const CHOICE = "d:f g:4";
@@ -132,24 +134,6 @@ for (const [name, classes] of Object.entries({
 	}
 }
 
-// The theme: the browser's, or the one picked in Settings. The colors are
-// built on light-dark(), so the page's color-scheme is all that turns them.
-const prefersDark = matchMedia("(prefers-color-scheme: dark)");
-const isDark = () =>
-	setting("theme") === "dark" ||
-	(setting("theme") === "auto" && prefersDark.matches);
-
-function applyTheme() {
-	const theme = setting("theme");
-	document.documentElement.style.colorScheme = theme === "auto" ? "" : theme;
-	for (const img of document.querySelectorAll("img[data-logo]")) {
-		img.src =
-			isDark() && img.dataset.dark ? img.dataset.dark : img.dataset.light;
-	}
-}
-applyTheme();
-prefersDark.addEventListener("change", applyTheme);
-
 // The logo Prisharp ships for the technology, and its first letter when it
 // has none or the logo fails to load. Logos come from the extension itself,
 // so the popup asks no other server for them. Each logo sits 2px inside its
@@ -169,9 +153,8 @@ function icon(tech, size) {
 	img.alt = "";
 	img.decoding = "async";
 	img.dataset.logo = "";
-	img.dataset.light = `/assets/icons/tech/${name}.svg`;
-	if (icons[name]) img.dataset.dark = `/assets/icons/tech/${name}-dark.svg`;
-	img.src = isDark() && img.dataset.dark ? img.dataset.dark : img.dataset.light;
+	// a logo that would vanish on the dark popup has a second file
+	img.src = `/assets/icons/tech/${name}${icons[name] ? "-dark" : ""}.svg`;
 	img.addEventListener("error", () => img.replaceWith(letter()));
 	return img;
 }
@@ -309,6 +292,7 @@ function inspect(tech, where) {
 function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 	const item = document.createElement("li");
 	item.className = `d:f fd:c g:2 p:3 ${CARD}`;
+	item.dataset.card = "";
 
 	const top = document.createElement("span");
 	top.className = "d:f ai:c g:2 min-w:0 min-h:6";
@@ -532,6 +516,7 @@ function cell(tech, all) {
 	const button = document.createElement("button");
 	button.type = "button";
 	button.className = CELL;
+	button.dataset.lit = "";
 	button.setAttribute(
 		"aria-label",
 		`${[label(tech), ending?.label, tech.category].filter(Boolean).join(", ")}. Show the evidence`,
@@ -554,6 +539,7 @@ function group({ name, techs }, index, all) {
 	const heading = document.createElement("button");
 	heading.type = "button";
 	heading.className = GROUP;
+	heading.dataset.lit = "";
 	heading.setAttribute("aria-controls", `group-${index}`);
 	heading.setAttribute("aria-label", `${name}, ${techs.length}`);
 	const title = document.createElement("span");
@@ -593,6 +579,7 @@ function group({ name, techs }, index, all) {
 
 	const item = document.createElement("li");
 	item.className = CARD;
+	item.dataset.card = "";
 	const top = document.createElement("h2");
 	top.className = "m:0";
 	top.append(heading);
@@ -659,17 +646,11 @@ const CHOICES = {
 		["list", "List"],
 		["markdown", "Markdown"],
 	],
-	theme: [
-		["auto", "Auto"],
-		["light", "Light"],
-		["dark", "Dark"],
-	],
 };
 
 // Keeps a setting and redraws what it changes.
 function change(name, value) {
 	set(name, value);
-	if (name === "theme") applyTheme();
 	if (name === "format" || name === "showCopy") paintCopies();
 	if (name === "showOffers") {
 		paintOffers();

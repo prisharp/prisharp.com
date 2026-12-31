@@ -54,8 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The search window, menus and panels on prisharp.com, and their picked rows, are made of the same glass as its buttons. On a phone, the menu is a panel over the page.
 - The technologies page on prisharp.com shows each category as a strip of light, split between its technologies by how many popular sites use them. Searching for a technology or a category answers in a sentence, with the numbers under it.
 - Prisharp has a new logo, a hexagon with an arrow cut out of it, in the popup, in the browser's toolbar and on [prisharp.com](https://prisharp.com).
-- The popup now looks like [prisharp.com](https://prisharp.com): near black, or light grey in the light theme, with round cards, white switches and the same Geist letters. The logo is near black or near white everywhere, as is the count's circle on the toolbar icon, where they were blue.
-- The image shown when prisharp.com is shared, and the store images, show the glass prism in black and white.
+- The popup now looks like [prisharp.com](https://prisharp.com): always near black, with cards, switches and ticks of the same glass and the same Geist letters. It no longer has a light theme, or the setting for it. The logo is near black or near white everywhere, as is the count's circle on the toolbar icon, where they were blue.
+- The image shown when prisharp.com is shared, and the store images, show the glass prism splitting light into its colors.
 - Each of the 419 technology pages has its own image when it is shared: the prism with its light in the technology's color, the logo, the name, the category, and the code that gives it away.
 - LaunchDarkly's and DataTables' logos are light on a dark page, and Jotai's ghost is the same drawing on every system.
 - 20 WordPress themes, such as Astra and OceanWP, show as technologies in a category of their own, "WordPress theme", where they were a tag beside WordPress. A site's child theme shows the theme it is built on. Divi moves there from "WordPress plugin". Other themes, and Shopify's, stay a tag.

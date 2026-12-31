@@ -1,7 +1,7 @@
 import { defineConfig } from "stylecentcss";
 
 // The popup is drawn in prisharp.com's style: Geist for its text, Geist Mono
-// for code, in near black and near white. The site is always dark; the popup also has a light theme. The dark
+// for code, in near white on near black. It is always dark, as the site is. The
 // colors are the site's, from apps/web/stylecent.config.mjs, by the same names.
 // The fonts ship inside the extension (see src/popup/base.css).
 export default defineConfig({
@@ -13,29 +13,34 @@ export default defineConfig({
 			mono: '"Geist Mono Variable", ui-monospace, Menlo, Consolas, monospace',
 		},
 		colors: {
-			// the page, a card on it, and what is on the card
-			paper: { light: "#f3f4f7", dark: "#08090d" },
-			raised: { light: "#ffffff", dark: "#12141b" },
-			well: { light: "#eceef3", dark: "#1c1f29" },
-			// a row on a card, under the pointer
-			over: { light: "#e2e5ed", dark: "#1c1f29" },
+			// the page, and what is on a card
+			paper: "#08090d",
+			// a tag or a button on a card; the card's own glass is in src/popup/base.css
+			well: "rgb(255 255 255 / .1)",
 			// text: what matters, and the rest
-			label: { light: "#0a0b10", dark: "#f2f4f9" },
-			hint: { light: "#5b6070", dark: "#9aa1b2" },
-			line: { light: "#e6e8ee", dark: "#1f222c" },
-			rim: { light: "#b3b8c5", dark: "#3a3f4d" },
+			label: "#f2f4f9",
+			hint: "#9aa1b2",
+			line: "rgb(255 255 255 / .1)",
 			// one that is shutting down, or no longer supported
-			warn: { light: "#a34a00", dark: "#ffb070" },
-			// what is on or picked, and what is drawn on it
-			fill: { light: "#0a0b10", dark: "#f2f4f9" },
-			"on-fill": { light: "#ffffff", dark: "#0a0b10" },
-			focus: { light: "#0a0b10", dark: "#c9d0e6" },
+			warn: "#ffb070",
+			// a switch, a radio or a check: sunk into the glass when it is off,
+			// clear glass when it is on, with what lights up on it
+			sunk: "rgb(0 0 0 / .35)",
+			lit: "rgb(255 255 255 / .2)",
+			fill: "#f2f4f9",
+			focus: "#c9d0e6",
 		},
 		boxShadow: {
-			// a card: lit from above in the dark, a soft shadow in the light
-			card: "inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / .05)), 0 1px 2px light-dark(rgb(10 12 20 / .06), transparent)",
-			// the edge of a radio or a box with nothing in it
-			ring: "inset 0 0 0 1.5px light-dark(#b3b8c5, #3a3f4d)",
+			// a card of glass: its edge, lit from above, and the shadow under it
+			card: "inset 0 1px 0 rgb(255 255 255 / .16), inset 0 0 0 1px rgb(255 255 255 / .07), 0 1px 2px rgb(0 0 0 / .5), 0 10px 24px -14px #000",
+			// a clearer pane on a card: the row under the pointer
+			pane: "inset 0 1px 0 rgb(255 255 255 / .12), inset 0 0 0 1px rgb(255 255 255 / .06)",
+			// a switch, a radio or a check, off and on
+			sunk: "inset 0 1px 3px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(255 255 255 / .17)",
+			lit: "inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(255 255 255 / .16)",
+			// the knob, and the light around it when it is on
+			knob: "0 1px 2px rgb(0 0 0 / .5)",
+			glow: "0 1px 2px rgb(0 0 0 / .45), 0 0 10px rgb(200 210 255 / .5)",
 		},
 		easings: {
 			// the knob settles just past its place, then back
