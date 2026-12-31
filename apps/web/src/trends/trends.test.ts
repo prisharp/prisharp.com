@@ -2,6 +2,7 @@ import { crawl, stacks, technologies } from "virtual:catalog/trends";
 import { expect, it } from "vite-plus/test";
 import counted from "../../../workbench/crawl/counts.json";
 import {
+	between,
 	byId,
 	CATEGORIES,
 	inOrder,
@@ -66,6 +67,19 @@ it("compares up to six, and never none", () => {
 	expect(toggled(two, list[0])).toEqual([list[1]]);
 	const full = list.slice(0, LINES);
 	expect(toggled(full, list[LINES])).toEqual(list.slice(1, LINES + 1));
+});
+
+it("picks a run either way, up to six from where it starts", () => {
+	const list = ranked("popular").filter((tech) => tech.values.length > 0);
+	expect(between(list, list[1], list[3])).toEqual(list.slice(1, 4));
+	expect(between(list, list[3], list[1])).toEqual(
+		list.slice(1, 4).toReversed(),
+	);
+	expect(between(list, list[2], list[2])).toEqual([list[2]]);
+	expect(between(list, list[1], list[11])).toEqual(list.slice(1, 1 + LINES));
+	expect(between(list, list[11], list[1])).toEqual(
+		list.slice(12 - LINES, 12).toReversed(),
+	);
 });
 
 it("counts no stack on more sites than any one of its technologies", () => {

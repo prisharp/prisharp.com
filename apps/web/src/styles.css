@@ -194,6 +194,27 @@ body:has([data-menu][data-open]) [data-head] {
 	opacity: 0;
 }
 
+/* its buttons keep their size, so a narrow window where Prisharp can be added,
+   with a button more than a phone, gets less space between them, and the
+   narrowest only the symbol of the logo */
+[data-head] > * {
+	flex-shrink: 0;
+}
+@media (max-width: 23.9375rem) {
+	[data-head]:has(> [data-button] + [data-button]) {
+		gap: 0.375rem;
+	}
+}
+@media (max-width: 22.4375rem) {
+	[data-head]:has(> [data-button] + [data-button]) [data-word] {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
+
 /* A window grows out of what opened it: its glass starts where that was, with
    its size and its corners, and goes back there as it closes (grow.tsx). The
    edges are what moves, so nothing on the glass is stretched. */
@@ -410,6 +431,65 @@ tr[data-lit]:hover > :first-child::before {
 [data-lit]:is([data-on], [data-highlighted], [aria-current])::before,
 tr[data-lit][data-on] > :first-child::before {
 	opacity: 1;
+}
+
+/* Fuse: picked rows next to each other melt into one pane, and part again when
+   one between them goes. Each pane slides its round corners past where the two
+   meet and is cut there, halfway across the gap, so only straight sides are
+   left; the light then runs from the top of the first row to the bottom of the
+   last. */
+@property --fuse-up {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --fuse-down {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --lit-top {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0.1;
+}
+@property --lit-bottom {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0.05;
+}
+[data-fuse] > * {
+	transition:
+		--fuse-up 480ms cubic-bezier(0.22, 1, 0.36, 1),
+		--fuse-down 480ms cubic-bezier(0.22, 1, 0.36, 1),
+		--lit-top 480ms,
+		--lit-bottom 480ms;
+}
+[data-fuse] > [data-on] + [data-on] {
+	--fuse-up: 1rem;
+	--lit-top: 0.075;
+}
+[data-fuse] > [data-on]:has(+ [data-on]) {
+	--fuse-down: 1rem;
+	--lit-bottom: 0.075;
+}
+[data-fuse] > [data-lit] > :first-child::before {
+	inset: calc(var(--fuse-up) * -1) 0 calc(var(--fuse-down) * -1);
+	clip-path: inset(
+		calc(var(--fuse-up) - min(var(--fuse-up), 1px)) 0
+			calc(var(--fuse-down) - min(var(--fuse-down), 1px))
+	);
+	background: linear-gradient(
+		rgb(255 255 255 / var(--lit-top)) var(--fuse-up),
+		rgb(255 255 255 / var(--lit-bottom)) calc(100% - var(--fuse-down))
+	);
+	transition: opacity 240ms;
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-fuse] > *,
+	[data-fuse] > [data-lit] > :first-child::before {
+		transition: none;
+	}
 }
 
 /* the graph */

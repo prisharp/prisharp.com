@@ -46,3 +46,17 @@ export function toggled(list: Trend[], tech: Trend) {
 	// the ones that have been there the shortest stay
 	return [...list, tech].slice(-LINES);
 }
+
+/**
+ * The ones in a row from one to another, either way, as Shift picks them: as
+ * many as the graph has room for, starting at the first.
+ */
+export function between(list: Trend[], from: Trend, to: Trend) {
+	const start = list.indexOf(from);
+	const end = list.indexOf(to);
+	const run =
+		start <= end
+			? list.slice(start, end + 1)
+			: list.slice(end, start + 1).reverse();
+	return run.filter((tech) => tech.values.length > 0).slice(0, LINES);
+}
