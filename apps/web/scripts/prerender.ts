@@ -1,9 +1,11 @@
 // Writes each page's text into its built HTML, so a reader that doesn't run
 // JavaScript sees it, and writes sitemap.xml and llms.txt. `pnpm build` runs it
-// last. It stops the build when a page comes out empty.
+// last. It stops the build when a page comes out empty. It also draws the
+// picture each technology's page is shared with, as share.jpg beside its HTML.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { HEIGHT, shareImage, SHOWN, WIDTH } from "./share-image.ts";
 
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const server: typeof import("../src/prerender") = await import(
@@ -37,6 +39,26 @@ const templates = new Map(
 		]),
 );
 
+/** What a page of a technology says where its link is shared. */
+const tagsOf = (path: string, head: { title: string; description: string }) =>
+	[
+		["property", "og:type", "website"],
+		["property", "og:url", `https://prisharp.com${path}`],
+		["property", "og:site_name", "Prisharp"],
+		["property", "og:title", head.title],
+		["property", "og:description", head.description],
+		["property", "og:image", `https://prisharp.com${path}share.jpg`],
+		["property", "og:image:width", String(WIDTH)],
+		["property", "og:image:height", String(HEIGHT)],
+		["property", "og:image:alt", server.pictured(path)],
+		["name", "twitter:card", "summary_large_image"],
+	]
+		.map(
+			([kind, name, content]) =>
+				`\t<meta ${kind}="${name}" content="${escaped(content)}" />`,
+		)
+		.join("\n\t");
+
 /** A page's own HTML, or the one it is written from under a head of its own. */
 function template(path: string) {
 	const head = server.head(path);
@@ -53,6 +75,7 @@ function template(path: string) {
 			/<link rel="canonical" href="[^"]*"\s*\/?>/,
 			`<link rel="canonical" href="https://prisharp.com${path}" />`,
 		],
+		[/<\/head>/, `${tagsOf(path, head)}\n\t</head>`],
 	].reduce((html, [tag, by]) => swap(html, tag as RegExp, by as string), html);
 }
 
@@ -74,6 +97,23 @@ for (const path of server.paths) {
 	);
 	console.log(`${path} ${words} words`);
 }
+
+const pictures = server.paths.filter((path) => server.head(path));
+const began = performance.now();
+// a few at a time, as each is drawn on a thread of its own
+await Promise.all(
+	Array.from({ length: 4 }, async () => {
+		for (let path = pictures.pop(); path; path = pictures.pop()) {
+			const shared = await server.shared(path, SHOWN);
+			if (!shared?.logo) throw new Error(`${path} has no logo to share`);
+			writeFileSync(
+				at(`../dist${path}share.jpg`),
+				await shareImage(shared, at(`../dist${shared.logo}`)),
+			);
+		}
+	}),
+);
+console.log(`share images ${Math.round(performance.now() - began)} ms`);
 
 writeFileSync(
 	at("../dist/sitemap.xml"),

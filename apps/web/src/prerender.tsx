@@ -12,6 +12,8 @@ import { page as stacks } from "./stacks/main";
 import { page as trends } from "./trends/main";
 import { INDEX, pageOf, titleOf } from "./technologies/head";
 import { draw, load } from "./technologies/main";
+import { placed, TEXT_SIZE, WIDE_PICTURE } from "./technologies/prism/place";
+import { linesOf } from "./technologies/traces";
 import { number, share } from "./technologies/words";
 
 const PAGES: Record<string, ReactNode> = {
@@ -60,6 +62,35 @@ export function head(path: string) {
 		description: `${tech.name} shows on ${number(tech.top)} of ${number(crawl.sites.opened)} top sites, or ${share(tech.top, crawl.sites.opened)}. What it is, and the traces that tell a site uses it.`,
 	};
 }
+
+/**
+ * What the picture a technology's page is shared with says, for one that shows
+ * this much of the prism's own; none for the other pages.
+ */
+export async function shared(path: string, shown: number) {
+	const tech = pageOf(path);
+	if (!tech) return undefined;
+	const { logos, detail } = await load(tech.id);
+	const lines = linesOf(detail?.evidence.map(({ text }) => text) ?? []);
+	const places = placed(WIDE_PICTURE, lines, shown);
+	const icon = tech.icon ?? tech.id;
+	return {
+		name: tech.name,
+		category: tech.category,
+		color: tech.color,
+		logo: logos[`${icon}-dark`] ?? logos[icon],
+		code: lines.map((text, index) => ({ text, place: places[index] })),
+		size: TEXT_SIZE,
+	};
+}
+
+/** That picture in words. */
+export const pictured = (path: string) => {
+	const tech = pageOf(path);
+	return tech
+		? `${tech.name}, ${tech.category}, over a glass prism with code that gives it away lying in its light.`
+		: "";
+};
 
 /** llms.txt: what Prisharp is, its pages, and every technology by category. */
 export const llms = () =>
