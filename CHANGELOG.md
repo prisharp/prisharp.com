@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Prisharp has a new logo, a hexagon with an arrow cut out of it, in the popup, in the browser's toolbar and on [prisharp.com](https://prisharp.com).
 - 20 WordPress themes, such as Astra and OceanWP, show as technologies in a category of their own, "WordPress theme", where they were a tag beside WordPress. A site's child theme shows the theme it is built on. Divi moves there from "WordPress plugin". Other themes, and Shopify's, stay a tag.
 - In the popup, a technology's details link to its page on prisharp.com when it has one, as 419 do. The others link to their official website, as before.
 - [prisharp.com](https://prisharp.com) has a new home page. A glass prism splits a beam of light into the colors of the technologies as you scroll, and the light then falls on the line of code that gives four of them away, different ones on each visit. Below it are 161 logos sorted by color, and a graph of how many of 4,587 popular sites use jQuery, React, Tailwind, Next.js and WordPress, from the most popular down.
