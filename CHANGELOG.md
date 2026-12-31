@@ -69,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- In the popup, only the evidence can be selected, to copy it. A site check no longer changes color under the pointer.
 - The search window, menus and panels on prisharp.com, and their picked rows, are made of the same glass as its buttons. On a phone, the menu is a panel over the page.
 - The technologies page on prisharp.com shows each category as a strip of light, split between its technologies by how many popular sites use them. Searching for a technology or a category answers in a sentence, with the numbers under it.
 - Prisharp has a new logo, a hexagon with an arrow cut out of it, in the popup, in the browser's toolbar and on [prisharp.com](https://prisharp.com).
