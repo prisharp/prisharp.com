@@ -275,15 +275,18 @@ export function startScene(parts: Parts) {
 		// the words only move while the scroll does
 		if (busy || !settled) {
 			const lay = (element: HTMLElement, seen: number, y: number) => {
-				element.style.opacity = `${seen}`;
-				element.style.transform = `translate3d(0, ${y}px, 0)`;
-				element.style.visibility = seen < 0.01 ? "hidden" : "visible";
+				element.style.setProperty("--seen", `${seen}`);
+				element.style.setProperty("--move", `${y}px`);
+				element.style.setProperty(
+					"--shown",
+					seen < 0.01 ? "hidden" : "visible",
+				);
 			};
 			const leaves = 1 - ramp(at, turn - 0.02, turn + 0.38);
 			const enters = ramp(at, turn + 0.42, turn + 0.85);
 			lay(parts.opening, leaves, (leaves - 1) * 36);
 			lay(parts.proof, enters, (1 - enters) * 30);
-			parts.hint.style.opacity = `${1 - clamp(first / 0.05)}`;
+			parts.hint.style.setProperty("--seen", `${1 - clamp(first / 0.05)}`);
 			const index = Math.round(clamp(place - 0.5, 0, evidence.length - 1));
 			if (index !== shown) {
 				shown = index;

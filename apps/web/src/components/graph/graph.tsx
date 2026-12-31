@@ -352,7 +352,7 @@ export function Graph({
 		<div
 			ref={box}
 			data-graph
-			className={`p:r ${className}`}
+			className={`p:r ta:py ${className}`}
 			onPointerMove={point}
 			onPointerDown={point}
 			onPointerLeave={() => setAt(undefined)}
@@ -452,7 +452,7 @@ export function Graph({
 										cx={plot.x(at / plot.last)}
 										cy={plot.y(line.values[at])}
 										r={4.5}
-										data-point
+										className="s:paper sw:2"
 										fill={line.color ?? "#8d94a6"}
 									/>
 								))}
@@ -479,7 +479,7 @@ export function Graph({
 						/>
 					</span>
 					{!plot?.phone && (
-						<span data-end-name className="max-w:27 fs:md lh:2 fw:500">
+						<span className="o:var(--named,0) max-w:27 fs:md lh:2 fw:500">
 							{line.name}
 						</span>
 					)}

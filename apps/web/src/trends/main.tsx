@@ -281,7 +281,7 @@ function Counted() {
 	return (
 		<section className={PART}>
 			<Heading>How the sites were counted</Heading>
-			<div data-two>
+			<div className="d:g g:4 mt:5 @md:gtc:2 @md:g:12">
 				<p className={TEXT}>
 					Prisharp visited the home pages of {number(crawl.sites.sites)} of the
 					top 10,000 sites of the{" "}

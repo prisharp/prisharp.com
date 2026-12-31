@@ -14,20 +14,17 @@
 	}
 }
 
-/* the scene: how long it stays on screen, and where its second half starts */
-[data-scene] {
-	height: 357vh;
+/* How far the scene's words have come, set by the scroll. They stop at the
+   element, so what's in it isn't worked out again on every frame. */
+@property --seen {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 1;
 }
-[data-anchor] {
-	top: 128vh;
-}
-@media (min-width: 48rem) {
-	[data-scene] {
-		height: 372vh;
-	}
-	[data-anchor] {
-		top: 143vh;
-	}
+@property --move {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
 }
 [data-stage]::after {
 	content: "";
@@ -57,9 +54,6 @@
 		rgb(7 8 12/0.5) 60%,
 		transparent
 	);
-}
-[data-hint] {
-	translate: -50% 0;
 }
 [data-hint]::after {
 	content: "";

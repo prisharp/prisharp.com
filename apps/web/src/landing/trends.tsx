@@ -22,10 +22,7 @@ export function Trends() {
 								<Logo name={line.icon} className="w:4 h:4" />
 								{line.name}
 							</span>
-							<b
-								data-figure
-								className="d:b mt:1 fw:500 fs:xxl lh:1 c:label fvn:tn"
-							>
+							<b className="d:b mt:1 fw:500 fs:xxl lh:1 ls:calc(-0.04em) c:label fvn:tn">
 								{share(line.count, visits.opened)}
 							</b>
 						</li>

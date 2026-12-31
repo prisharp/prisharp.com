@@ -330,7 +330,7 @@ function Home({ strip, go }: { strip: Draw; go: Go }) {
 				<h2 data-title="small" className="m:0 mb:5 fw:500">
 					With only one
 				</h2>
-				<ul data-ones className="m:0 p:0 sst:none">
+				<ul data-ones className="d:g cg:8 rg:6 m:0 p:0 sst:none">
 					{CATEGORIES.filter(({ list }) => list.length === 1).map(
 						({ name, list: [tech] }) => (
 							<li key={name}>

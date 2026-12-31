@@ -22,10 +22,11 @@ minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-linux-x64-musl@1.4.0"
   - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.4.0"
   - "@voidzero-dev/vite-plus-win32-x64-msvc@1.4.0"
-  - "@stylecent/core@1.0.0"
-  - "@stylecent/nitro@1.0.0"
-  - "@stylecent/vite@1.0.0"
+  - "@stylecent/core@1.2.0"
+  - "@stylecent/nitro@1.2.0"
+  - "@stylecent/oxlint@1.2.0"
+  - "@stylecent/vite@1.2.0"
   - vite-plus@1.4.0
-  - stylecentcss@1.0.0
+  - stylecentcss@1.2.0
   - "@tanstack/hotkeys@0.33.1"
   - "@tanstack/react-hotkeys@0.27.2"

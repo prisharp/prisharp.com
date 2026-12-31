@@ -35,12 +35,15 @@ export function Compare({
 	children: ReactNode;
 }) {
 	return (
-		<div data-compare>
-			<div className="d:f fd:c min-w:0">
+		<div className="d:f fd:c g:8 @lg:fd:r">
+			<div className="d:f fd:c min-w:0 @lg:fg:1">
 				<Graph lines={lines} className="h:83 @md:h:110 @lg:h:auto @lg:fg:1" />
 				<p className="m:0 pt:3 fs:sm c:hint tw:p">{note}</p>
 			</div>
-			<div data-list data-thin>
+			<div
+				data-thin
+				className="@md:h:115 @md:oy:auto @md:pr:1 @lg:w:98 @lg:min-w:98 @lg:h:140"
+			>
 				{children}
 			</div>
 		</div>

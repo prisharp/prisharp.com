@@ -22,9 +22,6 @@ kbd {
 	font-variant-ligatures: none;
 	letter-spacing: -0.02em;
 }
-[data-page] {
-	overflow-x: clip;
-}
 /* A logo keeps its own proportions, letterboxed in its square: Parcel is 4:3,
    and cover cropped it. */
 [data-logo] {
@@ -505,9 +502,6 @@ tr[data-lit][data-on] > :first-child::before {
 }
 
 /* the graph */
-[data-graph] {
-	touch-action: pan-y;
-}
 [data-graph] text {
 	fill: #9aa1b2;
 	font-size: 0.8125rem;
@@ -527,10 +521,6 @@ tr[data-lit][data-on] > :first-child::before {
 	stroke-width: 3;
 	opacity: 1;
 }
-[data-point] {
-	stroke: #08090d;
-	stroke-width: 2;
-}
 [data-key] {
 	display: grid;
 	place-items: center;
@@ -546,12 +536,6 @@ tr[data-lit][data-on] > :first-child::before {
 		height: 2.5rem;
 		border-radius: 11px;
 	}
-}
-[data-end-name] {
-	opacity: var(--named, 0);
-}
-[data-figure] {
-	letter-spacing: -0.04em;
 }
 [data-unseen] {
 	clip-path: inset(50%);
@@ -589,42 +573,6 @@ tr[data-lit][data-on] > :first-child::before {
 	[data-lit] > :first-child::before,
 	[data-head]::before {
 		transition: none;
-	}
-}
-
-/* two texts side by side */
-[data-two] {
-	display: grid;
-	gap: 1rem;
-	margin-top: 1.25rem;
-}
-@media (min-width: 48rem) {
-	[data-two] {
-		grid-template-columns: 1fr 1fr;
-		gap: 3rem;
-	}
-}
-
-/* the graph beside a list to pick from: the list scrolls on its own where
-   there's room for both, and is as long as it is on a phone */
-[data-compare] {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 2rem;
-}
-@media (min-width: 48rem) {
-	[data-list] {
-		height: 28.75rem;
-		overflow-y: auto;
-		padding-right: 0.25rem;
-	}
-}
-@media (min-width: 64rem) {
-	[data-compare] {
-		grid-template-columns: minmax(0, 1fr) 24.5rem;
-	}
-	[data-list] {
-		height: 35rem;
 	}
 }
 
@@ -813,35 +761,6 @@ ul[data-names="rest"] a {
 	}
 }
 
-/* what a technology is: as much of it as a phone has room for over the light */
-@media (max-width: 47.99rem) {
-	[data-about] {
-		display: -webkit-box;
-		overflow: hidden;
-		font-size: 0.9375rem;
-		line-height: 1.5;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 6;
-	}
-}
-
-/* a page of text: what each part is about, and the text beside it */
-[data-part-of-text] {
-	display: grid;
-	gap: 0.5rem;
-	padding-block: 1.125rem;
-}
-[data-part-of-text] + [data-part-of-text] {
-	border-top: 1px solid #1f222c;
-}
-@media (min-width: 48rem) {
-	[data-part-of-text] {
-		grid-template-columns: 13.75rem minmax(0, 1fr);
-		gap: 2.5rem;
-		padding-block: 1.5rem;
-	}
-}
-
 /* the technologies page's table: place, name, share and who uses it */
 [data-ranks] {
 	width: 100%;
@@ -880,9 +799,7 @@ ul[data-names="rest"] a {
 }
 /* the categories with a single technology */
 [data-ones] {
-	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-	gap: 1.5rem 2rem;
 }
 [data-ones] [data-names] a {
 	font-size: 1.0625rem;

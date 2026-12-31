@@ -58,7 +58,11 @@ export function Prism() {
 	}, [evidence]);
 
 	return (
-		<section ref={section} data-scene className="p:r">
+		<section
+			ref={section}
+			data-scene
+			className="p:r h:calc(357vh) @md:h:calc(372vh)"
+		>
 			<div
 				ref={stage}
 				data-stage
@@ -73,7 +77,7 @@ export function Prism() {
 				/>
 				<div
 					ref={opening}
-					className={`${COLUMN} ${LAYER} t:22 @md:t:clamp(5.75rem,13.5vh,9.5rem)`}
+					className={`${COLUMN} ${LAYER} o:var(--seen) v:var(--shown) tty:var(--move) t:22 @md:t:clamp(5.75rem,13.5vh,9.5rem)`}
 				>
 					<h1 data-title="first" className={`${TITLE} mb:4 @md:mb:6`}>
 						See what any
@@ -102,7 +106,7 @@ export function Prism() {
 				<div
 					ref={proof}
 					data-proof
-					className={`${COLUMN} ${LAYER} t:0 b:0 v:h pe:none`}
+					className={`${COLUMN} ${LAYER} o:var(--seen) v:var(--shown,hidden) tty:var(--move) t:0 b:0 pe:none`}
 				>
 					<div className="pt:21 @md:pt:clamp(6rem,14vh,9.5rem)">
 						<h2 data-title className={TITLE}>
@@ -153,12 +157,12 @@ export function Prism() {
 					ref={hint}
 					data-hint
 					aria-hidden="true"
-					className="d:none p:a zi:20 l:50% b:6 m:0 pb:7 fs:sm c:hint @md:d:b"
+					className="d:none p:a zi:20 l:50% ttx:-50% o:var(--seen) b:6 m:0 pb:7 fs:sm c:hint @md:d:b"
 				>
 					Scroll
 				</p>
 			</div>
-			<span id="evidence" data-anchor className="p:a l:0" />
+			<span id="evidence" className="p:a l:0 t:calc(128vh) @md:t:calc(143vh)" />
 		</section>
 	);
 }

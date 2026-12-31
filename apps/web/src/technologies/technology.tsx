@@ -58,7 +58,7 @@ function Hero({ tech, detail }: { tech: Listed; detail: Detail }) {
 					</a>
 				</div>
 				<div className="d:f fd:c fg:1 ai:fs min-w:0 @md:d:b">
-					<p data-about className="m:0 mt:3 c:soft tw:p @md:mt:0">
+					<p className="lc:6 m:0 mt:3 fs:calc(0.9375rem) lh:5 c:soft tw:p @md:d:b @md:o:v @md:mt:0 @md:fs:md">
 						{detail.about}
 					</p>
 					<Ending tech={detail} className="mt:3" />
