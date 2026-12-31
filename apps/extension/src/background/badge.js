@@ -39,7 +39,7 @@ export async function tag(tabId, label) {
 	// a browser that can't draw it gets the plain badge
 	await chrome.action.setBadgeBackgroundColor({
 		tabId,
-		color: label === CROSS ? "#e5484d" : "#2b44ff",
+		color: label === CROSS ? "#e5484d" : "#0a0b10",
 	});
 	await chrome.action.setBadgeText({
 		tabId,

@@ -6,23 +6,24 @@
 /** The sizes Chrome and Firefox ask for. */
 const SIZES = [16, 32];
 
-// The circle's colors, the accent from prisharp.com and a red for the cross. On
-// a dark toolbar the accent is lighter, as the mark is.
-const ACCENT = { light: "#2b44ff", dark: "#6a7dff" };
+// The circle's colors: the mark's own near black or near white, with the count
+// in the other, and a red for the cross.
+const CIRCLE = { light: "#0a0b10", dark: "#f2f4f9" };
+const COUNT = { light: "#ffffff", dark: "#0a0b10" };
 const RED = "#e5484d";
-const TEXT = "#ffffff";
+const ARMS = "#ffffff";
 // The toolbar behind the icon, drawn as a thin edge around the circle.
 const TOOLBAR = { light: "#f1f3f4", dark: "#35363a" };
 
 let font;
-/** Outfit, the popup's typeface, once: a system sans-serif if it won't load. */
-function outfit() {
+/** Geist, the popup's typeface, once: a system sans-serif if it won't load. */
+function geist() {
 	font ??= (async () => {
 		const fonts = globalThis.fonts ?? globalThis.document?.fonts;
 		if (!fonts || typeof FontFace === "undefined") return;
 		const face = new FontFace(
-			"Outfit",
-			`url(${chrome.runtime.getURL("assets/fonts/outfit.woff2")})`,
+			"Geist",
+			`url(${chrome.runtime.getURL("assets/fonts/geist.woff2")})`,
 			{ weight: "100 900" },
 		);
 		fonts.add(await face.load());
@@ -67,11 +68,11 @@ async function draw(label, tone, size) {
 	};
 	ctx.fillStyle = TOOLBAR[tone];
 	circle(radius + 1);
-	ctx.fillStyle = cross ? RED : ACCENT[tone];
+	ctx.fillStyle = cross ? RED : CIRCLE[tone];
 	circle(radius);
 	if (cross) {
 		const arm = radius * 0.42;
-		ctx.strokeStyle = TEXT;
+		ctx.strokeStyle = ARMS;
 		ctx.lineWidth = Math.max(1.5, radius * 0.22);
 		ctx.beginPath();
 		ctx.moveTo(middle[0] - arm, middle[1] - arm);
@@ -84,8 +85,8 @@ async function draw(label, tone, size) {
 		const type = Math.round(
 			radius * (label.length > 2 ? 1 : label.length > 1 ? 1.2 : 1.45),
 		);
-		ctx.font = `600 ${type}px Outfit, sans-serif`;
-		ctx.fillStyle = TEXT;
+		ctx.font = `600 ${type}px Geist, sans-serif`;
+		ctx.fillStyle = COUNT[tone];
 		ctx.textAlign = "center";
 		ctx.textBaseline = "middle";
 		ctx.fillText(label, middle[0], middle[1] + type * 0.05, radius * 1.8);
@@ -99,7 +100,7 @@ async function draw(label, tone, size) {
  */
 export async function icon(label, tone) {
 	if (typeof OffscreenCanvas === "undefined") return null;
-	await outfit();
+	await geist();
 	const images = await Promise.all(
 		SIZES.map((size) => draw(label, tone, size)),
 	);

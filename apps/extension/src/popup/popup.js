@@ -34,17 +34,17 @@ let tabId;
 
 const OUTLINE = "fv:os:s fv:ow:2 fv:oc:focus";
 
-// A raised card with a lit rim: a group, a match, a setting.
-const CARD = "bg:raised bw:1 bc:rim bs-o:key";
+// A round card: a group, a match, a setting.
+const CARD = "bg:raised br:xl bs-o:card";
 
 // A card that is one button: Site checks, Copy the list, and Settings with
 // only its icon.
-const ROW = `d:f ai:c g:2 w:100% h:11 px:3 ${CARD} c:label ff:sans fs:sm ta:l c:p h:bg:paper ${OUTLINE}`;
-const KEY = `d:f ai:c jc:c fs:0 w:11 h:11 p:0 ${CARD} c:hint c:p h:bg:paper h:c:label ${OUTLINE}`;
+const ROW = `d:f ai:c g:2 w:100% h:11 px:3 bw:0 ${CARD} c:label ff:sans fs:sm ta:l c:p h:bg:over ${OUTLINE}`;
+const KEY = `d:f ai:c jc:c fs:0 w:11 h:11 p:0 bw:0 ${CARD} c:hint c:p h:bg:over h:c:label ${OUTLINE}`;
 
 // A quiet button that reads as text: Copy, Copy the list.
 const TEXT =
-	"d:if ai:c g:2 bw:0 p:0 bg:transparent c:accent ff:sans fs:xs c:p h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"d:if ai:c g:2 bw:0 p:0 bg:transparent c:label ff:sans fs:xs c:p h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
 // Back to the page before, in the hint's color: "All 7 technologies".
 const BACK =
@@ -53,53 +53,52 @@ const BACK =
 // A group's heading, which opens and closes it, and the strip of logos it
 // shows while closed.
 const GROUP =
-	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
-const TILE = "d:f ai:c jc:c w:7 h:7 ml:-px bw:1 bc:line bg:raised";
+	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 br:xl bg:transparent c:label ff:sans fs:sm ta:l c:p h:bg:over fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+const TILE = "d:f ai:c jc:c w:7 h:7";
 const STRIP = 5;
 
 // A technology in a group: two to a row, its logo and name, which wraps
 // rather than being cut short.
 const CELL =
-	"d:f ai:c g:3 w:100% min-h:10 py:1 px:1 bw:0 bg:transparent c:label ff:sans fs:sm lh:2 ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% min-h:10 py:1 px:1 bw:0 br:lg bg:transparent c:label ff:sans fs:sm lh:2 ta:l c:p h:bg:over fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
 // A site check's row, and the box before it: ticked for found, empty for not.
 const OFFER =
-	"d:f ai:c g:3 w:100% min-h:10 p:0 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:c:accent fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
-const BOX = "d:f ai:c jc:c fs:0 w:5 h:5";
-const TICKED = `${BOX} bg:accent bi-lg:b bs-o:lit c:white`;
-const EMPTY = `${BOX} bg:raised bs-o:box`;
+	"d:f ai:c g:3 w:100% min-h:10 p:0 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:c:hint fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+const BOX = "d:f ai:c jc:c fs:0 w:5 h:5 br:50%";
+const TICKED = `${BOX} bg:fill c:on-fill`;
+const EMPTY = `${BOX} bs-o:ring`;
 
-// A tag: a flat tinted block like a setting's button, in the accent for what
-// stands out (a version, what a check found) or grey for the rest.
-const CHIP = "d:if ai:c h:6 px:2 fs:xs fw:500 ws:nw";
-const ACCENT_CHIP = `${CHIP} bg:accent/10 c:accent`;
-const GREY_CHIP = `${CHIP} bg:label/5 c:hint`;
+// A tag: brighter for what stands out (a version, what a check found) or grey
+// for the rest.
+const CHIP = "d:if ai:c h:6 px:2 br:md bg:well fs:xs fw:500 ws:nw";
+const BRIGHT_CHIP = `${CHIP} c:label`;
+const GREY_CHIP = `${CHIP} c:hint`;
 // a theme's folder can be any length, so its tag wraps
 const WRAP_CHIP =
-	"d:if ai:c min-h:6 max-w:100% px:2 fs:xs fw:500 ow:bw bg:accent/10 c:accent";
+	"d:if ai:c min-h:6 max-w:100% px:2 br:md bg:well fs:xs fw:500 ow:bw c:label";
 
-// "Show on page": a small raised button on a match's line.
-const SHOW = `d:if ai:c fs:0 h:6 px:2 ${CARD} c:accent h:bg:paper ff:sans fs:xs fw:500 ws:nw c:p ${OUTLINE}`;
+// "Show on page": a small button on a match's line.
+const SHOW = `d:if ai:c fs:0 h:6 px:2 bw:0 br:md bg:well c:label h:c:hint ff:sans fs:xs fw:500 ws:nw c:p ${OUTLINE}`;
 
-// A setting that is on or off: a switch with square corners, its knob drawn
-// by ::after. Under the pointer the track takes some of the accent; held
-// down, the knob widens and lets the track show through.
+// A setting that is on or off: a switch, its knob drawn by ::after,
+// which widens while held down.
 const SWITCH = [
-	"p:r d:b fs:0 w:11 h:6 bw:0 p:0 bg:well bi-lg:none bs-o:groove c:p tp:a tdu:200 @prm:tp:none",
-	"h:bg:accent/20 on:bg:accent on:bi-lg:b on:bs-o:lit",
-	"a::p:a a::t:1 a::l:1 a::w:4 a::h:4 a::bg:white a::bs-o:knob a::tp:a a::tdu:300 a::ttf:spring @prm:a::tp:none",
-	"on:a::l:6 a:a::w:5 a:a::bg:white/70 on:a:a::l:5",
+	"p:r d:b fs:0 w:10 h:6 bw:0 br:xl p:0 bg:rim c:p tp:a tdu:200 @prm:tp:none",
+	"on:bg:fill",
+	"a::p:a a::t:1 a::l:1 a::w:4 a::h:4 a::br:50% a::bg:white on:a::bg:on-fill a::tp:a a::tdu:300 a::ttf:spring @prm:a::tp:none",
+	"on:a::l:5 a:a::w:5 on:a:a::l:4",
 	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus",
 ].join(" ");
 
-// One of a setting's choices: a square radio, its box drawn by ::before and
-// its dot by ::after, then its name. Under the pointer a grey dot shows.
+// One of a setting's choices: a radio, its ring drawn by ::before and its
+// dot by ::after, then its name. Under the pointer a grey dot shows.
 const RADIO = [
 	"p:r d:f ai:c g:2 h:8 bw:0 p:0 bg:transparent c:hint ff:sans fs:xs c:p tp:c tdu:150 h:c:label on:c:label",
-	"b::d:b b::fs:0 b::w:5 b::h:5 b::bg:raised b::bs-o:box b::tp:a b::tdu:200 @prm:b::tp:none",
-	"on:b::bg:accent on:b::bi-lg:b on:b::bs-o:lit a:b::s:90",
-	"a::p:a a::t:3 a::l:calc(0.375rem) a::w:2 a::h:2 a::bg:hint a::o:0 a::s:0 a::tp:a a::tdu:200 a::ttf:spring @prm:a::tp:none",
-	"h:a::o:40 h:a::s:100 on:a::bg:white on:a::o:100 on:a::s:100",
+	"b::d:b b::fs:0 b::w:5 b::h:5 b::br:50% b::bs-o:ring b::tp:a b::tdu:200 @prm:b::tp:none",
+	"on:b::bg:fill on:b::bs-o:none a:b::s:90",
+	"a::p:a a::t:3 a::l:calc(0.375rem) a::w:2 a::h:2 a::br:50% a::bg:hint a::o:0 a::s:0 a::tp:a a::tdu:200 a::ttf:spring @prm:a::tp:none",
+	"h:a::o:40 h:a::s:100 on:a::bg:on-fill on:a::o:100 on:a::s:100",
 	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus",
 ].join(" ");
 const CHOICE = "d:f g:4";
@@ -159,7 +158,7 @@ function icon(tech, size) {
 	const name = tech.icon ?? tech.id;
 	const letter = () => {
 		const span = document.createElement("span");
-		span.className = `${size} d:f ai:c jc:c fs:0 bg:well ff:sans fs:sm c:hint`;
+		span.className = `${size} d:f ai:c jc:c fs:0 br:md bg:well ff:sans fs:sm c:hint`;
 		span.textContent = tech.name[0];
 		return span;
 	};
@@ -340,9 +339,9 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 
 	const code = document.createElement("code");
 	const match = document.createElement("span");
-	match.className = "bg:accent/10 c:accent";
+	match.className = "br:sm bg:well c:label";
 	if (where) {
-		code.className = "d:b ff:mono fs:xs ws:p o:h to:e";
+		code.className = "d:b ff:mono fs:xs c:hint ws:p o:h to:e";
 		match.textContent = where.match;
 		code.append(where.before, match, where.after);
 		code.title = `${where.before}${where.match}${where.after}`;
@@ -411,7 +410,7 @@ function view(tech, { back, badge, tags, heading, link }, row, from = home) {
 function open(tech, all, row) {
 	const implied = brings(tech, all);
 	const tags = [
-		tech.version && tag(`v${tech.version}`, ACCENT_CHIP),
+		tech.version && tag(`v${tech.version}`, BRIGHT_CHIP),
 		...themeLines(tech).map((line) => tag(line, WRAP_CHIP)),
 		tag(tech.category, GREY_CHIP),
 		tech.note && tag(tech.note, GREY_CHIP),
@@ -441,7 +440,7 @@ function openOffer(item, row) {
 		{
 			back: "Site checks",
 			badge: null,
-			tags: [tag(item.summary, ACCENT_CHIP)],
+			tags: [tag(item.summary, BRIGHT_CHIP)],
 			heading: "What was found",
 			link: item.website,
 		},
@@ -582,7 +581,7 @@ function group({ name, techs }, index, all) {
 
 	const cells = document.createElement("ul");
 	cells.id = `group-${index}`;
-	cells.className = "d:g gtc:2 cg:2 m:0 mx:2 p:0 py:1 lst:none btw:1 btc:line";
+	cells.className = "d:g gtc:2 cg:1 m:0 mx:2 p:0 pb:2 lst:none";
 	cells.append(...techs.map((tech) => cell(tech, all)));
 
 	const toggle = (expanded) => {
