@@ -236,6 +236,10 @@ hr {
   border-radius: 0.375rem;
 }
 
+.br\:sm {
+  border-radius: 0.25rem;
+}
+
 .br\:xl {
   border-radius: 0.75rem;
 }
@@ -258,10 +262,6 @@ hr {
 
 .bw\:0 {
   border-width: 0;
-}
-
-.c\:accent {
-  color: light-dark(oklch(0.515 0.271 268), oklch(0.701 0.157 275));
 }
 
 .c\:hint {
@@ -353,7 +353,7 @@ hr {
 }
 
 .fv\:oc\:focus:focus-visible {
-  outline-color: light-dark(oklch(0.515 0.271 268), oklch(0.859 0.031 272));
+  outline-color: light-dark(oklch(0.151 0.011 276), oklch(0.859 0.031 272));
 }
 
 .fv\:oo\:-2:focus-visible {
@@ -682,7 +682,7 @@ hr {
   }
   
   .h\:bg\:over:hover {
-    background-color: light-dark(oklch(0.967 0.004 271), oklch(0.241 0.02 272));
+    background-color: light-dark(oklch(0.922 0.011 270), oklch(0.241 0.02 272));
   }
   
   .h\:c\:hint:hover {

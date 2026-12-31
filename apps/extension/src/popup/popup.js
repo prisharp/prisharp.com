@@ -44,7 +44,7 @@ const KEY = `d:f ai:c jc:c fs:0 w:11 h:11 p:0 bw:0 ${CARD} c:hint c:p h:bg:over 
 
 // A quiet button that reads as text: Copy, Copy the list.
 const TEXT =
-	"d:if ai:c g:2 bw:0 p:0 bg:transparent c:accent ff:sans fs:xs c:p h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"d:if ai:c g:2 bw:0 p:0 bg:transparent c:label ff:sans fs:xs c:p h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
 // Back to the page before, in the hint's color: "All 7 technologies".
 const BACK =
@@ -339,9 +339,9 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 
 	const code = document.createElement("code");
 	const match = document.createElement("span");
-	match.className = "c:accent";
+	match.className = "br:sm bg:well c:label";
 	if (where) {
-		code.className = "d:b ff:mono fs:xs ws:p o:h to:e";
+		code.className = "d:b ff:mono fs:xs c:hint ws:p o:h to:e";
 		match.textContent = where.match;
 		code.append(where.before, match, where.after);
 		code.title = `${where.before}${where.match}${where.after}`;

@@ -1,8 +1,7 @@
 import { defineConfig } from "stylecentcss";
 
 // The popup is drawn in prisharp.com's style: Geist for its text, Geist Mono
-// for code, near black and white, and the accent only for links and for what
-// matched. The site is always dark; the popup also has a light theme. The dark
+// for code, in near black and near white. The site is always dark; the popup also has a light theme. The dark
 // colors are the site's, from apps/web/stylecent.config.mjs, by the same names.
 // The fonts ship inside the extension (see src/popup/base.css).
 export default defineConfig({
@@ -19,19 +18,18 @@ export default defineConfig({
 			raised: { light: "#ffffff", dark: "#12141b" },
 			well: { light: "#eceef3", dark: "#1c1f29" },
 			// a row on a card, under the pointer
-			over: { light: "#f3f4f7", dark: "#1c1f29" },
+			over: { light: "#e2e5ed", dark: "#1c1f29" },
 			// text: what matters, and the rest
 			label: { light: "#0a0b10", dark: "#f2f4f9" },
 			hint: { light: "#5b6070", dark: "#9aa1b2" },
 			line: { light: "#e6e8ee", dark: "#1f222c" },
 			rim: { light: "#b3b8c5", dark: "#3a3f4d" },
-			accent: { light: "#2b44ff", dark: "#8394ff" },
 			// one that is shutting down, or no longer supported
 			warn: { light: "#a34a00", dark: "#ffb070" },
 			// what is on or picked, and what is drawn on it
 			fill: { light: "#0a0b10", dark: "#f2f4f9" },
 			"on-fill": { light: "#ffffff", dark: "#0a0b10" },
-			focus: { light: "#2b44ff", dark: "#c9d0e6" },
+			focus: { light: "#0a0b10", dark: "#c9d0e6" },
 		},
 		boxShadow: {
 			// a card: lit from above in the dark, a soft shadow in the light
