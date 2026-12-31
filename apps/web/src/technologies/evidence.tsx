@@ -1,14 +1,11 @@
 import type { Detail } from "virtual:catalog/pages";
 
-/** The traces a technology leaves, each with what it is, in its color. */
+/** The traces a technology leaves, each with what it is. */
 export function Traces({
 	list,
-	color,
 	small = false,
 }: {
 	list: Detail["evidence"];
-	/** White without one. */
-	color?: string;
 	/** In a drawer, with what each is under it. */
 	small?: boolean;
 }) {
@@ -21,7 +18,6 @@ export function Traces({
 				>
 					<code
 						className={`min-w:0 ff:mono lh:5 ow:bw c:label ${small ? "fs:md" : "fs:md @md:fs:xl"}`}
-						style={{ color }}
 					>
 						{text}
 					</code>

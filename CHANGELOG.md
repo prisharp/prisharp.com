@@ -65,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Adult, betting, piracy and scam sites are left out of the monthly visits, and out of every number on prisharp.com: 985 of the 10,000 top addresses and 111 of the 1,000 smaller ones. The pages of ExoClick and TrafficStars, which showed only on such sites, lead to the list of technologies.
 - Bolt also shows on a site with its own domain, when the site has the "Made in Bolt" badge, the header Bolt's hosting sends or Bolt's share image. Before, only an address on `bolt.host` showed it.
 - Stylecent also shows on sites built with its older versions.
+- On a technology's page, the graph lights that technology's own line, where it lit the most used one of its category. On the trends page, a tower lights up when the pointer is on it, not only on its logo or number.
 - A technology's page on prisharp.com names its 10 most visited sites, where it listed every one.
 - prisharp.com has no docs any more. "Add to Chrome" and "Add to Edge" open the store directly, and Firefox shows that it is coming. The search on [prisharp.com/technologies](https://prisharp.com/technologies/) finds every technology Prisharp detects, also those with no page of their own. In the popup, the "Docs" link is now "Website".
 

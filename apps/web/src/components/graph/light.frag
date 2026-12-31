@@ -38,7 +38,8 @@ void main() {
 		c += k * g;
 		a += g * .5;
 	}
-	float e = smoothstep(K, K - .05, x) * smoothstep(0., .025, x);
+	// it fades in at the left, and out before the end, so it has no edge there
+	float e = smoothstep(K, K - .05, x) * smoothstep(0., .025, x) * smoothstep(1., .9, x);
 	c *= e;
 	a *= e;
 	float m = max(c.r, max(c.g, c.b));

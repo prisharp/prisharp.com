@@ -138,7 +138,7 @@ export function Technology({
 					{number(page.count)} of {number(page.total)} sites.
 					{page.place && ` Number ${page.place} in ${category}.`}
 				</p>
-				<Graph lines={lines} />
+				<Graph lines={lines} lit={1} />
 				<p className={`${TEXT} pt:3 fs:sm`}>{NOTE}</p>
 			</section>
 
@@ -153,7 +153,7 @@ export function Technology({
 					{implies.length > 0 &&
 						` ${listOf(implies)} ${implies.length > 1 ? "come" : "comes"} with it.`}
 				</p>
-				<Traces list={evidence} color={tech.color} />
+				<Traces list={evidence} />
 			</section>
 
 			<div className={`${PART} d:g gtc:1 g:11 @md:gtc:3 @md:g:14`}>

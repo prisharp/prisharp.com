@@ -1,6 +1,6 @@
 import { Select as Base } from "@base-ui/react/select";
 import { IconCheck, IconChevronDown } from "@tabler/icons-react";
-import { FOCUS, Scroll } from "./style";
+import { Scroll } from "./style";
 
 export interface Option {
 	value: string;
@@ -33,7 +33,8 @@ export default function Select({
 		>
 			<Base.Trigger
 				aria-label={label}
-				className={`d:f ai:c jc:sb g:3 h:10 pl:4 pr:3 m:0 bw:0 br:xl bg:well c:label ff:sans fs:md fw:500 ta:l c:p us:none tp:c tdu:150 h:bg:over ${FOCUS} ${className}`}
+				data-button="small quiet"
+				className={`jc:sb ta:l ${className}`}
 			>
 				<Base.Value className="min-w:0 o:h to:e ws:nw" />
 				<Base.Icon className="d:f fs:0 c:hint">

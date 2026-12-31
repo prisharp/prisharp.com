@@ -109,7 +109,7 @@ export function Search() {
 				aria-label="Search"
 				aria-keyshortcuts={MAC ? "Meta+K" : "Control+K"}
 				onPointerEnter={near}
-				className="d:f ai:c g:2 h:9 px:3 bw:0 br:lg bg:raised c:hint ff:sans fs:sm c:p tp:c tdu:150 h:bg:well h:c:white fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+				data-button="small quiet"
 			>
 				<IconSearch aria-hidden="true" size={16} />
 				<span className="d:none @lg:d:i">Search</span>
