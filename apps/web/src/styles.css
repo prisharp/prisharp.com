@@ -403,7 +403,7 @@ button[data-pick]:focus-visible::after {
 	}
 }
 
-/* names as large as they are used */
+/* technologies' names, one after the other */
 [data-names] {
 	display: flex;
 	flex-wrap: wrap;
@@ -414,7 +414,7 @@ button[data-pick]:focus-visible::after {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.42em;
-	font-size: calc(14px + var(--size) * 0.26px);
+	font-size: 1.25rem;
 	font-weight: 500;
 	line-height: 1.25;
 	letter-spacing: -0.035em;
@@ -423,8 +423,10 @@ button[data-pick]:focus-visible::after {
 	transition: color 200ms;
 }
 [data-names="rest"] {
-	--size: 16;
 	--color: #fff;
+}
+ul[data-names="rest"] a {
+	font-size: 1.0625rem;
 }
 [data-names] + [data-names="rest"]:not(:empty) {
 	margin-top: 1.25rem;
@@ -445,30 +447,12 @@ button[data-pick]:focus-visible::after {
 	font-variant-numeric: tabular-nums;
 	color: #7d8495;
 }
-[data-list-of-names] {
-	padding-top: 1.125rem;
-}
 @media (min-width: 48rem) {
 	[data-names] {
 		gap: 0.625rem 1.875rem;
 	}
 	[data-names] a {
-		font-size: calc(var(--size) * 1px);
-	}
-	/* the categories beside the names, each scrolling on its own */
-	[data-directory] {
-		display: grid;
-		grid-template-columns: 14.5rem minmax(0, 1fr);
-		grid-template-rows: auto minmax(0, 1fr);
-		gap: 0.5rem;
-		height: clamp(35rem, calc(100svh - 9.375rem), 51.25rem);
-	}
-	[data-directory] > label {
-		grid-column: 1 / -1;
-	}
-	[data-list-of-names] {
-		overflow-y: auto;
-		padding: 1rem 0 1.5rem 2rem;
+		font-size: 1.375rem;
 	}
 }
 
@@ -499,4 +483,76 @@ button[data-pick]:focus-visible::after {
 		gap: 2.5rem;
 		padding-block: 1.5rem;
 	}
+}
+
+/* the technologies page's table: place, name, share and who uses it */
+[data-ranks] {
+	width: 100%;
+	margin-top: 1.75rem;
+	border-collapse: collapse;
+	table-layout: fixed;
+	text-align: left;
+}
+[data-ranks] th {
+	padding: 0 1rem 0.625rem 0;
+	font-size: 0.875rem;
+	font-weight: 400;
+	color: #7d8495;
+}
+[data-ranks] td {
+	padding: 0 1rem 0 0;
+	border-top: 1px solid #1f222c;
+	font-variant-numeric: tabular-nums;
+	color: #9aa1b2;
+}
+[data-ranks] :is(th, td):first-child {
+	width: 2.25rem;
+	padding-right: 0;
+}
+[data-ranks] :is(th, td):nth-child(3) {
+	width: 4rem;
+	padding-right: 0;
+	text-align: right;
+}
+[data-ranks] td:nth-child(3) {
+	font-weight: 500;
+	color: #f2f4f9;
+}
+[data-ranks] :is(th, td):nth-child(4) {
+	display: none;
+}
+[data-ranks] [data-picked] {
+	background: #12141b;
+}
+/* the categories with a single technology */
+[data-ones] {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+	gap: 1.5rem 2rem;
+}
+[data-ones] [data-names] a {
+	font-size: 1.0625rem;
+}
+@media (min-width: 48rem) {
+	[data-ranks] :is(th, td):first-child {
+		width: 3.25rem;
+		padding-left: 0.625rem;
+	}
+	[data-ranks] :is(th, td):nth-child(3) {
+		width: 5.25rem;
+		padding-right: 1rem;
+		text-align: left;
+	}
+	[data-ranks] :is(th, td):nth-child(4) {
+		display: table-cell;
+		width: 46%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+/* the logo in an answer's sentence, in line with its capitals */
+[data-answer] img {
+	vertical-align: -0.09em;
 }

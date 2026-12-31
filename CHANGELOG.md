@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The technologies page on prisharp.com shows each category as a strip of light, split between its technologies by how many popular sites use them. Searching for a technology or a category answers in a sentence, with the numbers under it.
 - Prisharp has a new logo, a hexagon with an arrow cut out of it, in the popup, in the browser's toolbar and on [prisharp.com](https://prisharp.com).
 - The popup now looks like [prisharp.com](https://prisharp.com): near black, or light grey in the light theme, with round cards, white switches and the same Geist letters. The logo is near black or near white everywhere, as is the count's circle on the toolbar icon, where they were blue.
 - The image shown when prisharp.com is shared, and the store images, show the glass prism in black and white.
