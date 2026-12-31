@@ -219,15 +219,19 @@ tr[data-lit] > :first-child::after {
 tr[data-lit] > :first-child::before {
 	background: linear-gradient(
 		90deg,
-		color-mix(in srgb, var(--light) 42%, transparent),
-		color-mix(in srgb, var(--light) 12%, transparent) 55%,
+		color-mix(in srgb, var(--light) 17%, transparent),
+		color-mix(in srgb, var(--light) 5%, transparent) 55%,
 		transparent
 	);
 }
 [data-lit]::after,
 tr[data-lit] > :first-child::after {
 	padding: 1px;
-	background: linear-gradient(90deg, var(--light), transparent 60%);
+	background: linear-gradient(
+		90deg,
+		color-mix(in srgb, var(--light) 42%, transparent),
+		transparent 60%
+	);
 	mask:
 		linear-gradient(#000 0 0) content-box exclude,
 		linear-gradient(#000 0 0);
