@@ -95,7 +95,7 @@ it("writes shares and counts", () => {
 	expect(words.listOf(["React", "Vue", "Svelte"])).toBe(
 		"React, Vue and Svelte",
 	);
-	expect(words.day("2026-12-13")).toBe("13 December 2026");
+	expect(words.day("2026-12-13")).toBe("December 13, 2026");
 });
 
 it("counts each page's sites as its list does", () => {

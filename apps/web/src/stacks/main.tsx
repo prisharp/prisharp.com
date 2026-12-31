@@ -15,7 +15,7 @@ import {
 import Select from "@/components/ui/select";
 import { isCalm } from "@/math";
 import { mount } from "@/mount";
-import { day, listOf, number } from "@/technologies/words";
+import { day, number, partsOf } from "@/technologies/words";
 import { Row, ROW } from "./row";
 import { PARTS, type Stack, stackOf, stacksWith } from "./stacks";
 import "../styles.css";
@@ -48,6 +48,24 @@ function Name({ stack }: { stack: Stack }) {
 		</h2>
 	);
 }
+
+/** Sites in a sentence, each a link to its home page. */
+const Sites = ({ names }: { names: string[] }) =>
+	partsOf(names).map(({ type, value }) =>
+		type === "element" ? (
+			<a
+				key={value}
+				href={`https://${value}`}
+				target="_blank"
+				rel="noreferrer"
+				className={LINK}
+			>
+				{value}
+			</a>
+		) : (
+			value
+		),
+	);
 
 function Stacks() {
 	const [picked, setPicked] = useState(() => stackOf(location.hash));
@@ -97,7 +115,7 @@ function Stacks() {
 								<>
 									{" "}
 									The whole stack is on sites such as{" "}
-									<b className={STRONG}>{listOf(picked.sites.slice(0, 6))}</b>.
+									<Sites names={picked.sites.slice(0, 6)} />.
 								</>
 							)}
 						</>

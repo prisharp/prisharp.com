@@ -7,7 +7,7 @@ import { Mark } from "./mark";
 import { Search } from "./search";
 
 const LINKS = [
-	["/technologies/", "What do we detect?"],
+	["/technologies/", "Technologies"],
 	["/trends/", "Trends"],
 	["/stacks/", "Tech stacks"],
 ] as const;

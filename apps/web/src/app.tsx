@@ -42,9 +42,9 @@ export function App() {
 					/>
 					<Reveal className={`${COLUMN} p:r pt:10 pb:117 @md:pt:27 @md:pb:0`}>
 						<h2 data-title="last" className={TITLE}>
-							Which site are
+							Know what any
 							<br />
-							you curious about?
+							site runs on
 						</h2>
 						<p className={`${TEXT} max-w:98 my:6 fs:lg`}>
 							Install Prisharp, open the website, and let Prisharp{" "}

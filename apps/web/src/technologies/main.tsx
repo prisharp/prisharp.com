@@ -22,9 +22,8 @@ function Index() {
 	return (
 		<>
 			<Opening title="What popular sites are built with">
-				Counted on {number(crawl.sites.opened)} of them, on{" "}
-				{day(crawl.sites.to)}. The wider the light, the larger its part of the
-				category.
+				A total of {number(crawl.sites.opened)} sites were counted on{" "}
+				{day(crawl.sites.to)}.
 			</Opening>
 			<Directory />
 			<p className={`${TEXT} max-w:180 mt:12 fs:sm`}>

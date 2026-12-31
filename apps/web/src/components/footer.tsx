@@ -1,9 +1,10 @@
+import { IconCopyright, IconPointFilled } from "@tabler/icons-react";
 import { GITHUB } from "@/links";
 import { Mark } from "./mark";
 import { COLUMN } from "./section";
 
 const LINKS = [
-	["/technologies/", "What do we detect?"],
+	["/technologies/", "Technologies"],
 	["/trends/", "Trends"],
 	["/stacks/", "Tech stacks"],
 	["/privacy/", "Privacy"],
@@ -28,7 +29,12 @@ export function Footer() {
 						</a>
 					))}
 				</nav>
-				<span>© 2026 Prisharp · MIT License</span>
+				<span className="d:f ai:c g:2">
+					<IconCopyright role="img" aria-label="Copyright" size={14} />
+					2026 Prisharp
+					<IconPointFilled aria-hidden="true" size={8} />
+					MIT License
+				</span>
 			</div>
 		</footer>
 	);

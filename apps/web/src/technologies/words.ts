@@ -18,8 +18,10 @@ export function share(count: number, of: number) {
 }
 
 /** The names as a sentence says them: "React, Vue and Svelte". */
-export const listOf = (names: string[]) =>
-	new Intl.ListFormat("en-GB").format(names);
+const list = new Intl.ListFormat("en-GB");
+export const listOf = (names: string[]) => list.format(names);
+/** The same sentence in parts, to draw each name on its own. */
+export const partsOf = (names: string[]) => list.formatToParts(names);
 
 /** A month of visits, 2026-12, as "December 2026". */
 export const monthOf = (month: string) =>
@@ -29,9 +31,9 @@ export const monthOf = (month: string) =>
 		timeZone: "UTC",
 	}).format(new Date(`${month}-01`));
 
-/** The day of a visit, as "13 December 2026". */
+/** The day of a visit, as "December 13, 2026". */
 export const day = (date: string) =>
-	new Intl.DateTimeFormat("en-GB", {
+	new Intl.DateTimeFormat("en-US", {
 		day: "numeric",
 		month: "long",
 		year: "numeric",
