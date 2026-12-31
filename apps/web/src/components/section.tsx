@@ -9,7 +9,7 @@ export const STRONG = "fw:500 c:label";
 export const TITLE = "m:0 fw:500 lh:1 tw:b";
 /** A link in the text. */
 export const LINK =
-	"fw:500 c:label td:u tuo:4 tdc:rim h:tdc:label br:sm fv:os:s fv:ow:3 fv:oo:2 fv:oc:focus/35";
+	"fw:500 c:label td:u tuo:4 tdc:rim h:tdc:label br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80";
 
 /** A part's heading on the home page, with a sentence at its other end. */
 export function Title({ title, text }: { title: ReactNode; text: ReactNode }) {

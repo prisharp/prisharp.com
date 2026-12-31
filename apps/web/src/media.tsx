@@ -35,7 +35,7 @@ function CopyLink({ file }: { file: string }) {
 }
 
 const NAME =
-	"as:fs fw:500 c:label td:none h:td:u br:sm fv:os:s fv:ow:3 fv:oo:2 fv:oc:focus/35";
+	"as:fs fw:500 c:label td:none h:td:u br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80";
 
 const ROW =
 	"d:f fd:c g:3 py:4 btw:1 btc:line fc:btw:0 fc:pt:0 @md:fd:r @md:ai:c @md:jc:sb @md:g:8";

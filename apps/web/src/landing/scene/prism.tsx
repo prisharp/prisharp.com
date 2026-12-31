@@ -129,7 +129,7 @@ export function Prism() {
 										aria-label={one.name}
 										aria-current={on ? "true" : undefined}
 										onClick={() => scene.current?.show(index)}
-										className={`d:f ai:c g:3 p:0 bw:0 bg:transparent ff:sans fs:lg fw:500 c:p pe:auto tp:o tdu:300 h:o:100 h:c:white br:sm fv:os:s fv:ow:3 fv:oo:4 fv:oc:focus/35 @prm:tp:none ${on ? "o:100 c:white" : "o:60 c:hint"}`}
+										className={`d:f ai:c g:3 p:0 bw:0 bg:transparent ff:sans fs:lg fw:500 c:p pe:auto tp:o tdu:300 h:o:100 h:c:white br:sm fv:os:s fv:ow:1 fv:oo:4 fv:oc:focus/80 @prm:tp:none ${on ? "o:100 c:white" : "o:60 c:hint"}`}
 									>
 										<Logo name={one.id} className="w:6 h:6" />
 										<span className={on ? "" : "d:none @md:d:i"}>

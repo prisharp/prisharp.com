@@ -130,10 +130,10 @@ export const SIZE = {
 } as const satisfies Record<string, Record<Size, string>>;
 
 /** The focus outline of a control. */
-export const FOCUS = "ow:0 oc:focus/35 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus";
+export const FOCUS = "ow:0 oc:focus/80 fv:os:s fv:ow:1 fv:oo:0 fv:bs-o:halo";
 
 /** The focus outline of a box that holds the focused input. */
-export const FOCUS_WITHIN = "ow:0 oc:focus/35 fw:os:s fw:ow:3 fw:oo:0 fw:bc:focus";
+export const FOCUS_WITHIN = "ow:0 oc:focus/80 fw:os:s fw:ow:1 fw:oo:0 fw:bs-o:halo";
 
 /** The text typed into a field: 16px on a phone, where iOS zooms in on anything smaller. */
 export const INPUT_TEXT = "fs:md @sm:fs:sm";

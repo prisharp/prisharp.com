@@ -117,10 +117,21 @@ kbd {
 [data-button]:active {
 	transform: scale(0.98);
 }
-/* where the keyboard is: a soft white line, right against what it is on */
+/* where the keyboard is: a thin bright edge, and a faint halo around it. The
+   white button has no edge to brighten, so its light grows instead. */
 [data-button]:focus-visible {
-	outline: 3px solid rgb(255 255 255/0.35);
+	outline: 1px solid #fff;
 	outline-offset: 0;
+	box-shadow:
+		inset 0 1px 0 #fff,
+		0 0 0 4px rgb(255 255 255/0.28),
+		0 0 28px 2px rgb(255 255 255/0.3);
+}
+[data-button~="quiet"]:focus-visible {
+	outline-color: rgb(255 255 255/0.8);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255/0.2),
+		0 0 0 3px rgb(255 255 255/0.16);
 }
 [data-button][data-disabled] {
 	filter: none;
@@ -698,8 +709,9 @@ button[data-pick]::after {
 	border-radius: 1rem;
 }
 button[data-pick]:focus-visible::after {
-	outline: 3px solid rgb(255 255 255/0.35);
-	outline-offset: -3px;
+	outline: 1px solid rgb(255 255 255/0.8);
+	outline-offset: -1px;
+	box-shadow: inset 0 0 0 4px rgb(255 255 255/0.1);
 }
 [data-rows] td a {
 	position: relative;
@@ -717,7 +729,9 @@ button[data-pick]:focus-visible::after {
 	background: rgb(255 255 255/0.1);
 }
 [data-rows] td a:focus-visible {
-	outline: 3px solid rgb(255 255 255/0.35);
+	outline: 1px solid rgb(255 255 255/0.8);
+	outline-offset: 0;
+	box-shadow: 0 0 0 3px rgb(255 255 255/0.16);
 }
 
 /* stacks, each a row to open or to pick */
@@ -778,7 +792,7 @@ ul[data-names="rest"] a {
 }
 [data-names] a:focus-visible {
 	border-radius: 0.25rem;
-	outline: 3px solid rgb(255 255 255/0.35);
+	outline: 1px solid rgb(255 255 255/0.8);
 	outline-offset: 2px;
 }
 [data-names] small {

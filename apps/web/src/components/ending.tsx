@@ -24,7 +24,7 @@ export function Ending({
 				href={ending.source}
 				target="_blank"
 				rel="noreferrer"
-				className="d:if ai:c g:1 c:accent td:none h:td:u br:sm fv:os:s fv:ow:3 fv:oo:2 fv:oc:focus/35"
+				className="d:if ai:c g:1 c:accent td:none h:td:u br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80"
 			>
 				{new URL(ending.source).hostname}
 				<IconArrowUpRight aria-hidden="true" className="w:3 h:3" />

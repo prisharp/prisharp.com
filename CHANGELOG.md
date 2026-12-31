@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- On prisharp.com, the line around what the keyboard is on is white, half clear and right against it, where it was blue or gray with a space between.
+- On prisharp.com, what the keyboard is on has a thin white edge with a faint halo, where it had a thick blue or gray line with a space between.
 
 ### Fixed
 

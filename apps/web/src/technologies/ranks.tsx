@@ -37,7 +37,7 @@ export function Ranks({
 						<td>
 							<a
 								href={tech.path}
-								className="d:f ai:c g:3 min-w:0 py:4 fw:500 c:label td:none h:td:u tuo:4 fv:os:s fv:ow:3 fv:oo:-3 fv:oc:focus/35"
+								className="d:f ai:c g:3 min-w:0 py:4 fw:500 c:label td:none h:td:u tuo:4 fv:os:s fv:ow:1 fv:oo:-1 fv:oc:focus/80 fv:bs-o:halo-in"
 							>
 								<Logo
 									name={tech.icon ?? tech.id}
