@@ -41,12 +41,13 @@ export function Directory() {
 	const [open, setOpen] = useState(() =>
 		new URLSearchParams(location.search).get("t"),
 	);
-	// how many more the search finds among those with no page
-	const [more, setMore] = useState(0);
+	// how many more the search finds among those with no page, once they're here
+	const [more, setMore] = useState<number>();
 	const { query, category } = filter;
 	const list = matching(pages, filter);
 	const searching = query.trim() !== "" || list.length === 0;
-	const found = list.length + (searching ? more : 0);
+	const waiting = searching && more === undefined;
+	const found = list.length + (searching ? (more ?? 0) : 0);
 	const all = full || !narrow || query !== "" || category !== "";
 	const set = (next: Partial<Filter>) => {
 		setFilter({ ...filter, ...next });
@@ -86,7 +87,11 @@ export function Directory() {
 					className="fg:1 min-w:0 h:13 p:0 bw:0 bg:transparent ff:sans fs:lg fw:500 c:label os:none p::c:quiet @md:h:15"
 				/>
 				<span role="status" className="fs:0 fs:sm fvn:tn">
-					{found === 1 ? "1 technology" : `${found} technologies`}
+					{waiting
+						? ""
+						: found === 1
+							? "1 technology"
+							: `${found} technologies`}
 				</span>
 			</label>
 			<Select
@@ -135,7 +140,7 @@ export function Directory() {
 						/>
 					</Suspense>
 				)}
-				{found === 0 && (
+				{found === 0 && !waiting && (
 					<p className={TEXT}>
 						Nothing here by that name. Prisharp may not detect it yet.{" "}
 						<a href={REQUEST} className={LINK}>
