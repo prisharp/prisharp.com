@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BROWSER, FIREFOX, UNSUPPORTED } from "@/browser";
+import { UNSUPPORTED } from "@/browser";
 import { Add } from "@/components/add";
 import { Page } from "@/components/page";
 import { Reveal } from "@/components/reveal";
@@ -9,11 +9,6 @@ import { Prism } from "@/landing/scene/prism";
 import { Trends } from "@/landing/trends";
 import { Wall } from "@/landing/wall";
 import "@/landing/landing.css";
-
-/** The other browsers it can be added to. */
-const OTHERS = ["Chrome", "Edge", "Opera", "Brave", "Dia"]
-	.filter((name) => name !== BROWSER)
-	.join(", ");
 
 export function App() {
 	// the page is drawn after its address is read, so a link to one of its parts
@@ -32,22 +27,11 @@ export function App() {
 					id="trends"
 					className={`${COLUMN} p:r pt:22 pb:4 @md:pt:32 @md:pb:10`}
 				>
-					<Title
-						title={
-							<>
-								See what everyone
-								<br />
-								else is using
-							</>
-						}
-						text={
-							<>
-								The most popular sites lean on <b className={STRONG}>React</b>.
-								Further down the list, <b className={STRONG}>jQuery</b> takes
-								over.
-							</>
-						}
-					/>
+					<Title>
+						See what everyone
+						<br />
+						on the internet is using
+					</Title>
 					<Trends />
 				</section>
 				<section id="end" data-ending className="p:r o:h mt:18 @md:mt:22">
@@ -58,20 +42,20 @@ export function App() {
 					/>
 					<Reveal className={`${COLUMN} p:r pt:10 pb:117 @md:pt:27 @md:pb:0`}>
 						<h2 data-title="last" className={TITLE}>
-							Which site are
+							Know what any
 							<br />
-							you curious about?
+							site runs on
 						</h2>
 						<p className={`${TEXT} max-w:98 my:6 fs:lg`}>
-							Add Prisharp, open the site and click the icon. You’ll see{" "}
-							<b className={STRONG}>what it’s made of</b> and{" "}
-							<b className={STRONG}>how Prisharp knows</b>.
+							Install Prisharp, open the website, and let Prisharp{" "}
+							<b className={STRONG}>do its magic</b>, finding technologies for
+							you in <b className={STRONG}>a matter of seconds</b>.
 						</p>
 						<Add />
 						<p className={`${TEXT} mt:4 fs:sm`}>
 							{UNSUPPORTED
 								? "It’s an extension for Chrome and Edge on a computer."
-								: `${FIREFOX ? "It’s here" : "Also"} for ${OTHERS} and Helium`}
+								: "It works in all Chromium browsers, such as Dia, Helium and Edge."}
 						</p>
 					</Reveal>
 				</section>

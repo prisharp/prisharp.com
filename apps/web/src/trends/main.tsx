@@ -12,6 +12,7 @@ import {
 	type Trend,
 } from "virtual:catalog/trends";
 import { Compare, More, SOME, useNarrow } from "@/components/compare";
+import { Kbd } from "@/components/kbd";
 import { Logo } from "@/components/logo";
 import { Inner } from "@/components/page";
 import {
@@ -42,7 +43,7 @@ import {
 import "../styles.css";
 
 /** The month of the visits, as "December 2026". */
-const MONTH = day(crawl.sites.to).replace(/^\d+ /, "");
+const MONTH = monthOf(crawl.sites.to.slice(0, 7));
 
 const NAMES: Record<Sites, string> = {
 	popular: "Popular",
@@ -320,9 +321,9 @@ function Trends() {
 	return (
 		<Inner logos={logos}>
 			<Opening title="What websites are built with">
-				Prisharp visited {number(crawl.sites.opened)} popular sites and{" "}
-				{number(crawl.sample.opened)} smaller ones in {MONTH}, and counted what
-				each one uses.
+				In {MONTH}, Prisharp visited {number(crawl.sites.opened)} popular sites
+				and {number(crawl.sample.opened)} smaller ones, counting what each one
+				used.
 			</Opening>
 			<Skyline
 				sites={sites}
@@ -342,7 +343,7 @@ function Trends() {
 						Pick up to six technologies to compare them.
 						<span className="@pc:d:none">
 							{" "}
-							Hold Shift to pick all between two.
+							Hold <Kbd>Shift</Kbd> to pick all between two.
 						</span>
 					</p>
 				</div>

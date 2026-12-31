@@ -1,3 +1,4 @@
+import { IconCopyright, IconPointFilled } from "@tabler/icons-react";
 import { GITHUB } from "@/links";
 import { Mark } from "./mark";
 import { COLUMN } from "./section";
@@ -13,7 +14,7 @@ const LINKS = [
 export function Footer() {
 	return (
 		<footer className={COLUMN}>
-			<div className="d:f fd:c g:6 pt:7 pb:10 btw:1 btc:line fs:sm c:hint @md:fd:r @md:ai:c @md:jc:sb @md:py:8">
+			<div className="d:f fd:c g:6 pt:7 pb:10 btw:1 btc:line fs:sm c:hint @md:py:8 @lg:fd:r @lg:ai:c @lg:jc:sb">
 				<span className="d:f c:label">
 					<Mark />
 				</span>
@@ -28,7 +29,12 @@ export function Footer() {
 						</a>
 					))}
 				</nav>
-				<span>© 2026 Prisharp · MIT License</span>
+				<span className="d:f ai:c g:2">
+					<IconCopyright role="img" aria-label="Copyright" size={14} />
+					2026 Prisharp
+					<IconPointFilled aria-hidden="true" size={8} />
+					MIT License
+				</span>
 			</div>
 		</footer>
 	);

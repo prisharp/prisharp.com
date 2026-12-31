@@ -87,9 +87,9 @@ export function Prism() {
 					<p
 						className={`${TEXT} max-w:85 mb:5 @md:max-w:100 @md:mb:8 @md:fs:lg`}
 					>
-						Put any page through Prisharp and see{" "}
-						<b className={STRONG}>every framework, library and host</b> it’s
-						made of, <b className={STRONG}>with evidence</b> for each.
+						Prisharp shows which{" "}
+						<b className={STRONG}>technologies, stacks and trends</b> are
+						popular and provides <b className={STRONG}>evidence</b> for them.
 					</p>
 					<div data-buttons className="d:f fw:w g:3">
 						<Add />
