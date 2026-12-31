@@ -154,7 +154,10 @@ export function Directory() {
 	);
 	return (
 		<section aria-label="Technologies">
-			<label className="d:f ai:c g:3 px:4 br:xxl bg:well c:hint fw:os:s fw:ow:2 fw:oc:rim @md:g:4 @md:px:5">
+			<label
+				data-glass="field"
+				className="d:f ai:c g:3 px:4 br:xxl c:hint fw:os:s fw:ow:2 fw:oc:rim @md:g:4 @md:px:5"
+			>
 				<IconSearch aria-hidden="true" size={20} className="fs:0 c:quiet" />
 				<input
 					type="text"

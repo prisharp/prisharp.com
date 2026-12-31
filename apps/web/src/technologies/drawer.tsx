@@ -32,7 +32,7 @@ export default function EvidenceDrawer({
 			variant={phone ? "edge" : "flyout"}
 			showClose
 			title={`How Prisharp spots ${tech.name}`}
-			popupClassName={phone ? "bw:0" : "w:120"}
+			popupClassName={phone ? undefined : "w:120"}
 		>
 			<div className="d:f fd:c g:5 pt:2">
 				<div className="d:f ai:c g:4">

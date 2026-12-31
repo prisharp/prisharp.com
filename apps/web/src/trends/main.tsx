@@ -165,7 +165,7 @@ function Table({
 							</>
 						);
 						return (
-							<tr key={tech.id} data-on={on ? "" : undefined}>
+							<tr key={tech.id} data-lit data-on={on ? "" : undefined}>
 								<th scope="row">
 									{tech.values.length > 0 ? (
 										<Toggle
@@ -213,7 +213,7 @@ function Moves({ title, list }: { title: string; list: Move[] }) {
 					{list.map(({ id, before, after }) => {
 						const tech = byId.get(id) as Trend;
 						return (
-							<li key={id}>
+							<li key={id} data-lit>
 								<a href={tech.path} className={ROW}>
 									<Logo
 										name={tech.icon}
@@ -339,16 +339,16 @@ function Trends() {
 					</a>
 				</div>
 				<ul data-stacks className="m:0 p:0 sst:none">
-					{stacks.map(({ ids, count }) => (
-						<li key={ids.join()}>
-							<a href={`/stacks/#${ids.join("+")}`} className={ROW}>
-								<Row
-									tools={ids.map((id) => byId.get(id) as Trend)}
-									count={count}
-								/>
-							</a>
-						</li>
-					))}
+					{stacks.map(({ ids, count }) => {
+						const tools = ids.map((id) => byId.get(id) as Trend);
+						return (
+							<li key={ids.join()} data-lit>
+								<a href={`/stacks/#${ids.join("+")}`} className={ROW}>
+									<Row tools={tools} count={count} />
+								</a>
+							</li>
+						);
+					})}
 				</ul>
 			</section>
 			<Counted />

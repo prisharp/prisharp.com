@@ -74,7 +74,10 @@ function Stacks() {
 						label="Technology"
 						options={[
 							{ value: "", label: "Any technology" },
-							...PARTS.map(({ id, name }) => ({ value: id, label: name })),
+							...PARTS.map(({ id, name }) => ({
+								value: id,
+								label: name,
+							})),
 						]}
 						value={part}
 						onChange={(id) => {
@@ -102,7 +105,11 @@ function Stacks() {
 				>
 					<ul key={part} data-stacks className="m:0 p:0 sst:none">
 						{shown.map((stack) => (
-							<li key={stack.key} data-on={stack === picked ? "" : undefined}>
+							<li
+								key={stack.key}
+								data-lit
+								data-on={stack === picked ? "" : undefined}
+							>
 								<button
 									type="button"
 									aria-pressed={stack === picked}

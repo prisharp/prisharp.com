@@ -32,7 +32,7 @@ export function Ranks({
 			</thead>
 			<tbody>
 				{list.map((tech, at) => (
-					<tr key={tech.id} data-picked={tech === picked ? "" : undefined}>
+					<tr key={tech.id} data-lit data-on={tech === picked ? "" : undefined}>
 						<td>{at + 1}</td>
 						<td>
 							<a

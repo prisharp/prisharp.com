@@ -48,8 +48,9 @@ function Results({ found, shown }: { found: Found; shown: Item[] }) {
 						onClick={() => {
 							location.href = item.url;
 						}}
+						data-lit
 						className={({ highlighted }) =>
-							`d:f ai:c g:4 py:3 px:4 br:xxl fw:500 c:p us:none os:none @sm:px:5 ${highlighted ? "bg:well c:white" : "c:soft"}`
+							`d:f ai:c g:4 py:3 px:4 br:xxl fw:500 c:p us:none os:none @sm:px:5 ${highlighted ? "c:white" : "c:soft"}`
 						}
 					>
 						{"icon" in item.mark ? (
@@ -121,9 +122,12 @@ export function Search() {
 				</kbd>
 			</Dialog.Trigger>
 			<Dialog.Portal>
-				<Dialog.Backdrop className="p:f i:0 zi:60 bg:paper/80 tp:o tdu:200 opening:o:0 closing:o:0 @prm:tp:none" />
+				<Dialog.Backdrop className="p:f i:0 zi:60 bg:paper/50 tp:o tdu:200 opening:o:0 closing:o:0 @prm:tp:none" />
 				<Dialog.Viewport className="p:f i:0 zi:60 d:f ai:fs jc:c px:3 pt:18 pb:3 @md:pt:calc(12vh)">
-					<Dialog.Popup className="d:f fd:c w:100% max-w:160 max-h:100% p:2 br:3xl bg:raised c:label bs-o:pop os:none tp:ot tdu:200 ttf:out-quart opening:o:0 opening:s:98 closing:o:0 @prm:tp:none">
+					<Dialog.Popup
+						data-glass
+						className="d:f fd:c w:100% max-w:160 max-h:100% p:2 br:3xl c:label os:none tp:ot tdu:200 ttf:out-quart opening:o:0 opening:s:98 closing:o:0 @prm:tp:none"
+					>
 						<Dialog.Title className="p:a w:calc(1px) h:calc(1px) m:0 o:h ws:nw">
 							Search
 						</Dialog.Title>
@@ -141,7 +145,10 @@ export function Search() {
 							}}
 							itemToStringValue={(item: Item) => item.name}
 						>
-							<div className="d:f ai:c g:3 fs:0 px:4 br:xxl bg:well fw:ow:2 fw:os:s fw:oc:rim @sm:px:5">
+							<div
+								data-glass="field"
+								className="d:f ai:c g:3 fs:0 px:4 br:xxl fw:ow:2 fw:os:s fw:oc:rim @sm:px:5"
+							>
 								<IconSearch
 									aria-hidden="true"
 									className="fs:0 w:5 h:5 c:quiet"

@@ -11,7 +11,7 @@ const LINKS = [
 	["/stacks/", "Stacks"],
 ] as const;
 
-const FOCUS = "br:md fv:os:s fv:ow:2 fv:oc:focus";
+const FOCUS = "fv:os:s fv:ow:2 fv:oc:focus";
 const SQUARE = `d:g pi:c w:9 h:9 p:0 bw:0 bg:transparent c:label c:p ${FOCUS}`;
 
 /** Whether the page has scrolled, so there is something under the header. */
@@ -27,13 +27,21 @@ function useScrolled() {
 }
 
 /** The links to the site's parts, with the one it's in marked. */
-const Links = ({ className }: { className: string }) =>
+const Links = ({
+	className,
+	lit,
+}: {
+	className: string;
+	/** Each a row, with the one it's in lit. */
+	lit?: boolean;
+}) =>
 	LINKS.map(([url, name]) => {
 		const inside = location.pathname.startsWith(url);
 		return (
 			<a
 				key={url}
 				href={url}
+				data-lit={lit ? "" : undefined}
 				aria-current={
 					location.pathname === url ? "page" : inside ? "true" : undefined
 				}
@@ -44,25 +52,37 @@ const Links = ({ className }: { className: string }) =>
 		);
 	});
 
-/** The same links on a phone, over the whole page. */
+/** The same links on a phone, in a panel over the page. */
 function Menu() {
 	return (
 		<Dialog.Root>
-			<Dialog.Trigger aria-label="Menu" className={`${SQUARE} @md:d:none`}>
+			<Dialog.Trigger
+				aria-label="Menu"
+				className={`${SQUARE} br:md @md:d:none`}
+			>
 				<IconMenu2 aria-hidden="true" size={20} />
 			</Dialog.Trigger>
 			<Dialog.Portal>
-				<Dialog.Popup className="p:f i:0 zi:60 d:f fd:c g:3 bg:paper c:label os:none tp:o tdu:200 opening:o:0 closing:o:0 @prm:tp:none @md:d:none">
-					<div className="d:f ai:c jc:sb h:16 px:5">
+				<Dialog.Backdrop className="p:f i:0 zi:60 bg:paper/50 tp:o tdu:200 opening:o:0 closing:o:0 @prm:tp:none @md:d:none" />
+				<Dialog.Popup
+					data-glass
+					data-menu
+					className="p:f t:2 l:2 r:2 zi:60 d:f fd:c g:1 p:2 br:3xl c:label os:none tp:ot tdu:200 ttf:out-quart opening:o:0 opening:tty:-2 closing:o:0 @prm:tp:none @md:d:none"
+				>
+					<div className="d:f ai:c jc:sb h:12 pl:3">
 						<Dialog.Title className="d:f m:0">
 							<Mark />
 						</Dialog.Title>
-						<Dialog.Close aria-label="Close" className={SQUARE}>
+						<Dialog.Close
+							aria-label="Close"
+							data-glass="field"
+							className={`${SQUARE} br:xl`}
+						>
 							<IconX aria-hidden="true" size={20} />
 						</Dialog.Close>
 					</div>
-					<nav aria-label="Main" className="d:f fd:c ai:fs px:5">
-						<Links className="py:3 fs:3xl" />
+					<nav aria-label="Main" className="d:f fd:c">
+						<Links lit className="py:3 px:3 br:xxl fs:xxl" />
 					</nav>
 				</Dialog.Popup>
 			</Dialog.Portal>
@@ -86,7 +106,7 @@ export function Header() {
 				<Mark />
 			</a>
 			<nav aria-label="Main" className="d:none fg:1 g:1 @md:d:f">
-				<Links className="px:3 py:2 fs:sm" />
+				<Links className="px:3 py:2 br:md fs:sm" />
 			</nav>
 			<Search />
 			<Add small />
