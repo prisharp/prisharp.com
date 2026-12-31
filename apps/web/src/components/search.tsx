@@ -82,7 +82,7 @@ export function Search() {
 	const [open, setOpen] = useState(false);
 	const [value, setValue] = useState("");
 	const button = useRef<HTMLButtonElement>(null);
-	const grows = useMemo(() => growsFrom(button), []);
+	const grows = useMemo(() => growsFrom(() => button.current), []);
 
 	const near = () => void load().then(setFound);
 	const change = (next: boolean) => {

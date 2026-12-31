@@ -2,14 +2,16 @@ import type { ReactNode } from "react";
 
 /**
  * Says where a window grows out of, as it opens: put it on the window as its
- * `ref`, with the element that opened it. One that covers its own button, as a
+ * `ref`, with what finds the element that opened it. One that covers its own button, as a
  * menu does, says so in the style sheet instead.
  */
 export const growsFrom =
-	(opener: { current: HTMLElement | null }) => (popup: HTMLElement | null) => {
-		if (!popup || !opener.current) return;
-		const from = opener.current.getBoundingClientRect();
-		const to = popup.getBoundingClientRect();
+	(opener: () => HTMLElement | null) => (popup: HTMLElement | null) => {
+		const from = popup && opener()?.getBoundingClientRect();
+		if (!from) return;
+		// its glass can sit inside a margin of the window's own
+		const glass = popup.querySelector("[data-within]") ?? popup;
+		const to = glass.getBoundingClientRect();
 		const left = from.left - to.left;
 		const top = from.top - to.top;
 		const { style } = popup;

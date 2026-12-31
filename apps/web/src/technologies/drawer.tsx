@@ -1,4 +1,5 @@
 import { IconArrowUpRight } from "@tabler/icons-react";
+import { useEffect, useState } from "react";
 import type { catalog } from "virtual:catalog/evidence";
 import { Ending } from "@/components/ending";
 import { Logo } from "@/components/logo";
@@ -8,33 +9,40 @@ import { Traces } from "./evidence";
 import { listOf } from "./words";
 
 /**
- * How Prisharp knows one technology, in a drawer over the list: from the right,
- * or from the bottom on a phone.
+ * How Prisharp knows one technology, in a drawer its row grows into: on the
+ * right, or at the bottom on a phone.
  */
 export default function EvidenceDrawer({
 	tech,
 	phone,
 	open,
+	opener,
 	onOpenChange,
 }: {
 	tech: (typeof catalog)[number];
 	phone: boolean;
 	open: boolean;
+	/** Finds the row it grows out of. */
+	opener: () => HTMLElement | null;
 	onOpenChange: (open: boolean) => void;
 }) {
 	const site = new URL(tech.website).hostname.replace(/^www\./, "");
 	const count = tech.evidence.length;
+	// one that starts out open does so without growing, so the first opens a moment later
+	const [ready, setReady] = useState(false);
+	useEffect(() => setReady(true), []);
 	return (
 		<Drawer
-			open={open}
+			open={open && ready}
 			onOpenChange={onOpenChange}
 			side={phone ? "bottom" : "right"}
-			variant={phone ? "edge" : "flyout"}
+			variant="flyout"
+			opener={opener}
 			showClose
 			title={`How Prisharp spots ${tech.name}`}
 			popupClassName={phone ? undefined : "w:120"}
 		>
-			<div className="d:f fd:c g:5 pt:2">
+			<div data-rise className="d:f fd:c g:5 pt:2">
 				<div className="d:f ai:c g:4">
 					<Logo
 						name={tech.icon ?? tech.id}

@@ -15,6 +15,7 @@ export default defineConfig({
 			nested: "[data-nested-drawer-open]",
 			resizing: "[data-separator=active]",
 			scrolling: "[data-scrolling]",
+			swiped: "[data-swipe-dismiss]",
 			swiping: "[data-swiping]",
 		},
 

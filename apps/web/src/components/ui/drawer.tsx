@@ -4,8 +4,9 @@ import { Button } from "@base-ui/react/button";
 import { Drawer } from "@base-ui/react/drawer";
 import { IconX } from "@tabler/icons-react";
 import type { ReactElement, ReactNode } from "react";
-import { cloneElement, isValidElement, useState } from "react";
+import { cloneElement, isValidElement, useMemo, useState } from "react";
 import { merge } from "stylecentcss/merge";
+import { Grown, growsFrom } from "@/components/grow";
 import ButtonBase from "./button";
 import { asTrigger, FOCUS, RADIUS, Scroll, type Shape, type Size, useShape } from "./style";
 
@@ -60,6 +61,14 @@ const TRAVEL: Record<Side, { swipe: string; offstage: string }> = {
     swipe: "ttx:var(--drawer-swipe-movement-x)",
     offstage: "opening:ttx:100% closing:ttx:100%",
   },
+};
+
+// one that grows goes offstage only when it's dragged there
+const LEAVES: Record<Side, string> = {
+  bottom: "swiped:tty:100%",
+  top: "swiped:tty:-100%",
+  left: "swiped:ttx:-100%",
+  right: "swiped:ttx:100%",
 };
 
 // its surface goes on past the edge it sits on, so a pull away from that edge
@@ -181,6 +190,11 @@ export interface DrawerProps {
    */
   animated?: boolean;
   /**
+   * Finds what opened it, for a flyout to grow out of and go back into, in
+   * place of the slide. Keep it the same function from one render to the next.
+   */
+  opener?: () => HTMLElement | null;
+  /**
    * Extra classes. `merge` folds them in last, so one here replaces the
    * component's own class for the same utility.
    */
@@ -222,6 +236,7 @@ export default function DrawerBase({
   size = "md",
   shape: shapeProp,
   animated = true,
+  opener,
   className,
   popupClassName,
   bar,
@@ -247,6 +262,8 @@ export default function DrawerBase({
   const vertical = side === "bottom" || side === "top";
 
   const flyout = variant === "flyout";
+  const grows = flyout && animated && opener !== undefined;
+  const from = useMemo(() => (grows && opener ? growsFrom(opener) : undefined), [grows, opener]);
   // the flyout's margin is the popup's padding, so a swipe still travels its full size
   const popupClasses = [
     flyout ? "d:f p:3 os:none" : `${SURFACE} os:none`,
@@ -256,7 +273,8 @@ export default function DrawerBase({
     TRAVEL[side].swipe,
     // with a drawer open inside it, it steps back: smaller, its edge showing above the front one
     vertical ? `nested:s:95 ${side === "bottom" ? "tor:t" : "tor:b"}` : "",
-    animated
+    grows ? LEAVES[side] : "",
+    animated && !grows
       ? `${TRAVEL[side].offstage} ${vertical ? "tp:a" : "tp:t"} tdu:300 ttf:out-quart closing:tdu:calc(300ms*var(--drawer-swipe-strength,1)) closing:ttf:eo swiping:tp:none @prm:tp:none`
       : "",
   ]
@@ -364,13 +382,15 @@ export default function DrawerBase({
         {/* a drawer that leaves the page usable lets clicks through everywhere but itself */}
         <Drawer.Viewport className={merge(VIEWPORTS[side], modal === true ? "" : "pe:none")}>
           <Drawer.Popup
+            ref={from}
+            data-grow={grows ? "drawer" : undefined}
             data-glass={flyout ? undefined : ""}
             className={merge(popupClasses, popupClassName)}
             // the snap offset and the nested lift ride on translate, so they add to the swipe's transform
             style={vertical ? { translate: `0 ${LIFT[side]}` } : undefined}
           >
             {!flyout && <div aria-hidden className={BLEEDS[side]} />}
-            <Surface flyout={flyout} className={merge(SURFACE, "f:1 min-w:0 min-h:0 o:h", RADIUS.popup[shape])}>
+            <Surface flyout={flyout} grows={grows} className={merge(SURFACE, "f:1 min-w:0 min-h:0 o:h", RADIUS.popup[shape])}>
             {side === "bottom" && <div className="pt:3">{grip}</div>}
 
             {bar === undefined ? (
@@ -422,7 +442,13 @@ export default function DrawerBase({
 }
 
 // the card inside a flyout's padding; an edge drawer is its own card
-function Surface({ flyout, className, children }: { flyout: boolean; className: string; children: ReactNode }) {
+function Surface({ flyout, grows, className, children }: { flyout: boolean; grows: boolean; className: string; children: ReactNode }) {
+  if (grows)
+    return (
+      <div className={merge(className, "o:v")}>
+        <Grown className="d:f fd:c f:1 min-h:0">{children}</Grown>
+      </div>
+    );
   return flyout ? <div data-glass className={className}>{children}</div> : children;
 }
 

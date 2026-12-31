@@ -276,21 +276,37 @@ body:has([data-menu][data-open]) [data-head] {
 			var(--corner)
 	);
 }
-/* only the phone's bar has no glass of its own to start from */
-[data-grow="menu"][data-starting-style] > [data-grown] {
+/* a drawer follows the finger, and leaves the way it was dragged */
+[data-grow="drawer"] {
+	transition-property:
+		--edge-top, --edge-right, --edge-bottom, --edge-left, --corner, transform;
+}
+[data-grow="drawer"][data-swiping] {
+	transition: none;
+}
+[data-grow="drawer"][data-ending-style][data-swipe-dismiss] {
+	--edge-top: 0px;
+	--edge-right: 0px;
+	--edge-bottom: 0px;
+	--edge-left: 0px;
+	--corner: 1.5rem;
+}
+/* the phone's bar and a row have no glass of their own to start from */
+[data-grow]:is([data-grow="menu"], [data-grow="drawer"])[data-starting-style]
+	[data-grown] {
 	opacity: 0;
 }
-[data-grow][data-ending-style] > [data-grown] {
+[data-grow][data-ending-style] [data-grown] {
 	opacity: 0;
 	transition-delay: 180ms;
 }
 [data-within] > * {
 	transition: opacity 240ms 60ms;
 }
-[data-grow][data-starting-style] > [data-within] > :not([data-stays]) {
+[data-grow][data-starting-style] [data-within] > :not([data-stays]) {
 	opacity: 0;
 }
-[data-grow][data-ending-style] > [data-within] > :not([data-stays]) {
+[data-grow][data-ending-style] [data-within] > :not([data-stays]) {
 	opacity: 0;
 	transition: opacity 140ms;
 }
