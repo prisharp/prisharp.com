@@ -55,15 +55,14 @@ function layout({ width, height }: Size, lines: Drawn[]) {
 		room.left + part * (width - room.left - room.right);
 	const y = (value: number) =>
 		room.top + (1 - value / top) * (height - room.top - room.bottom);
-	const half = (color: unknown) =>
-		color ? (phone ? 20 : 25) : phone ? 16 : 20;
+	const half = phone ? 16 : 20;
 	const gap = phone ? 4 : 7;
 	// the logos the lines end in make room for each other
 	const ends = lines
 		.map((line) => ({
 			id: line.id,
 			color: line.color,
-			half: half(line.color),
+			half,
 			y: y(line.points[SAMPLES - 1]),
 		}))
 		.sort((a, b) => a.y - b.y);
@@ -470,7 +469,6 @@ export function Graph({
 					ref={(element) => {
 						ends.current[line.id] = element;
 					}}
-					data-end={line.color ? "main" : ""}
 					className={`p:a t:0 l:0 d:f ai:c g:3 td:none br:xl h:c:white fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus ${line.color ? "c:label" : "c:soft"} ${size ? "" : "o:0"}`}
 				>
 					<span data-key className="d:g fs:0 pi:c">
