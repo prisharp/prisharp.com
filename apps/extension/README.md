@@ -26,7 +26,7 @@ The popup opens on the site's address and how many technologies it is built with
 
 The settings page, from the button at the foot of the list, holds whether to show site checks (on by default), whether to show the copy buttons (off by default), whether "Copy the list" writes the npm packages found on one line or Markdown, whether to show the inspect button, and the theme: Auto follows the browser, Light and Dark hold one. A setting that is on or off is a switch, and one with more values is a row of radios, all with square corners. Both are drawn by `SWITCH` and `RADIO` in [`src/popup/popup.js`](src/popup/popup.js), with their shadows in `stylecent.config.mjs`; the arrow keys step through a row of radios. These are kept in the popup's own `localStorage` ([`src/popup/settings.js`](src/popup/settings.js)), so they need no permission.
 
-The toolbar icon and the extension's icon on `chrome://extensions` are the Prisharp mark from prisharp.com ([`apps/web/public/icon.svg`](../web/public/icon.svg)): on light toolbars in the popup's accent over the mark's sky, which holds up at 16px better than the sky alone, and on dark ones in the lighter tint the popup uses in dark mode.
+The toolbar icon and the extension's icon on `chrome://extensions` are the Prisharp mark from prisharp.com ([`apps/web/public/icon.svg`](../web/public/icon.svg)): Core OS from [Untitled UI](https://www.untitledui.com/resources/logos), on light toolbars in the popup's accent and on dark ones in the lighter tint the popup uses in dark mode.
 
 ## How detection works
 
