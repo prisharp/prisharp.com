@@ -352,7 +352,7 @@ export function Graph({
 		<div
 			ref={box}
 			data-graph
-			className={`p:r ${className}`}
+			className={`p:r ta:py ${className}`}
 			onPointerMove={point}
 			onPointerDown={point}
 			onPointerLeave={() => setAt(undefined)}
@@ -364,7 +364,7 @@ export function Graph({
 				tabIndex={0}
 				onKeyDown={press}
 				onBlur={() => setAt(undefined)}
-				className="p:a i:0 br:sm fv:os:s fv:ow:1 fv:oo:4 fv:oc:focus/80"
+				className="p:a i:0 br:sm fv:os:s fv:ow:1 fv:oo:4 fv:oc:focus/45"
 			>
 				<canvas
 					ref={canvas}
@@ -452,7 +452,7 @@ export function Graph({
 										cx={plot.x(at / plot.last)}
 										cy={plot.y(line.values[at])}
 										r={4.5}
-										data-point
+										className="s:paper sw:2"
 										fill={line.color ?? "#8d94a6"}
 									/>
 								))}
@@ -469,7 +469,7 @@ export function Graph({
 					ref={(element) => {
 						ends.current[line.id] = element;
 					}}
-					className={`p:a t:0 l:0 d:f ai:c g:3 td:none br:xl h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80 ${line.color ? "c:label" : "c:soft"} ${size ? "" : "o:0"}`}
+					className={`p:a t:0 l:0 d:f ai:c g:3 td:none br:xl h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45 ${line.color ? "c:label" : "c:soft"} ${size ? "" : "o:0"}`}
 				>
 					<span data-key className="d:g fs:0 pi:c">
 						<Logo
@@ -479,7 +479,7 @@ export function Graph({
 						/>
 					</span>
 					{!plot?.phone && (
-						<span data-end-name className="max-w:27 fs:md lh:2 fw:500">
+						<span className="o:var(--named,0) max-w:27 fs:md lh:2 fw:500">
 							{line.name}
 						</span>
 					)}

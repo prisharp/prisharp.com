@@ -18,7 +18,7 @@ export function Page({
 	return (
 		<div
 			data-page
-			className="d:f fd:c min-h:dvh bg:paper c:label ff:sans fs:md lh:5 s::bg:accent/25 s::c:label"
+			className="ox:c d:f fd:c min-h:dvh bg:paper c:label ff:sans fs:md lh:5 s::bg:accent/25 s::c:label"
 		>
 			<Header />
 			<main className={`fg:1 ${className}`}>{children}</main>

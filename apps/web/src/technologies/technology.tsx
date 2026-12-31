@@ -52,13 +52,13 @@ function Hero({ tech, detail }: { tech: Listed; detail: Detail }) {
 					</div>
 					<a
 						href={`${INDEX}?category=${slug(tech.category)}`}
-						className="d:ib mt:2 c:soft td:none h:c:white br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80 @md:mt:3 @md:fs:lg"
+						className="d:ib mt:2 c:soft td:none h:c:white br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45 @md:mt:3 @md:fs:lg"
 					>
 						{tech.category}
 					</a>
 				</div>
 				<div className="d:f fd:c fg:1 ai:fs min-w:0 @md:d:b">
-					<p data-about className="m:0 mt:3 c:soft tw:p @md:mt:0">
+					<p className="lc:6 m:0 mt:3 fs:calc(0.9375rem) lh:5 c:soft tw:p @md:d:b @md:o:v @md:mt:0 @md:fs:md">
 						{detail.about}
 					</p>
 					<Ending tech={detail} className="mt:3" />
@@ -165,7 +165,7 @@ export function Technology({
 								<li key={id}>
 									<a
 										href={other.path}
-										className={`${ROW} h:c:white fv:os:s fv:ow:1 fv:oo:-1 fv:oc:focus/80 fv:bs-o:halo-in`}
+										className={`${ROW} h:c:white fv:os:s fv:ow:1 fv:oo:-1 fv:oc:focus/15 fv:bs-o:halo-in`}
 									>
 										<Logo
 											name={other.icon ?? id}

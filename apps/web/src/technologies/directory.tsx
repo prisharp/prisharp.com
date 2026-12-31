@@ -32,7 +32,7 @@ const REQUEST = `${REPO}/issues/new?template=technology.yml`;
 const shareOf = (tech: Listed) => percent(tech.top, crawl.sites.opened);
 const detected = new Map(categoryCounts);
 
-const FOCUS = "br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80";
+const FOCUS = "br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45";
 
 /** How wide an element is, and again once the site's letters are here. */
 function useWidth() {
@@ -330,7 +330,7 @@ function Home({ strip, go }: { strip: Draw; go: Go }) {
 				<h2 data-title="small" className="m:0 mb:5 fw:500">
 					With only one
 				</h2>
-				<ul data-ones className="m:0 p:0 sst:none">
+				<ul data-ones className="d:g cg:8 rg:6 m:0 p:0 sst:none">
 					{CATEGORIES.filter(({ list }) => list.length === 1).map(
 						({ name, list: [tech] }) => (
 							<li key={name}>

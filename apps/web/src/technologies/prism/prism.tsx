@@ -69,10 +69,13 @@ export function Prism({
 				ref={stage}
 				data-floor
 				aria-hidden="true"
-				style={{
-					fontSize: TEXT_SIZE,
-					color: bright(color) ? "rgb(4 8 9 / .94)" : "#fff",
-				}}
+				className="fs:var(--size) c:var(--ink)"
+				style={
+					{
+						"--size": `${TEXT_SIZE}px`,
+						"--ink": bright(color) ? "rgb(4 8 9 / .94)" : "#fff",
+					} as React.CSSProperties
+				}
 			>
 				{lines.map((line) => (
 					<code key={line}>{line}</code>

@@ -137,7 +137,7 @@ function Stacks() {
 			</section>
 			<section className={PART}>
 				<Heading>How the stacks were counted</Heading>
-				<div data-two>
+				<div className="d:g g:4 mt:5 @md:gtc:2 @md:g:12">
 					<p className={TEXT}>
 						From the home pages of{" "}
 						<b className={STRONG}>{number(crawl.sites.opened)} popular sites</b>

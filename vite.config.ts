@@ -16,8 +16,16 @@ export default defineConfig({
 		],
 	},
 	lint: {
-		jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-		rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+		jsPlugins: [
+			{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
+			{ name: "stylecent", specifier: "@stylecent/oxlint" },
+		],
+		rules: {
+			"vite-plus/prefer-vite-plus-imports": "error",
+			"stylecent/no-unknown-classes": "error",
+			"stylecent/no-old-classes": "error",
+			"stylecent/no-inline-styles": "error",
+		},
 		options: { typeAware: true, typeCheck: true },
 		ignorePatterns: ["apps/web/src/components/ui/**"],
 	},

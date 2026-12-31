@@ -85,7 +85,7 @@ function Skyline({
 							key={one}
 							value={one}
 							className={({ pressed }) =>
-								`px:0 py:2 bw:0 br:md bg:transparent ff:sans fs:md fw:500 ws:nw c:p h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80 @md:fs:lg ${pressed ? "c:white" : "c:quiet"}`
+								`px:0 py:2 bw:0 br:md bg:transparent ff:sans fs:md fw:500 ws:nw c:p h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45 @md:fs:lg ${pressed ? "c:white" : "c:quiet"}`
 							}
 						>
 							{NAMES[one]}
@@ -148,7 +148,7 @@ function Table({
 							>
 								<Press
 									onClick={() => setOrder(one)}
-									className={`p:0 bw:0 br:md bg:transparent ff:sans fs:sm c:p h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80 ${order === one ? "c:white" : "c:quiet"}`}
+									className={`p:0 bw:0 br:md bg:transparent ff:sans fs:sm c:p h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45 ${order === one ? "c:white" : "c:quiet"}`}
 								>
 									{NAMES[one]}
 								</Press>
@@ -281,7 +281,7 @@ function Counted() {
 	return (
 		<section className={PART}>
 			<Heading>How the sites were counted</Heading>
-			<div data-two>
+			<div className="d:g g:4 mt:5 @md:gtc:2 @md:g:12">
 				<p className={TEXT}>
 					Prisharp visited the home pages of {number(crawl.sites.sites)} of the
 					top 10,000 sites of the{" "}
