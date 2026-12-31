@@ -68,9 +68,15 @@ const STRIP = 5;
 const CELL =
 	"d:f ai:c g:3 w:100% min-h:10 py:1 px:1 bw:0 br:lg bg:transparent c:label ff:sans fs:sm lh:2 ta:l c:p h:bs-o:pane fv:os:s fv:ow:1 fv:oo:-1 fv:oc:focus/15 fv:bs-o:halo-in";
 
+// The way to a technology's page, at the end of its cell: its own button beside
+// the one that opens the evidence. It shows under the pointer or the keyboard
+// (base.css).
+const VISIT =
+	"p:a t:0 b:0 r:1 d:f ai:c jc:c w:7 h:7 my:auto br:md c:hint h:c:label h:bg:well fv:os:s fv:ow:1 fv:oo:0 fv:oc:focus/15 fv:bs-o:halo";
+
 // A site check's row, and the box before it: ticked for found, empty for not.
 const OFFER =
-	"d:f ai:c g:3 w:100% min-h:10 p:0 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:c:hint fv:os:s fv:ow:1 fv:oo:-1 fv:oc:focus/15 fv:bs-o:halo-in";
+	"d:f ai:c g:3 w:100% min-h:10 p:0 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p fv:os:s fv:ow:1 fv:oo:-1 fv:oc:focus/15 fv:bs-o:halo-in";
 const BOX = "d:f ai:c jc:c fs:0 w:5 h:5 br:50%";
 const TICKED = `${BOX} bg:lit bs-o:lit c:label`;
 const EMPTY = `${BOX} bg:sunk bs-o:sunk`;
@@ -122,6 +128,7 @@ const label = (tech) => [tech.name, tech.version].filter(Boolean).join(" ");
 for (const element of document.querySelectorAll("[data-symbol]")) {
 	element.append(symbol(element.dataset.symbol, "d:b w:100% h:100%"));
 }
+for (const link of document.querySelectorAll("a")) link.draggable = false;
 // Cards keep the padding their markup gives them.
 for (const element of document.querySelectorAll("[data-card]")) {
 	element.className += ` ${CARD}`;
@@ -157,6 +164,7 @@ function icon(tech, size) {
 	img.className = `d:b fs:0 ${size} p:calc(0.125rem)`;
 	img.alt = "";
 	img.decoding = "async";
+	img.draggable = false;
 	img.dataset.logo = "";
 	// a logo that would vanish on the dark popup has a second file
 	img.src = `/assets/icons/tech/${name}${icons[name] ? "-dark" : ""}.svg`;
@@ -337,12 +345,12 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 	const match = document.createElement("span");
 	match.className = "br:sm bg:well c:label";
 	if (where) {
-		code.className = "d:b ff:mono fs:xs c:hint ws:p o:h to:e";
+		code.className = "us:t d:b ff:mono fs:xs c:hint ws:p o:h to:e";
 		match.textContent = where.match;
 		code.append(where.before, match, where.after);
 		code.title = `${where.before}${where.match}${where.after}`;
 	} else {
-		code.className = "as:fs ff:mono fs:xs wb:ba";
+		code.className = "us:t as:fs ff:mono fs:xs wb:ba";
 		match.textContent = text;
 		code.append(match);
 	}
@@ -534,14 +542,25 @@ function cell(tech, all) {
 		`${[label(tech), ending?.label, tech.category].filter(Boolean).join(", ")}. Show the evidence`,
 	);
 	const name = document.createElement("span");
-	name.className = "min-w:0 ow:bw";
+	name.className = "fg:1 min-w:0 ow:bw";
+	name.dataset.name = "";
 	name.textContent = tech.name;
 	if (ending) name.append(tag(ending.label, "d:b fs:xs c:warn"));
 	button.append(icon(tech, "w:6 h:6"), name);
 	button.addEventListener("click", () => open(tech, all, button));
+	const visit = document.createElement("a");
+	visit.className = VISIT;
+	visit.href = linkOf(tech);
+	visit.target = "_blank";
+	visit.rel = "noreferrer";
+	visit.draggable = false;
+	visit.dataset.visit = "";
+	visit.title = hostOf(visit.href);
+	visit.setAttribute("aria-label", `${tech.name} on ${hostOf(visit.href)}`);
+	visit.append(symbol("out", "d:b w:4 h:4"));
 	const item = document.createElement("li");
-	item.className = "min-w:0";
-	item.append(button);
+	item.className = "p:r min-w:0";
+	item.append(button, visit);
 	return item;
 }
 

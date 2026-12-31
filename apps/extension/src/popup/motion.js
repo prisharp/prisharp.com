@@ -57,6 +57,9 @@ export function grow({ main, old, page, opener, back, change }) {
 		left: 0,
 		right: 0,
 	});
+	// a page further down the markup would be drawn over it without a place in
+	// the order, which only a positioned one has
+	if (!back) page.style.position = "relative";
 	Object.assign(layer.style, { minHeight: `${tall}px`, zIndex: 1 });
 	layer.dataset.layer = "";
 
