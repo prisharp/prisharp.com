@@ -7,7 +7,7 @@ import { Missing } from "./missing";
 
 export const page = mount(
 	<StrictMode>
-		<Page>
+		<Page footer={false}>
 			<Missing asked={asked(location.pathname)} />
 		</Page>
 	</StrictMode>,

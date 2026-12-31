@@ -77,6 +77,10 @@ vec4 trace(vec3 ro, vec3 rd, float j) {
 								0);
 	}
 	vec3 x = ro + rd * t, n = facet(id, x);
+#ifdef WHITE
+	// the glass goes a hair under the floor, which draws a broken line in the dark
+	if (x.y < 0.) return vec4(0);
+#endif
 	float F = fres(-dot(n, rd), 1.52);
 	vec3 col = F * studio(reflect(rd, n));
 	for (int k = 0; k < 3; k++) {

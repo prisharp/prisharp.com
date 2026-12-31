@@ -14,11 +14,18 @@ const LINKS = [
 const FOCUS = "fv:os:s fv:ow:2 fv:oc:focus";
 const SQUARE = `d:g pi:c w:9 h:9 p:0 bw:0 bg:transparent c:label c:p ${FOCUS}`;
 
-/** Whether the page has scrolled, so there is something under the header. */
+/**
+ * Whether the page has scrolled, so there is something under the header. The
+ * home page's scene holds still for most of its height, and nothing passes.
+ */
 function useScrolled() {
 	const [scrolled, setScrolled] = useState(false);
 	useEffect(() => {
-		const read = () => setScrolled(scrollY > 24);
+		const scene = document.querySelector<HTMLElement>("[data-scene]");
+		const read = () => {
+			const held = scene ? scene.offsetHeight - innerHeight : 0;
+			setScrolled(scrollY > held + 24);
+		};
 		read();
 		addEventListener("scroll", read, { passive: true });
 		return () => removeEventListener("scroll", read);

@@ -2,7 +2,6 @@ import { technologies } from "extension/technologies";
 import { known } from "virtual:catalog/known";
 import { pages } from "virtual:catalog/pages";
 import { expect, it } from "vite-plus/test";
-import { fanned, type Camera } from "@/technologies/prism/place";
 import { addressOf, apart, asked } from "./find";
 
 const technology = (name: string) => asked(`/technologies/${name}/`);
@@ -67,31 +66,4 @@ it("counts the letters between two names", () => {
 	expect(apart("reakt", "react")).toBe(1);
 	expect(apart("raect", "react")).toBe(1);
 	expect(apart("", "vue")).toBe(3);
-});
-
-it("keeps every line between the glass and the edge", () => {
-	const camera: Camera = {
-		width: 1440,
-		height: 900,
-		turn: 58,
-		tilt: 48,
-		away: 3.2,
-		unit: 360,
-		x: 245,
-		y: 648,
-		from: 1.28,
-	};
-	for (const { lines } of known) {
-		if (!lines?.length) continue;
-		const places = fanned(camera, lines, 19, { right: 1375, top: 76 });
-		for (const [index, place] of places.entries()) {
-			const m = place.slice(9, -1).split(",").map(Number);
-			const end = lines[index].length * 60;
-			const x = (at: number) => (m[0] * at + m[12]) / (m[3] * at + 1);
-			const y = m[13];
-			// past the glass's corner, or over its far edge
-			expect(x(0) > 612 || y < 440, lines[index]).toBe(true);
-			expect(x(end), lines[index]).toBeLessThan(1440);
-		}
-	}
 });

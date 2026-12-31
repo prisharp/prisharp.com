@@ -200,3 +200,40 @@
 		animation: none;
 	}
 }
+
+/* the light is gone before it reaches the header */
+[data-stage] > canvas {
+	mask: linear-gradient(
+		transparent 4.5rem,
+		rgb(0 0 0/0.15) 7rem,
+		rgb(0 0 0/0.6) 12rem,
+		#000 17rem
+	);
+}
+/* The frame around the scene, which leaves with it. What's outside its corners
+   is the page's color. The same sizes as the 404 page's card. */
+@media (min-width: 40rem) and (min-height: 30rem) {
+	[data-stage]::before {
+		content: "";
+		position: absolute;
+		inset: 0.5rem;
+		z-index: 20;
+		border-radius: 1.5rem;
+		box-shadow:
+			inset 0 0 0 1px rgb(255 255 255/0.13),
+			0 0 0 1.5rem #08090d;
+		pointer-events: none;
+	}
+}
+/* a small tablet's text would touch it */
+@media (min-width: 40rem) and (max-width: 47.99rem) and (min-height: 30rem) {
+	[data-page]:has([data-scene]) {
+		padding-inline: 0.5rem;
+	}
+	[data-page]:has([data-scene]) > [data-head] {
+		padding-inline: 1.75rem;
+	}
+	[data-stage]::before {
+		inset-inline: 0;
+	}
+}

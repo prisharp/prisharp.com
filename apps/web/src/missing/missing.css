@@ -1,77 +1,85 @@
-/* The prism in the corner of a page that doesn't exist, and the light over it
-   when there is evidence to show. */
+/* A page that doesn't exist fits the screen, with nothing to scroll to. */
 [data-missing] {
-	/* as wide as the picture is drawn, to keep the words beside the glass */
-	--picture: max(100vw, 160svh, 54.4rem);
 	position: relative;
 	overflow: hidden;
-	min-height: max(100svh, 34rem);
-	background: #1b1b1b url("./wide.webp") 0 100% / cover no-repeat;
+	height: 100dvh;
+	min-height: 17rem;
+	background: #000;
 }
-[data-light] {
+/* the light and the mist are gone before they reach the header */
+[data-missing] > canvas {
 	position: absolute;
 	inset: 0;
-	background: url("./wide-light.webp") 0 100% / cover no-repeat;
-	animation: lights 700ms 150ms ease-out backwards;
-}
-@keyframes lights {
-	from {
-		opacity: 0;
-	}
-}
-[data-light] > [data-floor] {
-	color: #0b0b0c;
-}
-[data-light] code + code {
-	color: inherit;
-	opacity: 1;
-	mask: none;
+	width: 100%;
+	height: 100%;
+	filter: grayscale(1);
+	mask: linear-gradient(
+		transparent 4.5rem,
+		rgb(0 0 0/0.15) 7rem,
+		rgb(0 0 0/0.6) 12rem,
+		#000 17rem
+	);
 }
 [data-words] {
 	position: absolute;
+	z-index: 1;
 	right: 1.25rem;
-	bottom: 3.5rem;
-	left: calc(var(--picture) * 0.455);
+	bottom: 2rem;
+	left: 1.25rem;
 	max-width: 36rem;
 }
 [data-words] a:not(:hover) {
 	text-decoration-color: rgb(255 255 255/0.42);
 }
-@media not (min-aspect-ratio: 5/4) {
-	[data-missing] {
-		min-height: max(100svh, 48rem, 190vw);
-		background-image: url("./tall.webp");
-		background-position: 0 0;
+/* beside the glass, and never over it */
+@media (min-aspect-ratio: 5/4) {
+	[data-words] {
+		max-width: min(36rem, 72vw - 45vh - 3rem);
 	}
-	[data-light] {
-		background-image: url("./tall-light.webp");
-		background-position: 0 0;
+}
+/* a phone on its side */
+@media (max-height: 30rem) {
+	[data-words] {
+		bottom: 1.25rem;
+	}
+	[data-words] > h1 {
+		font-size: 2rem;
+	}
+	[data-words] > p {
+		margin-top: 0.5rem;
+	}
+	[data-missing] > canvas {
+		mask: linear-gradient(transparent 3rem, #000 9rem);
+	}
+}
+/* On anything larger than a phone it's a card. Its corners and the ones of the
+   button in the header share one center: 24px, less the 16px between them, is
+   8px. */
+@media (min-width: 40rem) and (min-height: 30rem) {
+	[data-missing] {
+		height: calc(100dvh - 1rem);
+		margin: 0.5rem;
+		border-radius: 1.5rem;
+	}
+	[data-missing]::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		box-shadow: inset 0 0 0 1px rgb(255 255 255/0.13);
+		pointer-events: none;
 	}
 	[data-words] {
-		bottom: 2.25rem;
-		left: 1.25rem;
+		right: 1.75rem;
+		left: 1.75rem;
 	}
-	@media (min-width: 30rem) {
-		[data-missing] {
-			min-height: max(100svh, 48rem);
-		}
-		[data-words] {
-			bottom: 3.5rem;
-			left: 45%;
-		}
+	[data-page]:has([data-missing]) [data-head] {
+		inset: 0.5rem 0.5rem auto;
+		max-width: none;
+		height: 4.25rem;
+		padding-inline: 1.75rem 1rem;
 	}
-}
-/* the header's controls are over the light, so they go dark */
-[data-page]:has([data-missing="lit"])
-	[data-head]:not([data-scrolled])
-	:is([data-button], button) {
-	color: #f2f4f9;
-	background: #0b0b0d;
-	box-shadow: 0 0 0 1px rgb(255 255 255/0.13);
-	backdrop-filter: none;
-}
-@media (prefers-reduced-motion: reduce) {
-	[data-light] {
-		animation: none;
+	[data-page]:has([data-missing]) [data-head] [data-button] {
+		border-radius: 0.5rem;
 	}
 }
