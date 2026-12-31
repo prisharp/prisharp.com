@@ -54,12 +54,7 @@ it("fills the wall's columns, with no logo twice", () => {
 	expect(wall.length).toBeLessThan(count);
 });
 
-it("says what the graph shows", () => {
-	const share = (id: string, at: number) =>
-		lines.find((line) => line.id === id)?.values.at(at) ?? 0;
-	// "the most popular sites lean on React; further down, jQuery takes over"
-	expect(share("react", 0)).toBeGreaterThan(share("jquery", 0));
-	expect(share("jquery", -1)).toBeGreaterThan(share("react", -1));
+it("draws every line of the graph over the same steps", () => {
 	for (const { id, values } of lines) {
 		expect(values, id).toHaveLength(lines[0].values.length);
 	}

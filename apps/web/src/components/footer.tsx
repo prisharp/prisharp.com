@@ -3,9 +3,9 @@ import { Mark } from "./mark";
 import { COLUMN } from "./section";
 
 const LINKS = [
-	["/technologies/", "Technologies"],
+	["/technologies/", "What do we detect?"],
 	["/trends/", "Trends"],
-	["/stacks/", "Stacks"],
+	["/stacks/", "Tech stacks"],
 	["/privacy/", "Privacy"],
 	[GITHUB, "GitHub"],
 ];
@@ -13,7 +13,7 @@ const LINKS = [
 export function Footer() {
 	return (
 		<footer className={COLUMN}>
-			<div className="d:f fd:c g:6 pt:7 pb:10 btw:1 btc:line fs:sm c:hint @md:fd:r @md:ai:c @md:jc:sb @md:py:8">
+			<div className="d:f fd:c g:6 pt:7 pb:10 btw:1 btc:line fs:sm c:hint @md:py:8 @lg:fd:r @lg:ai:c @lg:jc:sb">
 				<span className="d:f c:label">
 					<Mark />
 				</span>

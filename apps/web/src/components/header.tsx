@@ -7,9 +7,9 @@ import { Mark } from "./mark";
 import { Search } from "./search";
 
 const LINKS = [
-	["/technologies/", "Technologies"],
+	["/technologies/", "What do we detect?"],
 	["/trends/", "Trends"],
-	["/stacks/", "Stacks"],
+	["/stacks/", "Tech stacks"],
 ] as const;
 
 const FOCUS = "fv:os:s fv:ow:1 fv:oo:0 fv:oc:focus/15 fv:bs-o:halo";

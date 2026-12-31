@@ -4,7 +4,7 @@ import { wall } from "virtual:catalog/landing";
 import { Logo } from "@/components/logo";
 import { isCalm } from "@/math";
 import { useSeen } from "@/components/reveal";
-import { COLUMN, STRONG, Title } from "@/components/section";
+import { COLUMN, Title } from "@/components/section";
 import { ROWS } from "./wall-logos";
 
 /** How long the count takes, in milliseconds. */
@@ -32,7 +32,7 @@ function Count() {
 	}, [seen]);
 	return (
 		<span ref={box} className="fvn:tn">
-			{value}
+			{value.toLocaleString("en")}
 		</span>
 	);
 }
@@ -47,21 +47,11 @@ export function Wall() {
 	return (
 		<section id="wall" className="pt:26 pb:10 o:h @md:pt:38">
 			<div className={COLUMN}>
-				<Title
-					title={
-						<>
-							<Count /> technologies
-							<br />
-							and what gives them away
-						</>
-					}
-					text={
-						<>
-							From React to the cookie banner, each one has{" "}
-							<b className={STRONG}>its own signals</b> to look for.
-						</>
-					}
-				/>
+				<Title>
+					A catalog of <Count /> technologies,
+					<br />
+					growing every month!
+				</Title>
 				<div
 					ref={grid}
 					role="img"

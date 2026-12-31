@@ -11,14 +11,13 @@ export const TITLE = "m:0 fw:500 lh:1 tw:b";
 export const LINK =
 	"fw:500 c:label td:u tuo:4 tdc:rim h:tdc:label br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45";
 
-/** A part's heading on the home page, with a sentence at its other end. */
-export function Title({ title, text }: { title: ReactNode; text: ReactNode }) {
+/** A part's heading on the home page. */
+export function Title({ children }: { children: ReactNode }) {
 	return (
-		<Reveal className="d:f fd:c g:4 mb:8 @md:fd:r @md:ai:fe @md:jc:sb @md:g:12 @md:mb:13">
+		<Reveal className="mb:8 @md:mb:13">
 			<h2 data-title className={TITLE}>
-				{title}
+				{children}
 			</h2>
-			<p className={`${TEXT} max-w:92 @md:pb:1`}>{text}</p>
 		</Reveal>
 	);
 }

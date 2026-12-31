@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- New text on the home page of prisharp.com. In the header and the footer, "Technologies" is now "What do we detect?" and "Stacks" is "Tech stacks".
 - On prisharp.com, what the keyboard is on has light on its top edge and a faint halo, where it had a thick blue or gray line with a space between.
 
 ### Fixed
