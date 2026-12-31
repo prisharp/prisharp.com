@@ -9,7 +9,7 @@ import { Search } from "./search";
 const LINKS = [
 	["/technologies/", "Technologies"],
 	["/trends/", "Trends"],
-	["/stacks/", "Tech stacks"],
+	["/stacks/", "Stacks"],
 ] as const;
 
 const FOCUS = "fv:os:s fv:ow:1 fv:oo:0 fv:oc:focus/15 fv:bs-o:halo";

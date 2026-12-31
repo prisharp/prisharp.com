@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- New text on the home page of prisharp.com. In the header and the footer, "Stacks" is now "Tech stacks".
+- New text on the home page of prisharp.com.
 - On [prisharp.com/stacks](https://prisharp.com/stacks/), the sites named for a stack are links. Dates on prisharp.com are written as "December 13, 2026".
 - On prisharp.com, what the keyboard is on has light on its top edge and a faint halo, where it had a thick blue or gray line with a space between.
 

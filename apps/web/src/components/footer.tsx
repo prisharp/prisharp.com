@@ -6,7 +6,7 @@ import { COLUMN } from "./section";
 const LINKS = [
 	["/technologies/", "Technologies"],
 	["/trends/", "Trends"],
-	["/stacks/", "Tech stacks"],
+	["/stacks/", "Stacks"],
 	["/privacy/", "Privacy"],
 	[GITHUB, "GitHub"],
 ];
