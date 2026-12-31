@@ -26,4 +26,4 @@ export function Row({ tools, count }: { tools: Trend[]; count: number }) {
 
 /** A row's look, as a link or a button. */
 export const ROW =
-	"d:f ai:c g:4 w:100% py:3 px:0 bw:0 bg:transparent ff:sans fs:md lh:5 ta:l c:soft td:none c:p h:c:white fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus @md:px:4 br:xxl";
+	"d:f ai:c g:4 w:100% py:3 px:0 bw:0 bg:transparent ff:sans fs:md lh:5 ta:l c:soft td:none c:p h:c:white fv:os:s fv:ow:1 fv:oo:-1 fv:oc:focus/80 fv:bs-o:halo-in @md:px:4 br:xxl";

@@ -364,7 +364,7 @@ export function Graph({
 				tabIndex={0}
 				onKeyDown={press}
 				onBlur={() => setAt(undefined)}
-				className="p:a i:0 fv:os:s fv:ow:2 fv:oo:4 fv:oc:label"
+				className="p:a i:0 br:sm fv:os:s fv:ow:1 fv:oo:4 fv:oc:focus/80"
 			>
 				<canvas
 					ref={canvas}
@@ -469,7 +469,7 @@ export function Graph({
 					ref={(element) => {
 						ends.current[line.id] = element;
 					}}
-					className={`p:a t:0 l:0 d:f ai:c g:3 td:none br:xl h:c:white fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus ${line.color ? "c:label" : "c:soft"} ${size ? "" : "o:0"}`}
+					className={`p:a t:0 l:0 d:f ai:c g:3 td:none br:xl h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80 ${line.color ? "c:label" : "c:soft"} ${size ? "" : "o:0"}`}
 				>
 					<span data-key className="d:g fs:0 pi:c">
 						<Logo

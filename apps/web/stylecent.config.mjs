@@ -64,7 +64,7 @@ export default defineConfig({
 			rim: "#2a2e3a",
 			shadow: "#000000",
 			check: "#f2f4f9",
-			focus: "#c9d0e6",
+			focus: "#ffffff",
 			field: "#1c1f29",
 			edge: "#c3c8d6",
 			chip: "#292d39",
@@ -85,6 +85,9 @@ export default defineConfig({
 			"key-fill":
 				"inset 0 1px 0 rgb(255 255 255 / .3), 0 1px 2px rgb(0 0 0 / .4)",
 			sunk: "inset 0 1px 2px rgb(0 0 0 / .45)",
+			// around the bright edge of what the keyboard is on, or inside it
+			halo: "0 0 0 3px rgb(255 255 255 / .16)",
+			"halo-in": "inset 0 0 0 4px rgb(255 255 255 / .1)",
 			pop: "0 24px 48px -12px #000000",
 		},
 	},

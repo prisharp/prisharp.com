@@ -55,7 +55,7 @@ export default function EvidenceDrawer({
 							href={tech.website}
 							target="_blank"
 							rel="noreferrer"
-							className="as:fs d:if ai:c g:1 fs:sm c:hint td:none h:c:white fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+							className="as:fs d:if ai:c g:1 fs:sm c:hint td:none h:c:white br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80"
 						>
 							{site}
 							<IconArrowUpRight aria-hidden="true" className="w:4 h:4" />

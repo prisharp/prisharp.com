@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On prisharp.com, the phone's menu, the search, the menus to pick from and a technology's traces grow out of what opens them, and go back into it as they close.
 - On the trends page, picked technologies next to each other in the list join into one pane, and part again when one between them is taken out. Shift picks all between two, up to six.
 
+### Changed
+
+- On prisharp.com, what the keyboard is on has a thin white edge with a faint halo, where it had a thick blue or gray line with a space between.
+
 ### Fixed
 
 - In a browser window narrower than 384 px, the header of prisharp.com keeps its search and menu buttons whole. At 320 px, the menu button was off the screen and the search button had no icon.

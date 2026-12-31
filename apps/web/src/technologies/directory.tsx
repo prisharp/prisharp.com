@@ -32,7 +32,7 @@ const REQUEST = `${REPO}/issues/new?template=technology.yml`;
 const shareOf = (tech: Listed) => percent(tech.top, crawl.sites.opened);
 const detected = new Map(categoryCounts);
 
-const FOCUS = "fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+const FOCUS = "br:sm fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80";
 
 /** How wide an element is, and again once the site's letters are here. */
 function useWidth() {
