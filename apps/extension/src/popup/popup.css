@@ -576,6 +576,10 @@ hr {
   margin-top: .75rem;
 }
 
+.o\:0 {
+  opacity: 0;
+}
+
 .on\:a\:\:bg\:fill[aria-checked=true]:after {
   background-color: oklch(0.967 0.007 269);
 }
@@ -626,6 +630,10 @@ hr {
 
 .p\:a {
   position: absolute;
+}
+
+.p\:f {
+  position: fixed;
 }
 
 .p\:r {

@@ -1,5 +1,6 @@
-// The popup's settings, kept in its own localStorage: it belongs to the
-// extension, survives restarts, and needs no permission. The count on the
+// The popup's settings, kept in the extension's own storage. Until 2.0.0 they
+// were in the popup's localStorage, which a browser can keep apart for each
+// site the popup is drawn in, or refuse there. The count on the
 // toolbar icon is not here: it is on while Prisharp holds access to every
 // site (see badge.js).
 
@@ -17,15 +18,21 @@ const DEFAULTS = {
 
 const KEY = "prisharp:settings";
 
-function load() {
+async function load() {
 	try {
-		return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
+		const { [KEY]: kept } = await chrome.storage.local.get(KEY);
+		if (kept) return kept;
 	} catch {
-		return { ...DEFAULTS };
+		// private windows can refuse storage
+	}
+	try {
+		return JSON.parse(localStorage.getItem(KEY));
+	} catch {
+		return null;
 	}
 }
 
-const current = load();
+const current = { ...DEFAULTS, ...(await load()) };
 
 /** One setting's value. */
 export const setting = (name) => current[name];
@@ -33,9 +40,6 @@ export const setting = (name) => current[name];
 /** Changes one setting and keeps it for the next time the popup opens. */
 export function set(name, value) {
 	current[name] = value;
-	try {
-		localStorage.setItem(KEY, JSON.stringify(current));
-	} catch {
-		// private windows can refuse storage: the change still holds while open
-	}
+	// refused, the change still holds while the popup is open
+	void chrome.storage.local.set({ [KEY]: current }).catch(() => {});
 }

@@ -11,11 +11,14 @@ const SOURCE_ONLY = ["src/catalog/categories.js", "src/catalog/technologies/"];
 export const shipped = (file) =>
 	!SOURCE_ONLY.some((path) => file.startsWith(path));
 
-/** Only Chrome needs these: they turn the toolbar icon with the color scheme. */
+/** Only Chrome needs these: they turn the toolbar icon with the color scheme,
+ * and open the popup inside the page. */
 export const CHROME_ONLY = [
 	"src/background/offscreen.html",
 	"src/background/offscreen.js",
 	"src/background/background.js",
+	"src/background/click.js",
+	"src/page/panel.js",
 ];
 
 /**
@@ -27,7 +30,11 @@ export const CHROME_ONLY = [
  * `data_collection_permissions` needs Firefox 140.
  */
 export const firefox = (manifest) => {
-	const { background: _background, ...rest } = manifest;
+	const {
+		background: _background,
+		web_accessible_resources: _framed,
+		...rest
+	} = manifest;
 	const { default_icon: _icon, ...action } = manifest.action;
 	const tone = (name, size) => `assets/icons/action/${name}-${size}.png`;
 	return {
@@ -38,6 +45,9 @@ export const firefox = (manifest) => {
 			// Without a default_icon, Firefox's own theme follows these icons
 			// too. "light" shows on dark themes, "dark" on light ones.
 			...action,
+			// A frame inside a page can't reach the tabs in Firefox, so the popup
+			// opens in Firefox's own window.
+			default_popup: "src/popup/popup.html",
 			theme_icons: [16, 32].map((size) => ({
 				light: tone("dark", size),
 				dark: tone("light", size),

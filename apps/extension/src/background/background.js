@@ -1,8 +1,10 @@
 // Chrome shows an extension's toolbar icon as is: it does not follow the
 // browser into dark mode. An offscreen page watches the color scheme, which a
 // service worker cannot, and the worker swaps in the matching icon.
-// It also keeps the technology count on the icon, in count.js.
+// It also opens the popup inside the page, in click.js, and keeps the
+// technology count on the icon, in count.js.
 
+import "./click.js";
 import "./count.js";
 import { repaint } from "./badge.js";
 

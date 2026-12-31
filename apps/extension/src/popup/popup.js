@@ -3,6 +3,7 @@ import { collect, offers } from "../page/collect.js";
 import { detect, merge, probes } from "../engine/detect.js";
 import { recall, remember } from "../background/looks.js";
 import { endingOf } from "../engine/ending.js";
+import { framed, reveal, shown, shut, tabOf } from "./frame.js";
 import { fuse, grow } from "./motion.js";
 import { grouped } from "./groups.js";
 import { icons } from "../catalog/icons.js";
@@ -177,12 +178,12 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const main = document.querySelector("main");
 
 // Makes a change, then eases the popup's height from the old size to the
-// new one. Chrome sizes the popup to its content, so the window follows.
+// new one. The popup is as tall as its content, so it follows.
 // Nothing moves under reduced motion.
 function resize(change) {
 	const before = main.getBoundingClientRect().height;
 	change();
-	if (still.matches) return;
+	if (still.matches || !shown()) return;
 	const after = main.getBoundingClientRect().height;
 	if (Math.abs(before - after) > 1) {
 		main.animate(
@@ -208,7 +209,7 @@ function go(page, { opener, back = false, change = () => {} } = {}) {
 		for (const other of pages) other.hidden = other !== page;
 		change();
 	});
-	if (still.matches) return;
+	if (still.matches || !shown()) return;
 	page.animate(
 		[
 			{ opacity: 0, transform: "translateY(4px)" },
@@ -238,18 +239,35 @@ function goBack() {
 }
 
 document.addEventListener("keydown", (event) => {
-	if (event.key !== "Escape" || current === home) return;
+	if (event.key !== "Escape" || (current === home && !framed)) return;
 	event.preventDefault();
-	goBack();
+	if (current === home) shut();
+	else goBack();
 });
 $("back").addEventListener("click", goBack);
 $("settings-back").addEventListener("click", goHome);
 $("offers-back").addEventListener("click", goHome);
 
+// A page can keep the clipboard from the frames in it, and from the popup with
+// them: then the text is copied as a selection is.
+const write = (text) =>
+	navigator.clipboard.writeText(text).catch(() => {
+		const area = document.createElement("textarea");
+		area.value = text;
+		area.className = "p:f o:0";
+		const { activeElement } = document;
+		document.body.append(area);
+		area.select();
+		const done = document.execCommand("copy");
+		area.remove();
+		activeElement?.focus();
+		if (!done) throw new Error("not copied");
+	});
+
 const copied = (button, text) => {
 	const caption = button.querySelector("[data-caption]");
 	const original = caption.textContent;
-	void navigator.clipboard.writeText(text).then(() => {
+	void write(text).then(() => {
 		caption.textContent = "Copied";
 		setTimeout(() => {
 			caption.textContent = original;
@@ -622,7 +640,7 @@ function group({ name, techs }, index, all) {
 	return { item, toggle };
 }
 
-// The tallest a popup can be in Chrome, in pixels.
+// The tallest the popup is, in pixels: as in a window of its own in Chrome.
 const TALLEST = 600;
 
 // The list, by group. Every group starts open when they all fit without
@@ -774,13 +792,12 @@ openSettings.addEventListener("click", () => {
 });
 
 async function run() {
-	const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+	const tab = await tabOf();
 	const url = tab?.url ? new URL(tab.url) : null;
-	// A blank tab or a browser page: nothing to show. The background takes
-	// the popup off these, so this is only for a click before it did.
+	// a blank tab or a browser page: nothing to show
 	if (!url || !/^https?:$/.test(url.protocol)) {
 		if (tab?.id) await idle(tab.id).catch(() => {});
-		window.close();
+		shut();
 		return;
 	}
 	const hostname = url.hostname.replace(/^www\./, "");
@@ -800,7 +817,7 @@ async function run() {
 	} catch {
 		// a page the browser keeps extensions out of: the red cross says so
 		await blocked(tab.id).catch(() => {});
-		window.close();
+		shut();
 		return;
 	}
 
@@ -819,9 +836,11 @@ async function run() {
 	void badge(tab.id, all.length).catch(() => {});
 	if (all.length === 0) {
 		status.textContent = "No known technology found on this page.";
+		reveal();
 		return;
 	}
 	show(all, hostname);
+	reveal();
 }
 
 void run();
