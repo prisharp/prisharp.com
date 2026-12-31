@@ -429,7 +429,7 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   shows Piano's mark, which owns it, and AppDynamics Splunk's.
 // - From the head-to-head's unchecked findings: FingerprintJS, the drawing
 //   fingerprint.com serves, and LaunchDarkly, the 96px PNG launchdarkly.com
-//   serves on its own dark square. Motion and Ahrefs Web Analytics come from
+//   serves, with a second file in the panel's ink. Motion and Ahrefs Web Analytics come from
 //   svgl. Shop Pay shows Shopify's mark, EmDash Cloudflare's, and
 //   web-vitals, a library of the Chrome team, Chrome's.
 // - Libraries and widgets from the owner's list, each its own site's icon:
@@ -610,6 +610,11 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   ink.
 // - Guideflow: the drawing guideflow.com serves as its icon.
 // - transitions.dev: the mark its site shows, in the panel's ink.
+// - Jotai: its site's ghost emoji, as Noto Emoji draws it (Apache 2.0), so it
+//   is the same on every system.
+// - DataTables and styled-components: their own marks, with their colors on a
+//   dark page in a second file, without the variables and blending that only a
+//   browser draws.
 // - Phase 31, CMSs: Bitrix, Plone and Terminalfour are the drawings their sites
 //   serve as their icons, and Ibexa, Liferay, Magnolia (without its white
 //   tile), OpenCms and CivicPlus their sites' PNGs, the last with a second file
@@ -656,7 +661,7 @@ const local = {
 	yoast: false,
 	solidjs: false,
 	daisyui: false,
-	styledcomponents: false,
+	styledcomponents: true,
 	jsdelivr: false,
 	auth0: false,
 	adyen: false,
@@ -999,7 +1004,7 @@ const local = {
 	klevu: false,
 	knockout: true,
 	kobalte: false,
-	launchdarkly: false,
+	launchdarkly: true,
 	lazysizes: true,
 	leadfeeder: false,
 	lever: false,
@@ -1277,7 +1282,7 @@ const local = {
 	glide: false,
 	"keen-slider": false,
 	mmenu: false,
-	datatables: false,
+	datatables: true,
 	lightgallery: false,
 	"smash-balloon": false,
 	elasticpress: false,
