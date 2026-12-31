@@ -9,7 +9,8 @@ export const MOST = 12;
 export const FLOOR = 84;
 
 export type Tower = {
-	color: string;
+	/** Its color, as `glow` gives it. */
+	light: number[];
 	/** In CSS pixels. */
 	height: number;
 	/** 1 as it is, less for one that is dimmed, more for the one pointed at. */
@@ -17,7 +18,7 @@ export type Tower = {
 };
 
 /** A color as light, with a dark one raised so its tower is seen. */
-function glow(color: string) {
+export function glow(color: string) {
 	const light = parts(color).map((part) => part ** 1.6);
 	const most = Math.max(...light);
 	return light.map((part) => part * (most < 0.35 ? 0.35 / most : 1));
@@ -48,7 +49,7 @@ export function towers(canvas: HTMLCanvasElement) {
 				],
 				index * 4,
 			);
-			colors.set([...glow(tower.color), tower.lit], index * 4);
+			colors.set([...tower.light, tower.lit], index * 4);
 		}
 		gl.viewport(0, 0, canvas.width, canvas.height);
 		gl.uniform2f(at.R, canvas.width, canvas.height);

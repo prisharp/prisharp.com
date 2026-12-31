@@ -210,7 +210,7 @@ export function Technology({
 					{own ? `More from ${category}` : "Other technologies"}
 				</Heading>
 				<div className="mt:6">
-					<Names list={others} />
+					<Names even list={others} />
 				</div>
 				<a href={INDEX} data-button="small quiet" className="mt:7">
 					All {pages.length} technologies
