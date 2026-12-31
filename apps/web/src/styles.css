@@ -194,58 +194,34 @@ body:has([data-menu][data-open]) [data-head] {
 	opacity: 0;
 }
 
-/* a row that lights up from its left in its own color: all of it when it's
-   picked, some of it when it's pointed at */
+/* a row that's a pane of the same glass: clear when it's picked, faint when
+   it's pointed at */
 [data-lit] {
 	position: relative;
 	isolation: isolate;
 }
 /* a table's row would make a cell of it, so there its first cell draws it */
 [data-lit]:not(tr)::before,
-[data-lit]:not(tr)::after,
-tr[data-lit] > :first-child::before,
-tr[data-lit] > :first-child::after {
-	--light: var(--color, #8394ff);
+tr[data-lit] > :first-child::before {
 	content: "";
 	position: absolute;
 	z-index: -1;
 	inset: 0;
 	border-radius: inherit;
+	background: linear-gradient(rgb(255 255 255/0.1), rgb(255 255 255/0.05));
+	box-shadow:
+		inset 0 1px rgb(255 255 255/0.12),
+		inset 0 0 0 1px rgb(255 255 255/0.06);
 	opacity: 0;
 	pointer-events: none;
 	transition: opacity 150ms;
 }
-[data-lit]::before,
-tr[data-lit] > :first-child::before {
-	background: linear-gradient(
-		90deg,
-		color-mix(in srgb, var(--light) 17%, transparent),
-		color-mix(in srgb, var(--light) 5%, transparent) 55%,
-		transparent
-	);
-}
-[data-lit]::after,
-tr[data-lit] > :first-child::after {
-	padding: 1px;
-	background: linear-gradient(
-		90deg,
-		color-mix(in srgb, var(--light) 42%, transparent),
-		transparent 60%
-	);
-	mask:
-		linear-gradient(#000 0 0) content-box exclude,
-		linear-gradient(#000 0 0);
-}
 [data-lit]:hover::before,
-[data-lit]:hover::after,
-tr[data-lit]:hover > :first-child::before,
-tr[data-lit]:hover > :first-child::after {
+tr[data-lit]:hover > :first-child::before {
 	opacity: 0.45;
 }
 [data-lit]:is([data-on], [data-highlighted], [aria-current])::before,
-[data-lit]:is([data-on], [data-highlighted], [aria-current])::after,
-tr[data-lit][data-on] > :first-child::before,
-tr[data-lit][data-on] > :first-child::after {
+tr[data-lit][data-on] > :first-child::before {
 	opacity: 1;
 }
 
@@ -331,9 +307,7 @@ tr[data-lit][data-on] > :first-child::after {
 	[data-button],
 	[data-arrow],
 	[data-lit]::before,
-	[data-lit]::after,
 	[data-lit] > :first-child::before,
-	[data-lit] > :first-child::after,
 	[data-head]::before {
 		transition: none;
 	}

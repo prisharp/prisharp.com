@@ -617,7 +617,7 @@ const catalog = (): Plugin => ({
 		if (id === `\0${LANDING_LOGOS}`) return landingLogos();
 		if (id === `\0${ALL}`) {
 			return [
-				`export const catalog = ${JSON.stringify(entries().map((tech) => ({ ...tech, color: colorOf(tech.id), page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`,
+				`export const catalog = ${JSON.stringify(entries().map((tech) => ({ ...tech, page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`,
 				...LOADERS,
 			].join("\n");
 		}

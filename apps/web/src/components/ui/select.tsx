@@ -5,8 +5,6 @@ import { Scroll } from "./style";
 export interface Option {
 	value: string;
 	label: string;
-	/** What its row lights up in; the site's own when left out. */
-	color?: string;
 }
 
 /** A menu to pick one from, on a surface of its own. */
@@ -60,7 +58,6 @@ export default function Select({
 										key={option.value}
 										value={option.value}
 										data-lit
-										style={{ "--color": option.color } as React.CSSProperties}
 										className={({ highlighted }) =>
 											`d:f ai:c jc:sb g:2 px:3 py:2 br:xl fs:md c:p us:none os:none ${highlighted ? "c:white" : "c:soft"}`
 										}

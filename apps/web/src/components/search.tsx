@@ -49,7 +49,6 @@ function Results({ found, shown }: { found: Found; shown: Item[] }) {
 							location.href = item.url;
 						}}
 						data-lit
-						style={{ "--color": item.color } as React.CSSProperties}
 						className={({ highlighted }) =>
 							`d:f ai:c g:4 py:3 px:4 br:xxl fw:500 c:p us:none os:none @sm:px:5 ${highlighted ? "c:white" : "c:soft"}`
 						}

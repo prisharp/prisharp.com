@@ -24,7 +24,7 @@ import {
 } from "@/components/section";
 import Select from "@/components/ui/select";
 import { mount } from "@/mount";
-import { lightOf, Row, ROW } from "@/stacks/row";
+import { Row, ROW } from "@/stacks/row";
 import { day, monthOf, number, share } from "@/technologies/words";
 import { type Changes, LEAST, type Move } from "./changes";
 import { Towers } from "./towers/towers";
@@ -165,12 +165,7 @@ function Table({
 							</>
 						);
 						return (
-							<tr
-								key={tech.id}
-								data-lit
-								data-on={on ? "" : undefined}
-								style={{ "--color": tech.color } as React.CSSProperties}
-							>
+							<tr key={tech.id} data-lit data-on={on ? "" : undefined}>
 								<th scope="row">
 									{tech.values.length > 0 ? (
 										<Toggle
@@ -218,11 +213,7 @@ function Moves({ title, list }: { title: string; list: Move[] }) {
 					{list.map(({ id, before, after }) => {
 						const tech = byId.get(id) as Trend;
 						return (
-							<li
-								key={id}
-								data-lit
-								style={{ "--color": tech.color } as React.CSSProperties}
-							>
+							<li key={id} data-lit>
 								<a href={tech.path} className={ROW}>
 									<Logo
 										name={tech.icon}
@@ -351,11 +342,7 @@ function Trends() {
 					{stacks.map(({ ids, count }) => {
 						const tools = ids.map((id) => byId.get(id) as Trend);
 						return (
-							<li
-								key={ids.join()}
-								data-lit
-								style={{ "--color": lightOf(tools) } as React.CSSProperties}
-							>
+							<li key={ids.join()} data-lit>
 								<a href={`/stacks/#${ids.join("+")}`} className={ROW}>
 									<Row tools={tools} count={count} />
 								</a>

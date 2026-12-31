@@ -50,8 +50,6 @@ declare module "virtual:catalog/landing" {
 /** Every technology. Not for the landing page, which would grow with it. */
 declare module "virtual:catalog/all" {
 	export const catalog: (CatalogEntry & {
-		/** Its logo's color, as it's seen on the page. */
-		color: string;
 		/** The address of its own page, if it has one: /technologies/next-js/. */
 		page?: string;
 	})[];

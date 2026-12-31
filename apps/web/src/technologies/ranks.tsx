@@ -32,12 +32,7 @@ export function Ranks({
 			</thead>
 			<tbody>
 				{list.map((tech, at) => (
-					<tr
-						key={tech.id}
-						data-lit
-						data-on={tech === picked ? "" : undefined}
-						style={{ "--color": tech.color } as React.CSSProperties}
-					>
+					<tr key={tech.id} data-lit data-on={tech === picked ? "" : undefined}>
 						<td>{at + 1}</td>
 						<td>
 							<a

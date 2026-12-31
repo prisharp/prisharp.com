@@ -16,7 +16,7 @@ import Select from "@/components/ui/select";
 import { isCalm } from "@/math";
 import { mount } from "@/mount";
 import { day, listOf, number } from "@/technologies/words";
-import { lightOf, Row, ROW } from "./row";
+import { Row, ROW } from "./row";
 import { PARTS, type Stack, stackOf, stacksWith } from "./stacks";
 import "../styles.css";
 
@@ -74,10 +74,9 @@ function Stacks() {
 						label="Technology"
 						options={[
 							{ value: "", label: "Any technology" },
-							...PARTS.map(({ id, name, color }) => ({
+							...PARTS.map(({ id, name }) => ({
 								value: id,
 								label: name,
-								color,
 							})),
 						]}
 						value={part}
@@ -110,9 +109,6 @@ function Stacks() {
 								key={stack.key}
 								data-lit
 								data-on={stack === picked ? "" : undefined}
-								style={
-									{ "--color": lightOf(stack.tools) } as React.CSSProperties
-								}
 							>
 								<button
 									type="button"
