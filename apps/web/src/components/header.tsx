@@ -78,7 +78,7 @@ function Menu() {
 					className="p:f t:2 l:2 r:2 zi:60 c:label os:none @md:d:none"
 				>
 					<Grown className="d:f fd:c g:1 px:2 pb:2">
-						<div data-stays className="d:f ai:c jc:sb h:12 px:1">
+						<div data-stays className="d:f ai:c jc:sb h:12">
 							<Dialog.Title className="d:f m:0">
 								<Mark />
 							</Dialog.Title>
@@ -87,7 +87,7 @@ function Menu() {
 							</Dialog.Close>
 						</div>
 						<nav aria-label="Main" data-rise className="d:f fd:c">
-							<Links lit className="py:3 px:3 br:xxl fs:xxl" />
+							<Links lit className="py:3 px:3 fs:xxl" />
 						</nav>
 					</Grown>
 				</Dialog.Popup>

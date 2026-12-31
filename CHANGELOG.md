@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - prisharp.com has its own page for an address that doesn't exist, where it showed the host's. A technology with no page of its own, as 1,311 of 1,730 are, says so, with the first trace that gives it away and a link to its site, beside a glass prism with moving light. For a name Prisharp doesn't know, no light comes out, and the closest name is suggested.
 - On tablets and computers, the prism on prisharp.com's home page and the page for an address that doesn't exist sit in a rounded frame.
 - On prisharp.com, the phone's menu, the search, the menus to pick from and a technology's traces grow out of what opens them, and go back into it as they close.
+- On an iPhone, the corners of prisharp.com's menu and of a technology's traces follow the curve of its screen.
 
 ### Fixed
 

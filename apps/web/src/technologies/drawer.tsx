@@ -40,7 +40,7 @@ export default function EvidenceDrawer({
 			opener={opener}
 			showClose
 			title={`How Prisharp spots ${tech.name}`}
-			popupClassName={phone ? undefined : "w:120"}
+			popupClassName={phone ? "p:2" : "w:120"}
 		>
 			<div data-rise className="d:f fd:c g:5 pt:2">
 				<div className="d:f ai:c g:4">
