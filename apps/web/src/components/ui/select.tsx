@@ -1,5 +1,7 @@
 import { Select as Base } from "@base-ui/react/select";
 import { IconCheck, IconChevronDown } from "@tabler/icons-react";
+import { useState } from "react";
+import { Grown } from "@/components/grow";
 import { Scroll } from "./style";
 
 export interface Option {
@@ -7,7 +9,7 @@ export interface Option {
 	label: string;
 }
 
-/** A menu to pick one from, on a surface of its own. */
+/** A menu to pick one from, which its button grows into. */
 export default function Select({
 	label,
 	options,
@@ -15,7 +17,7 @@ export default function Select({
 	onChange,
 	className = "",
 }: {
-	/** What it picks, for a screen reader. */
+	/** What it picks, for a screen reader, and over the list once it opens. */
 	label: string;
 	options: Option[];
 	value: string;
@@ -23,8 +25,11 @@ export default function Select({
 	/** Its width. */
 	className?: string;
 }) {
+	const [open, setOpen] = useState(false);
 	return (
 		<Base.Root
+			open={open}
+			onOpenChange={setOpen}
 			items={options}
 			value={value}
 			onValueChange={(next) => next !== null && onChange(next)}
@@ -34,6 +39,7 @@ export default function Select({
 			<Base.Trigger
 				aria-label={label}
 				data-button="small quiet"
+				data-becomes
 				className={`jc:sb ta:l ${className}`}
 			>
 				<Base.Value className="min-w:0 o:h to:e ws:nw" />
@@ -44,15 +50,37 @@ export default function Select({
 			<Base.Portal>
 				<Base.Positioner
 					alignItemWithTrigger={false}
-					sideOffset={6}
+					sideOffset={({ anchor }) => -anchor.height}
 					align="end"
+					// clear of the header when it opens upwards
+					collisionPadding={{ top: 80, right: 8, bottom: 8, left: 8 }}
 					className="ow:0 zi:20"
 				>
 					<Base.Popup
-						data-glass
-						className="d:f fd:c w:max(16rem,var(--anchor-width)) max-w:calc(100vw-2rem) max-h:min(var(--available-height),22rem) o:h br:xxl c:label ff:sans os:none tor:var(--transform-origin) tp:ot tdu:200 ttf:out-quart opening:o:0 opening:s:97 closing:o:0 closing:s:97 closing:tdu:100 closing:ttf:eo @prm:tp:none">
-						<Scroll className="f:1" viewport="p:1 ob:c">
-							<Base.List className="os:none">
+						data-grow="select"
+						className="p:r d:f fd:c w:max(16rem,var(--anchor-width)) max-w:calc(100vw-2rem) max-h:min(var(--available-height),24rem) c:label ff:sans os:none"
+					>
+						<Grown className="d:f fd:c min-h:0">
+						{/* the button, still where it was: another press closes it */}
+						<div
+							data-stays
+							aria-hidden="true"
+							onClick={() => setOpen(false)}
+							className="d:f ai:c jc:sb g:2 fs:0 h:var(--anchor-height) pl:calc(var(--edge-left)+0.875rem) pr:calc(0.875rem) fs:sm fw:500 c:p us:none"
+						>
+							<span data-rolls className="min-w:0">
+								<span className="o:h to:e ws:nw">
+									{options.find((option) => option.value === value)?.label}
+								</span>
+								<span className="ws:nw c:hint">{label}</span>
+							</span>
+							<IconChevronDown
+								data-turns="over"
+								className="fs:0 w:4 h:4 c:hint"
+							/>
+						</div>
+						<Scroll className="f:1" viewport="px:1 pb:1 ob:c">
+							<Base.List data-rise className="os:none">
 								{options.map((option) => (
 									<Base.Item
 										key={option.value}
@@ -72,6 +100,7 @@ export default function Select({
 								))}
 							</Base.List>
 						</Scroll>
+						</Grown>
 					</Base.Popup>
 				</Base.Positioner>
 			</Base.Portal>

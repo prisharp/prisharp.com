@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import { Add } from "./add";
+import { Grown } from "./grow";
 import { Mark } from "./mark";
 import { Search } from "./search";
 
@@ -72,25 +73,23 @@ function Menu() {
 			<Dialog.Portal>
 				<Dialog.Backdrop className="p:f i:0 zi:60 bg:paper/50 tp:o tdu:200 opening:o:0 closing:o:0 @prm:tp:none @md:d:none" />
 				<Dialog.Popup
-					data-glass
+					data-grow="menu"
 					data-menu
-					className="p:f t:2 l:2 r:2 zi:60 d:f fd:c g:1 p:2 br:3xl c:label os:none tp:ot tdu:200 ttf:out-quart opening:o:0 opening:tty:-2 closing:o:0 @prm:tp:none @md:d:none"
+					className="p:f t:2 l:2 r:2 zi:60 c:label os:none @md:d:none"
 				>
-					<div className="d:f ai:c jc:sb h:12 pl:3">
-						<Dialog.Title className="d:f m:0">
-							<Mark />
-						</Dialog.Title>
-						<Dialog.Close
-							aria-label="Close"
-							data-glass="field"
-							className={`${SQUARE} br:xl`}
-						>
-							<IconX aria-hidden="true" size={20} />
-						</Dialog.Close>
-					</div>
-					<nav aria-label="Main" className="d:f fd:c">
-						<Links lit className="py:3 px:3 br:xxl fs:xxl" />
-					</nav>
+					<Grown className="d:f fd:c g:1 px:2 pb:2">
+						<div data-stays className="d:f ai:c jc:sb h:12 px:1">
+							<Dialog.Title className="d:f m:0">
+								<Mark />
+							</Dialog.Title>
+							<Dialog.Close aria-label="Close" className={`${SQUARE} br:md`}>
+								<IconX aria-hidden="true" size={20} data-turns />
+							</Dialog.Close>
+						</div>
+						<nav aria-label="Main" data-rise className="d:f fd:c">
+							<Links lit className="py:3 px:3 br:xxl fs:xxl" />
+						</nav>
+					</Grown>
 				</Dialog.Popup>
 			</Dialog.Portal>
 		</Dialog.Root>

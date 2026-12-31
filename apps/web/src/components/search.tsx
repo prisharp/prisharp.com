@@ -2,8 +2,9 @@ import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog } from "@base-ui/react/dialog";
 import { IconSearch } from "@tabler/icons-react";
 import { useHotkey } from "@tanstack/react-hotkeys";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { count } from "virtual:catalog";
+import { Grown, growsFrom } from "./grow";
 import { predict } from "./predict";
 import { Logo, LogosContext } from "./logo";
 import type { Item } from "./search-items";
@@ -40,7 +41,10 @@ function Results({ found, shown }: { found: Found; shown: Item[] }) {
 	}, [wanted, found]);
 	return (
 		<LogosContext value={logos}>
-			<Autocomplete.List className="d:f fd:c g:calc(2px) pt:2 os:none">
+			<Autocomplete.List
+				data-rise
+				className="d:f fd:c g:calc(2px) pt:2 os:none"
+			>
 				{(item: Item) => (
 					<Autocomplete.Item
 						key={`${item.kind} ${item.name}`}
@@ -77,6 +81,8 @@ export function Search() {
 	const [found, setFound] = useState<Found>();
 	const [open, setOpen] = useState(false);
 	const [value, setValue] = useState("");
+	const button = useRef<HTMLButtonElement>(null);
+	const grows = useMemo(() => growsFrom(button), []);
 
 	const near = () => void load().then(setFound);
 	const change = (next: boolean) => {
@@ -107,6 +113,8 @@ export function Search() {
 	return (
 		<Dialog.Root open={open} onOpenChange={change}>
 			<Dialog.Trigger
+				ref={button}
+				data-becomes
 				aria-label="Search"
 				aria-keyshortcuts={MAC ? "Meta+K" : "Control+K"}
 				onPointerEnter={near}
@@ -125,56 +133,59 @@ export function Search() {
 				<Dialog.Backdrop className="p:f i:0 zi:60 bg:paper/50 tp:o tdu:200 opening:o:0 closing:o:0 @prm:tp:none" />
 				<Dialog.Viewport className="p:f i:0 zi:60 d:f ai:fs jc:c px:3 pt:18 pb:3 @md:pt:calc(12vh)">
 					<Dialog.Popup
-						data-glass
-						className="d:f fd:c w:100% max-w:160 max-h:100% p:2 br:3xl c:label os:none tp:ot tdu:200 ttf:out-quart opening:o:0 opening:s:98 closing:o:0 @prm:tp:none"
+						ref={grows}
+						data-grow
+						className="p:r d:f fd:c w:100% max-w:160 max-h:100% c:label os:none"
 					>
-						<Dialog.Title className="p:a w:calc(1px) h:calc(1px) m:0 o:h ws:nw">
-							Search
-						</Dialog.Title>
-						<Autocomplete.Root
-							inline
-							open
-							items={shown}
-							filter={null}
-							autoHighlight="always"
-							keepHighlight
-							value={value}
-							onValueChange={(next, { reason }) => {
-								// picking one opens it, and the field stays as typed
-								if (reason !== "item-press") setValue(next);
-							}}
-							itemToStringValue={(item: Item) => item.name}
-						>
-							<div
-								data-glass="field"
-								className="d:f ai:c g:3 fs:0 px:4 br:xxl fw:ow:2 fw:os:s fw:oc:rim @sm:px:5"
+						<Grown className="d:f fd:c min-h:0 p:2">
+							<Dialog.Title className="p:a w:calc(1px) h:calc(1px) m:0 o:h ws:nw">
+								Search
+							</Dialog.Title>
+							<Autocomplete.Root
+								inline
+								open
+								items={shown}
+								filter={null}
+								autoHighlight="always"
+								keepHighlight
+								value={value}
+								onValueChange={(next, { reason }) => {
+									// picking one opens it, and the field stays as typed
+									if (reason !== "item-press") setValue(next);
+								}}
+								itemToStringValue={(item: Item) => item.name}
 							>
-								<IconSearch
-									aria-hidden="true"
-									className="fs:0 w:5 h:5 c:quiet"
-								/>
-								<Autocomplete.Input
-									aria-label="Search"
-									placeholder={`Search ${count.toLocaleString("en")} technologies`}
-									enterKeyHint="go"
-									spellCheck={false}
-									className="fg:1 min-w:0 h:14 p:0 bw:0 bg:transparent ff:sans fs:lg fw:500 c:label os:none p::c:quiet"
-								/>
-								<Dialog.Close className="p:0 bw:0 br:md bg:transparent ff:sans fs:sm fw:500 c:hint c:p h:c:white fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus">
-									Close
-								</Dialog.Close>
-							</div>
-							<div data-thin className="min-h:0 oy:auto ob:c">
-								<Autocomplete.Empty>
-									<p className="m:0 py:4 px:5 c:hint">
-										{found
-											? "Nothing by that name. Prisharp may not detect it yet."
-											: "Loading technologies…"}
-									</p>
-								</Autocomplete.Empty>
-								{found && <Results found={found} shown={shown} />}
-							</div>
-						</Autocomplete.Root>
+								<div
+									data-glass="field"
+									className="d:f ai:c g:3 fs:0 px:4 br:xxl fw:ow:2 fw:os:s fw:oc:rim @sm:px:5"
+								>
+									<IconSearch
+										aria-hidden="true"
+										className="fs:0 w:5 h:5 c:quiet"
+									/>
+									<Autocomplete.Input
+										aria-label="Search"
+										placeholder={`Search ${count.toLocaleString("en")} technologies`}
+										enterKeyHint="go"
+										spellCheck={false}
+										className="fg:1 min-w:0 h:14 p:0 bw:0 bg:transparent ff:sans fs:lg fw:500 c:label os:none p::c:quiet"
+									/>
+									<Dialog.Close className="p:0 bw:0 br:md bg:transparent ff:sans fs:sm fw:500 c:hint c:p h:c:white fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus">
+										Close
+									</Dialog.Close>
+								</div>
+								<div data-thin className="min-h:0 oy:auto ob:c">
+									<Autocomplete.Empty>
+										<p className="m:0 py:4 px:5 c:hint">
+											{found
+												? "Nothing by that name. Prisharp may not detect it yet."
+												: "Loading technologies…"}
+										</p>
+									</Autocomplete.Empty>
+									{found && <Results found={found} shown={shown} />}
+								</div>
+							</Autocomplete.Root>
+						</Grown>
 					</Dialog.Popup>
 				</Dialog.Viewport>
 			</Dialog.Portal>
