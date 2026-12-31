@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- In the popup's list, each technology has an arrow to its page on prisharp.com, or to its official website when it has none.
 - In the popup, a technology, the site checks and the settings grow out of the button that opens them, and go back into it. Closed groups next to each other are one pane, which parts where one opens.
 - A label on a technology that is shutting down or that its makers no longer support, in the popup and on prisharp.com, with the date and a link to the official page that says so. Lemon Squeezy is shutting down on 31 March 2027, AngularJS has not been supported since January 2022, Google Optimize shut down on 30 September 2023, and Koala on 30 September 2025.
 - New technologies:
@@ -69,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- In the popup, only the evidence can be selected, to copy it. A site check no longer changes color under the pointer.
 - The search window, menus and panels on prisharp.com, and their picked rows, are made of the same glass as its buttons. On a phone, the menu is a panel over the page.
 - The technologies page on prisharp.com shows each category as a strip of light, split between its technologies by how many popular sites use them. Searching for a technology or a category answers in a sentence, with the numbers under it.
 - Prisharp has a new logo, a hexagon with an arrow cut out of it, in the popup, in the browser's toolbar and on [prisharp.com](https://prisharp.com).

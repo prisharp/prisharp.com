@@ -5,6 +5,7 @@ export const paths = {
 	back: ["M5 12l14 0", "M5 12l6 6", "M5 12l6 -6"],
 	forward: ["M9 6l6 6l-6 6"],
 	down: ["M6 9l6 6l6 -6"],
+	out: ["M17 7l-10 10", "M8 7l9 0l0 9"],
 	check: ["M5 12l5 5l10 -10"],
 	settings: [
 		"M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",

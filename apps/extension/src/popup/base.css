@@ -59,6 +59,29 @@ img[data-logo] {
 	);
 }
 
+/* The arrow to a technology's page, over the end of its name, which fades out
+   under it. */
+[data-visit] {
+	opacity: 0;
+	transition: opacity 120ms;
+}
+li:hover > [data-visit],
+[data-visit]:focus-visible {
+	opacity: 1;
+}
+li:has(> [data-visit]:hover) > [data-lit] {
+	background-image: linear-gradient(
+		rgb(255 255 255 / 0.1),
+		rgb(255 255 255 / 0.05)
+	);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.12),
+		inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+li:is(:hover, :has(> [data-visit]:focus-visible)) [data-name] {
+	mask: linear-gradient(to left, transparent 1.75rem, #000 2.75rem);
+}
+
 /* Grow: the page that grows covers the one under it, with the glass of a card
    on its edge (motion.js). */
 [data-layer] {
