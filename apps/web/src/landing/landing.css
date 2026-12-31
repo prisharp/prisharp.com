@@ -200,3 +200,28 @@
 		animation: none;
 	}
 }
+
+/* The frame around the page: what's outside its corners is the page's color,
+   and the page scrolls behind it. The same sizes as the 404 page's card. */
+@media (min-width: 40rem) and (min-height: 30rem) {
+	[data-framed]::after {
+		content: "";
+		position: fixed;
+		inset: 0.5rem;
+		z-index: 55;
+		border-radius: 1.5rem;
+		box-shadow:
+			inset 0 0 0 1px rgb(255 255 255/0.13),
+			0 0 0 1.5rem #08090d;
+		pointer-events: none;
+	}
+}
+/* a small tablet's text would touch it */
+@media (min-width: 40rem) and (max-width: 47.99rem) and (min-height: 30rem) {
+	[data-framed] {
+		padding-inline: 0.5rem;
+	}
+	[data-framed] > [data-head] {
+		padding-inline: 1.75rem;
+	}
+}

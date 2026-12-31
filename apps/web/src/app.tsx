@@ -25,7 +25,7 @@ export function App() {
 
 	return (
 		<LogosProvider>
-			<Page>
+			<Page framed>
 				<Prism />
 				<Wall />
 				<section

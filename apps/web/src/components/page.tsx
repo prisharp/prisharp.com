@@ -9,15 +9,19 @@ export function Page({
 	children,
 	className = "",
 	footer = true,
+	framed = false,
 }: {
 	children: ReactNode;
 	className?: string;
 	/** Off for a page that fits the screen, with nothing to scroll to. */
 	footer?: boolean;
+	/** In a rounded frame that stays as it scrolls, except on a phone. */
+	framed?: boolean;
 }) {
 	return (
 		<div
 			data-page
+			data-framed={framed ? "" : undefined}
 			className="d:f fd:c min-h:dvh bg:paper c:label ff:sans fs:md lh:5 s::bg:accent/25 s::c:label"
 		>
 			<Header />

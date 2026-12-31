@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - prisharp.com has its own page for an address that doesn't exist, where it showed the host's. A technology with no page of its own, as 1,311 of 1,730 are, says so, with the first trace that gives it away and a link to its site, beside a glass prism with moving light. For a name Prisharp doesn't know, no light comes out, and the closest name is suggested.
+- On tablets and computers, prisharp.com's home page and its page for an address that doesn't exist sit in a rounded frame.
 
 ## [2.0.0] - 2026-12-31
 
