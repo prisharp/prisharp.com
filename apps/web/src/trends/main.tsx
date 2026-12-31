@@ -150,7 +150,7 @@ function Table({
 						</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody data-fuse>
 					{shown.map((tech) => {
 						const on = picked.includes(tech);
 						const name = (
