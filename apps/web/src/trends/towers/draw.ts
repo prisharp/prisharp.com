@@ -34,8 +34,10 @@ export function towers(canvas: HTMLCanvasElement) {
 	const { program, at } = link(gl, SCREEN_VERT, FRAG);
 	gl.useProgram(program);
 	return (list: Tower[], unit: number, density: number) => {
-		canvas.width = Math.round(canvas.clientWidth * density);
-		canvas.height = Math.round(canvas.clientHeight * density);
+		const width = Math.round(canvas.clientWidth * density);
+		const height = Math.round(canvas.clientHeight * density);
+		if (canvas.width !== width) canvas.width = width;
+		if (canvas.height !== height) canvas.height = height;
 		const places = new Float32Array(MOST * 4);
 		const colors = new Float32Array(MOST * 4);
 		for (const [index, tower] of list.entries()) {

@@ -15,6 +15,8 @@ const OVER = 46;
 const WIDEST = 112;
 /** A device that takes longer than this to draw them, in ms, gets a still. */
 const SLOW = 45;
+/** One that draws them sharp in less than this, in ms, does as they move too. */
+const FAST = 11;
 
 /** A glass tower for each technology, as high as its share, in percent. */
 export function Towers({
@@ -32,6 +34,7 @@ export function Towers({
 	const go = useRef<() => void>(undefined);
 	const drawing = useRef<ReturnType<typeof towers>>(undefined);
 	const slow = useRef<boolean>(undefined);
+	const fast = useRef<boolean>(undefined);
 
 	useEffect(() => {
 		const element = canvas.current;
@@ -109,14 +112,23 @@ export function Towers({
 				const goal = !over.current ? 1 : over.current === tech.id ? 1.2 : 0.4;
 				const was = now.current[index]?.lit ?? 1;
 				let lit = was + (goal - was) * 0.22;
-				if (calm || slow.current || Math.abs(goal - lit) < 0.01) lit = goal;
+				// drawn less sharp, a tower's edges are wider: where they can't be
+				// sharp as the light moves, it changes at once
+				const jumps = calm || slow.current || (grown && !fast.current);
+				if (jumps || Math.abs(goal - lit) < 0.01) lit = goal;
 				else busy = true;
 				return { height, lit, light };
 			});
 			if (!busy) grown = true;
 			const sharp = Math.min(2, (devicePixelRatio || 1) * 1.5);
+			// tried once, with the towers at half their height
+			const tried = fast.current === undefined && !slow.current && part > 0.5;
 			const before = performance.now();
-			draw(busy || slow.current ? 1 : sharp);
+			draw(slow.current || (busy && !fast.current && !tried) ? 1 : sharp);
+			if (tried && drawing.current) {
+				finish(element);
+				fast.current = performance.now() - before < FAST;
+			}
 			// one that takes long is drawn once, as it ends
 			if (slow.current === undefined && drawing.current) {
 				finish(element);
