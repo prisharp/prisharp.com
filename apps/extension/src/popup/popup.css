@@ -76,20 +76,16 @@ hr {
 }
 
 
-:root {
-  color-scheme: light dark;
-}
-
 .a\:\:bg\:hint:after {
-  background-color: light-dark(oklch(0.491 0.026 272), oklch(0.709 0.026 268));
-}
-
-.a\:\:bg\:white:after {
-  background-color: #ffffff;
+  background-color: oklch(0.709 0.026 268);
 }
 
 .a\:\:br\:50\%:after {
   border-radius: 50%;
+}
+
+.a\:\:bs-o\:knob:after {
+  box-shadow: 0 1px 2px rgb(0 0 0 / .5);
 }
 
 .a\:\:h\:2:after {
@@ -168,12 +164,16 @@ hr {
   align-self: flex-start;
 }
 
+.b\:\:bg\:sunk:before {
+  background-color: oklch(0 0 none / 0.35);
+}
+
 .b\:\:br\:50\%:before {
   border-radius: 50%;
 }
 
-.b\:\:bs-o\:ring:before {
-  box-shadow: inset 0 0 0 1.5px light-dark(#b3b8c5, #3a3f4d);
+.b\:\:bs-o\:sunk:before {
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(255 255 255 / .17);
 }
 
 .b\:\:d\:b:before {
@@ -200,16 +200,16 @@ hr {
   width: 1.25rem;
 }
 
-.bg\:fill {
-  background-color: light-dark(oklch(0.151 0.011 276), oklch(0.967 0.007 269));
+.bg\:lit {
+  background-color: oklch(1 0 180 / 0.2);
 }
 
 .bg\:paper {
-  background-color: light-dark(oklch(0.967 0.004 271), oklch(0.141 0.009 273));
+  background-color: oklch(0.141 0.009 273);
 }
 
-.bg\:rim {
-  background-color: light-dark(oklch(0.783 0.019 269), oklch(0.369 0.025 270));
+.bg\:sunk {
+  background-color: oklch(0 0 none / 0.35);
 }
 
 .bg\:transparent {
@@ -217,7 +217,7 @@ hr {
 }
 
 .bg\:well {
-  background-color: light-dark(oklch(0.156 0.017 273 / 0.065), oklch(1 0 180 / 0.1));
+  background-color: oklch(1 0 180 / 0.1);
 }
 
 .br\:50\% {
@@ -241,15 +241,19 @@ hr {
 }
 
 .bs-o\:card {
-  box-shadow: inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / .16)), inset 0 0 0 1px light-dark(rgb(10 12 20 / .06), rgb(255 255 255 / .07)), 0 1px 2px light-dark(rgb(10 12 20 / .06), rgb(0 0 0 / .5)), 0 10px 24px -14px light-dark(rgb(10 12 20 / .22), #000);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), inset 0 0 0 1px rgb(255 255 255 / .07), 0 1px 2px rgb(0 0 0 / .5), 0 10px 24px -14px #000;
 }
 
-.bs-o\:ring {
-  box-shadow: inset 0 0 0 1.5px light-dark(#b3b8c5, #3a3f4d);
+.bs-o\:lit {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(255 255 255 / .16);
+}
+
+.bs-o\:sunk {
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(255 255 255 / .17);
 }
 
 .btc\:line {
-  border-top-color: light-dark(oklch(0.156 0.017 273 / 0.08), oklch(1 0 180 / 0.1));
+  border-top-color: oklch(1 0 180 / 0.1);
 }
 
 .btw\:1 {
@@ -261,15 +265,11 @@ hr {
 }
 
 .c\:hint {
-  color: light-dark(oklch(0.491 0.026 272), oklch(0.709 0.026 268));
+  color: oklch(0.709 0.026 268);
 }
 
 .c\:label {
-  color: light-dark(oklch(0.151 0.011 276), oklch(0.967 0.007 269));
-}
-
-.c\:on-fill {
-  color: light-dark(oklch(1 0 180), oklch(0.151 0.011 276));
+  color: oklch(0.967 0.007 269);
 }
 
 .c\:p {
@@ -277,7 +277,7 @@ hr {
 }
 
 .c\:warn {
-  color: light-dark(oklch(0.515 0.137 50), oklch(0.82 0.123 59));
+  color: oklch(0.82 0.123 59);
 }
 
 .cg\:1 {
@@ -288,8 +288,8 @@ hr {
   column-gap: .75rem;
 }
 
-.cs\:ld {
-  color-scheme: light dark;
+.cs\:d {
+  color-scheme: dark;
 }
 
 .d\:b {
@@ -349,7 +349,7 @@ hr {
 }
 
 .fv\:oc\:focus:focus-visible {
-  outline-color: light-dark(oklch(0.151 0.011 276), oklch(0.859 0.031 272));
+  outline-color: oklch(0.859 0.031 272);
 }
 
 .fv\:oo\:-2:focus-visible {
@@ -504,8 +504,12 @@ hr {
   overflow: hidden;
 }
 
-.on\:a\:\:bg\:on-fill[aria-checked=true]:after {
-  background-color: light-dark(oklch(1 0 180), oklch(0.151 0.011 276));
+.on\:a\:\:bg\:fill[aria-checked=true]:after {
+  background-color: oklch(0.967 0.007 269);
+}
+
+.on\:a\:\:bs-o\:glow[aria-checked=true]:after {
+  box-shadow: 0 1px 2px rgb(0 0 0 / .45), 0 0 10px rgb(200 210 255 / .5);
 }
 
 .on\:a\:\:l\:5[aria-checked=true]:after {
@@ -524,20 +528,24 @@ hr {
   left: 1rem;
 }
 
-.on\:b\:\:bg\:fill[aria-checked=true]:before {
-  background-color: light-dark(oklch(0.151 0.011 276), oklch(0.967 0.007 269));
+.on\:b\:\:bg\:lit[aria-checked=true]:before {
+  background-color: oklch(1 0 180 / 0.2);
 }
 
-.on\:b\:\:bs-o\:none[aria-checked=true]:before {
-  box-shadow: none;
+.on\:b\:\:bs-o\:lit[aria-checked=true]:before {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(255 255 255 / .16);
 }
 
-.on\:bg\:fill[aria-checked=true] {
-  background-color: light-dark(oklch(0.151 0.011 276), oklch(0.967 0.007 269));
+.on\:bg\:lit[aria-checked=true] {
+  background-color: oklch(1 0 180 / 0.2);
+}
+
+.on\:bs-o\:lit[aria-checked=true] {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(255 255 255 / .16);
 }
 
 .on\:c\:label[aria-checked=true] {
-  color: light-dark(oklch(0.151 0.011 276), oklch(0.967 0.007 269));
+  color: oklch(0.967 0.007 269);
 }
 
 .ow\:bw {
@@ -678,15 +686,15 @@ hr {
   }
   
   .h\:bs-o\:pane:hover {
-    box-shadow: inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / .12)), inset 0 0 0 1px light-dark(rgb(10 12 20 / .05), rgb(255 255 255 / .06));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), inset 0 0 0 1px rgb(255 255 255 / .06);
   }
   
   .h\:c\:hint:hover {
-    color: light-dark(oklch(0.491 0.026 272), oklch(0.709 0.026 268));
+    color: oklch(0.709 0.026 268);
   }
   
   .h\:c\:label:hover {
-    color: light-dark(oklch(0.151 0.011 276), oklch(0.967 0.007 269));
+    color: oklch(0.967 0.007 269);
   }
   
   .h\:td\:u:hover {
