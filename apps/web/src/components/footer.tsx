@@ -22,7 +22,7 @@ export function Footer() {
 						<a
 							key={url}
 							href={url}
-							className="c:hint td:none tp:c tdu:150 h:c:white fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+							className="c:hint td:none tp:c tdu:150 h:c:white br:sm fv:os:s fv:ow:3 fv:oo:2 fv:oc:focus/35"
 						>
 							{name}
 						</a>

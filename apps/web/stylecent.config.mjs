@@ -64,7 +64,7 @@ export default defineConfig({
 			rim: "#2a2e3a",
 			shadow: "#000000",
 			check: "#f2f4f9",
-			focus: "#c9d0e6",
+			focus: "#ffffff",
 			field: "#1c1f29",
 			edge: "#c3c8d6",
 			chip: "#292d39",

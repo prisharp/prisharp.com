@@ -117,9 +117,10 @@ kbd {
 [data-button]:active {
 	transform: scale(0.98);
 }
+/* where the keyboard is: a soft white line, right against what it is on */
 [data-button]:focus-visible {
-	outline: 2px solid #8394ff;
-	outline-offset: 3px;
+	outline: 3px solid rgb(255 255 255/0.35);
+	outline-offset: 0;
 }
 [data-button][data-disabled] {
 	filter: none;
@@ -697,8 +698,8 @@ button[data-pick]::after {
 	border-radius: 1rem;
 }
 button[data-pick]:focus-visible::after {
-	outline: 2px solid #c9d0e6;
-	outline-offset: -2px;
+	outline: 3px solid rgb(255 255 255/0.35);
+	outline-offset: -3px;
 }
 [data-rows] td a {
 	position: relative;
@@ -716,7 +717,7 @@ button[data-pick]:focus-visible::after {
 	background: rgb(255 255 255/0.1);
 }
 [data-rows] td a:focus-visible {
-	outline: 2px solid #c9d0e6;
+	outline: 3px solid rgb(255 255 255/0.35);
 }
 
 /* stacks, each a row to open or to pick */
@@ -776,7 +777,8 @@ ul[data-names="rest"] a {
 	color: var(--color);
 }
 [data-names] a:focus-visible {
-	outline: 2px solid #c9d0e6;
+	border-radius: 0.25rem;
+	outline: 3px solid rgb(255 255 255/0.35);
 	outline-offset: 2px;
 }
 [data-names] small {

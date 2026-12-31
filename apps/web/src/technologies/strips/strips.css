@@ -63,8 +63,8 @@
 	filter: brightness(1.5) saturate(1.1);
 }
 [data-strip] a:focus-visible {
-	outline: 2px solid #c9d0e6;
-	outline-offset: -2px;
+	outline: 3px solid rgb(255 255 255/0.35);
+	outline-offset: -3px;
 }
 /* its room is on what is in it: on the part, it would widen the narrow ones */
 [data-strip] a > * {
