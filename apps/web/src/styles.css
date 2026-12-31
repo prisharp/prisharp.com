@@ -114,21 +114,14 @@ kbd {
 [data-button]:active {
 	transform: scale(0.98);
 }
-/* where the keyboard is: a thin bright edge, and a faint halo around it. The
-   white button has no edge to brighten, so its light grows instead. */
+/* where the keyboard is: light on the top edge, a faint edge around the rest,
+   and a fainter halo */
 [data-button]:focus-visible {
-	outline: 1px solid #fff;
+	outline: 1px solid rgb(255 255 255/0.15);
 	outline-offset: 0;
 	box-shadow:
-		inset 0 1px 0 #fff,
-		0 0 0 4px rgb(255 255 255/0.28),
-		0 0 28px 2px rgb(255 255 255/0.3);
-}
-[data-button~="quiet"]:focus-visible {
-	outline-color: rgb(255 255 255/0.8);
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255/0.2),
-		0 0 0 3px rgb(255 255 255/0.16);
+		inset 0 1px 0 rgb(255 255 255/0.6),
+		0 0 0 3px rgb(255 255 255/0.08);
 }
 [data-button][data-disabled] {
 	filter: none;
@@ -161,6 +154,10 @@ kbd {
 		inset 0 0 0 1px rgb(255 255 255/0.09),
 		0 1px 2px rgb(0 0 0/0.5),
 		0 10px 24px -12px #000;
+}
+/* a link of the header has the search button's glass while the keyboard is on it */
+[data-head] nav a:focus-visible {
+	background: linear-gradient(rgb(255 255 255/0.13), rgb(255 255 255/0.055));
 }
 [data-arrow] {
 	transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -657,9 +654,11 @@ button[data-pick]::after {
 	border-radius: 1rem;
 }
 button[data-pick]:focus-visible::after {
-	outline: 1px solid rgb(255 255 255/0.8);
+	outline: 1px solid rgb(255 255 255/0.15);
 	outline-offset: -1px;
-	box-shadow: inset 0 0 0 4px rgb(255 255 255/0.1);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255/0.6),
+		inset 0 0 0 4px rgb(255 255 255/0.05);
 }
 [data-rows] td a {
 	position: relative;
@@ -677,9 +676,11 @@ button[data-pick]:focus-visible::after {
 	background: rgb(255 255 255/0.1);
 }
 [data-rows] td a:focus-visible {
-	outline: 1px solid rgb(255 255 255/0.8);
+	outline: 1px solid rgb(255 255 255/0.15);
 	outline-offset: 0;
-	box-shadow: 0 0 0 3px rgb(255 255 255/0.16);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255/0.6),
+		0 0 0 3px rgb(255 255 255/0.08);
 }
 
 /* stacks, each a row to open or to pick */
@@ -740,7 +741,7 @@ ul[data-names="rest"] a {
 }
 [data-names] a:focus-visible {
 	border-radius: 0.25rem;
-	outline: 1px solid rgb(255 255 255/0.8);
+	outline: 1px solid rgb(255 255 255/0.45);
 	outline-offset: 2px;
 }
 [data-names] small {

@@ -170,7 +170,7 @@ export function Search() {
 										spellCheck={false}
 										className="fg:1 min-w:0 h:14 p:0 bw:0 bg:transparent ff:sans fs:lg fw:500 c:label os:none p::c:quiet"
 									/>
-									<Dialog.Close className="p:0 bw:0 br:md bg:transparent ff:sans fs:sm fw:500 c:hint c:p h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80">
+									<Dialog.Close className="p:0 bw:0 br:md bg:transparent ff:sans fs:sm fw:500 c:hint c:p h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45">
 										Close
 									</Dialog.Close>
 								</div>

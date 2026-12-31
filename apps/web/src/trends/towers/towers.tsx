@@ -171,7 +171,7 @@ export function Towers({
 							onPointerLeave={() => point()}
 							onFocus={() => point(tech.id)}
 							onBlur={() => point()}
-							className="d:f fd:c ai:c g:3 px:1 br:xl fs:sm lh:3 fw:500 ta:c c:soft td:none h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/80"
+							className="d:f fd:c ai:c g:3 px:1 br:xl fs:sm lh:3 fw:500 ta:c c:soft td:none h:c:white fv:os:s fv:ow:1 fv:oo:2 fv:oc:focus/45"
 						>
 							<b className="p:a l:0 r:0 fw:500 fs:sm @md:fs:md c:label fvn:tn">
 								{share.toFixed(1)}%

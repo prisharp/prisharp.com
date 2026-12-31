@@ -12,7 +12,7 @@ const LINKS = [
 	["/stacks/", "Stacks"],
 ] as const;
 
-const FOCUS = "fv:os:s fv:ow:1 fv:oo:0 fv:oc:focus/80 fv:bs-o:halo";
+const FOCUS = "fv:os:s fv:ow:1 fv:oo:0 fv:oc:focus/15 fv:bs-o:halo";
 const SQUARE = `d:g pi:c w:9 h:9 p:0 bw:0 bg:transparent c:label c:p ${FOCUS}`;
 
 /**
@@ -107,7 +107,7 @@ export function Header() {
 		>
 			<a
 				href="/"
-				className="d:f mr:auto c:label td:none br:sm fv:os:s fv:ow:1 fv:oo:4 fv:oc:focus/80 @md:mr:5"
+				className="d:f mr:auto c:label td:none br:sm fv:os:s fv:ow:1 fv:oo:4 fv:oc:focus/45 @md:mr:5"
 			>
 				<Mark />
 			</a>
