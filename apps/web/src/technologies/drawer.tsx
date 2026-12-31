@@ -1,25 +1,23 @@
 import { IconArrowUpRight } from "@tabler/icons-react";
-import type { ReactNode } from "react";
-import type { catalog } from "virtual:catalog/docs";
+import type { catalog } from "virtual:catalog/evidence";
 import { Ending } from "@/components/ending";
+import { Logo } from "@/components/logo";
 import { LINK } from "@/components/section";
 import Drawer from "@/components/ui/drawer";
-import { Traces } from "@/technologies/evidence";
-import { listOf } from "@/technologies/words";
+import { Traces } from "./evidence";
+import { listOf } from "./words";
 
 /**
  * How Prisharp knows one technology, in a drawer over the list: from the right,
  * or from the bottom on a phone.
  */
-export function EvidenceDrawer({
+export default function EvidenceDrawer({
 	tech,
-	logo,
 	phone,
 	open,
 	onOpenChange,
 }: {
 	tech: (typeof catalog)[number];
-	logo: ReactNode;
 	phone: boolean;
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
@@ -38,7 +36,11 @@ export function EvidenceDrawer({
 		>
 			<div className="d:f fd:c g:5 pt:2">
 				<div className="d:f ai:c g:4">
-					{logo}
+					<Logo
+						name={tech.icon ?? tech.id}
+						label={tech.name}
+						className="w:12 h:12"
+					/>
 					<div className="d:f fd:c g:1 min-w:0">
 						<p className="m:0 fs:xxl fw:500 lh:1 ow:bw">{tech.name}</p>
 						<a

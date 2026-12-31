@@ -1,9 +1,15 @@
-import type { Icon } from "@tabler/icons-react";
+import {
+	IconChartBar,
+	IconShieldLock,
+	IconStack2,
+	IconVersions,
+	type Icon,
+} from "@tabler/icons-react";
+import { categoryCounts } from "virtual:catalog";
 import { catalog, categories, logoLoaders } from "virtual:catalog/all";
-import { LISTS, slug } from "@/docs/category";
-import { categoryIcon, PAGE_ICONS } from "@/docs/icons";
-import { PAGES } from "@/docs/layout";
 import { rank } from "@/famous";
+import { slug } from "@/slug";
+import { categoryIcon } from "./icons";
 
 /** Something the search can finish the name of, and where it leads. */
 export type Item = {
@@ -12,30 +18,19 @@ export type Item = {
 	kind: string;
 	/** Its mark: a technology's logo file, or a category's or a page's icon. */
 	mark: { logo: string; category: string } | { icon: Icon };
-	open: () => void;
+	url: string;
 };
 
-const TECHNOLOGIES = "/docs/technologies/";
+const PAGES: [name: string, url: string, icon: Icon][] = [
+	["Technologies", "/technologies/", IconStack2],
+	["Trends", "/trends/", IconChartBar],
+	["Stacks", "/stacks/", IconVersions],
+	["Privacy", "/privacy/", IconShieldLock],
+];
 
 /**
- * Goes to an address: in place from one page of the docs to another, which
- * follow the address on popstate, and as a new page otherwise.
- */
-function visit(url: string) {
-	const inside = (path: string) => path.startsWith("/docs/");
-	if (!inside(location.pathname) || !inside(url)) {
-		location.href = url;
-		return;
-	}
-	history.pushState(null, "", url);
-	dispatchEvent(new PopStateEvent("popstate"));
-	scrollTo({ top: 0 });
-}
-
-/**
- * Every technology, best known first, then the categories and the docs' pages.
- * On the list of technologies one opens its evidence there; anywhere else it
- * opens its own page, when it has one.
+ * Every technology, best known first, then the categories and the site's
+ * pages. A technology with no page of its own opens in the list of them.
  */
 export const items: Item[] = [
 	...[...catalog]
@@ -44,23 +39,21 @@ export const items: Item[] = [
 			name: tech.name,
 			kind: tech.category,
 			mark: { logo: tech.icon ?? tech.id, category: tech.category },
-			open: () => {
-				const listed = `${TECHNOLOGIES}?t=${tech.id}#${slug(tech.category)}`;
-				const here = location.pathname.startsWith(TECHNOLOGIES);
-				visit(here ? listed : (tech.page ?? listed));
-			},
+			url: tech.page ?? `/technologies/?t=${tech.id}`,
 		})),
-	...LISTS.map(([name, count]) => ({
+	...[...categoryCounts]
+		.sort(([a], [b]) => a.localeCompare(b, "en", { sensitivity: "base" }))
+		.map(([name, count]) => ({
+			name,
+			kind: count === 1 ? "1 technology" : `${count} technologies`,
+			mark: { icon: categoryIcon(name) },
+			url: `/technologies/?category=${slug(name)}`,
+		})),
+	...PAGES.map(([name, url, icon]) => ({
 		name,
-		kind: count === 1 ? "1 technology" : `${count} technologies`,
-		mark: { icon: categoryIcon(name) },
-		open: () => visit(`${TECHNOLOGIES}#${slug(name)}`),
-	})),
-	...PAGES.map((page) => ({
-		name: page.title,
-		kind: "Docs",
-		mark: { icon: PAGE_ICONS[page.href] },
-		open: () => visit(page.href),
+		kind: "Page",
+		mark: { icon },
+		url,
 	})),
 ];
 

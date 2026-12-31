@@ -14,7 +14,7 @@ export const README = fileURLToPath(
 const START = "<!-- technologies:start -->";
 const END = "<!-- technologies:end -->";
 
-const DOCS = "https://prisharp.com/docs/technologies/";
+const LIST = "https://prisharp.com/technologies/";
 
 export function list() {
 	const used = new Set(technologies.map((tech) => tech.category));
@@ -23,7 +23,7 @@ export function list() {
 	return [
 		START,
 		"",
-		`Prisharp detects ${technologies.length} technologies in ${count} categories. See them all on [prisharp.com](${DOCS}).`,
+		`Prisharp detects ${technologies.length} technologies in ${count} categories. See them all on [prisharp.com](${LIST}).`,
 		"",
 		END,
 	].join("\n");

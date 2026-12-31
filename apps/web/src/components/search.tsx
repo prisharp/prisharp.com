@@ -4,7 +4,7 @@ import { IconSearch } from "@tabler/icons-react";
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { useEffect, useMemo, useState } from "react";
 import { count } from "virtual:catalog";
-import { predict } from "@/docs/search";
+import { predict } from "./predict";
 import { Logo, LogosContext } from "./logo";
 import type { Item } from "./search-items";
 
@@ -45,7 +45,9 @@ function Results({ found, shown }: { found: Found; shown: Item[] }) {
 					<Autocomplete.Item
 						key={`${item.kind} ${item.name}`}
 						value={item}
-						onClick={item.open}
+						onClick={() => {
+							location.href = item.url;
+						}}
 						className={({ highlighted }) =>
 							`d:f ai:c g:4 py:3 px:4 br:xxl fw:500 c:p us:none os:none @sm:px:5 ${highlighted ? "bg:well c:white" : "c:soft"}`
 						}
@@ -68,7 +70,7 @@ function Results({ found, shown }: { found: Found; shown: Item[] }) {
 
 /**
  * The site's search, in a window that ⌘K (Ctrl+K off a Mac) or its button in
- * the header opens: technologies, categories and the docs' pages, by name.
+ * the header opens: technologies, categories and the site's pages, by name.
  */
 export function Search() {
 	const [found, setFound] = useState<Found>();

@@ -35,10 +35,6 @@ kbd {
 	scrollbar-color: #2c303c transparent;
 }
 
-[data-steps] {
-	list-style: decimal;
-}
-
 /* headings */
 [data-title] {
 	font-size: clamp(1.875rem, 3.75vw, 3rem);
@@ -124,6 +120,13 @@ kbd {
 [data-button]:focus-visible {
 	outline: 2px solid #8394ff;
 	outline-offset: 3px;
+}
+[data-button][data-disabled] {
+	filter: none;
+	transform: none;
+	opacity: 1;
+	cursor: default;
+	color: #9aa1b2;
 }
 [data-button~="small"] {
 	height: 2.25rem;
@@ -244,20 +247,6 @@ kbd {
 	[data-button],
 	[data-arrow],
 	[data-head]::before {
-		transition: none;
-	}
-}
-
-/* While the window that says where to get it is open, the page behind it goes
-   black and white, so the window is the only thing in color. */
-[data-page] > * {
-	transition: filter 250ms ease-out;
-}
-[data-page]:has([data-open] [data-get]) > :not(:has([data-get])) {
-	filter: grayscale(1);
-}
-@media (prefers-reduced-motion: reduce) {
-	[data-page] > * {
 		transition: none;
 	}
 }
@@ -438,6 +427,13 @@ button[data-pick]:focus-visible::after {
 	color: #d5d9e4;
 	transition: color 200ms;
 }
+[data-names="rest"] {
+	--size: 16;
+	--color: #fff;
+}
+[data-names] + [data-names="rest"]:not(:empty) {
+	margin-top: 1.25rem;
+}
 [data-names] a:hover {
 	color: var(--color);
 }
@@ -493,32 +489,7 @@ button[data-pick]:focus-visible::after {
 	}
 }
 
-/* the docs: their pages at the side, or in a row over the page on a phone */
-[data-docs-menu] {
-	margin: 0 -1.25rem 1.5rem;
-	padding-inline: 1.25rem;
-	overflow-x: auto;
-	scrollbar-width: none;
-}
-@media (min-width: 48rem) {
-	[data-docs] {
-		display: grid;
-		grid-template-columns: 14.5rem minmax(0, 1fr);
-		gap: 3rem;
-	}
-	[data-docs-menu] {
-		position: sticky;
-		top: 6.25rem;
-		align-self: start;
-		margin: 0;
-		padding: 0;
-		overflow: visible;
-	}
-	/* with every category in it, taller than the screen, so it scrolls along */
-	[data-docs-menu="long"] {
-		position: static;
-	}
-}
+/* a page of text: what each part is about, and the text beside it */
 [data-part-of-text] {
 	display: grid;
 	gap: 0.5rem;

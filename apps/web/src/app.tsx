@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BROWSER, UNSUPPORTED } from "@/browser";
+import { BROWSER, FIREFOX, UNSUPPORTED } from "@/browser";
 import { Add } from "@/components/add";
 import { Page } from "@/components/page";
 import { Reveal } from "@/components/reveal";
@@ -70,8 +70,8 @@ export function App() {
 						<Add />
 						<p className={`${TEXT} mt:4 fs:sm`}>
 							{UNSUPPORTED
-								? "It’s an extension for Chrome, Edge and Firefox on a computer."
-								: `Also for ${OTHERS} and Helium`}
+								? "It’s an extension for Chrome and Edge on a computer."
+								: `${FIREFOX ? "It’s here" : "Also"} for ${OTHERS} and Helium`}
 						</p>
 					</Reveal>
 				</section>

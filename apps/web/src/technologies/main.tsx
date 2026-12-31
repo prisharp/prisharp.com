@@ -27,12 +27,9 @@ function Index() {
 			</Opening>
 			<Directory />
 			<p className={`${TEXT} max-w:180 mt:12 fs:sm`}>
-				The {pages.length} most used of the{" "}
-				<a href="/docs/technologies/" className={LINK}>
-					{number(count)} technologies Prisharp detects
-				</a>
-				. Prisharp opened the home pages of {number(crawl.sites.sites)} of the
-				top 10,000 sites of the{" "}
+				The {pages.length} most used of the {number(count)} technologies
+				Prisharp detects. The search finds the rest too. Prisharp opened the
+				home pages of {number(crawl.sites.sites)} of the top 10,000 sites of the{" "}
 				<a href={crawl.url} className={LINK}>
 					Tranco list
 				</a>
