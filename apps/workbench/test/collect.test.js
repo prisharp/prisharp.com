@@ -50,3 +50,36 @@ test("Webpack counts from the site's own global, not from an embedded script's",
 		await browser.close();
 	}
 }, 30_000);
+
+test("Sentry doesn't count when only a service the page loads carries it", async () => {
+	const browser = await chromium.launch();
+	try {
+		const sentry = async (...urls) => {
+			const page = await browser.newPage();
+			await page.route("**/*", (route) =>
+				route.request().resourceType() === "document"
+					? route.fulfill({
+							contentType: "text/html",
+							body: urls
+								.map((url) => `<script src="${url}"></script>`)
+								.join(""),
+						})
+					: route.fulfill({
+							contentType: "text/javascript",
+							headers: { "access-control-allow-origin": "*" },
+							body: "window.__SENTRY__ = window.__SENTRY__ || {};",
+						}),
+			);
+			await page.goto("https://shop.example/");
+			const read = await page.evaluate(collect, probes(technologies));
+			await page.close();
+			return detect(read, technologies).some(({ id }) => id === "sentry");
+		};
+		const wistia = "https://fast.wistia.com/assets/external/E-v1.js";
+		assert.equal(await sentry(wistia), false);
+		assert.equal(await sentry(wistia, "https://shop.example/app.js"), true);
+		assert.equal(await sentry("https://cdn.example.net/app.js"), true);
+	} finally {
+		await browser.close();
+	}
+}, 30_000);

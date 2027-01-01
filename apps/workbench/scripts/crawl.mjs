@@ -578,14 +578,29 @@ export function rebuild(record, wanted, dom = {}) {
 	const attributes = record.attributes ?? [];
 	const classes = new Set(record.classes ?? []);
 	const script = { ...record.probed?.script };
-	for (const { source, flags, except } of wanted.script) {
-		if (`${source}/${flags}` in script) continue;
+	const domain = (url) => new URL(url).hostname.split(".").slice(-2).join(".");
+	for (const { key, source, flags, except, only } of wanted.script) {
+		if (key in script) continue;
 		const regex = new RegExp(source, flags);
+		if (only) {
+			const theirs = new RegExp(only);
+			const from = (record.files ?? []).filter(
+				({ type, text }) => type === "script" && regex.test(text),
+			);
+			if (
+				from.length &&
+				from.every(
+					({ url }) => theirs.test(url) && domain(url) !== domain(record.url),
+				)
+			)
+				script[key] = true;
+			continue;
+		}
 		for (const { type, text } of record.files ?? []) {
 			if (type !== "script") continue;
 			const match = regex.exec(text);
 			if (!match || except?.some((one) => text.includes(one))) continue;
-			script[`${source}/${flags}`] = match[1] ?? true;
+			script[key] = match[1] ?? true;
 			break;
 		}
 	}

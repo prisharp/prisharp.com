@@ -19,7 +19,9 @@
 //   html      the rendered document matches
 //   script    the source of any script the page loaded matches
 //             (`except` lists strings that rule a script out, for another
-//             company's script that has the same thing in it)
+//             company's script that has the same thing in it; `only`, in
+//             `unless`, asks that every script that matches comes from these
+//             addresses, and none from the site's own)
 //   css       the page's stylesheets match
 //   meta      [name, regex] against a <meta name> or <meta property>
 //   header    [name, regex] against a response header of the page

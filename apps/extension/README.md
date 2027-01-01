@@ -36,7 +36,7 @@ Every technology leaves evidence in what it ships to the browser: a global it de
 
 1. **Collect.** On click, [`src/page/collect.js`](src/page/collect.js) runs once in the page's own JavaScript world. It checks the globals, selectors and element properties the fingerprints ask for, lists loaded resources and `<meta>` tags, sends one `HEAD` request for the response headers, and reads the stylesheets and entry scripts as text. The browser has usually cached these already.
 2. **Score.** [`src/engine/detect.js`](src/engine/detect.js) matches each technology's signals against that snapshot. A signal weighs 100 by default and a technology shows from 100, so one strong signal is enough and a weak one (50) needs a second. Every signal that matched is kept as evidence, which the popup lists under each technology.
-3. **Relate.** `implies` adds what a technology is built on (Next.js gives React). `requires` drops one unless its partners were found too (Radix Icons needs Radix UI). `unless` rules one out (GitHub Pages is never github.com itself).
+3. **Relate.** `implies` adds what a technology is built on (Next.js gives React). `requires` drops one unless its partners were found too (Radix Icons needs Radix UI). `unless` rules one out (GitHub Pages is never github.com itself, and Sentry doesn't count when only a service the site loads, such as a video player, carries it).
 
 ### The theme
 

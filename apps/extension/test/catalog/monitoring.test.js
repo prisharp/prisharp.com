@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { detect } from "../../src/engine/detect.js";
+import { detect, probes } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
 import { finds, names, page } from "../helpers.js";
 
@@ -613,4 +613,30 @@ test("monitoring services, from where the page sends what it measures", () => {
 		const found = names(detect(page(overrides), technologies));
 		assert.ok(!found.includes(name), name);
 	}
+});
+
+test("Sentry doesn't count when only a service the site loads carries it", () => {
+	const { signals, unless } = technologies.find(({ id }) => id === "sentry");
+	const [{ key, only }] = probes([
+		{ id: "sentry", signals: [], unless },
+	]).script;
+	const js = { __SENTRY__: true };
+	const sentry = (script) =>
+		names(detect(page({ js, script }), technologies)).includes("Sentry");
+	assert.ok(signals.length);
+	assert.equal(sentry({}), true);
+	assert.equal(sentry({ [key]: true }), false);
+	const theirs = new RegExp(only);
+	for (const url of [
+		"https://fast.wistia.com/assets/external/E-v1.js",
+		"https://hcaptcha.com/1/api.js",
+		"https://browser.sentry-cdn.com/9.6.1/bundle.min.js",
+	])
+		assert.match(url, theirs);
+	for (const url of [
+		"https://browser.sentry-cdn.com/7.120.3/bundle.tracing.es5.min.js",
+		"https://bordeaux.futurecdn.net/bordeaux.js",
+		"https://example.com/hcaptcha.com/app.js",
+	])
+		assert.doesNotMatch(url, theirs);
 });
