@@ -8,4 +8,5 @@ export default [
 	"here-maps",
 	"arcgis",
 	"mapy",
+	"openstreetmap",
 ];

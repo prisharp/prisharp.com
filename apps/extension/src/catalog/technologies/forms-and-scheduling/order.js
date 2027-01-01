@@ -41,4 +41,5 @@ export default [
 	"upsellit",
 	"salecycle",
 	"recurly-engage",
+	"localist",
 ];

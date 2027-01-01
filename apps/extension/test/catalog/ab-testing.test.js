@@ -352,3 +352,54 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("Ninetailed, Split and Coframe, from where they ask what to show", () => {
+	finds([
+		{
+			name: "Ninetailed",
+			page: {
+				resources: [
+					"https://experience.ninetailed.co/v2/organizations/9f7ee18b-8e18-430a-9548-880809a6183f/environments/main/profiles",
+				],
+			},
+		},
+		{ name: "Ninetailed", page: { js: { "ninetailed.profile": true } } },
+		{
+			name: "Split",
+			page: {
+				resources: ["https://sdk.split.io/api/splitChanges?s=1.3&since=-1"],
+			},
+		},
+		{
+			name: "Split",
+			page: { resources: ["https://auth.split.io/api/v2/auth?users=417640"] },
+		},
+		{ name: "Coframe", page: { js: { "Coframe.projectId": true } } },
+		{
+			name: "Coframe",
+			page: {
+				resources: [
+					"https://ingest.app.coframe.com/ingest/v2/monitoring/69bc4c0430c5ac7c09b3159c/",
+				],
+			},
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "Ninetailed",
+			page: { resources: ["https://ninetailed.io/images/logo.svg"] },
+		},
+		{
+			name: "Split",
+			page: { resources: ["https://www.split.io/wp-content/uploads/logo.svg"] },
+		},
+		{
+			name: "Coframe",
+			page: { resources: ["https://www.coframe.com/icon.png"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

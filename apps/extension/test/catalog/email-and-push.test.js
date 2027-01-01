@@ -760,3 +760,45 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("CoreMedia Engagement Cloud and indigitall, from their services", () => {
+	finds([
+		{
+			name: "CoreMedia Engagement Cloud",
+			page: {
+				resources: ["https://cdn.engagement.coremedia.cloud/cmec_we2.js"],
+			},
+		},
+		{
+			name: "CoreMedia Engagement Cloud",
+			page: {
+				resources: [
+					"https://p.ca.engagement.coremedia.cloud/api/public/geolocation/7z2mkcK41C/",
+				],
+			},
+		},
+		{ name: "indigitall", page: { js: { "indigitall.deviceGet": true } } },
+		{
+			name: "indigitall",
+			page: {
+				resources: [
+					"https://am1.device-api.indigitall.com/v1/device?appKey=3f9ff92b",
+				],
+			},
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "CoreMedia Engagement Cloud",
+			page: { resources: ["https://www.coremedia.com/logo.svg"] },
+		},
+		{
+			name: "indigitall",
+			page: { resources: ["https://indigitall.com/logo.svg"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

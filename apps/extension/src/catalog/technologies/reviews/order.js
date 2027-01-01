@@ -21,4 +21,5 @@ export default [
 	"bbb-seal",
 	"digicert-seal",
 	"globalsign-seal",
+	"trustedsite",
 ];

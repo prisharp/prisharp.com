@@ -43,4 +43,6 @@ export default [
 	"adrenalead",
 	"neverbounce",
 	"movable-ink-da-vinci",
+	"coremedia-engagement-cloud",
+	"indigitall",
 ];

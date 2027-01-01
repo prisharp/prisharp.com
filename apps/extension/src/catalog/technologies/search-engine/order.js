@@ -25,4 +25,5 @@ export default [
 	"site-search-360",
 	"yext",
 	"deeperdive",
+	"funnelback",
 ];

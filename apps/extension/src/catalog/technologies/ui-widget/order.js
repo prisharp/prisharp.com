@@ -87,4 +87,7 @@ export default [
 	"fullcalendar",
 	"fullpagejs",
 	"siema",
+	"addthis",
+	"q4",
+	"eqs-group",
 ];

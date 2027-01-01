@@ -294,3 +294,27 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("TrustedSite, from its badge", () => {
+	finds([
+		{ name: "TrustedSite", page: { js: { "TrustedSite.config": true } } },
+		{
+			name: "TrustedSite",
+			page: { resources: ["https://cdn.ywxi.net/meter/wufoo.com/202.svg"] },
+		},
+		{
+			name: "TrustedSite",
+			page: { resources: ["https://cdn.trustedsite.com/js/1.js"] },
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "TrustedSite",
+			page: { resources: ["https://www.trustedsite.com/logo.svg"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

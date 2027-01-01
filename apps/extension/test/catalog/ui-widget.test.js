@@ -834,3 +834,51 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("AddThis, Q4 and EQS Group, from what they load", () => {
+	finds([
+		{
+			name: "AddThis",
+			page: {
+				resources: [
+					"https://s7.addthis.com/js/300/addthis_widget.js#pubid=iturss",
+				],
+			},
+		},
+		{
+			name: "Q4",
+			page: {
+				resources: [
+					"https://boeing2015.q4web.com/feed/StockQuote.svc/GetStockQuoteList?exchange=NYSE",
+				],
+			},
+		},
+		{
+			name: "EQS Group",
+			page: {
+				resources: [
+					"https://charts3.equitystory.com/teaser/allianz-new/English/",
+				],
+			},
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "AddThis",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/addthis-follow/style.css",
+				],
+			},
+		},
+		{ name: "Q4", page: { resources: ["https://www.q4inc.com/logo.svg"] } },
+		{
+			name: "EQS Group",
+			page: { resources: ["https://www.eqs.com/logo.svg"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

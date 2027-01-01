@@ -181,4 +181,7 @@ export default [
 	"web-analytics-italia",
 	"glassbox",
 	"capture-higher-ed",
+	"avo",
+	"econda",
+	"froomle",
 ];

@@ -476,3 +476,34 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("Funnelback, from the searches it answers", () => {
+	finds([
+		{
+			name: "Funnelback",
+			page: {
+				resources: [
+					"https://unsw-search.funnelback.squiz.cloud/s/search.html?form=json",
+				],
+			},
+		},
+		{
+			name: "Funnelback",
+			page: {
+				resources: [
+					"https://mon-search.funnelback.squiz.cloud/stencils/resources/autocompletion/js/handlebars.min-v4.0.5.js",
+				],
+			},
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "Funnelback",
+			page: { resources: ["https://www.squiz.net/funnelback/logo.svg"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

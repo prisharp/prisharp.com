@@ -309,3 +309,96 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("image libraries, from the files they serve", () => {
+	finds([
+		{
+			name: "Amplience",
+			page: {
+				resources: ["https://cdn.media.amplience.net/i/hobbylobby/hl_logo"],
+			},
+		},
+		{
+			name: "Amplience",
+			page: {
+				resources: [
+					"https://cdn.c1.amplience.net/c/gapprod/persado_script_04032024",
+				],
+			},
+		},
+		{
+			name: "Cloudimage",
+			page: {
+				resources: [
+					"https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/logo.png?q=90",
+				],
+			},
+		},
+		{
+			name: "Widen",
+			page: {
+				resources: [
+					"https://cengage.widen.net/content/tnp0n3va3h/webp/hero.webp?w=2048",
+				],
+			},
+		},
+		{
+			name: "Frontify",
+			page: {
+				resources: [
+					"https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6",
+				],
+			},
+		},
+		{
+			name: "Sitecore Content Hub",
+			page: {
+				resources: [
+					"https://tvg-p-001.sitecorecontenthub.cloud/api/public/content/ea9931-flag.webp",
+				],
+			},
+		},
+		{
+			name: "Sitecore Content Hub",
+			page: {
+				resources: [
+					"https://msu.edu/_next/image?url=https%3A%2F%2Fmsu-p-001.sitecorecontenthub.cloud%2Fapi%2Fpublic%2Fcontent%2F231b2e9c",
+				],
+			},
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "Amplience",
+			page: { resources: ["https://amplience.com/logo.svg"] },
+		},
+		{
+			name: "Cloudimage",
+			page: { resources: ["https://www.cloudimage.io/logo.svg"] },
+		},
+		{
+			name: "Cloudimage",
+			page: {
+				resources: [
+					"https://agngnconpm.cloudimg.io/v7/https://example.com/_astro/_slug_json.CpO8XyCJ.css",
+				],
+			},
+		},
+		{
+			name: "Widen",
+			page: { resources: ["https://www.widen.com/hubfs/logo.svg"] },
+		},
+		{
+			name: "Frontify",
+			page: { resources: ["https://www.frontify.com/logo.svg"] },
+		},
+		{
+			name: "Sitecore Content Hub",
+			page: { resources: ["https://www.sitecore.com/logo.svg"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

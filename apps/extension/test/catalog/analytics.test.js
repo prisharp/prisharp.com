@@ -2131,3 +2131,63 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("Avo, econda, Froomle and Content Insights, from where they are told", () => {
+	finds([
+		{
+			name: "Avo",
+			page: { resources: ["https://api.avo.app/inspector/v1/track"] },
+		},
+		{
+			name: "Avo",
+			page: {
+				resources: ["https://cdn.avo.app/inspector/inspector-v1.min.js"],
+			},
+		},
+		{
+			name: "econda",
+			page: {
+				resources: ["https://www.econda-monitor.de/l/000014d0/t/4366f6bc?v=4"],
+			},
+		},
+		{ name: "econda", page: { js: { "emos3.defaults.siteid": true } } },
+		{
+			name: "Froomle",
+			page: {
+				resources: [
+					"https://europe-west1.froomle.com/api/heute/recommendations/requests",
+				],
+			},
+		},
+		{
+			name: "Froomle",
+			page: {
+				resources: [
+					"https://cdn.jsdelivr.net/npm/@froomle/frontend-sdk@0.13.0/dist/froomle.global.js",
+				],
+			},
+		},
+		{
+			name: "Smartocto",
+			page: {
+				resources: ["https://ingestion.contentinsights.com/p?a=&b=&c=Meduza"],
+			},
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{ name: "Avo", page: { resources: ["https://www.avo.app/logo.svg"] } },
+		{ name: "econda", page: { resources: ["https://www.econda.de/logo.svg"] } },
+		{
+			name: "Froomle",
+			page: { resources: ["https://www.froomle.ai/logo.svg"] },
+		},
+		{
+			name: "Smartocto",
+			page: { resources: ["https://contentinsights.com/logo.svg"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

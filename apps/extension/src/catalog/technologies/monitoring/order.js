@@ -39,4 +39,10 @@ export default [
 	"bugherd",
 	"userback",
 	"perfops",
+	"conviva",
+	"dash0",
+	"splunk-rum",
+	"report-uri",
+	"loggly",
+	"yottaa",
 ];

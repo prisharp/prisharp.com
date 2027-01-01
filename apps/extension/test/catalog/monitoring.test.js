@@ -491,3 +491,126 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("monitoring services, from where the page sends what it measures", () => {
+	finds([
+		{
+			name: "Conviva",
+			version: "4.7.2",
+			page: { js: { "Conviva.Constants.version": "4.7.2" } },
+		},
+		{
+			name: "Conviva",
+			page: { resources: ["https://ipv4.cws.conviva.com/0/wsg"] },
+		},
+		{
+			name: "Conviva",
+			page: {
+				resources: [
+					"https://rcg.conviva.com/js/1ff98d3f0df77fc9/2.2.1/remote_config.json",
+				],
+			},
+		},
+		{
+			name: "Dash0",
+			page: { resources: ["https://ingress.eu-west-1.aws.dash0.com/v1/logs"] },
+		},
+		{
+			name: "Dash0",
+			version: "0.36.0",
+			page: {
+				resources: [
+					"https://unpkg.com/@dash0/sdk-web@0.36.0/dist/dash0.iife.js",
+				],
+			},
+		},
+		{
+			name: "Splunk RUM",
+			page: {
+				resources: [
+					"https://rum-ingest.us1.signalfx.com/v1/rum?auth=uIqpOTqDK1S7dPiUJ8xVsg",
+				],
+			},
+		},
+		{
+			name: "Report URI",
+			page: { resources: ["https://nrdc.report-uri.com/r/d/csp/wizard"] },
+		},
+		{
+			name: "Report URI",
+			page: {
+				headers: {
+					"content-security-policy-report-only":
+						"default-src https:; report-uri https://semyschneiderweb.report-uri.com/r/t/csp/reportOnly",
+				},
+			},
+		},
+		{
+			name: "Loggly",
+			page: {
+				resources: [
+					"https://cloudfront.loggly.com/js/loggly.tracker-latest.min.js",
+				],
+			},
+		},
+		{
+			name: "Loggly",
+			page: {
+				resources: [
+					"https://logs-01.loggly.com/inputs/7cabc394-8e60/tag/widgetLog/1*1.gif",
+				],
+			},
+		},
+		{
+			name: "Yottaa",
+			page: { resources: ["https://qoe-1.yottaa.net/log-nt/event"] },
+		},
+		{
+			name: "Yottaa",
+			page: {
+				resources: ["https://rapid-cdn.yottaa.com/rapid/lib/LFcI9WM9Pm4GNQ.js"],
+			},
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "Conviva",
+			page: {
+				resources: [
+					"https://www.conviva.com/wp-content/themes/conviva2025/dist/js/app.js",
+				],
+			},
+		},
+		{ name: "Dash0", page: { resources: ["https://www.dash0.com/logo.svg"] } },
+		{
+			name: "Splunk RUM",
+			page: {
+				resources: ["https://www.splunk.com/content/dam/splunk2/logo.svg"],
+			},
+		},
+		{
+			name: "Report URI",
+			page: {
+				headers: {
+					"content-security-policy": "default-src https:; report-uri /csp",
+				},
+			},
+		},
+		{
+			name: "Loggly",
+			page: {
+				resources: ["https://www.loggly.com/wp-content/uploads/logo.svg"],
+			},
+		},
+		{
+			name: "Yottaa",
+			page: {
+				resources: ["https://www.yottaa.com/wp-content/uploads/logo.svg"],
+			},
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

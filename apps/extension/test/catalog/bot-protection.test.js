@@ -433,3 +433,28 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("minFraud, from the script that tells devices apart", () => {
+	finds([
+		{
+			name: "minFraud",
+			page: { resources: ["https://device.maxmind.com/js/device.js"] },
+		},
+		{
+			name: "minFraud",
+			page: { resources: ["https://d-ipv6.mmapiws.com/ant_squire"] },
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "minFraud",
+			page: {
+				resources: ["https://js.maxmind.com/js/apis/geoip2/v2.1/geoip2.js"],
+			},
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

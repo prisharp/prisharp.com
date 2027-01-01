@@ -508,3 +508,41 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("OnNetwork and Vidgyor, from their players", () => {
+	finds([
+		{
+			name: "OnNetwork",
+			page: {
+				resources: ["https://video.onnetwork.tv/embed.php?sid=MUFWLDAsRDE="],
+			},
+		},
+		{
+			name: "OnNetwork",
+			page: {
+				resources: [
+					"https://video.onnetwork.tv/widgets/widget_shorts.php?widget=2397",
+				],
+			},
+		},
+		{
+			name: "Vidgyor",
+			page: {
+				resources: [
+					"https://static.vidgyor.com/player/v12/js/vgr_dai_init.min.js",
+				],
+			},
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "OnNetwork",
+			page: { resources: ["https://www.onnetwork.tv/logo.svg"] },
+		},
+		{ name: "Vidgyor", page: { resources: ["https://vidgyor.com/logo.svg"] } },
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

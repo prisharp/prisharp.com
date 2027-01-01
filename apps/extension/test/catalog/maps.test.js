@@ -117,3 +117,26 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("OpenStreetMap, from its own map images", () => {
+	finds([
+		{
+			name: "OpenStreetMap",
+			page: { resources: ["https://c.tile.openstreetmap.org/9/421/193.png"] },
+		},
+		{
+			name: "OpenStreetMap",
+			page: { resources: ["https://tile.openstreetmap.org/8/135/92.png"] },
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "OpenStreetMap",
+			page: { resources: ["https://www.openstreetmap.org/copyright"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

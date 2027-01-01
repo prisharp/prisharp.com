@@ -601,3 +601,35 @@ test("Cal.com from its booking widget, not from a link to a booking page", () =>
 		assert.ok(!found.includes("Cal.com"), JSON.stringify(overrides));
 	}
 });
+
+test("Localist, from its calendar", () => {
+	finds([
+		{
+			name: "Localist",
+			page: {
+				resources: [
+					"https://localist-images.azureedge.net/photos/539023/square_300/54ebbd.jpg",
+				],
+			},
+		},
+		{
+			name: "Localist",
+			page: {
+				resources: [
+					"https://ucsd.enterprise.localist.com/api/2/events?days=365",
+				],
+			},
+		},
+		{ name: "Localist", page: { dom: { ".localist-widget|": true } } },
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "Localist",
+			page: { resources: ["https://www.localist.com/logo.svg"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

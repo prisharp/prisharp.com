@@ -612,3 +612,44 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("Channel Talk and Glance, from their scripts", () => {
+	finds([
+		{
+			name: "Channel Talk",
+			page: { resources: ["https://cdn.channel.io/plugin/ch-plugin-web.js"] },
+		},
+		{
+			name: "Channel Talk",
+			page: {
+				resources: [
+					"https://api.channel.io/front/app/shopify/plugin-key?shopHost=chiikawa.myshopify.com",
+				],
+			},
+		},
+		{ name: "Channel Talk", page: { js: { ChannelIO: true } } },
+		{
+			name: "Glance",
+			page: {
+				resources: [
+					"https://www.glancecdn.net/cobrowse/CobrowseJS.ashx?group=19921&site=production",
+				],
+			},
+		},
+		{ name: "Glance", page: { js: { "GLANCE.VERSION": true } } },
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "Channel Talk",
+			page: { resources: ["https://channel.io/logo.svg"] },
+		},
+		{
+			name: "Glance",
+			page: { resources: ["https://www.glance.cx/hubfs/logo.png"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});
