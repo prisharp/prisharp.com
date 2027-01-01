@@ -20,6 +20,9 @@ const marks = {
 	kentico: "siKentico",
 	mautic: "siMautic",
 	sitecore: "siSitecore",
+	dash0: "siDash0",
+	frontify: "siFrontify",
+	openstreetmap: "siOpenstreetmap",
 	sitefinity: "siProgress",
 	stencil: "siStencil",
 	"apollo-client": "siApollographql",
@@ -638,6 +641,13 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   keeps it, because the site didn't answer or gave none, and a few come from
 //   the project's GitHub repository. 68 have no logo of their own that could
 //   be read, so each is its initial, in the panel's ink. Remotion is its site's.
+// - Phase 62, each its own site's icon, the largest it serves, cut to 128px.
+//   Avo and Coframe are drawings, and Consentmo's navy gets a second file in
+//   the panel's ink. econda's is Dymatrix's and Widen's Acquia's, which own
+//   them. Dash0, Frontify and OpenStreetMap come from Simple Icons, Splunk RUM
+//   shows Splunk's mark, Ninetailed Contentful's and Sitecore Content Hub
+//   Sitecore's. Funnelback's site didn't answer and AddThis's is gone, so each
+//   is its initial, in the panel's ink.
 // - Checked against each project's own website on 23 December 2026, whose icon
 //   each of these is: Adyen, Apache, Astro, Auth0, BuySellAds, Caddy,
 //   Contentstack, daisyUI, Dynatrace, Elastic, Elementor, Google Maps, GSAP,
@@ -2015,6 +2025,31 @@ const local = {
 	"wp-video-popup": false,
 	"performance-lab": false,
 	"safe-report-comments": true,
+	amplience: false,
+	avo: false,
+	"channel-talk": false,
+	cloudimage: false,
+	coframe: false,
+	consentmo: true,
+	"coremedia-engagement-cloud": false,
+	conviva: false,
+	econda: false,
+	"eqs-group": false,
+	froomle: false,
+	glance: false,
+	indigitall: false,
+	localist: false,
+	loggly: false,
+	onnetwork: false,
+	q4: false,
+	"report-uri": false,
+	split: false,
+	trustedsite: false,
+	vidgyor: false,
+	widen: false,
+	yottaa: false,
+	addthis: true,
+	funnelback: true,
 };
 
 const render = (name) => {

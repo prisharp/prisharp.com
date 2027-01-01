@@ -49,4 +49,6 @@ export default [
 	"flipdesk",
 	"zalo",
 	"karakuri",
+	"channel-talk",
+	"glance",
 ];

@@ -618,3 +618,31 @@ test("a look-alike is not it", () => {
 		);
 	}
 });
+
+test("Consentmo, from its banner", () => {
+	finds([
+		{ name: "Consentmo", page: { js: { "Consentmo.sdkVersion": true } } },
+		{
+			name: "Consentmo",
+			page: {
+				resources: [
+					"https://app.consentmo.com/users/versioning?shop=august-home.myshopify.com",
+				],
+			},
+		},
+		{
+			name: "Consentmo",
+			page: { resources: ["https://gdprcdn.b-cdn.net/js/63.consentmo.js"] },
+		},
+	]);
+	// a file from the maker's own site, or another use of its name
+	for (const { name, page: overrides } of [
+		{
+			name: "Consentmo",
+			page: { resources: ["https://www.consentmo.com/logo.svg"] },
+		},
+	]) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(!found.includes(name), name);
+	}
+});

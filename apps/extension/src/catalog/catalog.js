@@ -6926,6 +6926,36 @@ export const technologies = [
 		category: "UI widget",
 		signals: [{ js: "Siema.webkitOrNot" }],
 	},
+	{
+		id: "addthis",
+		name: "AddThis",
+		website: "https://www.addthis.com",
+		category: "UI widget",
+		ending: {
+			label: "Shutting down",
+			date: "2023-05-31",
+			source:
+				"https://community.oracle.com/customerconnect/discussion/673943/oracle-has-made-the-business-decision-to-terminate-all-addthis-services-effective-as-of-may-31-2023",
+		},
+		// share buttons; Oracle owned it, and its site now leads to Oracle's
+		signals: [{ resource: /\/\/s7\.addthis\.com\/js\/\d+\/addthis_widget\.js/ }],
+	},
+	{
+		id: "q4",
+		name: "Q4",
+		website: "https://www.q4inc.com",
+		category: "UI widget",
+		// stock prices and press releases for a company's investors
+		signals: [{ resource: /\/\/[\w-]+\.q4web\.com\/feed\// }],
+	},
+	{
+		id: "eqs-group",
+		name: "EQS Group",
+		website: "https://www.eqs.com",
+		category: "UI widget",
+		// stock charts for a company's investors
+		signals: [{ resource: /\/\/charts\d*\.equitystory\.com\// }],
+	},
 	// Code editor
 	{
 		id: "monaco",
@@ -9057,6 +9087,59 @@ export const technologies = [
 			{ resource: /\.scene7\.com\/(?:is\/(?:image|content)|s7viewers|s7sdk)\// },
 		],
 	},
+	{
+		id: "amplience",
+		name: "Amplience",
+		website: "https://amplience.com",
+		category: "CDN",
+		// the images, videos and content it holds for a shop
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.(?:media|c1|graphics|static|content)\.amplience\.net\//,
+			},
+		],
+	},
+	{
+		id: "cloudimage",
+		name: "Cloudimage",
+		website: "https://www.cloudimage.io",
+		category: "CDN",
+		// the images it serves, not the site's own scripts and styles it passes on
+		signals: [
+			{ resource: /\/\/[\w-]+\.cloudimg\.io\/(?![^?#]*\.(?:js|css)(?:[?#]|$))/ },
+		],
+	},
+	{
+		id: "widen",
+		name: "Widen",
+		website: "https://www.acquia.com/products/acquia-dam",
+		category: "CDN",
+		// the image library Acquia now sells as Acquia DAM
+		signals: [{ resource: /\/\/[\w-]+\.widen\.net\/content\// }],
+	},
+	{
+		id: "frontify",
+		name: "Frontify",
+		website: "https://www.frontify.com",
+		category: "CDN",
+		// files from a company's brand library
+		signals: [{ resource: /\/\/cdn-assets-\w+\.frontify\.com\// }],
+	},
+	{
+		id: "sitecore-content-hub",
+		name: "Sitecore Content Hub",
+		website: "https://www.sitecore.com/products/content-hub",
+		category: "CDN",
+		icon: "sitecore",
+		// the image library beside the CMS, found with or without it
+		signals: [
+			{
+				resource:
+					/(?:\/\/|%2F%2F)[\w-]+\.sitecorecontenthub\.cloud(?:\/|%2F)api(?:\/|%2F)public(?:\/|%2F)content/,
+			},
+		],
+	},
 	// Web server
 	{
 		id: "nginx",
@@ -10708,12 +10791,14 @@ export const technologies = [
 		name: "Smartocto",
 		website: "https://smartocto.com",
 		category: "Analytics",
-		// its newsroom analytics script
+		// its newsroom analytics script, and where Content Insights, which merged
+		// into it, still counts readers
 		signals: [
 			{
 				resource:
 					/\/\/tentacles\.smartocto\.com\/ten\/|\/\/tracker\.smartocto\.com\/insights\.js/,
 			},
+			{ resource: /\/\/ingestion\.contentinsights\.com\/[ap]\?/ },
 		],
 	},
 	{
@@ -11618,6 +11703,36 @@ export const technologies = [
 		category: "Analytics",
 		signals: [{ resource: /\/\/cbe\.capturehighered\.net\/cbe\/cbe\.js/ }],
 	},
+	{
+		id: "avo",
+		name: "Avo",
+		website: "https://www.avo.app",
+		category: "Analytics",
+		// its Inspector, which checks the events a site sends
+		signals: [{ resource: /\/\/(?:api|cdn)\.avo\.app\/inspector\// }],
+	},
+	{
+		id: "econda",
+		name: "econda",
+		website: "https://www.econda.de",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/www\.econda-monitor\.de\/l\// },
+			{ js: "emos3.emos_sid" },
+			{ js: "emos3.defaults.siteid" },
+		],
+	},
+	{
+		id: "froomle",
+		name: "Froomle",
+		website: "https://www.froomle.ai",
+		category: "Analytics",
+		// it picks the articles each reader is shown
+		signals: [
+			{ resource: /\/\/[\w-]+\.froomle\.com\/api\// },
+			{ resource: /\/@froomle\/frontend-sdk@/ },
+		],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -11918,6 +12033,39 @@ export const technologies = [
 		website: "https://www.bazaarvoice.com/products",
 		category: "A/B testing",
 		signals: [{ resource: /\/\/cdn\.granify\.com\/assets\/javascript\.js/ }],
+	},
+	{
+		id: "ninetailed",
+		name: "Ninetailed",
+		website: "https://ninetailed.io",
+		category: "A/B testing",
+		icon: "contentful",
+		// where its client asks which version to show a visitor; Contentful owns it
+		signals: [
+			{ resource: /\/\/experience\.ninetailed\.co\/v2\/organizations\// },
+			{ js: "ninetailed.profile" },
+		],
+	},
+	{
+		id: "split",
+		name: "Split",
+		website: "https://www.split.io",
+		category: "A/B testing",
+		// where its client reads a visitor's flags
+		signals: [
+			{ resource: /\/\/(?:sdk|auth|streaming|events)\.split\.io\/api\// },
+		],
+	},
+	{
+		id: "coframe",
+		name: "Coframe",
+		website: "https://www.coframe.com",
+		category: "A/B testing",
+		signals: [
+			{ js: "Coframe.projectId" },
+			{ resource: /\/\/ingest\.app\.coframe\.com\// },
+			{ resource: /\/\/edge\.cofra\.me\/cf[\w.-]*\.js/ },
+		],
 	},
 	// Monitoring
 	{
@@ -12353,6 +12501,77 @@ export const technologies = [
 		website: "https://perfops.net",
 		category: "Monitoring",
 		signals: [{ resource: /\/\/cdn\.perfops\.net\/rom\d*\// }],
+	},
+	{
+		id: "conviva",
+		name: "Conviva",
+		website: "https://www.conviva.ai",
+		category: "Monitoring",
+		signals: [
+			{ js: "Conviva.Constants.version", version: true },
+			{ resource: /\.cws\.conviva\.com\/|\/\/rcg\.conviva\.com\/js\// },
+		],
+	},
+	{
+		id: "dash0",
+		name: "Dash0",
+		website: "https://www.dash0.com",
+		category: "Monitoring",
+		signals: [
+			{ resource: /\/\/ingress\.[\w.-]+\.dash0\.com\/v1\// },
+			{ resource: /\/@dash0\/sdk-web@(\d+\.\d+\.\d+)\// },
+			{ resource: /\/dash0\.iife\.js/ },
+		],
+	},
+	{
+		id: "splunk-rum",
+		name: "Splunk RUM",
+		website: "https://www.splunk.com/en_us/products/real-user-monitoring.html",
+		category: "Monitoring",
+		icon: "splunk",
+		// where its script sends what it measures
+		signals: [{ resource: /\/\/rum-ingest\.[\w-]+\.signalfx\.com\/v1\/rum/ }],
+	},
+	{
+		id: "report-uri",
+		name: "Report URI",
+		website: "https://report-uri.com",
+		category: "Monitoring",
+		// where the browser sends what the site's security policy blocked
+		signals: [
+			{ resource: /\/\/[\w-]+\.report-uri\.com\/(?:r|a)\// },
+			{ header: ["content-security-policy", /\.report-uri\.com\/(?:r|a)\//] },
+			{
+				header: [
+					"content-security-policy-report-only",
+					/\.report-uri\.com\/(?:r|a)\//,
+				],
+			},
+			{ header: ["report-to", /\.report-uri\.com\/(?:r|a)\//] },
+		],
+	},
+	{
+		id: "loggly",
+		name: "Loggly",
+		website: "https://www.loggly.com",
+		category: "Monitoring",
+		signals: [
+			{ resource: /\/\/cloudfront\.loggly\.com\/js\/loggly\.tracker/ },
+			{ resource: /\/\/logs-\d+\.loggly\.com\/inputs\// },
+			{ js: "LogglyTracker" },
+		],
+	},
+	{
+		id: "yottaa",
+		name: "Yottaa",
+		website: "https://www.yottaa.com",
+		category: "Monitoring",
+		signals: [
+			{
+				resource:
+					/\/\/(?:rapid|qoe)-\d+\.yottaa\.net\/|\/\/rapid-cdn\.yottaa\.com\/rapid\/lib\//,
+			},
+		],
 	},
 	// Ads & tags
 	{
@@ -15225,6 +15444,15 @@ export const technologies = [
 		category: "Search engine",
 		signals: [{ resource: /\/\/deeperdive\.ai\/(?:dd\.\d+|askMeWidget)\.js/ }],
 	},
+	{
+		id: "funnelback",
+		name: "Funnelback",
+		website: "https://www.squiz.net/funnelback",
+		category: "Search engine",
+		signals: [
+			{ resource: /\.funnelback\.(?:squiz\.cloud|com)\/(?:s\/|stencils\/)/ },
+		],
+	},
 	// Video player
 	{
 		id: "youtube",
@@ -15619,6 +15847,20 @@ export const technologies = [
 			{ js: "flowplayer.addPlugin" },
 		],
 	},
+	{
+		id: "onnetwork",
+		name: "OnNetwork",
+		website: "https://www.onnetwork.tv",
+		category: "Video player",
+		signals: [{ resource: /\/\/video\.onnetwork\.tv\/(?:embed|widgets)/ }],
+	},
+	{
+		id: "vidgyor",
+		name: "Vidgyor",
+		website: "https://vidgyor.com",
+		category: "Video player",
+		signals: [{ resource: /\/\/static\.vidgyor\.com\/player\// }],
+	},
 	// Maps
 	{
 		id: "google-maps",
@@ -15723,6 +15965,14 @@ export const technologies = [
 		website: "https://mapy.com",
 		category: "Maps",
 		signals: [{ resource: /\/\/api\.mapy\.(?:com|cz)\// }],
+	},
+	{
+		id: "openstreetmap",
+		name: "OpenStreetMap",
+		website: "https://www.openstreetmap.org",
+		category: "Maps",
+		// its own map images, drawn by a library such as Leaflet
+		signals: [{ resource: /\/\/(?:[abc]\.)?tile\.openstreetmap\.org\/\d+\// }],
 	},
 	// Bot protection
 	{
@@ -16063,6 +16313,18 @@ export const technologies = [
 		signals: [
 			// the settings of the check it runs before a page, with its /TSPD/ paths
 			{ js: "bobcmn" },
+		],
+	},
+	{
+		id: "minfraud",
+		name: "minFraud",
+		website: "https://www.maxmind.com/en/solutions/minfraud-services",
+		category: "Bot protection",
+		icon: "maxmind-geoip",
+		// the script that tells one visitor's device from another
+		signals: [
+			{ resource: /\/\/device\.maxmind\.com\/js\/device/ },
+			{ resource: /\/\/[\w-]+\.mmapiws\.com\/ant_squire/ },
 		],
 	},
 	// Cookie consent
@@ -16565,6 +16827,17 @@ export const technologies = [
 		category: "Cookie consent",
 		signals: [{ js: "YETT_BLACKLIST" }],
 	},
+	{
+		id: "consentmo",
+		name: "Consentmo",
+		website: "https://www.consentmo.com",
+		category: "Cookie consent",
+		signals: [
+			{ js: "Consentmo.sdkVersion" },
+			{ resource: /\/\/app\.consentmo\.com\// },
+			{ resource: /\/\/gdprcdn\.b-cdn\.net\/[^?#]*\.consentmo\.js/ },
+		],
+	},
 	// Customer support
 	{
 		id: "help-scout",
@@ -17051,6 +17324,27 @@ export const technologies = [
 		website: "https://karakuri.ai",
 		category: "Customer support",
 		signals: [{ resource: /\/\/[\w-]+\.karakuri\.ai\/api\/chats\/popup\.js/ }],
+	},
+	{
+		id: "channel-talk",
+		name: "Channel Talk",
+		website: "https://channel.io",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/\/cdn\.channel\.io\/plugin\/ch-plugin-web\.js/ },
+			{ resource: /\/\/api\.channel\.io\/front\// },
+			{ js: "ChannelIO" },
+		],
+	},
+	{
+		id: "glance",
+		name: "Glance",
+		website: "https://www.glance.cx",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/\/(?:www|storage)\.glancecdn\.net\/cobrowse\// },
+			{ js: "GLANCE.VERSION" },
+		],
 	},
 	// Comments
 	{
@@ -17647,6 +17941,18 @@ export const technologies = [
 			{ resource: /\/\/[\w-]+\.redfastlabs\.com\/assets\/redfast\.js/ },
 		],
 	},
+	{
+		id: "localist",
+		name: "Localist",
+		website: "https://www.localist.com",
+		category: "Forms & scheduling",
+		// the calendar of events
+		signals: [
+			{ resource: /\/\/localist-images\.azureedge\.net\// },
+			{ resource: /\.enterprise\.localist\.com\// },
+			{ dom: ".localist-widget" },
+		],
+	},
 	// Hiring
 	{
 		id: "greenhouse",
@@ -17912,6 +18218,18 @@ export const technologies = [
 		website: "https://www.globalsign.com/en/ssl/secure-site-seal",
 		category: "Reviews",
 		signals: [{ resource: /\/\/seal\.atlas\.globalsign\.com\/gss\/one\/seal\?/ }],
+	},
+	{
+		id: "trustedsite",
+		name: "TrustedSite",
+		website: "https://www.trustedsite.com",
+		category: "Reviews",
+		// its trust badge, once McAfee SECURE
+		signals: [
+			{ js: "TrustedSite.config" },
+			{ resource: /\/\/cdn\.ywxi\.net\/(?:meter|js|rpc)\// },
+			{ resource: /\/\/cdn\.trustedsite\.com\/js\// },
+		],
 	},
 	// Email & push
 	{
@@ -18342,6 +18660,24 @@ export const technologies = [
 		signals: [
 			// served from Coherent Path, which Movable Ink bought in 2022
 			{ resource: /\/\/track\.coherentpath\.com\/v\d+\/track\.js/ },
+		],
+	},
+	{
+		id: "coremedia-engagement-cloud",
+		name: "CoreMedia Engagement Cloud",
+		website: "https://www.coremedia.com",
+		category: "Email & push",
+		// its push notices, chat and calls
+		signals: [{ resource: /\.engagement\.coremedia\.cloud\// }],
+	},
+	{
+		id: "indigitall",
+		name: "indigitall",
+		website: "https://indigitall.com",
+		category: "Email & push",
+		signals: [
+			{ js: "indigitall.deviceGet" },
+			{ resource: /\/\/(?:[\w-]+\.)?device-api\.indigitall\.com\// },
 		],
 	},
 	// Translation

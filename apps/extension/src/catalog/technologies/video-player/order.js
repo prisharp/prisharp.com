@@ -33,4 +33,6 @@ export default [
 	"minutely",
 	"storyteller",
 	"flowplayer",
+	"onnetwork",
+	"vidgyor",
 ];

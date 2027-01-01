@@ -29,4 +29,7 @@ export default [
 	"optibase",
 	"varify",
 	"granify",
+	"ninetailed",
+	"split",
+	"coframe",
 ];

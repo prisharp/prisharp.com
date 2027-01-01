@@ -36,4 +36,5 @@ export default [
 	"dmca",
 	"feroot",
 	"f5-big-ip-waf",
+	"minfraud",
 ];

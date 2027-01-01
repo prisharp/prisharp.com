@@ -27,4 +27,9 @@ export default [
 	"alibaba-cloud-cdn",
 	"shortpixel",
 	"adobe-dynamic-media",
+	"amplience",
+	"cloudimage",
+	"widen",
+	"frontify",
+	"sitecore-content-hub",
 ];

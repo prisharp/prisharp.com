@@ -50,4 +50,5 @@ export default [
 	"utiq",
 	"consent-pro",
 	"yett",
+	"consentmo",
 ];
