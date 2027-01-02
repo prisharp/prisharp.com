@@ -1,13 +1,13 @@
 // A click on the toolbar icon: the popup opens inside the page, where it can
 // have round corners (see panel.js), or closes when it is open. On a page that
-// lets no frame in, the browser's own popup opens instead, and keeps opening
-// there until the tab loads another page.
+// lets no frame in, or that no extension may read, the browser's own popup opens
+// instead, and keeps opening there until the tab loads another page.
 //
 // Only Chrome runs this: in Firefox, a frame inside a page gets neither the
 // tabs nor the scripting the popup reads the page with, so Firefox keeps its
 // own popup (see scripts/firefox.mjs).
 
-import { blocked, readable } from "./badge.js";
+import { readable } from "./readable.js";
 import { panel } from "../page/panel.js";
 
 const POPUP = "src/popup/popup.html";
@@ -31,9 +31,9 @@ export async function click(tab) {
 		});
 		opened = result?.result;
 	} catch {
-		// a page the browser keeps extensions out of: the red cross says so
+		// a page the browser keeps extensions out of: the popup says so
 		const now = await chrome.tabs.get(tab.id).catch(() => null);
-		if (now?.url === tab.url) await blocked(tab.id).catch(() => {});
+		if (now?.url === tab.url) await native(tab);
 		return;
 	}
 	// `undefined` when the page went away while the popup opened

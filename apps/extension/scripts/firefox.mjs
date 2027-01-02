@@ -24,9 +24,8 @@ export const CHROME_ONLY = [
 /**
  * Firefox has no offscreen documents and no background service worker, but it
  * turns the toolbar icon with its theme by itself through `theme_icons`. Its
- * background is a plain script that only keeps the opt-in technology count on
- * the icon. AMO also asks for an ID and for what the extension collects:
- * nothing, since the count is worked out in the browser and sent nowhere.
+ * background is a plain script that only reads each page as it loads. AMO also asks for an ID and for what the extension collects:
+ * nothing, since each page is read in the browser and sent nowhere.
  * `data_collection_permissions` needs Firefox 140.
  */
 export const firefox = (manifest) => {
@@ -40,7 +39,7 @@ export const firefox = (manifest) => {
 	return {
 		...rest,
 		permissions: manifest.permissions.filter((name) => name !== "offscreen"),
-		background: { scripts: ["src/background/count.js"], type: "module" },
+		background: { scripts: ["src/background/read.js"], type: "module" },
 		action: {
 			// Without a default_icon, Firefox's own theme follows these icons
 			// too. "light" shows on dark themes, "dark" on light ones.

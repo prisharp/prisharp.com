@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vite-plus/test";
-import { badge } from "../../src/background/badge.js";
 import { firefox } from "../../scripts/firefox.mjs";
 import { page } from "../helpers.js";
 
@@ -9,37 +8,28 @@ const manifest = JSON.parse(
 	readFileSync(new URL("../../manifest.json", import.meta.url), "utf8"),
 );
 
-test("the count is always on: Prisharp holds access to every site", () => {
+test("each page is read as it loads: Prisharp holds access to every site", () => {
 	assert.deepEqual(manifest.host_permissions, ["<all_urls>"]);
 	assert.equal(manifest.optional_host_permissions, undefined);
 	assert.ok(!manifest.permissions.includes("tabs"));
-	// each tab's tag, kept so the icon can be drawn again in light or dark
+	// what was found on each tab, kept for when the popup opens
 	assert.ok(manifest.permissions.includes("storage"));
 });
 
-test("the badge shows the count, and nothing when none was found", () => {
-	assert.equal(badge(0), "");
-	assert.equal(badge(7), "7");
-	assert.equal(badge(99), "99");
-	assert.equal(badge(140), "99+");
-});
-
-test("Firefox keeps the count in a background script of its own", () => {
+test("Firefox reads each page in a background script of its own", () => {
 	const gecko = firefox(manifest);
 	assert.deepEqual(gecko.background, {
-		scripts: ["src/background/count.js"],
+		scripts: ["src/background/read.js"],
 		type: "module",
 	});
 	assert.deepEqual(gecko.host_permissions, ["<all_urls>"]);
 	assert.ok(!gecko.permissions.includes("offscreen"));
 });
 
-// Node can't draw the tag into the icon, so this browser gets Chrome's own
-// badge, which shows the same text.
 // A browser with tabs open before Prisharp was installed: two sites, the
 // Chrome Web Store, which no extension may read, and a new tab, whose address
 // the browser doesn't show.
-test("installed, each open tab gets its count, a red cross, or nothing", async () => {
+test("installed, it keeps what each open tab uses, and only a page can open the popup", async () => {
 	const listeners = {};
 	const on = (name) => ({
 		addListener: (listener) => {
@@ -52,9 +42,21 @@ test("installed, each open tab gets its count, a red cross, or nothing", async (
 		{ id: 3, url: "https://chromewebstore.google.com/" },
 		{ id: 4 },
 	];
-	const badges = {};
+	const kept = {};
+	const popups = {};
 	globalThis.chrome = {
-		runtime: { onInstalled: on("installed"), onStartup: on("startup") },
+		runtime: {
+			onInstalled: on("installed"),
+			onStartup: on("startup"),
+			getManifest: () => firefox(manifest),
+		},
+		storage: {
+			session: {
+				get: async () => ({}),
+				set: async (values) => void Object.assign(kept, values),
+				remove: async () => {},
+			},
+		},
 		tabs: {
 			query: async () => tabs,
 			get: async (id) => tabs.find((tab) => tab.id === id),
@@ -70,18 +72,24 @@ test("installed, each open tab gets its count, a red cross, or nothing", async (
 			},
 		},
 		action: {
-			setBadgeBackgroundColor: async () => {},
-			setBadgeTextColor: async () => {},
-			setBadgeText: async ({ tabId, text }) => {
-				badges[tabId] = text;
+			setPopup: async ({ tabId, popup }) => {
+				popups[tabId] = popup;
 			},
 		},
 	};
 	try {
-		await import("../../src/background/count.js");
+		await import("../../src/background/read.js");
 		await listeners.installed({ reason: "install" });
 		await new Promise((resolve) => setTimeout(resolve, 50));
-		assert.deepEqual(badges, { 1: "1", 2: "1", 3: "×", 4: "" });
+		assert.deepEqual(
+			Object.entries(kept).map(([key, { found }]) => [key, found.length]),
+			[
+				["found:1", 1],
+				["found:2", 1],
+			],
+		);
+		const popup = "src/popup/popup.html";
+		assert.deepEqual(popups, { 1: popup, 2: popup, 3: popup, 4: "" });
 	} finally {
 		delete globalThis.chrome;
 	}

@@ -6,7 +6,7 @@ import { REPO } from "@/links";
 import { mount } from "@/mount";
 import "./styles.css";
 
-const UPDATED = "December 28, 2026";
+const UPDATED = "January 2, 2027";
 
 function Privacy() {
 	return (
@@ -24,22 +24,22 @@ function Privacy() {
 			</header>
 			<Part title="When it runs">
 				<Text>
-					On each web page you open, as it loads, to count the technologies it
-					uses for the toolbar icon. When you click the icon, it reads the tab
-					you are looking at again, for the full list. It does not run on the
-					browser's own pages or on blank tabs.
+					On each web page you open, as it loads, so what shows only while the
+					page loads is in the list too. When you click the icon, it reads the
+					tab you are looking at again, for the full list. It does not run on
+					the browser's own pages or on blank tabs.
 				</Text>
 			</Part>
 
-			<Part title="The count on its icon">
+			<Part title="Why it asks for every site">
 				<Text>
-					Prisharp's toolbar icon shows how many technologies each page uses, or
-					a red cross on a page no extension may read. For this, Prisharp asks
-					your browser, when you install it, to let it read every site you open.
-					It reads each page the same way it does when you click, and puts the
-					number on the icon. Each tab's number is kept in your browser's memory
-					until the browser closes, so the icon can be drawn again when the
-					browser turns light or dark. It is never sent anywhere.
+					To read each page as it loads, Prisharp asks your browser, when you
+					install it, to let it read every site you open. What it finds on a tab
+					is kept in your browser's memory until the tab loads another page or
+					closes, and is never sent anywhere. Up to version 2.0.0, the toolbar
+					icon also shows how many technologies each page uses, or a red cross
+					on a page no extension may read, and each tab's number is kept the
+					same way.
 				</Text>
 			</Part>
 
@@ -55,9 +55,9 @@ function Privacy() {
 					When you click, it also runs its site checks, for what a site has that
 					isn't a technology, such as link previews, a feed or a web app
 					manifest. For that it asks the site for its robots.txt and
-					sitemap.xml, one request each, to the site's own address. The count on
-					the icon never does this, and turning off "Show site checks" in
-					Settings stops it.
+					sitemap.xml, one request each, to the site's own address. Reading a
+					page as it loads never does this, and turning off "Show site checks"
+					in Settings stops it.
 				</Text>
 			</Part>
 

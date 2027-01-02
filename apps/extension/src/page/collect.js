@@ -1,5 +1,5 @@
 // Runs inside the page, in the page's own JavaScript world, when the popup opens,
-// and on each page load once the count on the toolbar icon is turned on.
+// and on each page load by the background.
 // `chrome.scripting` serializes this function, so it cannot use anything
 // from outside its body. It reads what the probes ask for and returns plain
 // data; matching happens back in the popup or the background.
@@ -468,8 +468,8 @@ export async function collect(probes) {
 // What a site offers beside its technologies, read when the popup opens and
 // its section is on: link previews, feeds, a manifest, a service worker,
 // structured data and icons, from the page itself, then robots.txt and
-// sitemap.xml, one request each to the site's own address. The count on the
-// toolbar icon never runs this. Like `collect`, it is serialized, so it uses
+// sitemap.xml, one request each to the site's own address. The
+// background never runs this. Like `collect`, it is serialized, so it uses
 // nothing from outside its body, and it returns plain data; `offers.js`
 // works out what it means.
 export async function offers() {

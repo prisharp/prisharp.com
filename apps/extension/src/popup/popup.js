@@ -1,4 +1,3 @@
-import { blocked, idle, show as badge } from "../background/badge.js";
 import { collect, offers } from "../page/collect.js";
 import { detect, merge, probes } from "../engine/detect.js";
 import { recall, remember } from "../background/looks.js";
@@ -796,7 +795,6 @@ async function run() {
 	const url = tab?.url ? new URL(tab.url) : null;
 	// a blank tab or a browser page: nothing to show
 	if (!url || !/^https?:$/.test(url.protocol)) {
-		if (tab?.id) await idle(tab.id).catch(() => {});
 		shut();
 		return;
 	}
@@ -815,9 +813,9 @@ async function run() {
 		tabId = tab.id;
 		pageUrl = page.url;
 	} catch {
-		// a page the browser keeps extensions out of: the red cross says so
-		await blocked(tab.id).catch(() => {});
-		shut();
+		// a page the browser keeps extensions out of
+		status.textContent = "Your browser doesn't let extensions read this page.";
+		reveal();
 		return;
 	}
 
@@ -832,8 +830,6 @@ async function run() {
 		categories,
 	);
 	void remember(tab.id, tab.url, all);
-	// keep the icon's count in step with the list
-	void badge(tab.id, all.length).catch(() => {});
 	if (all.length === 0) {
 		status.textContent = "No known technology found on this page.";
 		reveal();
