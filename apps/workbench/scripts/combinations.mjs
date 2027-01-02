@@ -50,6 +50,58 @@ export const LEAST = 20;
 /** How many times more often than by chance two have to meet. */
 export const OFTEN = 2;
 
+/** Two sites with at least this many technologies each can be told to be alike. */
+const ENOUGH = 12;
+/** How much of what either shows both must, to count as one site. */
+const ALIKE = 0.85;
+/** The same for two with one name, such as shop.com and shop.co.uk. */
+const NAMED_ALIKE = 0.5;
+
+/** Parts of an address that come before a country's ending, as in shop.co.uk. */
+const SECOND = /^(?:ac|co|com|edu|go|gob|gov|ne|net|or|org)$/;
+
+/** The name in an address: "shop" in shop.com, www.shop.co.uk and m.shop.de. */
+export function nameOf(host) {
+	const parts = host.split(".");
+	const at = parts.length - 2;
+	return parts[at > 0 && SECOND.test(parts[at]) ? at - 1 : at] ?? host;
+}
+
+/** How much of what two sites show is on both: 1 is all of it. */
+function alike(a, b) {
+	const [few, many] = a.size < b.size ? [a, b] : [b, a];
+	if (few.size < NAMED_ALIKE * many.size) return 0;
+	let both = 0;
+	for (const id of few) if (many.has(id)) both++;
+	return both / (a.size + b.size - both || 1);
+}
+
+/**
+ * The sites, less those built as one that is better placed is: a company's
+ * sites for each country, or a publisher's magazines. Otherwise what one
+ * company picked once would count as many sites that picked it. They are told
+ * by what they show, as their names often differ.
+ */
+export function apart(sites) {
+	const kept = [];
+	const named = new Map();
+	for (const site of sites.toSorted((a, b) => a.rank - b.rank)) {
+		const name = site.host && nameOf(site.host);
+		const same = (name && named.get(name)) || [];
+		if (same.some((one) => alike(site.on, one.on) >= NAMED_ALIKE)) continue;
+		if (
+			site.on.size >= ENOUGH &&
+			kept.some(
+				(one) => one.on.size >= ENOUGH && alike(site.on, one.on) >= ALIKE,
+			)
+		)
+			continue;
+		kept.push(site);
+		if (name) named.set(name, [...same, site]);
+	}
+	return kept;
+}
+
 /**
  * Every combination that is on enough sites, most sites first. Left out are a
  * technology and what it always brings (Next.js and React), two of one family,
@@ -156,7 +208,8 @@ export function namedFor(ids, sites, named) {
 
 /** Writes crawl/combinations.json from the full list of sites. Run after crawl/pages.json is written. */
 export function writeCombinations(shown) {
-	const sites = read(shown);
+	const all = read(shown);
+	const sites = apart(all);
 	const named = new Set(
 		Object.values(JSON.parse(readFileSync(PAGES, "utf8")).examples).flatMap(
 			(list) => list.map(([host]) => host),
@@ -168,7 +221,7 @@ export function writeCombinations(shown) {
 	).map((one) => ({ ...one, sites: namedFor(one.ids, sites, named) }));
 	writeFileSync(
 		FILE,
-		`{"opened":${sites.length},"combinations":[\n${found
+		`{"opened":${all.length},"counted":${sites.length},"combinations":[\n${found
 			.map((one) => JSON.stringify(one))
 			.join(",\n")}\n]}\n`,
 	);

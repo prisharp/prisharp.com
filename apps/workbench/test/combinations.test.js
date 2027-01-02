@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { combinations, namedFor } from "../scripts/combinations.mjs";
+import {
+	apart,
+	combinations,
+	nameOf,
+	namedFor,
+} from "../scripts/combinations.mjs";
 
 const catalog = [
 	{ id: "react", category: "UI framework" },
@@ -81,4 +86,37 @@ test("a combination names only sites that are named already, and at most half", 
 		["a.com", 1],
 		["b.com", 1],
 	]);
+});
+
+test("sites built as another is count as one, by the best placed", () => {
+	const some = (count, from = 0) =>
+		Array.from({ length: count }, (_, index) => `tech-${from + index}`);
+	const site = (host, rank, on) => ({ host, rank, on: new Set(on) });
+	const hosts = (list) => apart(list).map(({ host }) => host);
+	// another name, and all but one of the same technologies
+	assert.deepEqual(
+		hosts([
+			site("scores.it", 9, [...some(19), "other"]),
+			site("results.com", 2, some(20)),
+			site("news.com", 5, some(20, 10)),
+		]),
+		["results.com", "news.com"],
+	);
+	// few technologies say too little, unless the name is the same too
+	assert.deepEqual(
+		hosts([
+			site("shop.com", 1, some(4)),
+			site("shop.co.uk", 2, some(3)),
+			site("other.com", 3, some(4)),
+			site("shop.de", 4, some(4, 20)),
+		]),
+		["shop.com", "other.com", "shop.de"],
+	);
+});
+
+test("the name in an address is the part people know it by", () => {
+	assert.equal(nameOf("shop.com"), "shop");
+	assert.equal(nameOf("www.shop.co.uk"), "shop");
+	assert.equal(nameOf("blog.shop.de"), "shop");
+	assert.equal(nameOf("gov.uk"), "gov");
 });
