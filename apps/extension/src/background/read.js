@@ -1,26 +1,18 @@
-// The toolbar icon, for every tab: the number of technologies on the page,
-// worked out here, in the browser, the same way the popup does it. Nothing is
-// sent anywhere. Prisharp holds access to every site for this, so the count
-// is there before anyone clicks.
+// Reads each page a few moments after it loads, here in the browser, the same
+// way the popup does it, and keeps what it found for when the popup opens.
+// Nothing is sent anywhere. What a page only shows while it loads is in the list
+// this way, even when nobody clicks until later.
 //
-// A page it can't read, such as the Chrome Web Store, gets a red cross, and
-// clicking the icon there opens nothing. A blank tab, a new tab or one of the browser's own pages gets
-// nothing: the browser doesn't show Prisharp their address, and there is
-// nothing on them to read.
+// A page it can't read, such as the Chrome Web Store, keeps nothing, and the
+// popup says so. On a blank tab, a new tab or one of the browser's own pages,
+// clicking the icon opens nothing: the browser doesn't show Prisharp their
+// address, and there is nothing on them to read.
 
 import { collect } from "../page/collect.js";
 import { detect, merge, probes } from "../engine/detect.js";
 import { categories, technologies } from "../catalog/catalog.js";
-import {
-	blocked,
-	forget,
-	idle,
-	loading,
-	readable,
-	repaint,
-	show,
-} from "./badge.js";
 import { drop, recall, remember } from "./looks.js";
+import { opens, readable } from "./readable.js";
 
 /** How long after a page loads it is read a second time. */
 export const LATER = 5000;
@@ -49,67 +41,53 @@ async function look(tab) {
 	}
 }
 
-/** Reads a tab the way the popup does and puts the count on its icon. */
-async function count(tab, again = true) {
+/** Reads a tab the way the popup does and keeps what it found. */
+async function read(tab, again = true) {
 	if (!tab?.id) return;
-	if (!readable(tab.url)) {
-		await idle(tab.id).catch(() => {});
-		return;
-	}
+	await opens(tab.id, readable(tab.url)).catch(() => {});
+	if (!readable(tab.url)) return;
 	const page = await look(tab);
 	// the tab may have moved on while the page was read
 	const now = await chrome.tabs.get(tab.id).catch(() => null);
-	if (now?.url !== tab.url) return;
-	if (!page) {
-		await blocked(tab.id).catch(() => {});
-		return;
-	}
+	if (!page || now?.url !== tab.url) return;
 	const found = merge(
 		[await recall(tab.id, tab.url), detect(page, technologies, categories)],
 		technologies,
 		categories,
 	);
 	await remember(tab.id, tab.url, found);
-	await show(tab.id, found.length).catch(() => {});
 	// much of a page arrives after it loads: read it once more
 	if (again) {
 		stop(tab.id);
 		const timer = setTimeout(() => {
 			timers.delete(tab.id);
-			void count(tab, false).catch(() => {});
+			void read(tab, false).catch(() => {});
 		}, LATER);
 		timer.unref?.();
 		timers.set(tab.id, timer);
 	}
 }
 
-const countAll = async () => {
-	for (const tab of await chrome.tabs.query({})) void count(tab);
+const readAll = async () => {
+	for (const tab of await chrome.tabs.query({})) void read(tab);
 };
 
 chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
 	if (change.status === "loading") {
 		// while it loads, the popup reads the page itself
-		void loading(tabId, readable(tab.url)).catch(() => {});
+		void opens(tabId, readable(tab.url)).catch(() => {});
 		stop(tabId);
 		void drop(tabId);
 	}
-	if (change.status === "complete") void count(tab);
+	if (change.status === "complete") void read(tab);
 });
 
 chrome.tabs.onRemoved?.addListener((tabId) => {
 	stop(tabId);
-	void forget(tabId);
 	void drop(tabId);
 });
 
-// Firefox runs this as a page, which sees its theme turn light or dark; in
-// Chrome, background.js hears it from the offscreen page.
-globalThis
-	.matchMedia?.("(prefers-color-scheme: dark)")
-	.addEventListener("change", () => void repaint());
-
 // The tabs already open loaded before Prisharp was there to see them, or
 // before the browser started it again.
-chrome.runtime.onInstalled.addListener(() => void countAll());
-chrome.runtime.onStartup?.addListener(() => void countAll());
+chrome.runtime.onInstalled.addListener(() => void readAll());
+chrome.runtime.onStartup?.addListener(() => void readAll());

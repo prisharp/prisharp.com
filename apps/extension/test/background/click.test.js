@@ -31,8 +31,6 @@ beforeEach(() => {
 			onClicked: event,
 			setPopup: async ({ popup }) => calls.push(["popup", popup]),
 			openPopup: async () => calls.push(["open"]),
-			setBadgeBackgroundColor: async () => {},
-			setBadgeText: async ({ text }) => calls.push(["badge", text]),
 		},
 	};
 });
@@ -57,13 +55,13 @@ test("where a page lets no frame in, the browser's own popup opens", async () =>
 	assert.deepEqual(calls, [PANEL, ["popup", POPUP], ["open"]]);
 });
 
-test("a page no extension may read gets a red cross, a blank tab nothing", async () => {
+test("on a page no extension may read the browser's own popup opens, on a blank tab nothing", async () => {
 	const { click } = await import("../../src/background/click.js");
 	answer = async () => {
 		throw new Error("blocked");
 	};
 	await click(tab);
-	assert.deepEqual(calls.at(-1), ["badge", "×"]);
+	assert.deepEqual(calls, [PANEL, ["popup", POPUP], ["open"]]);
 	calls = [];
 	await click({ id: 2 });
 	assert.deepEqual(calls, []);

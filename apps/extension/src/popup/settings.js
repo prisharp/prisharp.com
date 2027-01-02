@@ -1,8 +1,6 @@
 // The popup's settings, kept in the extension's own storage. Until 2.0.0 they
 // were in the popup's localStorage, which a browser can keep apart for each
-// site the popup is drawn in, or refuse there. The count on the
-// toolbar icon is not here: it is on while Prisharp holds access to every
-// site (see badge.js).
+// site the popup is drawn in, or refuse there.
 
 const DEFAULTS = {
 	// "Copy the list" and "Copy" are hidden until turned on
