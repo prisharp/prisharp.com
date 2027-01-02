@@ -1,11 +1,10 @@
 {
-	"opened": 4587,
+	"opened": 4707,
 	"combinations": [
 		{
 			"ids": ["nextjs", "tailwind"],
-			"count": 378,
+			"count": 375,
 			"sites": [
-				["centinelanalytica.com", 70],
 				["yahoo.com", 73],
 				["vimeo.com", 84],
 				["intuit.com", 96],
@@ -14,12 +13,13 @@
 				["openai.com", 124],
 				["samsungcloud.com", 160],
 				["unity.com", 201],
-				["amplitude.com", 240]
+				["amplitude.com", 240],
+				["applovin.com", 252]
 			]
 		},
 		{
 			"ids": ["react", "radix"],
-			"count": 305,
+			"count": 295,
 			"sites": [
 				["cloudflare.com", 2],
 				["yahoo.com", 73],
@@ -29,13 +29,45 @@
 				["openai.com", 124],
 				["linktr.ee", 272],
 				["aliyun.com", 274],
-				["bsky.app", 361],
+				["ok.ru", 359],
 				["epsilon.com", 366]
 			]
 		},
 		{
+			"ids": ["wordpress", "font-awesome"],
+			"count": 187,
+			"sites": [
+				["creativecommons.org", 165],
+				["criteo.com", 222],
+				["cpanel.net", 266],
+				["indexexchange.com", 308],
+				["liftoff.ai", 318],
+				["checkpoint.com", 371],
+				["plesk.com", 397],
+				["corp.oup.com", 557],
+				["jquery.com", 616],
+				["berkeley.edu", 658]
+			]
+		},
+		{
+			"ids": ["drupal", "jquery"],
+			"count": 186,
+			"sites": [
+				["european-union.europa.eu", 109],
+				["nist.gov", 226],
+				["un.org", 369],
+				["noaa.gov", 590],
+				["youradchoices.com", 591],
+				["unesco.org", 609],
+				["cambridge.org", 680],
+				["redhat.com", 694],
+				["newrelic.com", 738],
+				["instructure.com", 833]
+			]
+		},
+		{
 			"ids": ["nextjs", "radix"],
-			"count": 189,
+			"count": 181,
 			"sites": [
 				["yahoo.com", 73],
 				["vimeo.com", 84],
@@ -50,40 +82,8 @@
 			]
 		},
 		{
-			"ids": ["drupal", "jquery"],
-			"count": 183,
-			"sites": [
-				["european-union.europa.eu", 109],
-				["nih.gov", 125],
-				["nist.gov", 226],
-				["un.org", 369],
-				["noaa.gov", 590],
-				["youradchoices.com", 591],
-				["unesco.org", 609],
-				["cambridge.org", 680],
-				["redhat.com", 694],
-				["newrelic.com", 738]
-			]
-		},
-		{
-			"ids": ["wordpress", "font-awesome"],
-			"count": 179,
-			"sites": [
-				["creativecommons.org", 165],
-				["cpanel.net", 266],
-				["indexexchange.com", 308],
-				["liftoff.ai", 318],
-				["checkpoint.com", 371],
-				["plesk.com", 397],
-				["corp.oup.com", 557],
-				["jquery.com", 616],
-				["berkeley.edu", 658],
-				["wpguardian.com", 732]
-			]
-		},
-		{
 			"ids": ["react", "zod"],
-			"count": 178,
+			"count": 180,
 			"sites": [
 				["aws.amazon.com", 3],
 				["github.com", 34],
@@ -98,24 +98,8 @@
 			]
 		},
 		{
-			"ids": ["react", "styled-components"],
-			"count": 177,
-			"sites": [
-				["whatsapp.com", 43],
-				["open.spotify.com", 78],
-				["vimeo.com", 84],
-				["intuit.com", 96],
-				["ui.com", 108],
-				["usa.kaspersky.com", 194],
-				["bbc.com", 219],
-				["twitch.tv", 234],
-				["aliyun.com", 274],
-				["alibabacloud.com", 377]
-			]
-		},
-		{
 			"ids": ["react", "emotion"],
-			"count": 174,
+			"count": 175,
 			"sites": [
 				["netflix.com", 39],
 				["tiktok.com", 63],
@@ -130,8 +114,24 @@
 			]
 		},
 		{
+			"ids": ["react", "styled-components"],
+			"count": 175,
+			"sites": [
+				["whatsapp.com", 43],
+				["open.spotify.com", 78],
+				["vimeo.com", 84],
+				["intuit.com", 96],
+				["ui.com", 108],
+				["cnn.com", 161],
+				["usa.kaspersky.com", 194],
+				["bbc.com", 219],
+				["twitch.tv", 234],
+				["amplitude.com", 240]
+			]
+		},
+		{
 			"ids": ["react", "motion"],
-			"count": 168,
+			"count": 161,
 			"sites": [
 				["cloudflare.com", 2],
 				["publicnode.com", 210],
@@ -147,7 +147,7 @@
 		},
 		{
 			"ids": ["nextjs", "dayjs"],
-			"count": 137,
+			"count": 128,
 			"sites": [
 				["f5.com", 97],
 				["openai.com", 124],
@@ -163,7 +163,7 @@
 		},
 		{
 			"ids": ["nextjs", "tailwind", "radix"],
-			"count": 135,
+			"count": 128,
 			"sites": [
 				["yahoo.com", 73],
 				["vimeo.com", 84],
@@ -179,10 +179,9 @@
 		},
 		{
 			"ids": ["react", "lucide"],
-			"count": 112,
+			"count": 110,
 			"sites": [
 				["cloudflare.com", 2],
-				["centinelanalytica.com", 70],
 				["publicnode.com", 210],
 				["substack.com", 433],
 				["cursor.com", 493],
@@ -190,12 +189,29 @@
 				["supabase.com", 654],
 				["agora.io", 752],
 				["pendo.io", 882],
-				["revenuecat.com", 960]
+				["revenuecat.com", 960],
+				["fortune.com", 1146]
+			]
+		},
+		{
+			"ids": ["webflow", "jquery"],
+			"count": 107,
+			"sites": [
+				["discord.com", 158],
+				["flickr.com", 181],
+				["equativ.com", 349],
+				["conviva.ai", 508],
+				["media.net", 569],
+				["gumgum.com", 713],
+				["moloco.com", 784],
+				["seedtag.com", 913],
+				["classlink.com", 924],
+				["bidmachine.com", 1036]
 			]
 		},
 		{
 			"ids": ["nextjs", "motion"],
-			"count": 111,
+			"count": 105,
 			"sites": [
 				["amplitude.com", 240],
 				["launchdarkly.com", 287],
@@ -211,7 +227,7 @@
 		},
 		{
 			"ids": ["nextjs", "emotion"],
-			"count": 105,
+			"count": 103,
 			"sites": [
 				["roku.com", 207],
 				["amplitude.com", 240],
@@ -226,24 +242,8 @@
 			]
 		},
 		{
-			"ids": ["webflow", "jquery"],
-			"count": 105,
-			"sites": [
-				["discord.com", 158],
-				["flickr.com", 181],
-				["equativ.com", 349],
-				["conviva.ai", 508],
-				["media.net", 569],
-				["gumgum.com", 713],
-				["moloco.com", 784],
-				["seedtag.com", 913],
-				["classlink.com", 924],
-				["bidmachine.com", 1036]
-			]
-		},
-		{
 			"ids": ["react", "base-ui"],
-			"count": 92,
+			"count": 93,
 			"sites": [
 				["cloudflare.com", 2],
 				["samsungcloud.com", 160],
@@ -259,14 +259,14 @@
 		},
 		{
 			"ids": ["wordpress", "slick"],
-			"count": 89,
+			"count": 86,
 			"sites": [
+				["criteo.com", 222],
 				["appsflyer.com", 273],
 				["nasa.gov", 396],
 				["pubmatic.com", 546],
 				["state.gov", 929],
 				["tupi.fm", 1614],
-				["wpastra.com", 1916],
 				["raptive.com", 2082],
 				["ufl.edu", 2097],
 				["nexx360.io", 2367],
@@ -274,35 +274,19 @@
 			]
 		},
 		{
-			"ids": ["nextjs", "styled-components"],
-			"count": 84,
-			"sites": [
-				["vimeo.com", 84],
-				["intuit.com", 96],
-				["ui.com", 108],
-				["usa.kaspersky.com", 194],
-				["bbc.com", 219],
-				["issuu.com", 393],
-				["contentsquare.com", 614],
-				["digitalocean.com", 626],
-				["auth0.com", 758],
-				["nintendo.com", 878]
-			]
-		},
-		{
 			"ids": ["nextjs", "lucide"],
-			"count": 82,
+			"count": 81,
 			"sites": [
-				["centinelanalytica.com", 70],
 				["cursor.com", 493],
 				["time.com", 595],
 				["supabase.com", 654],
 				["pendo.io", 882],
 				["revenuecat.com", 960],
-				["ipinfo.io", 1061],
 				["fortune.com", 1146],
 				["theconversation.com", 1214],
-				["oxylabs.io", 1293]
+				["oxylabs.io", 1293],
+				["rapid7.com", 1823],
+				["blackberry.com", 1847]
 			]
 		},
 		{
@@ -314,16 +298,16 @@
 				["time.com", 595],
 				["kick.com", 688],
 				["life360.com", 703],
+				["ted.com", 850],
 				["nbcnews.com", 866],
 				["subito.it", 1298],
 				["ovhcloud.com", 1335],
-				["bt.dk", 1478],
-				["kakuyomu.jp", 1537]
+				["bt.dk", 1478]
 			]
 		},
 		{
 			"ids": ["nextjs", "tailwind", "motion"],
-			"count": 79,
+			"count": 78,
 			"sites": [
 				["amplitude.com", 240],
 				["stanford.edu", 386],
@@ -334,13 +318,14 @@
 				["optimizely.com", 624],
 				["dreamhost.com", 627],
 				["supabase.com", 654],
-				["kick.com", 688]
+				["ted.com", 850]
 			]
 		},
 		{
 			"ids": ["wordpress", "gsap"],
-			"count": 76,
+			"count": 77,
 			"sites": [
+				["criteo.com", 222],
 				["triplelift.com", 543],
 				["pubmatic.com", 546],
 				["corp.oup.com", 557],
@@ -349,61 +334,92 @@
 				["cloudinary.com", 748],
 				["thenai.org", 898],
 				["clever.com", 991],
-				["iscorp.com", 1436],
-				["therapservices.net", 1554]
+				["iscorp.com", 1436]
+			]
+		},
+		{
+			"ids": ["nextjs", "styled-components"],
+			"count": 76,
+			"sites": [
+				["vimeo.com", 84],
+				["intuit.com", 96],
+				["ui.com", 108],
+				["usa.kaspersky.com", 194],
+				["bbc.com", 219],
+				["amplitude.com", 240],
+				["zendesk.com", 289],
+				["issuu.com", 393],
+				["digitalocean.com", 626],
+				["auth0.com", 758]
+			]
+		},
+		{
+			"ids": ["nextjs", "tailwind", "lucide"],
+			"count": 72,
+			"sites": [
+				["cursor.com", 493],
+				["time.com", 595],
+				["supabase.com", 654],
+				["pendo.io", 882],
+				["revenuecat.com", 960],
+				["fortune.com", 1146],
+				["theconversation.com", 1214],
+				["oxylabs.io", 1293],
+				["rapid7.com", 1823],
+				["blackberry.com", 1847]
 			]
 		},
 		{
 			"ids": ["react", "radix", "zod"],
-			"count": 74,
+			"count": 72,
 			"sites": [
 				["f5.com", 97],
-				["substack.com", 433],
 				["time.com", 595],
 				["kick.com", 688],
+				["ted.com", 850],
+				["flashscore.com", 1064],
 				["subito.it", 1298],
 				["kahoot.it", 1501],
-				["flashscore.com.ng", 1632],
-				["elastic.co", 1848],
-				["grok.com", 1924],
-				["mongodb.com", 1957]
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632]
 			]
 		},
 		{
 			"ids": ["vue", "dayjs"],
-			"count": 74,
+			"count": 72,
 			"sites": [
 				["tinyurl.com", 305],
 				["dynatrace.com", 341],
 				["us.shein.com", 475],
 				["wyze.com", 863],
 				["kwai.com", 998],
-				["rednote.com", 1001],
 				["admin.ch", 1183],
+				["polybuzz.ai", 1269],
 				["weathernews.jp", 1339],
 				["kochava.com", 1804],
 				["hostinger.com", 1873]
 			]
 		},
 		{
-			"ids": ["nextjs", "tailwind", "lucide"],
-			"count": 71,
+			"ids": ["react", "contentful"],
+			"count": 65,
 			"sites": [
-				["centinelanalytica.com", 70],
-				["cursor.com", 493],
-				["time.com", 595],
-				["supabase.com", 654],
-				["pendo.io", 882],
-				["revenuecat.com", 960],
-				["ipinfo.io", 1061],
-				["fortune.com", 1146],
-				["theconversation.com", 1214],
-				["oxylabs.io", 1293]
+				["github.com", 34],
+				["contentsquare.com", 614],
+				["ring.com", 618],
+				["life360.com", 703],
+				["auth0.com", 758],
+				["finn.no", 1098],
+				["xerox.com", 1131],
+				["coursera.org", 1262],
+				["notion.com", 1301],
+				["psu.edu", 1346]
 			]
 		},
 		{
 			"ids": ["drupal", "font-awesome"],
-			"count": 69,
+			"count": 64,
 			"sites": [
 				["un.org", 369],
 				["youradchoices.com", 591],
@@ -419,7 +435,7 @@
 		},
 		{
 			"ids": ["angular", "rxjs"],
-			"count": 67,
+			"count": 63,
 			"sites": [
 				["moskva.mts.ru", 200],
 				["spectrum.net", 238],
@@ -434,24 +450,8 @@
 			]
 		},
 		{
-			"ids": ["react", "contentful"],
-			"count": 64,
-			"sites": [
-				["github.com", 34],
-				["contentsquare.com", 614],
-				["ring.com", 618],
-				["life360.com", 703],
-				["auth0.com", 758],
-				["mailchimp.com", 767],
-				["finn.no", 1098],
-				["xerox.com", 1131],
-				["coursera.org", 1262],
-				["notion.com", 1301]
-			]
-		},
-		{
 			"ids": ["react", "radix", "motion"],
-			"count": 63,
+			"count": 62,
 			"sites": [
 				["cloudflare.com", 2],
 				["playstation.com", 584],
@@ -467,7 +467,7 @@
 		},
 		{
 			"ids": ["nextjs", "base-ui"],
-			"count": 61,
+			"count": 60,
 			"sites": [
 				["samsungcloud.com", 160],
 				["anthropic.com", 312],
@@ -482,19 +482,19 @@
 			]
 		},
 		{
-			"ids": ["react", "radix", "lucide"],
-			"count": 60,
+			"ids": ["wordpress", "imagesloaded"],
+			"count": 59,
 			"sites": [
-				["cloudflare.com", 2],
-				["substack.com", 433],
-				["time.com", 595],
-				["supabase.com", 654],
-				["revenuecat.com", 960],
-				["fortune.com", 1146],
-				["oxylabs.io", 1293],
-				["blackberry.com", 1847],
-				["meetup.com", 1938],
-				["railway.com", 2042]
+				["checkpoint.com", 371],
+				["yieldmo.com", 1070],
+				["kochava.com", 1804],
+				["basis.com", 1886],
+				["ssl.com", 2016],
+				["sonobi.com", 2234],
+				["nexx360.io", 2367],
+				["usc.edu", 2501],
+				["matomo.org", 2623],
+				["virtualminds.com", 2887]
 			]
 		},
 		{
@@ -505,49 +505,33 @@
 				["datadoghq.com", 276],
 				["threema.com", 979],
 				["mikrotik.com", 1145],
+				["inleed.se", 1561],
 				["arstechnica.com", 1852],
 				["elegantthemes.com", 2013],
-				["mashable.com", 2169],
 				["moe.video", 2247],
 				["techradar.com", 2452],
 				["pcmag.com", 2584]
 			]
 		},
 		{
-			"ids": ["wordpress", "imagesloaded"],
-			"count": 57,
+			"ids": ["react", "radix", "lucide"],
+			"count": 56,
 			"sites": [
-				["checkpoint.com", 371],
-				["yieldmo.com", 1070],
-				["kochava.com", 1804],
-				["wpastra.com", 1916],
-				["sonobi.com", 2234],
-				["nexx360.io", 2367],
-				["usc.edu", 2501],
-				["matomo.org", 2623],
-				["alchemer.com", 2798],
-				["nic.do", 2981]
-			]
-		},
-		{
-			"ids": ["drupal", "bootstrap"],
-			"count": 53,
-			"sites": [
-				["un.org", 369],
-				["flurry.com", 927],
-				["irs.gov", 1305],
-				["parivahan.gov.in", 1542],
-				["utexas.edu", 1940],
-				["utoronto.ca", 2033],
-				["asu.edu", 2046],
-				["colorado.edu", 2516],
-				["archives.gov", 2747],
-				["uspto.gov", 2999]
+				["cloudflare.com", 2],
+				["time.com", 595],
+				["supabase.com", 654],
+				["revenuecat.com", 960],
+				["fortune.com", 1146],
+				["oxylabs.io", 1293],
+				["rapid7.com", 1823],
+				["blackberry.com", 1847],
+				["meetup.com", 1938],
+				["ringcentral.com", 2203]
 			]
 		},
 		{
 			"ids": ["webflow", "gsap"],
-			"count": 53,
+			"count": 55,
 			"sites": [
 				["flickr.com", 181],
 				["media.net", 569],
@@ -562,56 +546,88 @@
 			]
 		},
 		{
-			"ids": ["drupal", "jquery", "bootstrap"],
+			"ids": ["drupal", "bootstrap"],
 			"count": 52,
 			"sites": [
+				["nih.gov", 125],
 				["un.org", 369],
+				["unesco.org", 609],
 				["flurry.com", 927],
 				["irs.gov", 1305],
 				["parivahan.gov.in", 1542],
 				["utexas.edu", 1940],
 				["utoronto.ca", 2033],
 				["asu.edu", 2046],
-				["archives.gov", 2747],
-				["uspto.gov", 2999],
-				["pitt.edu", 3135]
+				["colorado.edu", 2516]
+			]
+		},
+		{
+			"ids": ["wordpress", "waypoints"],
+			"count": 52,
+			"sites": [
+				["pubmatic.com", 546],
+				["smilewanted.com", 888],
+				["state.gov", 929],
+				["webempresa.com", 1108],
+				["tupi.fm", 1614],
+				["kochava.com", 1804],
+				["variety.com", 2075],
+				["ufl.edu", 2097],
+				["n-able.com", 2629],
+				["cuny.edu", 2896]
 			]
 		},
 		{
 			"ids": ["nextjs", "tailwind", "zod"],
-			"count": 52,
+			"count": 51,
 			"sites": [
 				["f5.com", 97],
 				["time.com", 595],
-				["kick.com", 688],
 				["life360.com", 703],
+				["ted.com", 850],
 				["elastic.co", 1848],
 				["peacocktv.com", 1890],
 				["grok.com", 1924],
 				["mongodb.com", 1957],
-				["axios.com", 2315],
-				["digg.com", 2612]
+				["grafana.com", 2313],
+				["axios.com", 2315]
 			]
 		},
 		{
-			"ids": ["react", "shadcn"],
-			"count": 52,
+			"ids": ["react", "mobx"],
+			"count": 51,
 			"sites": [
-				["cloudflare.com", 2],
-				["f5.com", 97],
-				["openai.com", 124],
-				["samsungcloud.com", 160],
-				["publicnode.com", 210],
-				["supabase.com", 654],
-				["kick.com", 688],
-				["oxylabs.io", 1293],
-				["otomoto.pl", 1419],
-				["blackberry.com", 1847]
+				["mail.ru", 22],
+				["dzen.ru", 35],
+				["vk.ru", 167],
+				["canva.com", 270],
+				["store.steampowered.com", 298],
+				["grammarly.com", 307],
+				["ok.ru", 359],
+				["go.com", 401],
+				["temu.com", 427],
+				["steamcommunity.com", 428]
+			]
+		},
+		{
+			"ids": ["wordpress", "vanilla-lazyload"],
+			"count": 51,
+			"sites": [
+				["forter.com", 164],
+				["checkpoint.com", 371],
+				["triplelift.com", 543],
+				["nextcloud.com", 1011],
+				["webempresa.com", 1108],
+				["singular.net", 1287],
+				["chordtela.com", 1593],
+				["tupi.fm", 1614],
+				["wpastra.com", 1916],
+				["iubenda.com", 2038]
 			]
 		},
 		{
 			"ids": ["nextjs", "radix", "motion"],
-			"count": 51,
+			"count": 50,
 			"sites": [
 				["playstation.com", 584],
 				["optimizely.com", 624],
@@ -626,6 +642,22 @@
 			]
 		},
 		{
+			"ids": ["drupal", "jquery", "bootstrap"],
+			"count": 49,
+			"sites": [
+				["un.org", 369],
+				["unesco.org", 609],
+				["flurry.com", 927],
+				["irs.gov", 1305],
+				["parivahan.gov.in", 1542],
+				["utexas.edu", 1940],
+				["utoronto.ca", 2033],
+				["asu.edu", 2046],
+				["archives.gov", 2747],
+				["uspto.gov", 2999]
+			]
+		},
+		{
 			"ids": ["preact", "goober"],
 			"count": 49,
 			"sites": [
@@ -634,160 +666,288 @@
 				["time.com", 595],
 				["netlify.com", 775],
 				["biblegateway.com", 881],
-				["rackspace.com", 1055],
-				["libsyn.com", 3068],
 				["judge.me", 3071],
 				["zimperium.com", 3477],
-				["termly.io", 4419]
+				["alamy.com", 4391],
+				["auraframes.com", 4546],
+				["podscribe.com", 6485]
 			]
 		},
 		{
-			"ids": ["wordpress", "waypoints"],
+			"ids": ["react", "shadcn"],
+			"count": 49,
+			"sites": [
+				["cloudflare.com", 2],
+				["f5.com", 97],
+				["samsungcloud.com", 160],
+				["publicnode.com", 210],
+				["supabase.com", 654],
+				["oxylabs.io", 1293],
+				["blackberry.com", 1847],
+				["adp.com", 2188],
+				["grafana.com", 2313],
+				["miro.com", 2504]
+			]
+		},
+		{
+			"ids": ["react-router", "radix"],
 			"count": 48,
 			"sites": [
-				["pubmatic.com", 546],
-				["smilewanted.com", 888],
-				["state.gov", 929],
-				["tupi.fm", 1614],
-				["kochava.com", 1804],
-				["variety.com", 2075],
-				["ufl.edu", 2097],
-				["n-able.com", 2629],
-				["cuny.edu", 2896],
-				["ozoneproject.com", 3058]
+				["ok.ru", 359],
+				["shop.com", 513],
+				["maricopa.gov", 559],
+				["flashscore.com", 1064],
+				["kahoot.it", 1501],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["uhc.com", 2270],
+				["rspamd.com", 2615]
 			]
 		},
 		{
-			"ids": ["react", "mobx"],
+			"ids": ["drupal", "js-cookie"],
 			"count": 47,
 			"sites": [
-				["dzen.ru", 35],
-				["vk.ru", 218],
-				["canva.com", 270],
-				["store.steampowered.com", 298],
-				["grammarly.com", 307],
-				["ok.ru", 359],
-				["go.com", 401],
-				["steamcommunity.com", 428],
-				["theverge.com", 843],
-				["nationalgeographic.com", 1021]
+				["noaa.gov", 590],
+				["box.com", 634],
+				["cambridge.org", 680],
+				["newrelic.com", 738],
+				["instructure.com", 833],
+				["ssa.gov", 1002],
+				["videotron.com", 2102],
+				["unicef.org", 2104],
+				["justice.gov", 2123],
+				["dhs.gov", 2587]
+			]
+		},
+		{
+			"ids": ["drupal", "slick"],
+			"count": 47,
+			"sites": [
+				["noaa.gov", 590],
+				["unesco.org", 609],
+				["instructure.com", 833],
+				["princeton.edu", 915],
+				["flurry.com", 927],
+				["ssa.gov", 1002],
+				["irs.gov", 1305],
+				["upenn.edu", 1347],
+				["ed.gov", 2078],
+				["egnyte.com", 2085]
+			]
+		},
+		{
+			"ids": ["astro", "tailwind"],
+			"count": 45,
+			"sites": [
+				["cloudflare.com", 2],
+				["sentry.io", 105],
+				["datadoghq.com", 276],
+				["calendly.com", 421],
+				["klaviyo.com", 511],
+				["bugsnag.com", 715],
+				["agora.io", 752],
+				["kleinanzeigen.de", 802],
+				["get.it.com", 1243],
+				["nordvpn.com", 2543]
+			]
+		},
+		{
+			"ids": ["nuxt", "tailwind"],
+			"count": 45,
+			"sites": [
+				["name.com", 426],
+				["selectel.ru", 489],
+				["ddnss.de", 524],
+				["rfc-editor.org", 669],
+				["beget.com", 700],
+				["spamhaus.org", 896],
+				["admin.ch", 1183],
+				["tradplusad.com", 1229],
+				["sectigo.com", 1383],
+				["modrinth.com", 3298]
+			]
+		},
+		{
+			"ids": ["react", "apollo-client"],
+			"count": 45,
+			"sites": [
+				["dnsmadeeasy.com", 261],
+				["playstation.com", 584],
+				["surveymonkey.com", 695],
+				["homedepot.com", 753],
+				["siemens.com", 1151],
+				["coursera.org", 1262],
+				["programme-tv.net", 1524],
+				["meetup.com", 1938],
+				["sky.com", 1950],
+				["constellix.digicert.com", 2065]
+			]
+		},
+		{
+			"ids": ["drupal", "jquery", "js-cookie"],
+			"count": 44,
+			"sites": [
+				["noaa.gov", 590],
+				["cambridge.org", 680],
+				["newrelic.com", 738],
+				["instructure.com", 833],
+				["ssa.gov", 1002],
+				["videotron.com", 2102],
+				["unicef.org", 2104],
+				["justice.gov", 2123],
+				["dhs.gov", 2587],
+				["nsw.gov.au", 2760]
+			]
+		},
+		{
+			"ids": ["lit", "rxjs"],
+			"count": 43,
+			"sites": [
+				["cisco.com", 156],
+				["capcut.com", 529],
+				["ted.com", 850],
+				["wyze.com", 863],
+				["blizzard.com", 906],
+				["huffpost.com", 949],
+				["nationalgeographic.com", 1021],
+				["us.shop.battle.net", 1077],
+				["litnet.com", 1291],
+				["freenet.de", 1930]
+			]
+		},
+		{
+			"ids": ["react-router", "zod"],
+			"count": 43,
+			"sites": [
+				["github.com", 34],
+				["tumblr.com", 153],
+				["twitch.tv", 234],
+				["substack.com", 433],
+				["change.org", 963],
+				["flashscore.com", 1064],
+				["kahoot.it", 1501],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632]
 			]
 		},
 		{
 			"ids": ["aspnet", "jquery"],
-			"count": 45,
+			"count": 42,
 			"sites": [
 				["cloudflare.net", 55],
-				["dell.com", 363],
 				["hugedomains.com", 803],
 				["caixa.gov.br", 961],
 				["apa.org", 1134],
 				["tjsp.jus.br", 1709],
 				["itu.int", 2142],
 				["cp.serverdata.net", 2240],
+				["aruba.it", 3619],
 				["usf.edu", 4510],
-				["carnival.com", 4779]
+				["nalog.gov.ru", 5208]
 			]
 		},
 		{
-			"ids": ["react", "apollo-client"],
-			"count": 44,
+			"ids": ["backbone", "jquery"],
+			"count": 41,
 			"sites": [
-				["dnsmadeeasy.com", 261],
-				["playstation.com", 584],
-				["surveymonkey.com", 695],
-				["siemens.com", 1151],
-				["coursera.org", 1262],
-				["meetup.com", 1938],
-				["sky.com", 1950],
-				["constellix.digicert.com", 2065],
-				["ign.com", 2079],
-				["wpengine.com", 2255]
+				["espn.com", 334],
+				["foxnews.com", 500],
+				["livejournal.com", 834],
+				["discogs.com", 847],
+				["academia.edu", 874],
+				["state.gov", 929],
+				["washington.edu", 965],
+				["jw.org", 1124],
+				["smithsonianmag.com", 2734],
+				["imageshack.com", 2767]
 			]
 		},
 		{
 			"ids": ["nextjs", "radix", "lucide"],
-			"count": 43,
+			"count": 41,
 			"sites": [
 				["time.com", 595],
 				["supabase.com", 654],
 				["revenuecat.com", 960],
 				["fortune.com", 1146],
 				["oxylabs.io", 1293],
+				["rapid7.com", 1823],
 				["blackberry.com", 1847],
 				["meetup.com", 1938],
 				["ringcentral.com", 2203],
-				["lokalise.com", 2715],
-				["clickup.com", 2823]
+				["grafana.com", 2313]
 			]
 		},
 		{
-			"ids": ["wordpress", "vanilla-lazyload"],
-			"count": 43,
-			"sites": [
-				["forter.com", 164],
-				["checkpoint.com", 371],
-				["markmonitor.com", 488],
-				["triplelift.com", 543],
-				["nextcloud.com", 1011],
-				["singular.net", 1287],
-				["tupi.fm", 1614],
-				["wpastra.com", 1916],
-				["iubenda.com", 2038],
-				["ex.co", 2049]
-			]
-		},
-		{
-			"ids": ["astro", "tailwind"],
-			"count": 42,
-			"sites": [
-				["cloudflare.com", 2],
-				["sentry.io", 105],
-				["calendly.com", 421],
-				["klaviyo.com", 511],
-				["bugsnag.com", 715],
-				["agora.io", 752],
-				["kleinanzeigen.de", 802],
-				["nordvpn.com", 2543],
-				["proton.me", 2694],
-				["marfeel.com", 3605]
-			]
-		},
-		{
-			"ids": ["preact", "emotion"],
-			"count": 42,
-			"sites": [
-				["theguardian.com", 192],
-				["amplitude.com", 240],
-				["subito.it", 1298],
-				["mongodb.com", 1957],
-				["itu.int", 2142],
-				["sueddeutsche.de", 2789],
-				["libsyn.com", 3068],
-				["elle.com", 3281],
-				["intelbras.com", 3395],
-				["goodhousekeeping.com", 3416]
-			]
-		},
-		{
-			"ids": ["drupal", "slick"],
+			"ids": ["react-router", "rxjs"],
 			"count": 41,
 			"sites": [
-				["noaa.gov", 590],
-				["instructure.com", 833],
-				["flurry.com", 927],
-				["irs.gov", 1305],
-				["upenn.edu", 1347],
-				["egnyte.com", 2085],
-				["videotron.com", 2102],
-				["unicef.org", 2104],
-				["dhs.gov", 2587],
-				["uspto.gov", 2999]
+				["tiktok.com", 63],
+				["netangels.ru", 521],
+				["capcut.com", 529],
+				["surveymonkey.com", 695],
+				["homedepot.com", 753],
+				["change.org", 963],
+				["flashscore.com", 1064],
+				["kahoot.it", 1501],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631]
+			]
+		},
+		{
+			"ids": ["wordpress", "font-awesome", "imagesloaded"],
+			"count": 40,
+			"sites": [
+				["checkpoint.com", 371],
+				["kochava.com", 1804],
+				["basis.com", 1886],
+				["ssl.com", 2016],
+				["sonobi.com", 2234],
+				["nexx360.io", 2367],
+				["matomo.org", 2623],
+				["virtualminds.com", 2887],
+				["ozoneproject.com", 3058],
+				["bayern.de", 3706]
+			]
+		},
+		{
+			"ids": ["nextjs", "contentful"],
+			"count": 39,
+			"sites": [
+				["contentsquare.com", 614],
+				["life360.com", 703],
+				["auth0.com", 758],
+				["notion.com", 1301],
+				["psu.edu", 1346],
+				["matterport.com", 2089],
+				["constantcontact.com", 2295],
+				["metamask.com", 2333],
+				["creators.spotify.com", 2922],
+				["docusign.com", 3141]
+			]
+		},
+		{
+			"ids": ["nextjs", "dompurify"],
+			"count": 39,
+			"sites": [
+				["vimeo.com", 84],
+				["f5.com", 97],
+				["roku.com", 207],
+				["walmart.com", 477],
+				["intercom.com", 611],
+				["life360.com", 703],
+				["otomoto.pl", 1419],
+				["peacocktv.com", 1890],
+				["rbc.ru", 1927],
+				["strava.com", 1960]
 			]
 		},
 		{
 			"ids": ["nextjs", "tailwind", "base-ui"],
-			"count": 40,
+			"count": 39,
 			"sites": [
 				["samsungcloud.com", 160],
 				["vercel.com", 583],
@@ -796,14 +956,14 @@
 				["notion.com", 1301],
 				["elastic.co", 1848],
 				["grok.com", 1924],
-				["airtable.com", 2799],
 				["suno.com", 2994],
-				["elevenlabs.io", 3096]
+				["elevenlabs.io", 3096],
+				["granola.ai", 3435]
 			]
 		},
 		{
 			"ids": ["react-router", "dayjs"],
-			"count": 40,
+			"count": 37,
 			"sites": [
 				["tiktok.com", 63],
 				["substack.com", 433],
@@ -818,24 +978,88 @@
 			]
 		},
 		{
-			"ids": ["drupal", "js-cookie"],
-			"count": 39,
+			"ids": ["wordpress", "font-awesome", "slick"],
+			"count": 37,
 			"sites": [
-				["noaa.gov", 590],
-				["box.com", 634],
-				["cambridge.org", 680],
-				["newrelic.com", 738],
-				["instructure.com", 833],
-				["proofpoint.com", 2063],
-				["videotron.com", 2102],
-				["unicef.org", 2104],
-				["nsw.gov.au", 2760],
-				["cvent.com", 2880]
+				["criteo.com", 222],
+				["state.gov", 929],
+				["tupi.fm", 1614],
+				["nexx360.io", 2367],
+				["ozoneproject.com", 3058],
+				["usembassy.gov", 3409],
+				["comodo.com", 3730],
+				["carnet.hr", 3736],
+				["coxautoinc.com", 3866],
+				["yourhosting.nl", 4022]
+			]
+		},
+		{
+			"ids": ["wordpress", "owl-carousel"],
+			"count": 37,
+			"sites": [
+				["cloudinary.com", 748],
+				["librus.pl", 1570],
+				["trustindex.io", 2415],
+				["n-able.com", 2629],
+				["cuny.edu", 2896],
+				["yeastar.com", 3327],
+				["comodo.com", 3730],
+				["brivo.com", 3826],
+				["zimbra.com", 3838],
+				["sovrn.com", 5273]
+			]
+		},
+		{
+			"ids": ["nextjs", "radix", "zod"],
+			"count": 36,
+			"sites": [
+				["f5.com", 97],
+				["time.com", 595],
+				["kick.com", 688],
+				["ted.com", 850],
+				["subito.it", 1298],
+				["elastic.co", 1848],
+				["grok.com", 1924],
+				["mongodb.com", 1957],
+				["grafana.com", 2313],
+				["clerk.com", 2628]
+			]
+		},
+		{
+			"ids": ["react", "radix", "shadcn"],
+			"count": 36,
+			"sites": [
+				["cloudflare.com", 2],
+				["f5.com", 97],
+				["supabase.com", 654],
+				["oxylabs.io", 1293],
+				["blackberry.com", 1847],
+				["adp.com", 2188],
+				["grafana.com", 2313],
+				["miro.com", 2504],
+				["samsungknox.com", 2558],
+				["lokalise.com", 2715]
+			]
+		},
+		{
+			"ids": ["wordpress", "underscore"],
+			"count": 36,
+			"sites": [
+				["plesk.com", 397],
+				["state.gov", 929],
+				["alphonso.tv", 950],
+				["washington.edu", 965],
+				["clever.com", 991],
+				["ssl.com", 2016],
+				["variety.com", 2075],
+				["rollingstone.com", 2487],
+				["hollywoodreporter.com", 2643],
+				["billboard.com", 3335]
 			]
 		},
 		{
 			"ids": ["react", "motion", "lucide"],
-			"count": 39,
+			"count": 35,
 			"sites": [
 				["cloudflare.com", 2],
 				["publicnode.com", 210],
@@ -844,78 +1068,122 @@
 				["pendo.io", 882],
 				["revenuecat.com", 960],
 				["oxylabs.io", 1293],
+				["rapid7.com", 1823],
 				["blackberry.com", 1847],
-				["meetup.com", 1938],
-				["pos.toasttab.com", 1989]
+				["meetup.com", 1938]
 			]
 		},
 		{
-			"ids": ["react", "radix", "shadcn"],
-			"count": 39,
+			"ids": ["react", "nanostores"],
+			"count": 35,
 			"sites": [
-				["cloudflare.com", 2],
-				["f5.com", 97],
-				["openai.com", 124],
-				["supabase.com", 654],
-				["kick.com", 688],
-				["oxylabs.io", 1293],
-				["blackberry.com", 1847],
-				["adp.com", 2188],
-				["miro.com", 2504],
-				["samsungknox.com", 2558]
+				["kleinanzeigen.de", 802],
+				["pendo.io", 882],
+				["flashscore.com", 1064],
+				["aftonbladet.se", 1169],
+				["vg.no", 1172],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["lego.com", 2091],
+				["fingerprint.com", 4012]
 			]
 		},
 		{
-			"ids": ["nextjs", "contentful"],
-			"count": 38,
+			"ids": ["wordpress", "fancybox"],
+			"count": 35,
 			"sites": [
-				["contentsquare.com", 614],
+				["pubmatic.com", 546],
+				["corp.oup.com", 557],
+				["freewheel.com", 894],
+				["corriere.it", 925],
+				["clever.com", 991],
+				["kochava.com", 1804],
+				["virtualminds.com", 2887],
+				["nic.do", 2981],
+				["admatic.de", 3185],
+				["ning.com", 3244]
+			]
+		},
+		{
+			"ids": ["lit", "zod"],
+			"count": 34,
+			"sites": [
+				["github.com", 34],
 				["life360.com", 703],
-				["auth0.com", 758],
-				["notion.com", 1301],
-				["psu.edu", 1346],
-				["1password.com", 2060],
-				["matterport.com", 2089],
-				["metamask.com", 2333],
-				["creators.spotify.com", 2922],
-				["zapier.com", 2936]
+				["ted.com", 850],
+				["railway.com", 2042],
+				["techradar.com", 2452],
+				["livescience.com", 2791],
+				["tomshardware.com", 3126],
+				["fullstory.com", 3177],
+				["eldiario.es", 4338],
+				["xda-developers.com", 4802]
+			]
+		},
+		{
+			"ids": ["nuxt", "dayjs"],
+			"count": 34,
+			"sites": [
+				["dynatrace.com", 341],
+				["kwai.com", 998],
+				["admin.ch", 1183],
+				["polybuzz.ai", 1269],
+				["hostinger.com", 1873],
+				["modrinth.com", 3298]
+			]
+		},
+		{
+			"ids": ["react", "headlessui"],
+			"count": 34,
+			"sites": [
+				["stanford.edu", 386],
+				["dreamhost.com", 627],
+				["theverge.com", 843],
+				["pendo.io", 882],
+				["nexusmods.com", 912],
+				["wise.com", 1022],
+				["bmj.com", 1321],
+				["ycombinator.com", 2163],
+				["pw.live", 2215],
+				["axios.com", 2315]
 			]
 		},
 		{
 			"ids": ["nextjs", "shadcn"],
-			"count": 38,
+			"count": 33,
 			"sites": [
 				["f5.com", 97],
-				["openai.com", 124],
 				["samsungcloud.com", 160],
 				["supabase.com", 654],
-				["kick.com", 688],
 				["oxylabs.io", 1293],
-				["otomoto.pl", 1419],
 				["blackberry.com", 1847],
 				["adp.com", 2188],
-				["samsungknox.com", 2558]
+				["grafana.com", 2313],
+				["samsungknox.com", 2558],
+				["digg.com", 2612],
+				["lokalise.com", 2715]
 			]
 		},
 		{
-			"ids": ["wordpress", "font-awesome", "imagesloaded"],
-			"count": 37,
+			"ids": ["react", "heroicons"],
+			"count": 33,
 			"sites": [
-				["checkpoint.com", 371],
-				["kochava.com", 1804],
-				["sonobi.com", 2234],
-				["nexx360.io", 2367],
-				["matomo.org", 2623],
-				["alchemer.com", 2798],
-				["ozoneproject.com", 3058],
-				["bayern.de", 3706],
-				["coxautoinc.com", 3866],
-				["apnic.net", 4114]
+				["elastic.co", 1848],
+				["nodejs.org", 2130],
+				["pw.live", 2215],
+				["laravel.com", 2449],
+				["techradar.com", 2452],
+				["livescience.com", 2791],
+				["tomshardware.com", 3126],
+				["ably.com", 3217],
+				["granola.ai", 3435],
+				["mimecast.com", 3687]
 			]
 		},
 		{
 			"ids": ["drupal", "font-awesome", "bootstrap"],
-			"count": 36,
+			"count": 32,
 			"sites": [
 				["un.org", 369],
 				["irs.gov", 1305],
@@ -930,158 +1198,19 @@
 			]
 		},
 		{
-			"ids": ["drupal", "jquery", "js-cookie"],
-			"count": 36,
+			"ids": ["drupal", "web-vitals"],
+			"count": 32,
 			"sites": [
+				["nih.gov", 125],
 				["noaa.gov", 590],
-				["cambridge.org", 680],
-				["newrelic.com", 738],
-				["instructure.com", 833],
-				["proofpoint.com", 2063],
-				["videotron.com", 2102],
-				["unicef.org", 2104],
-				["nsw.gov.au", 2760],
-				["cvent.com", 2880],
-				["uspto.gov", 2999]
-			]
-		},
-		{
-			"ids": ["nextjs", "dompurify"],
-			"count": 36,
-			"sites": [
-				["vimeo.com", 84],
-				["f5.com", 97],
-				["roku.com", 207],
-				["walmart.com", 477],
-				["life360.com", 703],
-				["otomoto.pl", 1419],
-				["peacocktv.com", 1890],
-				["rbc.ru", 1927],
-				["strava.com", 1960],
-				["mos.ru", 2235]
-			]
-		},
-		{
-			"ids": ["nextjs", "formatjs"],
-			"count": 36,
-			"sites": [
-				["afternic.com", 281],
-				["grammarly.com", 307],
-				["duckduckgo.com", 422],
-				["aol.com", 438],
-				["eventbrite.com", 503],
-				["surveymonkey.com", 695],
-				["wise.com", 1022],
-				["vinted.fr", 1193],
-				["ubisoft.com", 1205],
-				["notion.com", 1301]
-			]
-		},
-		{
-			"ids": ["nextjs", "radix", "zod"],
-			"count": 35,
-			"sites": [
-				["f5.com", 97],
-				["time.com", 595],
-				["kick.com", 688],
-				["subito.it", 1298],
-				["elastic.co", 1848],
-				["grok.com", 1924],
-				["mongodb.com", 1957],
-				["clerk.com", 2628],
-				["lokalise.com", 2715],
-				["docusign.com", 3141]
-			]
-		},
-		{
-			"ids": ["wordpress", "font-awesome", "slick"],
-			"count": 35,
-			"sites": [
-				["state.gov", 929],
-				["tupi.fm", 1614],
-				["nexx360.io", 2367],
-				["ozoneproject.com", 3058],
-				["usembassy.gov", 3409],
-				["comodo.com", 3730],
-				["carnet.hr", 3736],
-				["coxautoinc.com", 3866],
-				["yourhosting.nl", 4022],
-				["imaginelearning.com", 5049]
-			]
-		},
-		{
-			"ids": ["wordpress", "owl-carousel"],
-			"count": 35,
-			"sites": [
-				["cloudinary.com", 748],
-				["librus.pl", 1570],
-				["trustindex.io", 2415],
-				["n-able.com", 2629],
-				["cuny.edu", 2896],
-				["libsyn.com", 3068],
-				["yeastar.com", 3327],
-				["comodo.com", 3730],
-				["brivo.com", 3826],
-				["sovrn.com", 5273]
-			]
-		},
-		{
-			"ids": ["wordpress", "underscore"],
-			"count": 34,
-			"sites": [
-				["plesk.com", 397],
-				["state.gov", 929],
-				["alphonso.tv", 950],
-				["washington.edu", 965],
-				["clever.com", 991],
-				["ssl.com", 2016],
-				["variety.com", 2075],
-				["rollingstone.com", 2487],
-				["hollywoodreporter.com", 2643],
-				["alchemer.com", 2798]
-			]
-		},
-		{
-			"ids": ["nuxt", "dayjs"],
-			"count": 33,
-			"sites": [
-				["dynatrace.com", 341],
-				["kwai.com", 998],
-				["admin.ch", 1183],
-				["hostinger.com", 1873],
-				["modrinth.com", 3298]
-			]
-		},
-		{
-			"ids": ["react", "headlessui"],
-			"count": 33,
-			"sites": [
-				["stanford.edu", 386],
-				["dreamhost.com", 627],
-				["theverge.com", 843],
-				["pendo.io", 882],
-				["wise.com", 1022],
-				["ycombinator.com", 2163],
-				["pw.live", 2215],
-				["axios.com", 2315],
-				["verkada.com", 2328],
-				["proton.me", 2694]
-			]
-		},
-		{
-			"ids": ["react", "radix", "base-ui"],
-			"count": 33,
-			"sites": [
-				["cloudflare.com", 2],
-				["substack.com", 433],
-				["shop.com", 513],
-				["vercel.com", 583],
-				["supabase.com", 654],
-				["posthog.com", 968],
-				["elastic.co", 1848],
-				["grok.com", 1924],
-				["msu.edu", 2068],
-				["home.cern", 2910]
+				["epa.gov", 880],
+				["ssa.gov", 1002],
+				["irs.gov", 1305],
+				["cmu.edu", 1869],
+				["ed.gov", 2078],
+				["justice.gov", 2123],
+				["dhs.gov", 2587],
+				["archives.gov", 2747]
 			]
 		},
 		{
@@ -1093,14 +1222,30 @@
 				["doubleverify.com", 628],
 				["spaggiari.eu", 1581],
 				["appier.com", 1861],
+				["jwx.com", 2009],
 				["iru.com", 2867],
-				["zimperium.com", 3477],
-				["wunderkind.co", 3492]
+				["zimperium.com", 3477]
+			]
+		},
+		{
+			"ids": ["nextjs", "headlessui"],
+			"count": 30,
+			"sites": [
+				["stanford.edu", 386],
+				["dreamhost.com", 627],
+				["theverge.com", 843],
+				["pendo.io", 882],
+				["nexusmods.com", 912],
+				["wise.com", 1022],
+				["bmj.com", 1321],
+				["pw.live", 2215],
+				["axios.com", 2315],
+				["verkada.com", 2328]
 			]
 		},
 		{
 			"ids": ["nextjs", "react-aria"],
-			"count": 32,
+			"count": 30,
 			"sites": [
 				["ui.com", 108],
 				["samsungcloud.com", 160],
@@ -1115,51 +1260,19 @@
 			]
 		},
 		{
-			"ids": ["lit", "zod"],
-			"count": 31,
-			"sites": [
-				["github.com", 34],
-				["life360.com", 703],
-				["railway.com", 2042],
-				["doordash.com", 2310],
-				["techradar.com", 2452],
-				["livescience.com", 2791],
-				["tomshardware.com", 3126],
-				["sanity.io", 3618],
-				["porsche.com", 3795],
-				["screenrant.com", 4151]
-			]
-		},
-		{
-			"ids": ["drupal", "web-vitals"],
+			"ids": ["react", "radix", "base-ui"],
 			"count": 30,
 			"sites": [
-				["nih.gov", 125],
-				["noaa.gov", 590],
-				["epa.gov", 880],
-				["irs.gov", 1305],
-				["cmu.edu", 1869],
-				["collegeboard.org", 2143],
-				["dhs.gov", 2587],
-				["archives.gov", 2747],
-				["uspto.gov", 2999],
-				["fema.gov", 3957]
-			]
-		},
-		{
-			"ids": ["react", "zod", "motion"],
-			"count": 30,
-			"sites": [
-				["publicnode.com", 210],
-				["kick.com", 688],
-				["netgear.com", 1043],
-				["railway.com", 2042],
-				["doordash.com", 2310],
-				["nubank.com.br", 2374],
-				["laravel.com", 2449],
-				["clerk.com", 2628],
-				["phantom.com", 2721],
-				["airtable.com", 2799]
+				["cloudflare.com", 2],
+				["shop.com", 513],
+				["vercel.com", 583],
+				["supabase.com", 654],
+				["perplexity.ai", 966],
+				["posthog.com", 968],
+				["elastic.co", 1848],
+				["grok.com", 1924],
+				["msu.edu", 2068],
+				["home.cern", 2910]
 			]
 		},
 		{
@@ -1167,7 +1280,6 @@
 			"count": 29,
 			"sites": [
 				["unity.com", 201],
-				["amplitude.com", 240],
 				["braze.com", 460],
 				["klaviyo.com", 511],
 				["intercom.com", 611],
@@ -1175,117 +1287,135 @@
 				["kargo.com", 952],
 				["revenuecat.com", 960],
 				["tailscale.com", 1106],
-				["render.com", 1273]
+				["render.com", 1273],
+				["quantummetric.com", 2098]
 			]
 		},
 		{
-			"ids": ["wordpress", "fancybox"],
-			"count": 29,
-			"sites": [
-				["pubmatic.com", 546],
-				["corp.oup.com", 557],
-				["freewheel.com", 894],
-				["corriere.it", 925],
-				["clever.com", 991],
-				["kochava.com", 1804],
-				["nic.do", 2981],
-				["admatic.de", 3185],
-				["ning.com", 3244],
-				["centurygames.com", 3249]
-			]
-		},
-		{
-			"ids": ["nextjs", "apollo-client"],
+			"ids": ["nextjs", "emotion", "mui"],
 			"count": 28,
 			"sites": [
-				["playstation.com", 584],
-				["surveymonkey.com", 695],
-				["meetup.com", 1938],
-				["sky.com", 1950],
-				["ign.com", 2079],
-				["wpengine.com", 2255],
-				["doordash.com", 2310],
+				["roku.com", 207],
+				["lg.com", 895],
+				["constantcontact.com", 2295],
+				["wasabi.com", 2413],
+				["search.worldcat.org", 3102],
 				["flightaware.com", 3198],
-				["rivian.com", 5735]
+				["bitdrift.io", 3915],
+				["pcloud.com", 4165],
+				["patch.com", 4795],
+				["makerworld.com", 5064]
 			]
 		},
 		{
-			"ids": ["nextjs", "headlessui"],
+			"ids": ["nextjs", "formatjs"],
 			"count": 28,
 			"sites": [
-				["stanford.edu", 386],
-				["dreamhost.com", 627],
-				["theverge.com", 843],
-				["pendo.io", 882],
+				["afternic.com", 281],
+				["grammarly.com", 307],
+				["duckduckgo.com", 422],
+				["aol.com", 438],
+				["eventbrite.com", 503],
+				["surveymonkey.com", 695],
 				["wise.com", 1022],
-				["pw.live", 2215],
-				["axios.com", 2315],
-				["verkada.com", 2328],
-				["group.accor.com", 2763],
-				["nfl.com", 3085]
+				["vinted.fr", 1193],
+				["ubisoft.com", 1205],
+				["notion.com", 1301]
 			]
 		},
 		{
-			"ids": ["nextjs", "radix", "shadcn"],
+			"ids": ["nextjs", "mui"],
 			"count": 28,
 			"sites": [
-				["f5.com", 97],
-				["openai.com", 124],
-				["supabase.com", 654],
+				["roku.com", 207],
+				["lg.com", 895],
+				["constantcontact.com", 2295],
+				["wasabi.com", 2413],
+				["search.worldcat.org", 3102],
+				["flightaware.com", 3198],
+				["bitdrift.io", 3915],
+				["pcloud.com", 4165],
+				["patch.com", 4795],
+				["makerworld.com", 5064]
+			]
+		},
+		{
+			"ids": ["react", "zod", "motion"],
+			"count": 28,
+			"sites": [
+				["publicnode.com", 210],
 				["kick.com", 688],
-				["oxylabs.io", 1293],
-				["blackberry.com", 1847],
-				["adp.com", 2188],
-				["samsungknox.com", 2558],
-				["lokalise.com", 2715],
-				["openrouter.ai", 3725]
+				["ted.com", 850],
+				["netgear.com", 1043],
+				["railway.com", 2042],
+				["klarna.com", 2353],
+				["nubank.com.br", 2374],
+				["clerk.com", 2628],
+				["phantom.com", 2721],
+				["wolt.com", 3604]
 			]
 		},
 		{
-			"ids": ["react", "heroicons"],
-			"count": 28,
+			"ids": ["react", "zod", "base-ui"],
+			"count": 27,
 			"sites": [
+				["publicnode.com", 210],
+				["substack.com", 433],
+				["ovhcloud.com", 1335],
 				["elastic.co", 1848],
-				["nodejs.org", 2130],
-				["pw.live", 2215],
-				["laravel.com", 2449],
-				["techradar.com", 2452],
-				["proton.me", 2694],
-				["tomshardware.com", 3126],
-				["ably.com", 3217],
-				["granola.ai", 3435],
-				["mimecast.com", 3687]
+				["nps.gov", 1876],
+				["grok.com", 1924],
+				["simplisafe.com", 2775],
+				["openrouter.ai", 3725],
+				["tf1.fr", 5007]
 			]
 		},
 		{
 			"ids": ["wordpress", "icomoon"],
-			"count": 28,
+			"count": 27,
 			"sites": [
 				["state.gov", 929],
 				["washington.edu", 965],
 				["kochava.com", 1804],
-				["screenrant.com", 4151],
 				["xda-developers.com", 4802],
 				["cloud86.io", 7624]
 			]
 		},
 		{
-			"ids": ["wordpress", "select2"],
-			"count": 28,
+			"ids": ["nextjs", "tailwind", "headlessui"],
+			"count": 26,
 			"sites": [
-				["appsflyer.com", 273],
-				["triplelift.com", 543],
-				["clever.com", 991],
-				["insiderone.com", 2131],
-				["libsyn.com", 3068],
-				["hellotalk8.com", 3078],
-				["centurygames.com", 3249],
-				["easydns.com", 3778]
+				["stanford.edu", 386],
+				["dreamhost.com", 627],
+				["theverge.com", 843],
+				["pendo.io", 882],
+				["bmj.com", 1321],
+				["pw.live", 2215],
+				["axios.com", 2315],
+				["verkada.com", 2328],
+				["nfl.com", 3085],
+				["flightaware.com", 3198]
+			]
+		},
+		{
+			"ids": ["react", "authjs"],
+			"count": 26,
+			"sites": [
+				["perplexity.ai", 966],
+				["grok.com", 1924],
+				["axios.com", 2315],
+				["ovid.com", 2600],
+				["mapquest.com", 2913],
+				["drpc.org", 3038],
+				["docusign.com", 3141],
+				["fool.com", 3189],
+				["fflivegame.com", 3226],
+				["wallapop.com", 3471]
 			]
 		},
 		{
 			"ids": ["drupal", "addtoany"],
-			"count": 27,
+			"count": 25,
 			"sites": [
 				["instructure.com", 833],
 				["flurry.com", 927],
@@ -1301,7 +1431,7 @@
 		},
 		{
 			"ids": ["drupal", "jquery", "addtoany"],
-			"count": 27,
+			"count": 25,
 			"sites": [
 				["instructure.com", 833],
 				["flurry.com", 927],
@@ -1316,108 +1446,19 @@
 			]
 		},
 		{
-			"ids": ["nextjs", "emotion", "mui"],
-			"count": 27,
+			"ids": ["drupal", "uswds"],
+			"count": 25,
 			"sites": [
-				["roku.com", 207],
-				["lg.com", 895],
-				["wasabi.com", 2413],
-				["search.worldcat.org", 3102],
-				["flightaware.com", 3198],
-				["pcloud.com", 4165],
-				["patch.com", 4795],
-				["myfitnesspal.com", 5019]
-			]
-		},
-		{
-			"ids": ["nextjs", "mui"],
-			"count": 27,
-			"sites": [
-				["roku.com", 207],
-				["lg.com", 895],
-				["wasabi.com", 2413],
-				["search.worldcat.org", 3102],
-				["flightaware.com", 3198],
-				["pcloud.com", 4165],
-				["patch.com", 4795],
-				["myfitnesspal.com", 5019]
-			]
-		},
-		{
-			"ids": ["react-router", "radix"],
-			"count": 27,
-			"sites": [
-				["substack.com", 433],
-				["shop.com", 513],
-				["maricopa.gov", 559],
-				["kahoot.it", 1501],
-				["uhc.com", 2270],
-				["rspamd.com", 2615],
-				["capitaloneshopping.com", 3862]
-			]
-		},
-		{
-			"ids": ["nextjs", "dayjs", "emotion"],
-			"count": 26,
-			"sites": [
-				["applovin.com", 252],
-				["rakuten.com", 799],
-				["figma.com", 875],
-				["costco.com", 983],
-				["psu.edu", 1346],
-				["samsungknox.com", 2558],
-				["scmp.com", 2586],
-				["search.worldcat.org", 3102],
-				["flightaware.com", 3198],
-				["gap.com", 3703]
-			]
-		},
-		{
-			"ids": ["nextjs", "motion", "lucide"],
-			"count": 26,
-			"sites": [
-				["supabase.com", 654],
-				["pendo.io", 882],
-				["revenuecat.com", 960],
-				["oxylabs.io", 1293],
-				["blackberry.com", 1847],
-				["meetup.com", 1938],
-				["airtable.com", 2799],
-				["clickup.com", 2823],
-				["flightaware.com", 3198],
-				["granola.ai", 3435]
-			]
-		},
-		{
-			"ids": ["react", "lucide", "shadcn"],
-			"count": 26,
-			"sites": [
-				["cloudflare.com", 2],
-				["publicnode.com", 210],
-				["supabase.com", 654],
-				["oxylabs.io", 1293],
-				["blackberry.com", 1847],
-				["miro.com", 2504],
-				["digg.com", 2612],
-				["lokalise.com", 2715],
-				["openrouter.ai", 3725],
-				["capterra.com", 5754]
-			]
-		},
-		{
-			"ids": ["react", "radix", "emotion"],
-			"count": 26,
-			"sites": [
-				["roblox.com", 83],
-				["nike.com", 657],
-				["healthline.com", 1066],
-				["subito.it", 1298],
-				["elastic.co", 1848],
-				["mongodb.com", 1957],
-				["uhc.com", 2270],
-				["medicalnewstoday.com", 2322],
-				["nextdoor.com", 2390],
-				["samsungknox.com", 2558]
+				["nist.gov", 226],
+				["noaa.gov", 590],
+				["epa.gov", 880],
+				["ssa.gov", 1002],
+				["ed.gov", 2078],
+				["justice.gov", 2123],
+				["dhs.gov", 2587],
+				["texas.gov", 2708],
+				["uscourts.gov", 3806],
+				["fema.gov", 3957]
 			]
 		},
 		{
@@ -1432,159 +1473,231 @@
 			]
 		},
 		{
-			"ids": ["nextjs", "tailwind", "headlessui"],
+			"ids": ["react", "radix", "emotion"],
 			"count": 25,
 			"sites": [
-				["stanford.edu", 386],
-				["dreamhost.com", 627],
-				["theverge.com", 843],
-				["pendo.io", 882],
-				["pw.live", 2215],
-				["axios.com", 2315],
-				["verkada.com", 2328],
-				["nfl.com", 3085],
-				["flightaware.com", 3198],
-				["leetcode.com", 4484]
-			]
-		},
-		{
-			"ids": ["react", "cmdk"],
-			"count": 25,
-			"sites": [
-				["supabase.com", 654],
-				["kraken.com", 1908],
-				["rspamd.com", 2615],
-				["lokalise.com", 2715],
-				["home.cern", 2910],
-				["fool.com", 3189],
-				["aepd.es", 3468],
-				["openrouter.ai", 3725],
-				["capitaloneshopping.com", 3862],
-				["files.com", 3899]
-			]
-		},
-		{
-			"ids": ["react", "radix", "cmdk"],
-			"count": 25,
-			"sites": [
-				["supabase.com", 654],
-				["kraken.com", 1908],
-				["rspamd.com", 2615],
-				["lokalise.com", 2715],
-				["home.cern", 2910],
-				["fool.com", 3189],
-				["aepd.es", 3468],
-				["openrouter.ai", 3725],
-				["capitaloneshopping.com", 3862],
-				["files.com", 3899]
-			]
-		},
-		{
-			"ids": ["react", "zod", "base-ui"],
-			"count": 25,
-			"sites": [
-				["publicnode.com", 210],
-				["substack.com", 433],
-				["ovhcloud.com", 1335],
+				["roblox.com", 83],
+				["nike.com", 657],
+				["healthline.com", 1066],
+				["subito.it", 1298],
 				["elastic.co", 1848],
-				["nps.gov", 1876],
-				["watch.plex.tv", 1885],
-				["grok.com", 1924],
-				["airtable.com", 2799],
-				["sanity.io", 3618],
-				["openrouter.ai", 3725]
+				["bigcommerce.com", 1901],
+				["mongodb.com", 1957],
+				["uhc.com", 2270],
+				["constantcontact.com", 2295],
+				["nextdoor.com", 2390]
 			]
 		},
 		{
-			"ids": ["react-router", "zod"],
+			"ids": ["react-router", "radix", "zod"],
 			"count": 25,
 			"sites": [
-				["github.com", 34],
-				["tumblr.com", 153],
-				["twitch.tv", 234],
-				["substack.com", 433],
-				["change.org", 963],
+				["flashscore.com", 1064],
 				["kahoot.it", 1501],
-				["phantom.com", 2721],
-				["drpc.org", 3038],
-				["straitstimes.com", 3525],
-				["nanit.com", 3560]
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["capitaloneshopping.com", 3862],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059]
 			]
 		},
 		{
-			"ids": ["wordpress", "aos"],
+			"ids": ["react-router", "rxjs", "zod"],
 			"count": 25,
 			"sites": [
-				["indexexchange.com", 308],
-				["checkpoint.com", 371],
-				["taboola.com", 425],
-				["corp.oup.com", 557],
-				["ufl.edu", 2097],
-				["mobilityware.com", 3039],
-				["centurygames.com", 3249],
-				["sundaysky.com", 3714]
-			]
-		},
-		{
-			"ids": ["nextjs", "dayjs", "zod"],
-			"count": 24,
-			"sites": [
-				["f5.com", 97],
-				["time.com", 595],
-				["nbcnews.com", 866],
-				["peacocktv.com", 1890],
-				["usa.philips.com", 2786],
-				["airtable.com", 2799],
-				["today.com", 3502],
-				["trimble.com", 3914],
-				["eufy.com", 4696],
-				["patch.com", 4795]
-			]
-		},
-		{
-			"ids": ["react", "motion", "base-ui"],
-			"count": 24,
-			"sites": [
-				["cloudflare.com", 2],
-				["publicnode.com", 210],
-				["anthropic.com", 312],
-				["calendly.com", 421],
-				["intercom.com", 611],
-				["supabase.com", 654],
-				["posthog.com", 968],
-				["airtable.com", 2799],
-				["suno.com", 2994],
-				["elevenlabs.io", 3096]
+				["change.org", 963],
+				["flashscore.com", 1064],
+				["kahoot.it", 1501],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059]
 			]
 		},
 		{
 			"ids": ["wordpress", "font-awesome", "owl-carousel"],
-			"count": 24,
+			"count": 25,
 			"sites": [
 				["cloudinary.com", 748],
 				["trustindex.io", 2415],
 				["n-able.com", 2629],
-				["libsyn.com", 3068],
 				["yeastar.com", 3327],
 				["comodo.com", 3730],
 				["brivo.com", 3826],
 				["sovrn.com", 5273],
 				["persistentcasting.com", 5289],
-				["counterpath.com", 5379]
+				["opinary.com", 6089]
 			]
 		},
 		{
-			"ids": ["drupal", "uswds"],
-			"count": 23,
+			"ids": ["wordpress", "select2"],
+			"count": 25,
 			"sites": [
-				["nih.gov", 125],
+				["criteo.com", 222],
+				["appsflyer.com", 273],
+				["triplelift.com", 543],
+				["clever.com", 991],
+				["insiderone.com", 2131],
+				["hellotalk8.com", 3078],
+				["centurygames.com", 3249],
+				["easydns.com", 3778],
+				["rnp.br", 6054]
+			]
+		},
+		{
+			"ids": ["drupal", "jquery", "uswds"],
+			"count": 24,
+			"sites": [
 				["nist.gov", 226],
 				["noaa.gov", 590],
 				["epa.gov", 880],
+				["ssa.gov", 1002],
+				["ed.gov", 2078],
+				["justice.gov", 2123],
 				["dhs.gov", 2587],
 				["texas.gov", 2708],
-				["fema.gov", 3957],
-				["uscis.gov", 3960]
+				["uscourts.gov", 3806],
+				["fema.gov", 3957]
+			]
+		},
+		{
+			"ids": ["nextjs", "authjs"],
+			"count": 24,
+			"sites": [
+				["grok.com", 1924],
+				["axios.com", 2315],
+				["ovid.com", 2600],
+				["mapquest.com", 2913],
+				["drpc.org", 3038],
+				["docusign.com", 3141],
+				["fool.com", 3189],
+				["fflivegame.com", 3226],
+				["wallapop.com", 3471],
+				["jpost.com", 4073]
+			]
+		},
+		{
+			"ids": ["nextjs", "motion", "lucide"],
+			"count": 24,
+			"sites": [
+				["supabase.com", 654],
+				["pendo.io", 882],
+				["revenuecat.com", 960],
+				["oxylabs.io", 1293],
+				["rapid7.com", 1823],
+				["blackberry.com", 1847],
+				["meetup.com", 1938],
+				["flightaware.com", 3198],
+				["granola.ai", 3435],
+				["manus.im", 6327]
+			]
+		},
+		{
+			"ids": ["nextjs", "radix", "shadcn"],
+			"count": 24,
+			"sites": [
+				["f5.com", 97],
+				["supabase.com", 654],
+				["oxylabs.io", 1293],
+				["blackberry.com", 1847],
+				["adp.com", 2188],
+				["grafana.com", 2313],
+				["samsungknox.com", 2558],
+				["lokalise.com", 2715],
+				["capterra.com", 5754]
+			]
+		},
+		{
+			"ids": ["react", "lucide", "shadcn"],
+			"count": 24,
+			"sites": [
+				["cloudflare.com", 2],
+				["publicnode.com", 210],
+				["supabase.com", 654],
+				["oxylabs.io", 1293],
+				["blackberry.com", 1847],
+				["grafana.com", 2313],
+				["miro.com", 2504],
+				["digg.com", 2612],
+				["lokalise.com", 2715],
+				["capterra.com", 5754]
+			]
+		},
+		{
+			"ids": ["react", "radix", "nanostores"],
+			"count": 24,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["wordpress", "aos"],
+			"count": 24,
+			"sites": [
+				["indexexchange.com", 308],
+				["checkpoint.com", 371],
+				["taboola.com", 425],
+				["corp.oup.com", 557],
+				["basis.com", 1886],
+				["ufl.edu", 2097],
+				["mobilityware.com", 3039],
+				["centurygames.com", 3249],
+				["bingoblitz.com", 5238]
+			]
+		},
+		{
+			"ids": ["aem", "dayjs"],
+			"count": 23,
+			"sites": [
+				["thomsonreuters.com", 2633],
+				["toyota.com", 3503],
+				["vizio.com", 3509],
+				["qualcomm.com", 3611],
+				["pa.gov", 4755],
+				["oclc.org", 4880],
+				["wyndhamhotels.com", 6273]
+			]
+		},
+		{
+			"ids": ["nextjs", "apollo-client"],
+			"count": 23,
+			"sites": [
+				["playstation.com", 584],
+				["surveymonkey.com", 695],
+				["meetup.com", 1938],
+				["sky.com", 1950],
+				["wpengine.com", 2255],
+				["flightaware.com", 3198]
+			]
+		},
+		{
+			"ids": ["nextjs", "dayjs", "emotion"],
+			"count": 23,
+			"sites": [
+				["applovin.com", 252],
+				["rakuten.com", 799],
+				["figma.com", 875],
+				["costco.com", 983],
+				["psu.edu", 1346],
+				["samsungknox.com", 2558],
+				["scmp.com", 2586],
+				["search.worldcat.org", 3102],
+				["flightaware.com", 3198],
+				["patch.com", 4795]
 			]
 		},
 		{
@@ -1592,7 +1705,6 @@
 			"count": 23,
 			"sites": [
 				["unity.com", 201],
-				["amplitude.com", 240],
 				["braze.com", 460],
 				["intercom.com", 611],
 				["figma.com", 875],
@@ -1600,39 +1712,82 @@
 				["revenuecat.com", 960],
 				["tailscale.com", 1106],
 				["render.com", 1273],
-				["quantummetric.com", 2098]
+				["quantummetric.com", 2098],
+				["customer.io", 2109]
 			]
 		},
 		{
-			"ids": ["react", "authjs"],
+			"ids": ["react", "zod", "nanostores"],
 			"count": 23,
 			"sites": [
-				["grok.com", 1924],
-				["axios.com", 2315],
-				["ovid.com", 2600],
-				["mapquest.com", 2913],
-				["drpc.org", 3038],
-				["docusign.com", 3141],
-				["fool.com", 3189],
-				["fflivegame.com", 3226],
-				["wallapop.com", 3471],
-				["myfitnesspal.com", 5019]
+				["kleinanzeigen.de", 802],
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
 			]
 		},
 		{
-			"ids": ["react", "zod", "lucide"],
+			"ids": ["react-router", "rxjs", "radix"],
 			"count": 23,
 			"sites": [
-				["publicnode.com", 210],
-				["substack.com", 433],
-				["time.com", 595],
-				["railway.com", 2042],
-				["axios.com", 2315],
-				["digg.com", 2612],
-				["lokalise.com", 2715],
-				["airtable.com", 2799],
-				["openrouter.ai", 3725],
-				["picsart.com", 4223]
+				["flashscore.com", 1064],
+				["kahoot.it", 1501],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["react-router", "styled-components"],
+			"count": 23,
+			"sites": [
+				["open.spotify.com", 78],
+				["twitch.tv", 234],
+				["kahoot.it", 1501],
+				["coinbase.com", 1790],
+				["immersivelabs.online", 2576],
+				["cox.com", 3142],
+				["capitaloneshopping.com", 3862]
+			]
+		},
+		{
+			"ids": ["angularjs", "jquery"],
+			"count": 22,
+			"sites": [
+				["roblox.com", 83],
+				["livejournal.com", 834],
+				["gst.gov.in", 1350],
+				["freenet.de", 1930],
+				["bmw-motorrad.com.cn", 2261],
+				["istockphoto.com", 2469],
+				["federalreserve.gov", 3588],
+				["ibosscloud.com", 3789],
+				["myqnapcloud.com", 4673]
+			]
+		},
+		{
+			"ids": ["backbone", "jquery", "underscore"],
+			"count": 22,
+			"sites": [
+				["livejournal.com", 834],
+				["academia.edu", 874],
+				["state.gov", 929],
+				["washington.edu", 965],
+				["jw.org", 1124],
+				["imageshack.com", 2767],
+				["fbi.gov", 3098],
+				["usembassy.gov", 3409]
 			]
 		},
 		{
@@ -1640,30 +1795,25 @@
 			"count": 22,
 			"sites": [
 				["livejournal.com", 834],
+				["academia.edu", 874],
 				["state.gov", 929],
 				["washington.edu", 965],
 				["jw.org", 1124],
 				["imageshack.com", 2767],
 				["fbi.gov", 3098],
-				["rtve.es", 3181],
-				["usembassy.gov", 3409],
-				["appdome.com", 4593]
+				["usembassy.gov", 3409]
 			]
 		},
 		{
-			"ids": ["nextjs", "authjs"],
+			"ids": ["drupal", "lazysizes"],
 			"count": 22,
 			"sites": [
-				["grok.com", 1924],
-				["axios.com", 2315],
-				["ovid.com", 2600],
-				["mapquest.com", 2913],
-				["drpc.org", 3038],
-				["docusign.com", 3141],
-				["fool.com", 3189],
-				["fflivegame.com", 3226],
-				["wallapop.com", 3471],
-				["myfitnesspal.com", 5019]
+				["box.com", 634],
+				["instructure.com", 833],
+				["egnyte.com", 2085],
+				["usc.edu", 2501],
+				["cvent.com", 2880],
+				["orange.com", 7057]
 			]
 		},
 		{
@@ -1678,36 +1828,37 @@
 				["cronista.com", 3091],
 				["leparisien.fr", 3308],
 				["nzherald.co.nz", 3365],
-				["chosun.com", 3608],
-				["bostonglobe.com", 3811]
+				["sankei.com", 5623]
 			]
 		},
 		{
-			"ids": ["react", "i18next"],
+			"ids": ["react", "motion", "base-ui"],
 			"count": 22,
 			"sites": [
-				["contentsquare.com", 614],
-				["life360.com", 703],
-				["elsevier.com", 1397],
-				["coinmarketcap.com", 2372],
-				["getpocket.com", 2838],
-				["hootsuite.com", 3496],
-				["gitee.com", 3836],
-				["dramaboxdb.com", 3976],
-				["talkie-ai.com", 4297],
-				["leetcode.com", 4484]
+				["cloudflare.com", 2],
+				["publicnode.com", 210],
+				["anthropic.com", 312],
+				["calendly.com", 421],
+				["intercom.com", 611],
+				["supabase.com", 654],
+				["posthog.com", 968],
+				["suno.com", 2994],
+				["elevenlabs.io", 3096],
+				["granola.ai", 3435]
 			]
 		},
 		{
-			"ids": ["react-router", "styled-components"],
+			"ids": ["react-router", "google-sign-in"],
 			"count": 22,
 			"sites": [
-				["open.spotify.com", 78],
-				["twitch.tv", 234],
-				["kahoot.it", 1501],
+				["pinterest.com", 53],
+				["duolingo.com", 450],
+				["capcut.com", 529],
+				["uber.com", 702],
+				["wattpad.com", 750],
+				["change.org", 963],
+				["nypost.com", 1080],
 				["coinbase.com", 1790],
-				["immersivelabs.online", 2576],
-				["cox.com", 3142],
 				["capitaloneshopping.com", 3862]
 			]
 		},
@@ -1716,7 +1867,7 @@
 			"count": 22,
 			"sites": [
 				["unity.com", 201],
-				["amplitude.com", 240],
+				["name.com", 426],
 				["braze.com", 460],
 				["klaviyo.com", 511],
 				["intercom.com", 611],
@@ -1728,56 +1879,19 @@
 			]
 		},
 		{
-			"ids": ["aem", "slick"],
-			"count": 21,
+			"ids": ["wordpress", "font-awesome", "waypoints"],
+			"count": 22,
 			"sites": [
-				["trendmicro.com", 469],
-				["onetrust.com", 623],
-				["verizon.com", 2149],
-				["fortinet.com", 3007],
-				["walgreens.com", 3225],
-				["vizio.com", 3509],
-				["dyson.com", 4273]
-			]
-		},
-		{
-			"ids": ["aspnet", "font-awesome"],
-			"count": 21,
-			"sites": [
-				["caixa.gov.br", 961],
-				["apa.org", 1134],
-				["tjsp.jus.br", 1709],
-				["nus.edu.sg", 5615],
-				["oregon.gov", 6027],
-				["youm7.com", 6235],
-				["idos.cz", 8986]
-			]
-		},
-		{
-			"ids": ["drupal", "jquery", "uswds"],
-			"count": 21,
-			"sites": [
-				["nih.gov", 125],
-				["nist.gov", 226],
-				["noaa.gov", 590],
-				["epa.gov", 880],
-				["dhs.gov", 2587],
-				["texas.gov", 2708],
-				["fema.gov", 3957],
-				["uscis.gov", 3960]
-			]
-		},
-		{
-			"ids": ["drupal", "popper"],
-			"count": 21,
-			"sites": [
-				["newrelic.com", 738],
-				["irs.gov", 1305],
-				["uspto.gov", 2999],
-				["aepd.es", 3468],
-				["channelnewsasia.com", 4847],
-				["orange.com", 7057],
-				["finra.org", 7532]
+				["state.gov", 929],
+				["webempresa.com", 1108],
+				["tupi.fm", 1614],
+				["kochava.com", 1804],
+				["n-able.com", 2629],
+				["ozoneproject.com", 3058],
+				["senderscore.org", 3583],
+				["carnet.hr", 3736],
+				["easydns.com", 3778],
+				["www5.usp.br", 3868]
 			]
 		},
 		{
@@ -1794,22 +1908,6 @@
 				["piano.io", 3621],
 				["razorpay.com", 3769],
 				["jagex.com", 4056]
-			]
-		},
-		{
-			"ids": ["nextjs", "radix", "base-ui"],
-			"count": 21,
-			"sites": [
-				["vercel.com", 583],
-				["supabase.com", 654],
-				["elastic.co", 1848],
-				["grok.com", 1924],
-				["msu.edu", 2068],
-				["elevenlabs.io", 3096],
-				["fool.com", 3189],
-				["granola.ai", 3435],
-				["openrouter.ai", 3725],
-				["rivian.com", 5735]
 			]
 		},
 		{
@@ -1845,63 +1943,330 @@
 			]
 		},
 		{
-			"ids": ["react", "jotai"],
+			"ids": ["react", "nanostores", "soundmanager2"],
 			"count": 21,
 			"sites": [
-				["otomoto.pl", 1419],
-				["scmp.com", 2586],
-				["elle.com", 3281],
-				["goodhousekeeping.com", 3416],
-				["cosmopolitan.com", 3421],
-				["onenote.cloud.microsoft", 3593],
-				["esquire.com", 3692],
-				["harpersbazaar.com", 3904],
-				["popularmechanics.com", 4976],
-				["menshealth.com", 4989]
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
 			]
 		},
 		{
-			"ids": ["drupal", "lazysizes"],
-			"count": 20,
+			"ids": ["react", "radix", "soundmanager2"],
+			"count": 21,
 			"sites": [
-				["box.com", 634],
-				["instructure.com", 833],
-				["egnyte.com", 2085],
-				["usc.edu", 2501],
-				["cvent.com", 2880],
-				["orange.com", 7057]
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
 			]
 		},
 		{
-			"ids": ["lit", "aem"],
-			"count": 20,
+			"ids": ["react", "soundmanager2"],
+			"count": 21,
 			"sites": [
-				["microsoft.com", 8],
-				["azure.microsoft.com", 17],
-				["cisco.com", 156],
-				["onetrust.com", 623],
-				["bitdefender.com", 1078],
-				["acs.org", 1821],
-				["fonts.adobe.com", 2195],
-				["accenture.com", 2618],
-				["mheducation.com", 2908],
-				["prudential.com", 4213]
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
 			]
 		},
 		{
-			"ids": ["nextjs", "i18next"],
+			"ids": ["react", "zod", "lucide"],
+			"count": 21,
+			"sites": [
+				["publicnode.com", 210],
+				["substack.com", 433],
+				["time.com", 595],
+				["grafana.com", 2313],
+				["axios.com", 2315],
+				["digg.com", 2612],
+				["lokalise.com", 2715],
+				["openrouter.ai", 3725],
+				["tomsguide.com", 5089]
+			]
+		},
+		{
+			"ids": ["react", "zod", "soundmanager2"],
+			"count": 21,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["react-router", "nanostores"],
+			"count": 21,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["react-router", "nanostores", "soundmanager2"],
+			"count": 21,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["react-router", "radix", "nanostores"],
+			"count": 21,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["react-router", "radix", "soundmanager2"],
+			"count": 21,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["react-router", "rxjs", "nanostores"],
+			"count": 21,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["react-router", "rxjs", "soundmanager2"],
+			"count": 21,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["react-router", "soundmanager2"],
+			"count": 21,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["react-router", "zod", "nanostores"],
+			"count": 21,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["react-router", "zod", "soundmanager2"],
+			"count": 21,
+			"sites": [
+				["flashscore.com", 1064],
+				["flashscore.fr", 1621],
+				["diretta.it", 1631],
+				["flashscore.com.ng", 1632],
+				["us.soccerway.com", 6793],
+				["livescore.in", 7271],
+				["eredmenyek.com", 8015],
+				["flashscore.co.uk", 8059],
+				["livesport.cz", 8154]
+			]
+		},
+		{
+			"ids": ["vue", "axios"],
+			"count": 21,
+			"sites": [
+				["tinyurl.com", 305],
+				["weathernews.jp", 1339],
+				["dalyfeds.com", 3131],
+				["spdyn.de", 4106],
+				["hyundaiusa.com", 4303]
+			]
+		},
+		{
+			"ids": ["aem", "slick"],
 			"count": 20,
 			"sites": [
-				["contentsquare.com", 614],
-				["life360.com", 703],
-				["elsevier.com", 1397],
-				["coinmarketcap.com", 2372],
-				["getpocket.com", 2838],
-				["hootsuite.com", 3496],
-				["gitee.com", 3836],
-				["dramaboxdb.com", 3976],
-				["talkie-ai.com", 4297],
-				["leetcode.com", 4484]
+				["trendmicro.com", 469],
+				["verizon.com", 2149],
+				["fortinet.com", 3007],
+				["walgreens.com", 3225],
+				["vizio.com", 3509],
+				["dyson.com", 4273],
+				["hyundaiusa.com", 4303]
+			]
+		},
+		{
+			"ids": ["drupal", "blazy"],
+			"count": 20,
+			"sites": [
+				["princeton.edu", 915],
+				["ssa.gov", 1002],
+				["ed.gov", 2078],
+				["unicef.org", 2104],
+				["nbcuniversal.com", 2564],
+				["uspto.gov", 2999],
+				["pitt.edu", 3135],
+				["aepd.es", 3468],
+				["identrust.com", 3734],
+				["fema.gov", 3957]
+			]
+		},
+		{
+			"ids": ["drupal", "jquery", "blazy"],
+			"count": 20,
+			"sites": [
+				["princeton.edu", 915],
+				["ssa.gov", 1002],
+				["ed.gov", 2078],
+				["unicef.org", 2104],
+				["nbcuniversal.com", 2564],
+				["uspto.gov", 2999],
+				["pitt.edu", 3135],
+				["aepd.es", 3468],
+				["identrust.com", 3734],
+				["fema.gov", 3957]
+			]
+		},
+		{
+			"ids": ["drupal", "popper"],
+			"count": 20,
+			"sites": [
+				["unesco.org", 609],
+				["newrelic.com", 738],
+				["irs.gov", 1305],
+				["justice.gov", 2123],
+				["ilo.org", 2765],
+				["uspto.gov", 2999],
+				["aepd.es", 3468],
+				["channelnewsasia.com", 4847],
+				["orange.com", 7057],
+				["finra.org", 7532]
+			]
+		},
+		{
+			"ids": ["nextjs", "dayjs", "zod"],
+			"count": 20,
+			"sites": [
+				["f5.com", 97],
+				["time.com", 595],
+				["nbcnews.com", 866],
+				["peacocktv.com", 1890],
+				["today.com", 3502],
+				["trimble.com", 3914],
+				["eufy.com", 4696],
+				["patch.com", 4795],
+				["nifty.com", 5407]
+			]
+		},
+		{
+			"ids": ["nextjs", "heroicons"],
+			"count": 20,
+			"sites": [
+				["elastic.co", 1848],
+				["nodejs.org", 2130],
+				["pw.live", 2215],
+				["granola.ai", 3435],
+				["mimecast.com", 3687],
+				["openrouter.ai", 3725],
+				["eufy.com", 4696],
+				["tailwindcss.com", 5267],
+				["beehiiv.com", 5838]
+			]
+		},
+		{
+			"ids": ["nextjs", "radix", "base-ui"],
+			"count": 20,
+			"sites": [
+				["vercel.com", 583],
+				["supabase.com", 654],
+				["elastic.co", 1848],
+				["grok.com", 1924],
+				["msu.edu", 2068],
+				["elevenlabs.io", 3096],
+				["fool.com", 3189],
+				["granola.ai", 3435],
+				["openrouter.ai", 3725]
 			]
 		},
 		{
@@ -1921,56 +2286,113 @@
 			]
 		},
 		{
-			"ids": ["react-router", "emotion"],
+			"ids": ["react", "cmdk"],
 			"count": 20,
 			"sites": [
-				["tiktok.com", 63],
-				["speedtest.net", 472],
-				["starlink.com", 1947],
-				["uhc.com", 2270],
-				["instacart.com", 2616],
-				["apptracer.ru", 2868],
-				["drpc.org", 3038]
-			]
-		},
-		{
-			"ids": ["react-router", "google-sign-in"],
-			"count": 20,
-			"sites": [
-				["pinterest.com", 53],
-				["duolingo.com", 450],
-				["capcut.com", 529],
-				["uber.com", 702],
-				["wattpad.com", 750],
-				["change.org", 963],
-				["nypost.com", 1080],
-				["coinbase.com", 1790],
-				["straitstimes.com", 3525],
+				["supabase.com", 654],
+				["kraken.com", 1908],
+				["railway.com", 2042],
+				["rspamd.com", 2615],
+				["lokalise.com", 2715],
+				["home.cern", 2910],
+				["fool.com", 3189],
+				["aepd.es", 3468],
+				["openrouter.ai", 3725],
 				["capitaloneshopping.com", 3862]
 			]
 		},
 		{
-			"ids": ["webflow", "goober"],
+			"ids": ["react", "i18next"],
 			"count": 20,
 			"sites": [
-				["bidmachine.com", 1036],
-				["island.io", 2139]
+				["contentsquare.com", 614],
+				["life360.com", 703],
+				["coinmarketcap.com", 2372],
+				["getpocket.com", 2838],
+				["hootsuite.com", 3496],
+				["gitee.com", 3836],
+				["aads.com", 3944],
+				["talkie-ai.com", 4297],
+				["makerworld.com", 5064],
+				["kijiji.ca", 5312]
 			]
 		},
 		{
-			"ids": ["wordpress", "font-awesome", "waypoints"],
+			"ids": ["react", "jotai"],
 			"count": 20,
 			"sites": [
-				["state.gov", 929],
+				["otomoto.pl", 1419],
+				["scmp.com", 2586],
+				["elle.com", 3281],
+				["goodhousekeeping.com", 3416],
+				["cosmopolitan.com", 3421],
+				["onenote.cloud.microsoft", 3593],
+				["esquire.com", 3692],
+				["harpersbazaar.com", 3904],
+				["popularmechanics.com", 4976],
+				["menshealth.com", 4989]
+			]
+		},
+		{
+			"ids": ["react", "mousetrap"],
+			"count": 20,
+			"sites": [
+				["open.spotify.com", 78],
+				["twitch.tv", 234],
+				["substack.com", 433],
+				["npr.org", 514],
+				["pandora.com", 996],
+				["zhihu.com", 1316],
+				["woocommerce.com", 2764],
+				["getpocket.com", 2838],
+				["home.cern", 2910],
+				["tomshardware.com", 3126]
+			]
+		},
+		{
+			"ids": ["react", "radix", "cmdk"],
+			"count": 20,
+			"sites": [
+				["supabase.com", 654],
+				["kraken.com", 1908],
+				["railway.com", 2042],
+				["rspamd.com", 2615],
+				["lokalise.com", 2715],
+				["home.cern", 2910],
+				["fool.com", 3189],
+				["aepd.es", 3468],
+				["openrouter.ai", 3725],
+				["capitaloneshopping.com", 3862]
+			]
+		},
+		{
+			"ids": ["wordpress", "font-awesome", "vanilla-lazyload"],
+			"count": 20,
+			"sites": [
+				["checkpoint.com", 371],
+				["nextcloud.com", 1011],
+				["webempresa.com", 1108],
 				["tupi.fm", 1614],
-				["kochava.com", 1804],
-				["n-able.com", 2629],
-				["ozoneproject.com", 3058],
-				["senderscore.org", 3583],
-				["carnet.hr", 3736],
+				["centurygames.com", 3249],
 				["easydns.com", 3778],
-				["www5.usp.br", 3868],
-				["appdome.com", 4593]
+				["yourhosting.nl", 4022],
+				["genesys.com", 4131]
+			]
+		},
+		{
+			"ids": ["wordpress", "lottie"],
+			"count": 20,
+			"sites": [
+				["corp.oup.com", 557],
+				["raptive.com", 2082],
+				["primis.tech", 2120],
+				["insiderone.com", 2131],
+				["airship.com", 2508],
+				["n-able.com", 2629],
+				["global-e.com", 2714],
+				["verve.com", 2729],
+				["elementor.com", 4021],
+				["brandmetrics.com", 4053]
 			]
 		}
 	]

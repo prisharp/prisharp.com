@@ -1,7 +1,7 @@
 /**
  * What each technology with a page of its own is, in a sentence or two. This
  * list decides which have one: those on at least 20 of the top sites in the
- * crawl of December 2026. An address stays once it's published, so a technology
+ * newest crawl. An address stays once it's published, so a technology
  * that drops under 20 keeps its page. One that drops to none has nothing to
  * show: its address leads to the list, in vercel.json. Run `pnpm catalog` in apps/extension after
  * adding one, so the popup links to it.
@@ -804,4 +804,26 @@ export const ABOUT: Record<string, string> = {
 		"A small JavaScript library for dialogs that work with a keyboard and a screen reader.",
 	"salesforce-chat":
 		"Salesforce's chat for customer support. Visitors write to a bot or an agent, and the talk is kept with the customer's record.",
+	"ad-lightning":
+		"A service from Boltive that blocks harmful and low-quality ads before visitors see them.",
+	anonymised:
+		"An advertising service that groups visitors by what they are interested in, for publishers and advertisers.",
+	"instagram-embed":
+		"Instagram's script for showing its posts, videos and profiles inside another site's page.",
+	"report-uri":
+		"A service that collects the security reports browsers send about a site, such as a script that its Content Security Policy blocked.",
+	soundmanager2:
+		"A JavaScript library for playing sound, with one interface for every browser. It dates from when browsers needed Flash for audio.",
+	mediascope:
+		"A research company in Russia that measures the audience of sites, TV and radio. Its counter records the visits to a site.",
+	"mobile-detect":
+		"A small JavaScript library that tells phones and tablets from computers by the name the browser gives itself.",
+	"zeta-global":
+		"A marketing platform that gathers data on customers and uses it to send emails and aim ads at them.",
+	"malihu-scrollbar":
+		"A jQuery plugin that replaces the browser's scrollbar with one the site can style.",
+	nativo:
+		"An advertising platform for native ads, which take the look of the page they are on. It belongs to Life360.",
+	scrollmagic:
+		"A JavaScript library that ties animations to the scroll position, such as an element that stays in place while others move.",
 };

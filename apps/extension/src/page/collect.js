@@ -366,12 +366,28 @@ export async function collect(probes) {
 
 	// Scripts are matched here, so megabytes of code never leave the page.
 	const script = {};
-	for (const { source, flags, except } of probes.script) {
+	// whether a file is on the site's own domain, by the last two parts of both
+	const ours = (url) => {
+		const domain = (host) => host.split(".").slice(-2).join(".");
+		try {
+			return domain(new URL(url).hostname) === domain(location.hostname);
+		} catch {
+			return true;
+		}
+	};
+	for (const { key, source, flags, except, only } of probes.script) {
 		const regex = new RegExp(source, flags);
+		if (only) {
+			// each file that matches has to come from another company's address
+			const theirs = new RegExp(only);
+			const from = scripts.filter((_, index) => regex.test(sources[index]));
+			if (from.length && from.every((url) => theirs.test(url) && !ours(url)))
+				script[key] = true;
+			continue;
+		}
 		for (const [index, text] of sources.entries()) {
 			const match = regex.exec(text);
 			if (!match || except?.some((one) => text.includes(one))) continue;
-			const key = `${source}/${flags}`;
 			script[key] = match[1] ?? true;
 			where.script[key] = {
 				from: scripts[index],

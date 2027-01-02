@@ -6,7 +6,10 @@ import { runs, themeOf, themeSignal, themeSignals } from "./themes.js";
 const threshold = 100;
 
 const domKey = ({ dom, attr, prop }) => `${dom}|${attr ?? prop ?? ""}`;
-const scriptKey = (regex) => `${regex.source}/${regex.flags}`;
+// `only` asks something else of the same regex: that nothing but the addresses
+// it names serves what matches
+const scriptKey = ({ script, only }) =>
+	`${script.source}/${script.flags}${only ? `/${only.source}` : ""}`;
 
 // What the collector should look for: the parts of each signal that can only
 // be read inside the page, those that rule a technology out included.
@@ -46,10 +49,12 @@ export function probes(technologies) {
 				});
 			}
 			if (signal.script) {
-				script.set(scriptKey(signal.script), {
+				script.set(scriptKey(signal), {
+					key: scriptKey(signal),
 					source: signal.script.source,
 					flags: signal.script.flags,
 					except: signal.except,
+					only: signal.only?.source,
 				});
 			}
 			if (signal.classes)
@@ -149,7 +154,7 @@ function locate(signal, hit, page) {
 	if (signal.attrPrefix) return where.attrPrefix?.[signal.attrPrefix];
 	if (signal.dom) return where.dom?.[domKey(signal)];
 	if (signal.file) return where.file?.[signal.file];
-	if (signal.script) return where.script?.[scriptKey(signal.script)];
+	if (signal.script) return where.script?.[scriptKey(signal)];
 	if (signal.classes) {
 		const name = signal.classes.find((one) => where.classes?.[one]);
 		return name && where.classes[name];
@@ -271,7 +276,7 @@ function match(signal, page) {
 		return page.attrPrefix.includes(signal.attrPrefix) && {};
 	}
 	if (signal.script) {
-		const value = page.script[scriptKey(signal.script)];
+		const value = page.script[scriptKey(signal)];
 		return value !== undefined && { version: version(value) };
 	}
 	if (signal.dom) {

@@ -141,3 +141,29 @@ test("a list keeps only its own sites, and no list keeps them all", () => {
 	assert.deepEqual(inList(hosts), hosts);
 	assert.throws(() => inList(hosts, "smaller"), /No list named "smaller"/);
 });
+
+test("a saved site doesn't show Sentry when only a service it loads carries it", () => {
+	const wanted = probes(technologies);
+	const shows = (...urls) =>
+		names(
+			detect(
+				rebuild(
+					{
+						...record,
+						globals: { __SENTRY__: {} },
+						files: urls.map((url) => ({
+							url,
+							type: "script",
+							text: "e.__SENTRY__=e.__SENTRY__||{}",
+						})),
+					},
+					wanted,
+				),
+				technologies,
+			),
+		).includes("Sentry");
+	const wistia = "https://fast.wistia.com/assets/external/E-v1.js";
+	assert.ok(!shows(wistia));
+	assert.ok(shows(wistia, "https://shop.example/app.js"));
+	assert.ok(shows());
+});

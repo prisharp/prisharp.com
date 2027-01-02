@@ -29,12 +29,15 @@ export const names = (found) =>
 // what the collector finds when the page loaded these scripts
 export const scripts = (...texts) => {
 	const hits = {};
-	for (const { source, flags, except } of probes(technologies).script) {
+	for (const { key, source, flags, except, only } of probes(technologies)
+		.script) {
+		// what rules a technology out by where its files come from
+		if (only) continue;
 		const match = texts
 			.filter((text) => !except?.some((one) => text.includes(one)))
 			.map((text) => new RegExp(source, flags).exec(text))
 			.find(Boolean);
-		if (match) hits[`${source}/${flags}`] = match[1] ?? true;
+		if (match) hits[key] = match[1] ?? true;
 	}
 	return hits;
 };
