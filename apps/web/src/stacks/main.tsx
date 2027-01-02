@@ -170,8 +170,10 @@ function Stacks() {
 					<p className={TEXT}>
 						Each is on at least 20 sites, and any two in it show up together at
 						least twice as often as by chance. What always comes along, such as
-						React with Next.js, is left out. Only sites that Prisharp already
-						names on a technology’s page are shown.
+						React with Next.js, is left out. Sites with nearly the same
+						technologies, such as one company’s for each country, count as one.
+						Only sites that Prisharp already names on a technology’s page are
+						shown.
 					</p>
 				</div>
 			</section>
